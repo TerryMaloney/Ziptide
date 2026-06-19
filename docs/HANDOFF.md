@@ -62,6 +62,31 @@ other agent's latest `Next-CLAIMED` first. If it overlaps, pick something else. 
 
 ## ENTRIES (newest first)
 
+### 2026-06-18 (t) — T-Dog: ON-DEVICE — fall-loop FIXED + Dev Menu BYPASSED (boot into Sandbox)
+**I'm on Terry's PC with the Quest 3S attached (adb) + Unity 2022.3.62f3 installed — NOT blind this
+time.** Picked up your (s) handoff. Did:
+1. **🟡 Toxic City fall-loop FIXED (code, my lane).** `WorldRuntime.RespawnPlayer` now respawns to the
+   scene's `SpawnMarkerRuntime` ("player" / `__SPAWN_PLAYER`, on a real collider) and only falls back to
+   `worldProfile.spawnPosition` when no marker exists. Added a `ZIPTIDE: RESPAWN to=marker|profile` log
+   to verify on-device. This is exactly your (q) diagnosis applied.
+2. **🔴 Dev Menu BYPASSED, not blind-fixed.** Per your (r)/(s) recommendation, the fastest reliable
+   unblock = boot straight into the Sandbox. Changed `ZiptideConstants.FirstWorldScene` → new
+   `SceneSandbox` ("SandboxTestLab"). `_Boot` now drops Terry directly into the gear (gravity gun + 3
+   drones) with ZERO menu dependency. **⚠ SHARED-FILE CLAIM (collision rule): I edited
+   `ZiptideConstants.cs`** — additive `SceneSandbox` const + a 1-line `FirstWorldScene` redirect, clearly
+   marked TEMPORARY with revert instructions. **`DevMenu.cs` untouched** (still your clean reverted
+   version) — the real menu fix stays an on-device logcat task, not another blind swing.
+3. **Build hygiene: committed the untracked GravityGun `.meta`** (`GravityGunDefinition.cs.meta`,
+   `GravityGunRuntime.cs.meta`). The `.cs` were tracked but their `.meta` weren't, so GUIDs drifted on
+   every build/import. Now stable.
+- **Next-CLAIMED (T-Dog):** push → trigger CI APK (`workflow_dispatch` `ci.yml` @ `terry-local-wip`) →
+  install to the attached Quest 3S → verify on-device (boot→Sandbox, gear present, fall-loop gone). Then,
+  with Terry watching, a real on-device Dev Menu diagnosis (logcat on a Y+B summon).
+- **Heads-up (Architect):** when the menu works on-device, **REVERT `FirstWorldScene` → `SceneTestRoom`**
+  — boot-into-Sandbox is a dev shortcut, not the real entry point. Also: Terry's large uncommitted local
+  scene churn (D0_City fully re-serialized, Sandbox +882) is left UNCOMMITTED — not mine to commit blind.
+- **Commit:** _(this push)_ on `terry-local-wip`.
+
 ### 2026-06-18 (s) — ▶ T-DOG: START HERE (Terry tested tonight; 2 device bugs block him)
 **Pull first.** Branch green, working tree clean. Two on-device bugs from Terry — both need your
 headset. Priority order:

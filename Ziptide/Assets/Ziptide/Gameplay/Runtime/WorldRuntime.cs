@@ -40,14 +40,38 @@ namespace Ziptide.Gameplay
         }
 
         /// <summary>
-        /// Move player to spawn and zero velocity. Called by FallRespawner.
+        /// Move player to spawn and zero velocity. Called by FallRespawner / EmergencyRespawn.
+        /// Prefers the active scene's authored spawn marker (__SPAWN_PLAYER / SpawnMarkerRuntime "player"),
+        /// which sits on real collider geometry. worldProfile.spawnPosition is only a fallback: in worlds
+        /// whose ground collider is intentionally disabled (e.g. Toxic City's ToxicSurface sludge) that
+        /// generic point has no floor under it, so respawning there drops the player into an endless
+        /// fall -> respawn -> fall loop. The marker is the authoritative per-scene arrival point.
         /// </summary>
         public void RespawnPlayer(Transform playerRig)
         {
-            if (worldProfile == null || playerRig == null) return;
+            if (playerRig == null) return;
 
-            playerRig.position = worldProfile.spawnPosition;
-            playerRig.rotation = Quaternion.Euler(worldProfile.spawnEuler);
+            Vector3 targetPos;
+            Quaternion targetRot;
+
+            var marker = FindPlayerSpawnMarker();
+            if (marker != null)
+            {
+                targetPos = marker.transform.position;
+                targetRot = marker.transform.rotation;
+            }
+            else if (worldProfile != null)
+            {
+                targetPos = worldProfile.spawnPosition;
+                targetRot = Quaternion.Euler(worldProfile.spawnEuler);
+            }
+            else
+            {
+                return; // no marker and no profile -> nothing to respawn to
+            }
+
+            playerRig.position = targetPos;
+            playerRig.rotation = targetRot;
 
             var rb = playerRig.GetComponentInChildren<Rigidbody>(true);
             if (rb != null)
@@ -60,9 +84,28 @@ namespace Ziptide.Gameplay
             if (cc != null)
             {
                 cc.enabled = false;
-                playerRig.position = worldProfile.spawnPosition;
+                playerRig.position = targetPos;
                 cc.enabled = true;
             }
+
+            Debug.Log("ZIPTIDE: RESPAWN to=" + (marker != null ? "marker" : "profile") + " pos=" + targetPos);
+        }
+
+        /// <summary>
+        /// Finds the scene's player spawn marker: a SpawnMarkerRuntime with markerId "player",
+        /// or the first marker found if none is explicitly tagged "player".
+        /// </summary>
+        private static SpawnMarkerRuntime FindPlayerSpawnMarker()
+        {
+            var markers = FindObjectsOfType<SpawnMarkerRuntime>();
+            SpawnMarkerRuntime fallback = null;
+            foreach (var m in markers)
+            {
+                if (m == null) continue;
+                if (m.markerId == "player") return m;
+                if (fallback == null) fallback = m;
+            }
+            return fallback;
         }
 
         public WorldProfile WorldProfile => worldProfile;
