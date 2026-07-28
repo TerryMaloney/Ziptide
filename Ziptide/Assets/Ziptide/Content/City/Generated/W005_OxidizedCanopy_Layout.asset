@@ -138,7 +138,7 @@ MonoBehaviour:
   - id: GroveEdge
     anchor: {x: 24, y: 0, z: 10}
     bounds: {x: 16, y: 16}
-    buildingStyleId: 
+    buildingStyleId: salvage_row
     heightTier: 1
     useOverride: 0
     paletteOverride:

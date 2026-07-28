@@ -15,7 +15,7 @@ MonoBehaviour:
   id: tether_swarm
   displayName: 
   archetype: 0
-  maxHealth: 16
+  maxHealth: 6
   moveSpeed: 2
   damage: 3
   biomeId: chitinwall
@@ -23,3 +23,4 @@ MonoBehaviour:
   - resourceId: carapace
     amount: 3
   shockable: 1
+  statScaleVersion: 1

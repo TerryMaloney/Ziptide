@@ -930,6 +930,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   destinationSceneName: D0_City
   cooldownSeconds: 3
+  requiredFlag: 
 --- !u!65 &1054197424
 BoxCollider:
   m_ObjectHideFlags: 0

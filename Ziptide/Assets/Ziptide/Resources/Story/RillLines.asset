@@ -230,6 +230,15 @@ MonoBehaviour:
     voClip: {fileID: 0}
     speaker: RILL
     crossingsDelay: 6
+  - id: enter_w011b
+    trigger: 0
+    key: W011_Undercroft
+    text: "The Hum is louder down here. It is not an echo. Echoes answer you \u2014
+      this is leading."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
   - id: enter_w012
     trigger: 0
     key: W012_MarasLastJump
@@ -293,6 +302,32 @@ MonoBehaviour:
     trigger: 1
     key: QUARTERS_FIRST_VISIT
     text: Your quarters. The Guild manifest calls this compartment 'storage.' I disagree.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_ship_refit
+    trigger: 1
+    key: SHIP_REFIT
+    text: You changed the ship. I noticed before you finished. I notice everything
+      about the ship.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_conquest
+    trigger: 1
+    key: CONQUEST_ATTACKED
+    text: The Wardens will notice this.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_conquest_mission
+    trigger: 1
+    key: CONQUEST_MISSION_FLOWN
+    text: You could have let the dice decide. You went yourself instead. I'm noting
+      a pattern.
     once: 1
     voClip: {fileID: 0}
     speaker: RILL
@@ -427,6 +462,14 @@ MonoBehaviour:
     voClip: {fileID: 0}
     speaker: CAL
     crossingsDelay: 6
+  - id: cal_w011b
+    trigger: 0
+    key: W011_Undercroft
+    text: Leading where? ...You know what, keep that one. I'd rather find out.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
   - id: cal_w012
     trigger: 0
     key: W012_MarasLastJump
@@ -497,6 +540,14 @@ MonoBehaviour:
     trigger: 1
     key: C8_W062_REVELATION
     text: Out. Not in. Say that again, slower.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: cal_react_refit
+    trigger: 1
+    key: SHIP_REFIT
+    text: New wings, same us. Try to keep up.
     once: 1
     voClip: {fileID: 0}
     speaker: CAL

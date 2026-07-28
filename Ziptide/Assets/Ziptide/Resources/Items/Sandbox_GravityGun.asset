@@ -17,6 +17,7 @@ MonoBehaviour:
   forgeRecipeId: 
   mass: 0.45
   colliderSizeOverride: {x: 0, y: 0, z: 0}
+  damage: 0
   visualScale: {x: 0, y: 0, z: 0}
   visualColor: {r: 0, g: 0, b: 0, a: 0}
   gripLocalPos: {x: 0, y: 0, z: 0}

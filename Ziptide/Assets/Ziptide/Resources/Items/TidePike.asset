@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: tide_pike
   modelPrefab: {fileID: 0}
-  forgeRecipeId: 
+  forgeRecipeId: tide_pike_mk1
   mass: 0.5
   colliderSizeOverride: {x: 0, y: 0, z: 0}
+  damage: 0
   visualScale: {x: 0, y: 0, z: 0}
   visualColor: {r: 0, g: 0, b: 0, a: 0}
   gripLocalPos: {x: 0, y: 0, z: 0}

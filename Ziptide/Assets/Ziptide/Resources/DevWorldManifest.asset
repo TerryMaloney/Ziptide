@@ -320,6 +320,12 @@ MonoBehaviour:
     markerIds: []
     skyHorizon: {r: 0, g: 0, b: 0, a: 0}
     skyZenith: {r: 0, g: 0, b: 0, a: 0}
+  - sceneName: W011_Undercroft
+    displayName: The Undercroft
+    markerIds:
+    - player
+    skyHorizon: {r: 0, g: 0, b: 0, a: 0}
+    skyZenith: {r: 0, g: 0, b: 0, a: 0}
   - sceneName: W012_MarasLastJump
     displayName: Mara's Last Jump
     markerIds:
