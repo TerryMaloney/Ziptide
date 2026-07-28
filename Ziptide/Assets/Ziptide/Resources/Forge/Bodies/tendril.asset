@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32f74e0f803346e5a914dbe6a9955020, type: 3}
+  m_Name: tendril
+  m_EditorClassIdentifier: 
+  bodyId: tendril
+  coreParts:
+  - name: RootKnot
+    op: 11
+    size: {x: 0.3, y: 0.22, z: 0.3}
+    bevel: 0
+    segments: 18
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.16, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 1
+    noiseAmplitude: 0.02
+    noiseFrequency: 12
+    noiseSeed: 9
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: SporeBulb
+    op: 11
+    size: {x: 0.16, y: 0.14, z: 0.16}
+    bevel: 0
+    segments: 14
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.3, z: -0.06}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 1
+    noiseAmplitude: 0.012
+    noiseFrequency: 16
+    noiseSeed: 21
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  limbs:
+  - name: TendrilFront
+    attachLocal: {x: 0.1, y: 0.14, z: 0.1}
+    chainDirection: {x: 0.6, y: -0.5, z: 0.5}
+    role: 2
+    mirrorX: 1
+    segments:
+    - size: {x: 0.032, y: 0.18, z: 0.032}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.2
+      bendDegrees: 0
+    - size: {x: 0.024, y: 0.16, z: 0.024}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.25
+      bendDegrees: 35
+    - size: {x: 0.016, y: 0.14, z: 0.016}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.6
+      bendDegrees: 45
+  - name: TendrilRear
+    attachLocal: {x: 0.1, y: 0.14, z: -0.1}
+    chainDirection: {x: 0.65, y: -0.5, z: -0.45}
+    role: 2
+    mirrorX: 1
+    segments:
+    - size: {x: 0.03, y: 0.16, z: 0.03}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.25
+      bendDegrees: 0
+    - size: {x: 0.02, y: 0.14, z: 0.02}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.55
+      bendDegrees: 40
+  palette:
+  - {r: 0.2, g: 0.14, b: 0.22, a: 1}
+  - {r: 0.22, g: 0.28, b: 0.2, a: 1}
+  - {r: 0.72, g: 0.7, b: 0.52, a: 1}
+  - {r: 0.75, g: 0.95, b: 0.35, a: 1}
+  slotStyles:
+  - style: 6
+    wear: 0.2
+    grime: 0.55
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 6
+    wear: 0.25
+    grime: 0.6
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 4
+    wear: 0.35
+    grime: 0.3
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 8
+    wear: 0.35
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0.75, g: 0.95, b: 0.35, a: 1}
+    emissiveIntensity: 1.3
+  budgetTris: 10000
+  eyeLocal: {x: 0, y: 0.22, z: 0.16}
+  eyeRadius: 0.035
+  eyePaletteSlot: 3

@@ -1,0 +1,171 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ced9f85ce2c5966e612be06a27474e1, type: 3}
+  m_Name: flora_frond_w005
+  m_EditorClassIdentifier: 
+  recipeId: flora_frond_w005
+  schemaVersion: 2
+  surfaceFamily: Salvage
+  storyTags:
+  - plant
+  palette:
+  - {r: 0.3, g: 0.22, b: 0.14, a: 1}
+  - {r: 0.55, g: 0.52, b: 0.2, a: 1}
+  - {r: 0.95, g: 0.65, b: 0.25, a: 1}
+  slotStyles:
+  - style: 6
+    wear: 0.3
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 7
+    wear: 0.35
+    grime: 0.3
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 8
+    wear: 0.35
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0.95, g: 0.6, b: 0.2, a: 1}
+    emissiveIntensity: 1.2
+  budgetTris: 900
+  parts:
+  - name: Stem
+    op: 7
+    size: {x: 0.05, y: 0.85, z: 0.05}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.4, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0.15
+    bendDegrees: 0
+    spline: []
+  - name: FrondA
+    op: 12
+    size: {x: 0.26, y: 1.05, z: 0}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.1, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 38
+    spline: []
+  - name: FrondB
+    op: 12
+    size: {x: 0.24, y: 0.95, z: 0}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0.02, y: 0.11, z: 0.02}
+    eulerRotation: {x: 0, y: 90, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 34
+    spline: []
+  - name: FrondC
+    op: 12
+    size: {x: 0.22, y: 0.88, z: 0}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: -0.02, y: 0.12, z: -0.01}
+    eulerRotation: {x: 0, y: 45, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: -36
+    spline: []
+  - name: FrondD
+    op: 12
+    size: {x: 0.22, y: 0.8, z: 0}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0.01, y: 0.12, z: -0.02}
+    eulerRotation: {x: 0, y: 135, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: -30
+    spline: []
+  - name: SporeNub
+    op: 11
+    size: {x: 0.1, y: 0.13, z: 0.1}
+    bevel: 0
+    segments: 10
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.88, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 1
+    noiseAmplitude: 0.006
+    noiseFrequency: 11
+    noiseSeed: 17
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  sockets: []
+  qualityState: 0
+  lockedContentHash: 
+  storyRole: "W005 canopy frond \u2014 the dressing pass's Canyon-biome flora."
+  storyRefs:
+  - dressing_scatter
+  worldRuleRefs:
+  - W005_OxidizedCanopy
+  tokenRefs:
+  - oxidized_flora

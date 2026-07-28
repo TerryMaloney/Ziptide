@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ced9f85ce2c5966e612be06a27474e1, type: 3}
+  m_Name: flora_reed_w001
+  m_EditorClassIdentifier: 
+  recipeId: flora_reed_w001
+  schemaVersion: 2
+  surfaceFamily: ToxicIndustrial
+  storyTags:
+  - plant
+  palette:
+  - {r: 0.22, g: 0.2, b: 0.16, a: 1}
+  - {r: 0.35, g: 0.52, b: 0.42, a: 1}
+  slotStyles:
+  - style: 5
+    wear: 0.35
+    grime: 0.5
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 7
+    wear: 0.35
+    grime: 0.45
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  budgetTris: 900
+  parts:
+  - name: MudClump
+    op: 11
+    size: {x: 0.46, y: 0.16, z: 0.46}
+    bevel: 0
+    segments: 10
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.05, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 1
+    noiseAmplitude: 0.012
+    noiseFrequency: 8
+    noiseSeed: 23
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: ReedA
+    op: 12
+    size: {x: 0.14, y: 1.3, z: 0}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.06, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 4}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 10
+    spline: []
+  - name: ReedB
+    op: 12
+    size: {x: 0.12, y: 1.05, z: 0}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0.12, y: 0.06, z: 0.05}
+    eulerRotation: {x: 0, y: 55, z: -6}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: -14
+    spline: []
+  - name: ReedC
+    op: 12
+    size: {x: 0.13, y: 1.18, z: 0}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: -0.1, y: 0.06, z: -0.07}
+    eulerRotation: {x: 0, y: 115, z: 5}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 8
+    spline: []
+  sockets: []
+  qualityState: 0
+  lockedContentHash: 
+  storyRole: "Toxic-canal reed \u2014 the dressing pass's TideFlats-biome flora."
+  storyRefs:
+  - dressing_scatter
+  worldRuleRefs:
+  - ToxicCity
+  tokenRefs:
+  - canal_flora

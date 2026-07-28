@@ -1,0 +1,7 @@
+﻿Captured: 2026-07-27 19:37:42
+ADB serial: 340YC10GCJ0DLK
+Model: Quest 3S
+Device: panther
+Build fingerprint: oculus/panther/panther:14/UP1A.231005.007.A1/3594280027800610:user/abl_signing_keys:release,amss_signing_keys:release,release-keys
+OS release: 14
+SDK: 34

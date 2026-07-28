@@ -1,0 +1,5 @@
+﻿Expected executable source: cf94c60883c0f80aaeddacf08a65cd89a929e9f7
+Golden run: 30258567678
+Expected APK SHA-256: EB018B4EEA643D080443784E1039D0A96090517DD2EC302B0797A8AD0C16ED2F
+Installed package path:
+package:/data/app/~~pH8I_4HcBKErDzFD6USnBw==/com.terrymaloney.ziptide-ptDQLjnlYhYLMKeLH0QyFg==/base.apk

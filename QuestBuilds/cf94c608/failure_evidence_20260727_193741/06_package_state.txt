@@ -1,0 +1,118 @@
+﻿Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        9224de8 com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity filter c80c01
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+          Category: "com.oculus.intent.category.VR"
+
+Domain verification status:
+
+Key Set Manager:
+  [com.terrymaloney.ziptide]
+      Signing KeySets: 111
+
+Packages:
+  Package [com.terrymaloney.ziptide] (1856b64):
+    appId=10225
+    pkg=Package{fad6962 com.terrymaloney.ziptide}
+    codePath=/data/app/~~pH8I_4HcBKErDzFD6USnBw==/com.terrymaloney.ziptide-ptDQLjnlYhYLMKeLH0QyFg==
+    resourcePath=/data/app/~~pH8I_4HcBKErDzFD6USnBw==/com.terrymaloney.ziptide-ptDQLjnlYhYLMKeLH0QyFg==
+    legacyNativeLibraryDir=/data/app/~~pH8I_4HcBKErDzFD6USnBw==/com.terrymaloney.ziptide-ptDQLjnlYhYLMKeLH0QyFg==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=29 targetSdk=36
+    uses-horizonos-sdk=[minSdkVersion=-1 (not set), targetSdkVersion=-1 (not set)]
+    minExtensionVersions=[]
+    versionName=0.1.0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    privateFlagsExt=[ PROFILEABLE ]
+    forceQueryable=false
+    queriesIntents=[Intent { act=org.khronos.openxr.OpenXRRuntimeService }, Intent { act=org.khronos.openxr.OpenXRApiLayerService }]
+    dataDir=/data/user/0/com.terrymaloney.ziptide
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-07-27 19:20:35
+    lastUpdateTime=2026-07-27 19:20:39
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    signatures=PackageSignatures{adda229 version:2, signatures:[532648d3], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.ACCESS_NETWORK_STATE
+      org.khronos.openxr.permission.OPENXR
+      org.khronos.openxr.permission.OPENXR_SYSTEM
+      com.oculus.permission.EYE_TRACKING
+      horizonos.permission.EYE_TRACKING
+      horizonos.permission.internal.ACCESS_EYE_TRACKING
+    install permissions:
+      android.permission.INTERNET: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      horizonos.permission.internal.ACCESS_EYE_TRACKING: granted=false
+    User 0: ceDataInode=2359603 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2026-07-27 19:20:39
+      uninstallReason=0
+      gids=[3003]
+      runtime permissions:
+        horizonos.permission.EYE_TRACKING: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        com.oculus.permission.EYE_TRACKING: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+    User 10: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2026-07-27 19:20:39
+      uninstallReason=0
+      gids=[3003]
+      runtime permissions:
+        horizonos.permission.EYE_TRACKING: granted=false, flags=[ REVOKE_WHEN_REQUESTED]
+        com.oculus.permission.EYE_TRACKING: granted=false
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.oculus.oemconfig:
+      com.terrymaloney.ziptide
+    com.oculus.q4bservice:
+      com.terrymaloney.ziptide
+    com.meta.handseducationmodule:
+      com.terrymaloney.ziptide
+    com.whatsapp:
+      com.terrymaloney.ziptide
+    com.facebook.orca:
+      com.terrymaloney.ziptide
+  queryable via interaction:
+    User 0:
+      [com.oculus.os.vrlockscreen,com.android.providers.settings,com.oculus.os.chargecontrol,com.oculus.labservice,com.oculus.bugreportservice,com.android.inputdevices,com.oculus.linefrequencyservice,android,com.android.localtransport,com.oculus.connectivity.bluetooth,com.oculus.preshutdowntaskservice,com.oculus.companion.server,com.oculus.deviceauthserver,com.android.settings,com.oculus.os.cm,com.oculus.externalstorage,com.oculus.appsafety,com.oculus.bugreportuploader,com.oculus.devicecheckinservice,com.android.keychain,oculus.platform,com.oculus.nux.ota,com.oculus.notification_proxy,com.android.location.fused,com.android.server.telecom,horizonos.platform,com.oculus.micservice]:
+        com.terrymaloney.ziptide
+      com.oculus.systemdriver:
+        com.terrymaloney.ziptide
+      com.oculus.vrshell:
+        com.terrymaloney.ziptide
+      horizonos.openxr.runtimebroker:
+        com.terrymaloney.ziptide
+    User 10:
+  queryable via uses-library:
+
+Dexopt state:
+  [com.terrymaloney.ziptide]
+    path: /data/app/~~pH8I_4HcBKErDzFD6USnBw==/com.terrymaloney.ziptide-ptDQLjnlYhYLMKeLH0QyFg==/base.apk
+      arm64: [status=run-from-apk] [reason=unknown] [primary-abi]
+        [location is error]
+
+Compiler stats:
+  [com.terrymaloney.ziptide]
+    (No recorded stats)

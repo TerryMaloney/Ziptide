@@ -1,0 +1,11 @@
+{
+    "runId":  30213241501,
+    "workflow":  "Recovery Golden Android",
+    "sourceSha":  "54e230229e8bbe57af69ccd0ec6ce77a9c8bc501",
+    "artifactId":  8635177502,
+    "artifactName":  "recovery-golden-apk-54e230229e8bbe57af69ccd0ec6ce77a9c8bc501",
+    "artifactPath":  "C:\\Ziptide\\QuestBuilds\\golden_30213241501\\Android\\Ziptide.apk",
+    "apkSha256":  "0141A7858C358F3EDD317603A55C48004B976BF39E442CAD3455D48600759B8F",
+    "apkBytes":  102473130,
+    "downloadedAt":  "2026-07-26T14:01:15.7452637-07:00"
+}

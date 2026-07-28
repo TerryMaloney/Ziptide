@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ced9f85ce2c5966e612be06a27474e1, type: 3}
+  m_Name: breaker_blade_mk1
+  m_EditorClassIdentifier: 
+  recipeId: breaker_blade_mk1
+  schemaVersion: 2
+  surfaceFamily: ToxicIndustrial
+  storyTags:
+  - handheld
+  - standard
+  - melee
+  palette:
+  - {r: 0.13, g: 0.13, b: 0.15, a: 1}
+  - {r: 0.56, g: 0.61, b: 0.67, a: 1}
+  - {r: 0.3, g: 0.32, b: 0.36, a: 1}
+  - {r: 0.35, g: 0.85, b: 0.95, a: 1}
+  slotStyles:
+  - style: 3
+    wear: 0.35
+    grime: 0.4
+    panelDensity: 0
+    cellSize: 0.06
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 1
+    wear: 0.5
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 0
+    wear: 0.55
+    grime: 0.4
+    panelDensity: 1.2
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 8
+    wear: 0.35
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0.35, g: 0.85, b: 0.95, a: 1}
+    emissiveIntensity: 2.6
+  budgetTris: 2000
+  parts:
+  - name: Haft
+    op: 1
+    size: {x: 0.03, y: 0.13, z: 0.03}
+    bevel: 0
+    segments: 10
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0, z: -0.14}
+    eulerRotation: {x: 90, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Pommel
+    op: 1
+    size: {x: 0.038, y: 0.018, z: 0.038}
+    bevel: 0
+    segments: 10
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0, z: -0.205}
+    eulerRotation: {x: 90, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Crossguard
+    op: 0
+    size: {x: 0.15, y: 0.03, z: 0.035}
+    bevel: 0.004
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0, z: -0.06}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Blade
+    op: 0
+    size: {x: 0.014, y: 0.085, z: 0.4}
+    bevel: 0.006
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0, z: 0.17}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Tip
+    op: 5
+    size: {x: 0.014, y: 0.085, z: 0.08}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0, z: 0.41}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: EdgeGlow
+    op: 0
+    size: {x: 0.02, y: 0.028, z: 0.4}
+    bevel: 0.004
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.03, z: 0.17}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 3
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  sockets:
+  - name: Grip
+    localPosition: {x: 0, y: 0, z: -0.14}
+    localEuler: {x: 45, y: 0, z: 0}
+  - name: Muzzle
+    localPosition: {x: 0, y: 0, z: 0.45}
+    localEuler: {x: 0, y: 0, z: 0}
+  qualityState: 1
+  lockedContentHash: 
+  storyRole: "Breaker Blade \u2014 a scavenged breaching cleaver with a lit energy
+    edge; true contact melee."
+  storyRefs:
+  - melee_combat
+  - arena
+  worldRuleRefs:
+  - PvP_Arena01
+  tokenRefs:
+  - cyan_energy
+  - salvage

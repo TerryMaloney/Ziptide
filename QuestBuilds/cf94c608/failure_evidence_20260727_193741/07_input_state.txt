@@ -1,0 +1,1032 @@
+﻿INPUT MANAGER (dumpsys input)
+
+Input properties:
+  velocitytracker_strategy (flag value) = default
+
+Input Manager State:
+  Interactive: true
+  System UI Lights Out: false
+  Pointer Speed: 0
+  Pointer Acceleration: 3.000
+  Pointer Gestures Enabled: true
+  Show Touches: false
+  Pointer Capture: Disabled, seq=0
+
+Event Hub State:
+  BuiltInKeyboardId: -2
+  Devices:
+    51: Device 0x848CEE838AB0D855
+      Classes: KEYBOARD | GAMEPAD | JOYSTICK | INPUT_DEVICE_CLASS_VR_PERIPHERAL
+      Path: /dev/input/event3
+      Enabled: true
+      Descriptor: 96e179e7eecd77a031dd00bc9145ea715941e6e6
+      Location: 
+      ControllerNumber: 1
+      UniqueId: 
+      Identifier: bus=0x0006, vendor=0x2833, product=0x0160, version=0x0001, bluetoothAddress=<not set>
+      KeyLayoutFile: /odm/usr/keylayout/oculus-device.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: /odm/usr/idc/Vendor_2833_Product_0160.idc
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/virtual
+    50: Device 0x1A318B3C1DEF4847
+      Classes: KEYBOARD | GAMEPAD | JOYSTICK | INPUT_DEVICE_CLASS_VR_PERIPHERAL
+      Path: /dev/input/event4
+      Enabled: true
+      Descriptor: 9348b3f4a9934d9287f6f16a60c0e563dc2f7884
+      Location: 
+      ControllerNumber: 2
+      UniqueId: 
+      Identifier: bus=0x0006, vendor=0x2833, product=0x0160, version=0x0001, bluetoothAddress=<not set>
+      KeyLayoutFile: /odm/usr/keylayout/oculus-device.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: /odm/usr/idc/Vendor_2833_Product_0160.idc
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/virtual
+    -1: Virtual
+      Classes: KEYBOARD | ALPHAKEY | DPAD | VIRTUAL
+      Path: <virtual>
+      Enabled: true
+      Descriptor: a718a782d34bc767f4689c232d64d527998ea7fd
+      Location: 
+      ControllerNumber: 0
+      UniqueId: <virtual>
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Virtual.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: <none>
+    1: pmic_resin
+      Classes: KEYBOARD
+      Path: /dev/input/event0
+      Enabled: true
+      Descriptor: 653e1ca6257fe659881d6f71b799cb02b0d69ace
+      Location: pmic_resin/input0
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+    2: gpio-keys
+      Classes: KEYBOARD
+      Path: /dev/input/event2
+      Enabled: true
+      Descriptor: 485d69228e24f5e46da1598745890b214130dbc4
+      Location: gpio-keys/input0
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0019, vendor=0x0001, product=0x0001, version=0x0100, bluetoothAddress=<not set>
+      KeyLayoutFile: /odm/usr/keylayout/gpio-keys.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/platform/soc/soc:gpio_keys
+    3: pmic_pwrkey
+      Classes: KEYBOARD
+      Path: /dev/input/event1
+      Enabled: true
+      Descriptor: 39f0cc2fda6f8287fd99ffa0db53ae80f4837e18
+      Location: pmic_pwrkey/input0
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+  Unattached video devices:
+    <none>
+
+Input Reader State (Nums of device: 5):
+  Device 27: Device 0x848CEE838AB0D855
+    EventHub Devices: [ 50 51 ] 
+    Generation: 4371
+    IsExternal: false
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueId: <none>
+    HasMic:     false
+    Sources: MOUSE | ROTARY_ENCODER | JOYSTICK | SENSOR
+    KeyboardType: 1
+    ControllerNum: 2
+    Motion Ranges:
+      HAT_Y: source=JOYSTICK, min=-1.000, max=1.000, flat=0.000, fuzz=0.000, resolution=0.000
+      HAT_X: source=JOYSTICK, min=-1.000, max=1.000, flat=0.000, fuzz=0.000, resolution=0.000
+      RTRIGGER: source=JOYSTICK, min=0.000, max=1.000, flat=0.062, fuzz=0.003, resolution=0.000
+      GAS: source=JOYSTICK, min=0.000, max=1.000, flat=0.062, fuzz=0.003, resolution=0.000
+      RY: source=JOYSTICK, min=-1.000, max=1.000, flat=0.125, fuzz=0.008, resolution=0.000
+      RX: source=JOYSTICK, min=-1.000, max=1.000, flat=0.125, fuzz=0.008, resolution=0.000
+      LTRIGGER: source=JOYSTICK, min=0.000, max=1.000, flat=0.062, fuzz=0.003, resolution=0.000
+      BRAKE: source=JOYSTICK, min=0.000, max=1.000, flat=0.062, fuzz=0.003, resolution=0.000
+      Y: source=JOYSTICK, min=-1.000, max=1.000, flat=0.125, fuzz=0.008, resolution=0.000
+      X: source=JOYSTICK, min=-1.000, max=1.000, flat=0.125, fuzz=0.008, resolution=0.000
+      HAT_Y: source=JOYSTICK, min=-1.000, max=1.000, flat=0.000, fuzz=0.000, resolution=0.000
+      HAT_X: source=JOYSTICK, min=-1.000, max=1.000, flat=0.000, fuzz=0.000, resolution=0.000
+      RTRIGGER: source=JOYSTICK, min=0.000, max=1.000, flat=0.062, fuzz=0.003, resolution=0.000
+      GAS: source=JOYSTICK, min=0.000, max=1.000, flat=0.062, fuzz=0.003, resolution=0.000
+      RY: source=JOYSTICK, min=-1.000, max=1.000, flat=0.125, fuzz=0.008, resolution=0.000
+      RX: source=JOYSTICK, min=-1.000, max=1.000, flat=0.125, fuzz=0.008, resolution=0.000
+      LTRIGGER: source=JOYSTICK, min=0.000, max=1.000, flat=0.062, fuzz=0.003, resolution=0.000
+      BRAKE: source=JOYSTICK, min=0.000, max=1.000, flat=0.062, fuzz=0.003, resolution=0.000
+      Y: source=JOYSTICK, min=-1.000, max=1.000, flat=0.125, fuzz=0.008, resolution=0.000
+      X: source=JOYSTICK, min=-1.000, max=1.000, flat=0.125, fuzz=0.008, resolution=0.000
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      KeyboardType: 1
+      Orientation: 0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+    Joystick Input Mapper:
+      Axes:
+        HAT_Y: min=-1.00000, max=1.00000, flat=0.00000, fuzz=0.00000, resolution=0.00000
+          scale=1.00000, offset=-0.00000, highScale=1.00000, highOffset=-0.00000
+          rawAxis=17, rawMin=-1, rawMax=1, rawFlat=0, rawFuzz=0, rawResolution=0
+        HAT_X: min=-1.00000, max=1.00000, flat=0.00000, fuzz=0.00000, resolution=0.00000
+          scale=1.00000, offset=-0.00000, highScale=1.00000, highOffset=-0.00000
+          rawAxis=16, rawMin=-1, rawMax=1, rawFlat=0, rawFuzz=0, rawResolution=0
+        RTRIGGER: min=0.00000, max=1.00000, flat=0.06158, fuzz=0.00293, resolution=0.00000
+          scale=0.00098, offset=0.00000, highScale=0.00098, highOffset=0.00000
+          rawAxis=5, rawMin=0, rawMax=1023, rawFlat=63, rawFuzz=3, rawResolution=0
+        RY: min=-1.00000, max=1.00000, flat=0.12501, fuzz=0.00778, resolution=0.00000
+          scale=0.00003, offset=-1.00000, highScale=0.00003, highOffset=-1.00000
+          rawAxis=4, rawMin=0, rawMax=65533, rawFlat=4095, rawFuzz=255, rawResolution=0
+        RX: min=-1.00000, max=1.00000, flat=0.12501, fuzz=0.00778, resolution=0.00000
+          scale=0.00003, offset=-1.00000, highScale=0.00003, highOffset=-1.00000
+          rawAxis=3, rawMin=0, rawMax=65533, rawFlat=4095, rawFuzz=255, rawResolution=0
+        LTRIGGER: min=0.00000, max=1.00000, flat=0.06158, fuzz=0.00293, resolution=0.00000
+          scale=0.00098, offset=0.00000, highScale=0.00098, highOffset=0.00000
+          rawAxis=2, rawMin=0, rawMax=1023, rawFlat=63, rawFuzz=3, rawResolution=0
+        Y: min=-1.00000, max=1.00000, flat=0.12501, fuzz=0.00778, resolution=0.00000
+          scale=0.00003, offset=-1.00000, highScale=0.00003, highOffset=-1.00000
+          rawAxis=1, rawMin=0, rawMax=65533, rawFlat=4095, rawFuzz=255, rawResolution=0
+        X: min=-1.00000, max=1.00000, flat=0.12501, fuzz=0.00778, resolution=0.00000
+          scale=0.00003, offset=-1.00000, highScale=0.00003, highOffset=-1.00000
+          rawAxis=0, rawMin=0, rawMax=65533, rawFlat=4095, rawFuzz=255, rawResolution=0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      KeyboardType: 1
+      Orientation: 0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+    Joystick Input Mapper:
+      Axes:
+        HAT_Y: min=-1.00000, max=1.00000, flat=0.00000, fuzz=0.00000, resolution=0.00000
+          scale=1.00000, offset=-0.00000, highScale=1.00000, highOffset=-0.00000
+          rawAxis=17, rawMin=-1, rawMax=1, rawFlat=0, rawFuzz=0, rawResolution=0
+        HAT_X: min=-1.00000, max=1.00000, flat=0.00000, fuzz=0.00000, resolution=0.00000
+          scale=1.00000, offset=-0.00000, highScale=1.00000, highOffset=-0.00000
+          rawAxis=16, rawMin=-1, rawMax=1, rawFlat=0, rawFuzz=0, rawResolution=0
+        RTRIGGER: min=0.00000, max=1.00000, flat=0.06158, fuzz=0.00293, resolution=0.00000
+          scale=0.00098, offset=0.00000, highScale=0.00098, highOffset=0.00000
+          rawAxis=5, rawMin=0, rawMax=1023, rawFlat=63, rawFuzz=3, rawResolution=0
+        RY: min=-1.00000, max=1.00000, flat=0.12501, fuzz=0.00778, resolution=0.00000
+          scale=0.00003, offset=-1.00000, highScale=0.00003, highOffset=-1.00000
+          rawAxis=4, rawMin=0, rawMax=65533, rawFlat=4095, rawFuzz=255, rawResolution=0
+        RX: min=-1.00000, max=1.00000, flat=0.12501, fuzz=0.00778, resolution=0.00000
+          scale=0.00003, offset=-1.00000, highScale=0.00003, highOffset=-1.00000
+          rawAxis=3, rawMin=0, rawMax=65533, rawFlat=4095, rawFuzz=255, rawResolution=0
+        LTRIGGER: min=0.00000, max=1.00000, flat=0.06158, fuzz=0.00293, resolution=0.00000
+          scale=0.00098, offset=0.00000, highScale=0.00098, highOffset=0.00000
+          rawAxis=2, rawMin=0, rawMax=1023, rawFlat=63, rawFuzz=3, rawResolution=0
+        Y: min=-1.00000, max=1.00000, flat=0.12501, fuzz=0.00778, resolution=0.00000
+          scale=0.00003, offset=-1.00000, highScale=0.00003, highOffset=-1.00000
+          rawAxis=1, rawMin=0, rawMax=65533, rawFlat=4095, rawFuzz=255, rawResolution=0
+        X: min=-1.00000, max=1.00000, flat=0.12501, fuzz=0.00778, resolution=0.00000
+          scale=0.00003, offset=-1.00000, highScale=0.00003, highOffset=-1.00000
+          rawAxis=0, rawMin=0, rawMax=65533, rawFlat=4095, rawFuzz=255, rawResolution=0
+  Device 4: pmic_resin
+    EventHub Devices: [ 1 ] 
+    Generation: 4372
+    IsExternal: false
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueId: <none>
+    HasMic:     false
+    Sources: KEYBOARD
+    KeyboardType: 1
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      KeyboardType: 1
+      Orientation: 0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+  Device 3: gpio-keys
+    EventHub Devices: [ 2 ] 
+    Generation: 4373
+    IsExternal: false
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueId: <none>
+    HasMic:     false
+    Sources: KEYBOARD
+    KeyboardType: 1
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      KeyboardType: 1
+      Orientation: 0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+  Device 2: pmic_pwrkey
+    EventHub Devices: [ 3 ] 
+    Generation: 4374
+    IsExternal: false
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueId: <none>
+    HasMic:     false
+    Sources: KEYBOARD
+    KeyboardType: 1
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      KeyboardType: 1
+      Orientation: 0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+  Device -1: Virtual
+    EventHub Devices: [ -1 ] 
+    Generation: 3
+    IsExternal: false
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueId: <none>
+    HasMic:     false
+    Sources: KEYBOARD | DPAD
+    KeyboardType: 2
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      KeyboardType: 2
+      Orientation: 0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+  Configuration:
+    ExcludedDeviceNames: []
+    VirtualKeyQuietTime: 0.0ms
+    PointerVelocityControlParameters: scale=1.000, lowThreshold=500.000, highThreshold=3000.000, acceleration=3.000
+    WheelVelocityControlParameters: scale=1.000, lowThreshold=15.000, highThreshold=50.000, acceleration=4.000
+    PointerGesture:
+      Enabled: true
+      QuietInterval: 100.0ms
+      DragMinSwitchSpeed: 50.0px/s
+      TapInterval: 150.0ms
+      TapDragInterval: 300.0ms
+      TapSlop: 20.0px
+      MultitouchSettleInterval: 100.0ms
+      MultitouchMinDistance: 15.0px
+      SwipeTransitionAngleCosine: 0.3
+      SwipeMaxWidthRatio: 0.2
+      MovementSpeedRatio: 0.8
+      ZoomSpeedRatio: 0.3
+      Viewports:
+        Viewport INTERNAL: displayId=0, uniqueId=local:4630946627977547410, port=146, orientation=0, logicalFrame=[0, 0, 3664, 1920], physicalFrame=[0, 0, 3664, 1920], deviceSize=[3664, 1920], isActive=[1]
+
+UnwantedInteractionBlocker:
+  mPreferStylusOverTouchBlocker:
+    mActiveStyli: {}
+    mLastTouchEvents: 
+    mDevicesWithMixedToolType: {}
+    mCanceledDevices: {}
+  mEnablePalmRejection: 0
+  isPalmRejectionEnabled (flag value): 0
+  mPalmRejectors: None
+
+Input Processor State:
+  Motion Classifier:
+    <nullptr>
+
+Input Dispatcher State:
+  DispatchEnabled: true
+  DispatchFrozen: false
+  InputFilterEnabled: false
+  GlobalInputFilterEnabled: true
+  VwOutsideTouchToAllVisibleEnabled: false
+  FocusedDisplayId: 0
+  FocusedApplications:
+    displayId=0, name='ActivityRecord{13d5db7 u0 com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity t11525}', dispatchingTimeout=5000ms
+  FocusedWindows:
+    displayId=0, name='854224f com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity'
+  FocusRequests:
+    displayId=0, name='854224f com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity' result='OK'
+  Pointer Capture Requested: false
+  Current Window with Pointer Capture: None
+  TouchStatesByDisplay:
+    201 :       Windows: <none>
+    196 :       Windows: <none>
+    189 :       Windows: <none>
+    84 :       Windows: <none>
+    60 :       Windows: <none>
+    83 :       Windows: <none>
+  Display: 218
+    logicalSize=1100x75
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='f0d038e com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_status', id=15278, displayId=218, inputConfig=NOT_FOCUSABLE, alpha=1.00, frame=[0,0][1100,75], globalScale=1.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1100,75], ownerPid=14419, ownerUid=10127, dispatchingTimeout=5000ms, hasToken=0xb4000070d57baf90, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 214
+    logicalSize=1138x525
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='95bfe63 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity', id=14956, displayId=214, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[391,130][746,395], globalScale=1.000000, applicationInfo.name=ActivityRecord{2094e93 u0 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity t11503}, applicationInfo.token=0xb4000070d5740990, touchableRegion=[391,130][746,395], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d56e0ea0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (TRANSLATE)
+            1.0000  0.0000  -391.0000
+            0.0000  1.0000  -130.0000
+            0.0000  0.0000  1.0000
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='77f9782 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity', id=14954, displayId=214, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1138,525], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 155
+    logicalSize=1x1
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='662e96 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-guiding_toast', id=9783, displayId=155, inputConfig=NOT_FOCUSABLE, alpha=1.00, frame=[0,0][1,1], globalScale=1.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1,1], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb40000705578fe40, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 157
+    logicalSize=253x63
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='b99b7da com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity', id=14934, displayId=157, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][253,63], globalScale=1.000000, applicationInfo.name=ActivityRecord{698cc98 u0 com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity t11172}, applicationInfo.token=0xb40000718f7fc260, touchableRegion=[0,0][253,63], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d5632560, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='467e67b ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity', id=9773, displayId=157, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][253,63], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 156
+    logicalSize=460x179
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='37c9708 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity', id=14936, displayId=156, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][460,179], globalScale=1.000000, applicationInfo.name=ActivityRecord{85f5744 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t11170}, applicationInfo.token=0xb40000710b3c9bc0, touchableRegion=[0,0][460,179], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcc28920, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='7548057 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity', id=9749, displayId=156, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][460,179], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 197
+    logicalSize=425x75
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='e3d6f5a com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity', id=14930, displayId=197, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][425,75], globalScale=1.000000, applicationInfo.name=ActivityRecord{57706f0 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t11355}, applicationInfo.token=0xb400006f817388d0, touchableRegion=[0,0][425,75], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcd67590, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='b3bb333 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity', id=12700, displayId=197, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][425,75], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 151
+    logicalSize=1020x125
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='477d33d com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity', id=14938, displayId=151, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][1020,125], globalScale=1.000000, applicationInfo.name=ActivityRecord{8e9938 u0 com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity t11166}, applicationInfo.token=0xb400007184d08440, touchableRegion=[0,0][1020,125], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcb779f0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='4d8819b ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity', id=9704, displayId=151, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1020,125], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 219
+    logicalSize=400x313
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='e52da7 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu', id=15279, displayId=219, inputConfig=NOT_FOCUSABLE, alpha=1.00, frame=[0,0][400,313], globalScale=1.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[-400,-313][800,626], ownerPid=14419, ownerUid=10127, dispatchingTimeout=5000ms, hasToken=0xb4000070dccea250, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 150
+    logicalSize=1x1
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='7da987c com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity', id=14932, displayId=150, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][1,1], globalScale=1.000000, applicationInfo.name=ActivityRecord{16fe22a u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t11160}, applicationInfo.token=0xb4000070e3aa7d40, touchableRegion=[0,0][1,1], ownerPid=4735, ownerUid=10043, dispatchingTimeout=5000ms, hasToken=0xb4000070deb35690, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='e926f15 ActivityRecordInputSink com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity', id=9578, displayId=150, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1,1], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 0
+    logicalSize=3664x1920
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='854224f com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity', id=15558, displayId=0, inputConfig=0x0, alpha=1.00, frame=[0,0][0,0], globalScale=1.000000, applicationInfo.name=ActivityRecord{13d5db7 u0 com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity t11525}, applicationInfo.token=0xb400007058466440, touchableRegion=[0,0][3664,1920], ownerPid=21943, ownerUid=10225, dispatchingTimeout=5000ms, hasToken=0xb4000070d56e9ab0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='Background for SurfaceView[com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity]#15562', id=15562, displayId=0, inputConfig=NO_INPUT_CHANNEL, alpha=1.00, frame=[0,0][0,0], globalScale=1.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=21943, ownerUid=10225, dispatchingTimeout=5000ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      2: name='9f39cb6 ActivityRecordInputSink com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity', id=15564, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][3664,1920], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      3: name='8091e17 com.oculus.vrshell/com.oculus.vrshell.FocusPlaceholderActivity', id=15639, displayId=0, inputConfig=0x0, alpha=1.00, frame=[0,0][1,1], globalScale=1.000000, applicationInfo.name=ActivityRecord{de3e4c3 u0 com.oculus.vrshell/.FocusPlaceholderActivity t11533}, applicationInfo.token=0xb4000070d5652030, touchableRegion=[0,0][1,1], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d56b1da0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      4: name='54ae872 ActivityRecordInputSink com.oculus.vrshell/.FocusPlaceholderActivity', id=15649, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1,1], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      5: name='95bfe63 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity', id=14927, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[391,130][746,395], globalScale=1.000000, applicationInfo.name=ActivityRecord{2094e93 u0 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity t11503}, applicationInfo.token=0xb4000070d5740990, touchableRegion=[391,130][746,395], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d56e0ea0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (TRANSLATE)
+            1.0000  0.0000  -391.0000
+            0.0000  1.0000  -130.0000
+            0.0000  0.0000  1.0000
+        rawTransform (ROT_0) (IDENTITY)
+      6: name='77f9782 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity', id=14926, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1138,525], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      7: name='e3d6f5a com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity', id=14929, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][425,75], globalScale=1.000000, applicationInfo.name=ActivityRecord{57706f0 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t11355}, applicationInfo.token=0xb400006f817388d0, touchableRegion=[0,0][425,75], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcd67590, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      8: name='b3bb333 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity', id=12683, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][425,75], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      9: name='b99b7da com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity', id=14933, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][253,63], globalScale=1.000000, applicationInfo.name=ActivityRecord{698cc98 u0 com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity t11172}, applicationInfo.token=0xb40000718f7fc260, touchableRegion=[0,0][253,63], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d5632560, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      10: name='467e67b ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity', id=9744, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][253,63], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      11: name='37c9708 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity', id=14935, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][460,179], globalScale=1.000000, applicationInfo.name=ActivityRecord{85f5744 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t11170}, applicationInfo.token=0xb40000710b3c9bc0, touchableRegion=[0,0][460,179], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcc28920, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      12: name='7548057 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity', id=9681, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][460,179], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      13: name='477d33d com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity', id=14937, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][1020,125], globalScale=1.000000, applicationInfo.name=ActivityRecord{8e9938 u0 com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity t11166}, applicationInfo.token=0xb400007184d08440, touchableRegion=[0,0][1020,125], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcb779f0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      14: name='4d8819b ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity', id=9608, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1020,125], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      15: name='7da987c com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity', id=14931, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][1,1], globalScale=1.000000, applicationInfo.name=ActivityRecord{16fe22a u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t11160}, applicationInfo.token=0xb4000070e3aa7d40, touchableRegion=[0,0][1,1], ownerPid=4735, ownerUid=10043, dispatchingTimeout=5000ms, hasToken=0xb4000070deb35690, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      16: name='e926f15 ActivityRecordInputSink com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity', id=9560, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1,1], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      17: name='3e2607c ActivityRecordInputSink com.oculus.avatareditor/.AvatarEditorActivity', id=10523, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1280,800], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      18: name='96871ed ActivityRecordInputSink com.oculus.panelapp.settings/.SettingsActivity', id=15479, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1280,800], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      19: name='7fb3eb0 ActivityRecordInputSink com.oculus.panelapp.settings/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity', id=15425, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1840,1000], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      20: name='bcbfb67 ActivityRecordInputSink com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity', id=15251, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1840,1000], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      21: name='fa9ff33 ActivityRecordInputSink com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity', id=15250, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1500,175], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      22: name='a01b1f8 ActivityRecordInputSink com.oculus.vrshell/.HomeActivity', id=4564, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][3664,1920], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      23: name='b74da1e ActivityRecordInputSink com.oculus.vrshell/.HomeActivity', id=7696, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][3664,1920], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Global monitors on display 218:
+    0: 'PointerEventDispatcher218 (server)', 
+  Global monitors on display 214:
+    0: 'PointerEventDispatcher214 (server)', 
+  Global monitors on display 157:
+    0: 'PointerEventDispatcher157 (server)', 
+  Global monitors on display 156:
+    0: 'PointerEventDispatcher156 (server)', 
+  Global monitors on display 155:
+    0: 'PointerEventDispatcher155 (server)', 
+  Global monitors on display 197:
+    0: 'PointerEventDispatcher197 (server)', 
+  Global monitors on display 151:
+    0: 'PointerEventDispatcher151 (server)', 
+  Global monitors on display 219:
+    0: 'PointerEventDispatcher219 (server)', 
+  Global monitors on display 150:
+    0: 'PointerEventDispatcher150 (server)', 
+  Global monitors on display 0:
+    0: 'PointerEventDispatcher0 (server)', 
+  RecentQueue: length=10
+    KeyEvent, age=184261ms
+    KeyEvent, age=184071ms
+    KeyEvent, age=180106ms
+    KeyEvent, age=179875ms
+    KeyEvent, age=178703ms
+    KeyEvent, age=178433ms
+    KeyEvent, age=47633ms
+    KeyEvent, age=47587ms
+    KeyEvent, age=46665ms
+    KeyEvent, age=46655ms
+  PendingEvent: <none>
+  InboundQueue: <empty>
+  ReplacedKeys: <empty>
+  CommandQueue: <empty>
+  Connections:
+    741: channelName='8091e17 com.oculus.vrshell/com.oculus.vrshell.FocusPlaceholderActivity (server)', windowName='8091e17 com.oculus.vrshell/com.oculus.vrshell.FocusPlaceholderActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    708: channelName='3421a0e com.oculus.panelapp.settings/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity (server)', windowName='3421a0e com.oculus.panelapp.settings/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    702: channelName='e52da7 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu (server)', windowName='e52da7 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    698: channelName='f0d038e com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_status (server)', windowName='f0d038e com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_status (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    645: channelName='PointerEventDispatcher219 (server)', windowName='PointerEventDispatcher219 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    638: channelName='PointerEventDispatcher218 (server)', windowName='PointerEventDispatcher218 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    649: channelName='8ea166c com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity (server)', windowName='8ea166c com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    637: channelName='6dc1627 com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity (server)', windowName='6dc1627 com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    687: channelName='1fee249 com.oculus.panelapp.settings/com.oculus.panelapp.settings.SettingsActivity (server)', windowName='1fee249 com.oculus.panelapp.settings/com.oculus.panelapp.settings.SettingsActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    722: channelName='PointerEventDispatcher214 (server)', windowName='PointerEventDispatcher214 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    443: channelName='95bfe63 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity (server)', windowName='95bfe63 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    658: channelName='PointerEventDispatcher197 (server)', windowName='PointerEventDispatcher197 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    569: channelName='abcbc99 InputMethod (server)', windowName='abcbc99 InputMethod (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    442: channelName='e3d6f5a com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity (server)', windowName='e3d6f5a com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    765: channelName='d150fb com.oculus.avatareditor/com.oculus.avatareditor.AvatarEditorActivity (server)', windowName='d150fb com.oculus.avatareditor/com.oculus.avatareditor.AvatarEditorActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    647: channelName='PointerEventDispatcher157 (server)', windowName='PointerEventDispatcher157 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    684: channelName='b99b7da com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity (server)', windowName='b99b7da com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    448: channelName='37c9708 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity (server)', windowName='37c9708 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    350: channelName='PointerEventDispatcher155 (server)', windowName='PointerEventDispatcher155 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    456: channelName='477d33d com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity (server)', windowName='477d33d com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    656: channelName='PointerEventDispatcher150 (server)', windowName='PointerEventDispatcher150 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    529: channelName='PointerEventDispatcher156 (server)', windowName='PointerEventDispatcher156 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    562: channelName='b6b4524 com.oculus.vrshell/com.oculus.vrshell.HomeActivity (server)', windowName='b6b4524 com.oculus.vrshell/com.oculus.vrshell.HomeActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    640: channelName='854224f com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity (server)', windowName='854224f com.terrymaloney.ziptide/com.unity3d.player.UnityPlayerActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    683: channelName='662e96 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-guiding_toast (server)', windowName='662e96 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-guiding_toast (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    671: channelName='7da987c com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity (server)', windowName='7da987c com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    433: channelName='PointerEventDispatcher151 (server)', windowName='PointerEventDispatcher151 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    195: channelName='PointerEventDispatcher0 (server)', windowName='PointerEventDispatcher0 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+  AppSwitch: not pending
+  TouchModePerDisplay:
+    Display: 0 TouchMode: 1
+    Display: 150 TouchMode: 1
+    Display: 151 TouchMode: 1
+    Display: 155 TouchMode: 1
+    Display: 156 TouchMode: 1
+    Display: 157 TouchMode: 1
+    Display: 197 TouchMode: 1
+    Display: 214 TouchMode: 1
+    Display: 218 TouchMode: 1
+    Display: 219 TouchMode: 1
+  Configuration:
+    KeyRepeatDelay: 50ms
+    KeyRepeatTimeout: 400ms
+    LatencyTracker:
+      mTimelines.size() = 4
+      mEventTimes.size() = 4
+    LatencyAggregator:
+      Sketches:
+        mDownSketches[EVENT_TO_READ]->num_values=0 size=0.0KB
+        mDownSketches[READ_TO_DELIVER]->num_values=0 size=0.0KB
+        mDownSketches[DELIVER_TO_CONSUME]->num_values=0 size=0.0KB
+        mDownSketches[CONSUME_TO_FINISH]->num_values=0 size=0.0KB
+        mDownSketches[CONSUME_TO_GPU_COMPLETE]->num_values=0 size=0.0KB
+        mDownSketches[GPU_COMPLETE_TO_PRESENT]->num_values=0 size=0.0KB
+        mDownSketches[END_TO_END]->num_values=0 size=0.0KB
+        mDownSketches[EVENT_TO_FINISH]->num_values=0 size=0.0KB
+        mMoveSketches[EVENT_TO_READ]->num_values=20000 size=1.4KB Min=0 P25=0 Med=0 P75=0 Max=0
+        mMoveSketches[READ_TO_DELIVER]->num_values=19997 size=1.4KB Min=5 P25=11 Med=14 P75=17 Max=3360
+        mMoveSketches[DELIVER_TO_CONSUME]->num_values=19997 size=1.4KB Min=0 P25=1 Med=2 P75=3 Max=889
+        mMoveSketches[CONSUME_TO_FINISH]->num_values=19997 size=1.4KB Min=1 P25=105 Med=109 P75=113 Max=1340
+        mMoveSketches[CONSUME_TO_GPU_COMPLETE]->num_values=0 size=0.0KB
+        mMoveSketches[GPU_COMPLETE_TO_PRESENT]->num_values=0 size=0.0KB
+        mMoveSketches[END_TO_END]->num_values=0 size=0.0KB
+        mMoveSketches[EVENT_TO_FINISH]->num_values=19997 size=2.2KB Min=55 P25=123 Med=127 P75=131 Max=3541
+      mNumSketchEventsProcessed=20000
+      mLastSlowEventTime=0
+      mNumEventsSinceLastSlowEventReport = 274332
+      mNumSkippedSlowEvents = 0
+
+Input Dispatcher State at time of last ANR:
+  ANR:
+    Time: 2026-07-27 02:58:04
+    Reason: 44d25af com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity (server) is not responding. Waited 5002ms for FocusEvent(hasFocus=false)
+    Window: ActivityRecord{3693373 u0 com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity t11471} - 44d25af com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity
+  DispatchEnabled: true
+  DispatchFrozen: false
+  InputFilterEnabled: false
+  GlobalInputFilterEnabled: true
+  VwOutsideTouchToAllVisibleEnabled: false
+  FocusedDisplayId: 0
+  FocusedApplications:
+    displayId=0, name='ActivityRecord{3693373 u0 com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity t11471}', dispatchingTimeout=5000ms
+  FocusedWindows:
+    displayId=0, name='44d25af com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity'
+  FocusRequests:
+    displayId=201, name='9bf0154 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu' result='NOT_FOCUSABLE'
+    displayId=0, name='44d25af com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity' result='OK'
+  Pointer Capture Requested: false
+  Current Window with Pointer Capture: None
+  TouchStatesByDisplay:
+    201 :       Windows:
+        0 : name='9bf0154 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu', targetFlags=0x0, mDeviceStates=1048578:[touchingPointerIds=<none>, downTimeInTarget=<not set>, hoveringPointerIds=00000000000000000000000000000001, pilferingPointerIds=<none>]
+    196 :       Windows: <none>
+    189 :       Windows: <none>
+    84 :       Windows: <none>
+    60 :       Windows: <none>
+    83 :       Windows: <none>
+  Display: 210
+    logicalSize=1138x525
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='c8ff5c1 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity', id=14431, displayId=210, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[391,130][746,395], globalScale=1.000000, applicationInfo.name=ActivityRecord{6f8a23a u0 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity t11451}, applicationInfo.token=0xb40000710b3cbfb0, touchableRegion=[391,130][746,395], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d5539bb0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (TRANSLATE)
+            1.0000  0.0000  -391.0000
+            0.0000  1.0000  -130.0000
+            0.0000  0.0000  1.0000
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='164e565 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity', id=14429, displayId=210, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1138,525], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 200
+    logicalSize=1100x75
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='a7496bc com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_status', id=12968, displayId=200, inputConfig=NOT_FOCUSABLE, alpha=1.00, frame=[0,0][1100,75], globalScale=1.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1100,75], ownerPid=14419, ownerUid=10127, dispatchingTimeout=5000ms, hasToken=0xb4000070dcb78d10, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 201
+    logicalSize=400x313
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='9bf0154 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu', id=12969, displayId=201, inputConfig=NOT_FOCUSABLE, alpha=1.00, frame=[0,0][400,313], globalScale=1.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[-400,-313][800,626], ownerPid=14419, ownerUid=10127, dispatchingTimeout=5000ms, hasToken=0xb4000070d567ecc0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 155
+    logicalSize=1x1
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='662e96 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-guiding_toast', id=9783, displayId=155, inputConfig=NOT_FOCUSABLE, alpha=1.00, frame=[0,0][1,1], globalScale=1.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1,1], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb40000705578fe40, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 157
+    logicalSize=253x63
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='b99b7da com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity', id=14409, displayId=157, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][253,63], globalScale=1.000000, applicationInfo.name=ActivityRecord{698cc98 u0 com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity t11172}, applicationInfo.token=0xb40000718f7fc260, touchableRegion=[0,0][253,63], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d5632560, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='467e67b ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity', id=9773, displayId=157, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][253,63], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 156
+    logicalSize=460x109
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='37c9708 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity', id=14411, displayId=156, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][460,109], globalScale=1.000000, applicationInfo.name=ActivityRecord{85f5744 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t11170}, applicationInfo.token=0xb40000710b3c9bc0, touchableRegion=[0,0][460,109], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcc28920, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='7548057 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity', id=9749, displayId=156, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][460,109], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 197
+    logicalSize=425x75
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='e3d6f5a com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity', id=14407, displayId=197, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][425,75], globalScale=1.000000, applicationInfo.name=ActivityRecord{57706f0 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t11355}, applicationInfo.token=0xb400006f817388d0, touchableRegion=[0,0][425,75], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcd67590, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='b3bb333 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity', id=12700, displayId=197, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][425,75], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 151
+    logicalSize=1020x125
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='477d33d com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity', id=14413, displayId=151, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][1020,125], globalScale=1.000000, applicationInfo.name=ActivityRecord{8e9938 u0 com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity t11166}, applicationInfo.token=0xb400007184d08440, touchableRegion=[0,0][1020,125], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcb779f0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='4d8819b ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity', id=9704, displayId=151, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1020,125], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 150
+    logicalSize=1x1
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='7da987c com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity', id=14405, displayId=150, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][1,1], globalScale=1.000000, applicationInfo.name=ActivityRecord{16fe22a u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t11160}, applicationInfo.token=0xb4000070e3aa7d40, touchableRegion=[0,0][1,1], ownerPid=4735, ownerUid=10043, dispatchingTimeout=5000ms, hasToken=0xb4000070deb35690, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='e926f15 ActivityRecordInputSink com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity', id=9578, displayId=150, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | CLONE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1,1], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Display: 0
+    logicalSize=3664x1920
+        transform (ROT_0) (IDENTITY)
+    Windows:
+      0: name='17b3064 com.oculus.vrshell/com.oculus.vrshell.FocusPlaceholderActivity', id=14653, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | NOT_TOUCHABLE | PREVENT_SPLITTING, alpha=1.00, frame=[0,0][1,1], globalScale=1.000000, applicationInfo.name=ActivityRecord{991fab3 u0 com.oculus.vrshell/.FocusPlaceholderActivity t11475}, applicationInfo.token=0xb4000070d569a470, touchableRegion=[0,0][1,1], ownerPid=13817, ownerUid=10028, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=USE_OPACITY
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      1: name='98ce022 ActivityRecordInputSink com.oculus.vrshell/.FocusPlaceholderActivity', id=14657, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1,1], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      2: name='cc04e91 com.oculus.os.clearactivity/com.oculus.os.clearactivity.ClearActivity', id=14652, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE | NOT_TOUCHABLE | PREVENT_SPLITTING, alpha=1.00, frame=[0,0][0,0], globalScale=1.000000, applicationInfo.name=ActivityRecord{2483417 u0 com.oculus.os.clearactivity/.ClearActivity t11474}, applicationInfo.token=0xb4000070d568b100, touchableRegion=[0,0][3664,1920], ownerPid=3389, ownerUid=10005, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=USE_OPACITY
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      3: name='1645096 ActivityRecordInputSink com.oculus.os.clearactivity/.ClearActivity', id=14656, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][3664,1920], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      4: name='44d25af com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity', id=14629, displayId=0, inputConfig=NOT_VISIBLE, alpha=1.00, frame=[0,0][0,0], globalScale=1.000000, applicationInfo.name=ActivityRecord{3693373 u0 com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity t11471}, applicationInfo.token=0xb4000070dde7f8d0, touchableRegion=[0,0][3664,1920], ownerPid=3706, ownerUid=10156, dispatchingTimeout=5000ms, hasToken=0xb4000070d56e11a0, touchOcclusionMode=USE_OPACITY
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      5: name='Background for SurfaceView[com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity]#14633', id=14633, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE, alpha=1.00, frame=[0,0][0,0], globalScale=1.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=3706, ownerUid=10156, dispatchingTimeout=5000ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      6: name='f4e83e2 ActivityRecordInputSink com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity', id=14635, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][3664,1920], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      7: name='c8ff5c1 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity', id=14402, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[391,130][746,395], globalScale=1.000000, applicationInfo.name=ActivityRecord{6f8a23a u0 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity t11451}, applicationInfo.token=0xb40000710b3cbfb0, touchableRegion=[391,130][746,395], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d5539bb0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (TRANSLATE)
+            1.0000  0.0000  -391.0000
+            0.0000  1.0000  -130.0000
+            0.0000  0.0000  1.0000
+        rawTransform (ROT_0) (IDENTITY)
+      8: name='164e565 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity', id=14401, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1138,525], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      9: name='e3d6f5a com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity', id=14406, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][425,75], globalScale=1.000000, applicationInfo.name=ActivityRecord{57706f0 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t11355}, applicationInfo.token=0xb400006f817388d0, touchableRegion=[0,0][425,75], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcd67590, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      10: name='b3bb333 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity', id=12683, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][425,75], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      11: name='b99b7da com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity', id=14408, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][253,63], globalScale=1.000000, applicationInfo.name=ActivityRecord{698cc98 u0 com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity t11172}, applicationInfo.token=0xb40000718f7fc260, touchableRegion=[0,0][253,63], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070d5632560, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      12: name='467e67b ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity', id=9744, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][253,63], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      13: name='37c9708 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity', id=14410, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][460,109], globalScale=1.000000, applicationInfo.name=ActivityRecord{85f5744 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t11170}, applicationInfo.token=0xb40000710b3c9bc0, touchableRegion=[0,0][460,109], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcc28920, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      14: name='7548057 ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity', id=9681, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][460,109], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      15: name='477d33d com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity', id=14412, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][1020,125], globalScale=1.000000, applicationInfo.name=ActivityRecord{8e9938 u0 com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity t11166}, applicationInfo.token=0xb400007184d08440, touchableRegion=[0,0][1020,125], ownerPid=13817, ownerUid=10028, dispatchingTimeout=5000ms, hasToken=0xb4000070dcb779f0, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      16: name='4d8819b ActivityRecordInputSink com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity', id=9608, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1020,125], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      17: name='7da987c com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity', id=14403, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][1,1], globalScale=1.000000, applicationInfo.name=ActivityRecord{16fe22a u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t11160}, applicationInfo.token=0xb4000070e3aa7d40, touchableRegion=[0,0][1,1], ownerPid=4735, ownerUid=10043, dispatchingTimeout=5000ms, hasToken=0xb4000070deb35690, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      18: name='e926f15 ActivityRecordInputSink com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity', id=9560, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1,1], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      19: name='3e2607c ActivityRecordInputSink com.oculus.avatareditor/.AvatarEditorActivity', id=10523, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1280,800], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      20: name='20213b ActivityRecordInputSink com.oculus.panelapp.library/com.oculus.globalsearch.GlobalSearchActivity', id=13383, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1840,1000], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      21: name='7e6ed99 ActivityRecordInputSink com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity', id=12953, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1840,1000], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      22: name='a92a276 ActivityRecordInputSink com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity', id=12952, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1500,175], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      23: name='6671445 ActivityRecordInputSink com.oculus.store/.StoreActivity', id=13393, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1280,800], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      24: name='a01b1f8 ActivityRecordInputSink com.oculus.vrshell/.HomeActivity', id=4564, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][3664,1920], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+      25: name='b74da1e ActivityRecordInputSink com.oculus.vrshell/.HomeActivity', id=7696, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=1.00, frame=[0,0][0,0], globalScale=0.000000, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][3664,1920], ownerPid=1542, ownerUid=1000, dispatchingTimeout=0ms, hasToken=<null>, touchOcclusionMode=BLOCK_UNTRUSTED
+        transform (ROT_0) (IDENTITY)
+        rawTransform (ROT_0) (IDENTITY)
+  Global monitors on display 210:
+    0: 'PointerEventDispatcher210 (server)', 
+  Global monitors on display 200:
+    0: 'PointerEventDispatcher200 (server)', 
+  Global monitors on display 157:
+    0: 'PointerEventDispatcher157 (server)', 
+  Global monitors on display 156:
+    0: 'PointerEventDispatcher156 (server)', 
+  Global monitors on display 201:
+    0: 'PointerEventDispatcher201 (server)', 
+  Global monitors on display 155:
+    0: 'PointerEventDispatcher155 (server)', 
+  Global monitors on display 197:
+    0: 'PointerEventDispatcher197 (server)', 
+  Global monitors on display 151:
+    0: 'PointerEventDispatcher151 (server)', 
+  Global monitors on display 150:
+    0: 'PointerEventDispatcher150 (server)', 
+  Global monitors on display 0:
+    0: 'PointerEventDispatcher0 (server)', 
+  RecentQueue: length=10
+    MotionEvent, age=3763ms
+    MotionEvent, age=3752ms
+    MotionEvent, age=3742ms
+    MotionEvent, age=3731ms
+    MotionEvent, age=3719ms
+    MotionEvent, age=3707ms
+    MotionEvent, age=3696ms
+    MotionEvent, age=3679ms
+    FocusEvent(hasFocus=false), age=3392ms
+    FocusEvent(hasFocus=true), age=3382ms
+  PendingEvent: <none>
+  InboundQueue: <empty>
+  ReplacedKeys: <empty>
+  CommandQueue: <empty>
+  Connections:
+    735: channelName='44d25af com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity (server)', windowName='44d25af com.AnotherAxiom.GorillaTag/com.unity3d.player.UnityPlayerGameActivity (server)', status=NORMAL, monitor=false, responsive=false
+      OutboundQueue: <empty>
+      WaitQueue: length=2
+        FocusEvent(hasFocus=false), seq=537554, targetFlags=DISPATCH_AS_IS, resolvedAction=0, age=5003ms, wait=5002ms
+        FocusEvent(hasFocus=true), seq=537742, targetFlags=DISPATCH_AS_IS, resolvedAction=0, age=3382ms, wait=3382ms
+    713: channelName='c8ff5c1 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity (server)', windowName='c8ff5c1 com.oculus.vrshell/com.oculus.panelapp.qam.QuickActionsMenuActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    629: channelName='44b2a22 com.oculus.panelapp.library/com.oculus.globalsearch.GlobalSearchActivity (server)', windowName='44b2a22 com.oculus.panelapp.library/com.oculus.globalsearch.GlobalSearchActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    698: channelName='171ccc9 com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity (server)', windowName='171ccc9 com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    749: channelName='54346aa com.oculus.store/com.oculus.store.StoreActivity (server)', windowName='54346aa com.oculus.store/com.oculus.store.StoreActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    695: channelName='PointerEventDispatcher201 (server)', windowName='PointerEventDispatcher201 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    667: channelName='PointerEventDispatcher200 (server)', windowName='PointerEventDispatcher200 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    640: channelName='4549b6b com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity (server)', windowName='4549b6b com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    658: channelName='PointerEventDispatcher197 (server)', windowName='PointerEventDispatcher197 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    442: channelName='e3d6f5a com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity (server)', windowName='e3d6f5a com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    765: channelName='d150fb com.oculus.avatareditor/com.oculus.avatareditor.AvatarEditorActivity (server)', windowName='d150fb com.oculus.avatareditor/com.oculus.avatareditor.AvatarEditorActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    647: channelName='PointerEventDispatcher157 (server)', windowName='PointerEventDispatcher157 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    684: channelName='b99b7da com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity (server)', windowName='b99b7da com.oculus.vrshell/com.oculus.panelapp.displaybar.DisplayBarActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    710: channelName='9bf0154 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu (server)', windowName='9bf0154 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+      InputState: mMotionMementos: {deviceId= 1048578, hovering=1}, 
+    448: channelName='37c9708 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity (server)', windowName='37c9708 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    350: channelName='PointerEventDispatcher155 (server)', windowName='PointerEventDispatcher155 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    456: channelName='477d33d com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity (server)', windowName='477d33d com.oculus.vrshell/com.oculus.panelapp.bloom.BloomActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    572: channelName='3423018 InputMethod (server)', windowName='3423018 InputMethod (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    656: channelName='PointerEventDispatcher150 (server)', windowName='PointerEventDispatcher150 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    529: channelName='PointerEventDispatcher156 (server)', windowName='PointerEventDispatcher156 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    722: channelName='PointerEventDispatcher210 (server)', windowName='PointerEventDispatcher210 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    707: channelName='a7496bc com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_status (server)', windowName='a7496bc com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_status (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    562: channelName='b6b4524 com.oculus.vrshell/com.oculus.vrshell.HomeActivity (server)', windowName='b6b4524 com.oculus.vrshell/com.oculus.vrshell.HomeActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    683: channelName='662e96 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-guiding_toast (server)', windowName='662e96 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-guiding_toast (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    671: channelName='7da987c com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity (server)', windowName='7da987c com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity (server)', status=NORMAL, monitor=false, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    433: channelName='PointerEventDispatcher151 (server)', windowName='PointerEventDispatcher151 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+    195: channelName='PointerEventDispatcher0 (server)', windowName='PointerEventDispatcher0 (server)', status=NORMAL, monitor=true, responsive=true
+      OutboundQueue: <empty>
+      WaitQueue: <empty>
+  AppSwitch: not pending
+  TouchModePerDisplay:
+    Display: 0 TouchMode: 1
+    Display: 150 TouchMode: 1
+    Display: 151 TouchMode: 1
+    Display: 155 TouchMode: 1
+    Display: 156 TouchMode: 1
+    Display: 157 TouchMode: 1
+    Display: 197 TouchMode: 1
+    Display: 200 TouchMode: 1
+    Display: 201 TouchMode: 1
+    Display: 210 TouchMode: 1
+  Configuration:
+    KeyRepeatDelay: 50ms
+    KeyRepeatTimeout: 400ms
+    LatencyTracker:
+      mTimelines.size() = 89
+      mEventTimes.size() = 89
+    LatencyAggregator:
+      Sketches:
+        mDownSketches[EVENT_TO_READ]->num_values=0 size=0.0KB
+        mDownSketches[READ_TO_DELIVER]->num_values=0 size=0.0KB
+        mDownSketches[DELIVER_TO_CONSUME]->num_values=0 size=0.0KB
+        mDownSketches[CONSUME_TO_FINISH]->num_values=0 size=0.0KB
+        mDownSketches[CONSUME_TO_GPU_COMPLETE]->num_values=0 size=0.0KB
+        mDownSketches[GPU_COMPLETE_TO_PRESENT]->num_values=0 size=0.0KB
+        mDownSketches[END_TO_END]->num_values=0 size=0.0KB
+        mDownSketches[EVENT_TO_FINISH]->num_values=0 size=0.0KB
+        mMoveSketches[EVENT_TO_READ]->num_values=20000 size=1.4KB Min=0 P25=0 Med=0 P75=0 Max=0
+        mMoveSketches[READ_TO_DELIVER]->num_values=19997 size=1.4KB Min=5 P25=11 Med=14 P75=17 Max=3360
+        mMoveSketches[DELIVER_TO_CONSUME]->num_values=19997 size=1.4KB Min=0 P25=1 Med=2 P75=3 Max=889
+        mMoveSketches[CONSUME_TO_FINISH]->num_values=19997 size=1.4KB Min=1 P25=105 Med=109 P75=113 Max=1340
+        mMoveSketches[CONSUME_TO_GPU_COMPLETE]->num_values=0 size=0.0KB
+        mMoveSketches[GPU_COMPLETE_TO_PRESENT]->num_values=0 size=0.0KB
+        mMoveSketches[END_TO_END]->num_values=0 size=0.0KB
+        mMoveSketches[EVENT_TO_FINISH]->num_values=19997 size=2.2KB Min=55 P25=123 Med=127 P75=131 Max=3541
+      mNumSketchEventsProcessed=20000
+      mLastSlowEventTime=0
+      mNumEventsSinceLastSlowEventReport = 263017
+      mNumSkippedSlowEvents = 0
+
+
+Input Manager Service (Java) State:
+  mAcknowledgedPointerDisplayId=-1
+  mRequestedPointerDisplayId=0
+  mPointerIconType=NOT_SPECIFIED
+  mPointerIcon=null
+  BatteryController:
+    State: Polling = false, Interactive = true
+    Listeners: 0 battery listeners
+    Device Monitors: 0 monitors
+  KbdBacklightController: 0 keyboard backlights, isBacklightOn = false

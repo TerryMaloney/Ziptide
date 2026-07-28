@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ced9f85ce2c5966e612be06a27474e1, type: 3}
+  m_Name: prop_dispatch_console
+  m_EditorClassIdentifier: 
+  recipeId: prop_dispatch_console
+  schemaVersion: 2
+  surfaceFamily: ToxicIndustrial
+  storyTags:
+  - prop
+  palette:
+  - {r: 0.26, g: 0.28, b: 0.32, a: 1}
+  - {r: 0.4, g: 0.42, b: 0.48, a: 1}
+  - {r: 0.35, g: 0.85, b: 0.75, a: 1}
+  slotStyles:
+  - style: 0
+    wear: 0.45
+    grime: 0.4
+    panelDensity: 1.5
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 1
+    wear: 0.55
+    grime: 0.3
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 8
+    wear: 0.35
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0.35, g: 0.85, b: 0.75, a: 1}
+    emissiveIntensity: 1.4
+  budgetTris: 1100
+  parts:
+  - name: Base
+    op: 8
+    size: {x: 0.55, y: 0.8, z: 0.4}
+    bevel: 0
+    segments: 10
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.4, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Deck
+    op: 5
+    size: {x: 0.6, y: 0.2, z: 0.45}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.9, z: 0}
+    eulerRotation: {x: 0, y: 180, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Screen
+    op: 0
+    size: {x: 0.42, y: 0.26, z: 0.03}
+    bevel: 0.01
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.98, z: 0.1}
+    eulerRotation: {x: -28, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: KeyRow
+    op: 6
+    size: {x: 0.05, y: 0.03, z: 0.38}
+    bevel: 0
+    segments: 6
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.87, z: 0.16}
+    eulerRotation: {x: -28, y: 90, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Collar
+    op: 9
+    size: {x: 0.5, y: 0.05, z: 0.01}
+    bevel: 0
+    segments: 12
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.12, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  sockets: []
+  qualityState: 0
+  lockedContentHash: 
+  storyRole: "Dispatch console \u2014 dock/berth dressing, the E5.3 prop set."
+  storyRefs:
+  - dressing_scatter
+  worldRuleRefs:
+  - ToxicCity
+  tokenRefs:
+  - glow_teal

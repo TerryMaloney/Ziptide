@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3553050e47fa4b27ba0ce42e3ce9127c, type: 3}
+  m_Name: HandheldCamera
+  m_EditorClassIdentifier: 
+  itemId: handheld_camera
+  modelPrefab: {fileID: 0}
+  forgeRecipeId: 
+  mass: 0.4
+  colliderSizeOverride: {x: 0, y: 0, z: 0}
+  damage: 0
+  visualScale: {x: 0, y: 0, z: 0}
+  visualColor: {r: 0, g: 0, b: 0, a: 0}
+  gripLocalPos: {x: 0, y: 0, z: 0}
+  muzzleLocalPos: {x: 0, y: 0, z: 0}
+  gripLocalEuler: {x: 0, y: 0, z: 0}
+  laserSightColor: {r: 0, g: 0, b: 0, a: 0}
+  captureFov: 60
+  shutterCooldown: 0.6
+  viewfinderTint: {r: 0.1, g: 0.12, b: 0.14, a: 1}

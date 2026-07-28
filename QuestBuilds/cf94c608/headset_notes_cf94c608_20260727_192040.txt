@@ -1,0 +1,48 @@
+﻿ZIPTIDE QUEST 3S TEST
+Source: cf94c60883c0f80aaeddacf08a65cd89a929e9f7
+Golden run: 30258567678
+Artifact: recovery-golden-apk-cf94c60883c0f80aaeddacf08a65cd89a929e9f7
+APK SHA-256: EB018B4EEA643D080443784E1039D0A96090517DD2EC302B0797A8AD0C16ED2F
+Quest serial: 340YC10GCJ0DLK
+Start: 2026-07-27 19:20:40
+
+BOOT / HOME HUB:
+- Tracking and hands:
+- Menu readability and reach:
+- New Game:
+
+W000:
+- Locomotion and turning:
+- Gun scale and angle:
+- Breaker Blade scale and angle:
+- Holstered gun laser:
+- R3 turning versus crouch/slide:
+- Coupler stages:
+- Repair feedback:
+- PRESS POWER child reach:
+- PUNCH IT:
+
+TOXIC CITY:
+- Arrival and input recovery:
+- Toxic-liquid boundary:
+- Objective board:
+- Combat pressure:
+- Vehicle mount:
+- Cockpit visibility:
+- Steering and yaw:
+- HMD freedom:
+- Boost:
+- X dismount:
+- Y field menu:
+- Return to Ship:
+- Quick Swap socket test:
+
+SECOND ROUTE:
+- W000 to ToxicCity repeat:
+- Return repeat:
+- New cumulative problem:
+
+RELAUNCH:
+- Continue:
+- Restored location/state:
+- Controls/inventory:

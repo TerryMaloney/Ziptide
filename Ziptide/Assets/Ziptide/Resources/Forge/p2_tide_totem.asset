@@ -1,0 +1,191 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ced9f85ce2c5966e612be06a27474e1, type: 3}
+  m_Name: p2_tide_totem
+  m_EditorClassIdentifier: 
+  recipeId: p2_tide_totem
+  schemaVersion: 2
+  surfaceFamily: ToxicIndustrial
+  storyTags:
+  - prop
+  - showcase
+  palette:
+  - {r: 0.22, g: 0.23, b: 0.25, a: 1}
+  - {r: 0.16, g: 0.3, b: 0.3, a: 1}
+  - {r: 0.3, g: 0.8, b: 0.85, a: 1}
+  - {r: 0.55, g: 0.5, b: 0.42, a: 1}
+  slotStyles:
+  - style: 5
+    wear: 0.5
+    grime: 0.55
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 3
+    wear: 0.35
+    grime: 0.4
+    panelDensity: 0
+    cellSize: 0.06
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 8
+    wear: 0.35
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0.3, g: 0.85, b: 0.9, a: 1}
+    emissiveIntensity: 1.6
+  - style: 3
+    wear: 0.35
+    grime: 0.55
+    panelDensity: 0
+    cellSize: 0.03
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  budgetTris: 1500
+  parts:
+  - name: Pedestal
+    op: 8
+    size: {x: 0.34, y: 0.14, z: 0.22}
+    bevel: 0
+    segments: 10
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.07, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Stem
+    op: 7
+    size: {x: 0.12, y: 0.42, z: 0.12}
+    bevel: 0
+    segments: 10
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.32, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Collar
+    op: 9
+    size: {x: 0.22, y: 0.045, z: 0.01}
+    bevel: 0
+    segments: 14
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.34, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Tentacle
+    op: 10
+    size: {x: 0.06, y: 0.1, z: 0.1}
+    bevel: 0
+    segments: 9
+    wallThickness: 0.01
+    profile:
+    - {x: 0.035, y: 0}
+    - {x: 0.025, y: 0}
+    - {x: 0.01, y: 0}
+    position: {x: 0, y: 0, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 1
+    paletteSlot: 1
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline:
+    - {x: 0.05, y: 0.16, z: 0}
+    - {x: 0.2, y: 0.24, z: 0.05}
+    - {x: 0.26, y: 0.46, z: -0.03}
+  - name: Head
+    op: 11
+    size: {x: 0.2, y: 0.17, z: 0.2}
+    bevel: 0
+    segments: 12
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.56, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 3
+    smooth: 1
+    noiseAmplitude: 0.018
+    noiseFrequency: 14
+    noiseSeed: 12
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Spike
+    op: 1
+    size: {x: 0.05, y: 0.26, z: 0.05}
+    bevel: 0
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.7, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0.8
+    bendDegrees: 40
+    spline: []
+  sockets:
+  - name: Crown
+    localPosition: {x: 0, y: 0.66, z: 0}
+    localEuler: {x: 0, y: 0, z: 0}
+  qualityState: 0
+  lockedContentHash: 
+  storyRole: "Tide totem \u2014 a barnacled marker the tide left behind; the P2 op-showcase
+    piece."
+  storyRefs:
+  - showcase
+  worldRuleRefs:
+  - ToxicCity
+  tokenRefs:
+  - teal_energy
+  - organic

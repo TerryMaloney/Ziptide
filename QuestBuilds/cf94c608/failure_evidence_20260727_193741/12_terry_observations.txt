@@ -1,0 +1,30 @@
+﻿ZIPTIDE QUEST FAILURE REPORT
+
+Exact candidate:
+Source SHA: cf94c60883c0f80aaeddacf08a65cd89a929e9f7
+Golden run: 30258567678
+
+Observed failures:
+
+1. Start menu follows head movement, though it remains usable.
+2. Player begins roughly 12 feet above the ground and remains that high.
+3. Breaker Blade angle is generally correct but points backward.
+4. Breaker Blade could use a very slight held tilt after forward direction is corrected.
+5. Guns face forward while attached to the belt instead of reading as holstered.
+6. Breaker Blade does not attach to the belt.
+7. Y opens the field menu.
+8. Smooth turning alternates between a short smooth section and a jerk/stutter.
+9. ToxicCity vehicle/ship is far below the player, likely affected by persistent player height.
+10. Vehicle bumps into geometry and cannot clear surrounding obstacles.
+11. After leaving the floor area, player ended near building-top height.
+12. At that point rotation still worked but translation did not.
+13. Tall blue post/light remains in the cockpit and sometimes partially blocks the view.
+14. Y menu Return to Ship returns to the beginning of W000.
+15. Gun plus coupler cell/holster ownership conflicts prevent holding the repair cell while retaining a gun.
+16. Coupler cell was dropped because of the weapon conflict and could not be recovered for repair.
+17. Return to Ship does not recover the player when already in W000.
+18. Player became stuck in W000.
+19. Ship cycle otherwise worked.
+20. Ship/city presentation remains extremely ugly and graybox-like.
+
+Test ended without reinstalling or clearing the app.
