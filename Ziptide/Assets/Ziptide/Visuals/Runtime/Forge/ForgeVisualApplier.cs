@@ -28,9 +28,22 @@ namespace Ziptide.Visuals
         public const string VisualChildName = "ForgeVisual";
         private static readonly Dictionary<string, Mesh> MeshCache = new Dictionary<string, Mesh>();
 
-        public static bool TryApply(GameObject item, string recipeId)
+        public static bool TryApply(GameObject item, string recipeId) => TryApply(item, recipeId, Vector3.zero);
+
+        /// <summary>
+        /// DEVICE-TUNED BODY CONTRACT (2026-12-11). <paramref name="authoredBodySize"/> is the item
+        /// definition's <c>visualScale</c>: the body size, grip and tip that were tuned on the Quest
+        /// (#66/#69 for the Breaker Blade and Tide Pike). When all three axes are positive the forged
+        /// look is FITTED to that body — scaled uniformly to its length and centred where the primitive
+        /// was — and the item's own Grip and Muzzle (pose and rotation) are kept instead of the recipe
+        /// sockets. Without this, every build re-forged the melee pair back to the recipe's 0.95 m pike
+        /// and an un-reversed blade grip, undoing the device fixes (CI never saw it: the committed
+        /// definitions were not forged). Zero = the metre-authored recipe as-is (every gun).
+        /// </summary>
+        public static bool TryApply(GameObject item, string recipeId, Vector3 authoredBodySize)
         {
             if (item == null || string.IsNullOrEmpty(recipeId)) return false;
+            bool fitBody = authoredBodySize.x > 0f && authoredBodySize.y > 0f && authoredBodySize.z > 0f;
 
             var recipe = Resources.Load<ForgeRecipeDefinition>("Forge/" + recipeId);
             if (recipe == null)
@@ -43,7 +56,11 @@ namespace Ziptide.Visuals
             var rootRenderer = item.GetComponent<MeshRenderer>();
             if (rootRenderer != null) rootRenderer.enabled = false;
 
+            Vector3 primitiveScale = item.transform.localScale;
             bool normalizedScale = NormalizeItemRootScale(item, out Vector3 colliderSize);
+            // The factory placed Grip/Muzzle in the primitive's SCALED space. Keeping them (fitted
+            // body) means carrying them into the now unit-scale root once, on the first application.
+            if (fitBody && normalizedScale) CarrySocketsOutOfPrimitiveScale(item.transform, primitiveScale);
 
             var existing = item.transform.Find(VisualChildName);
             GameObject vis = existing != null ? existing.gameObject : new GameObject(VisualChildName);
@@ -90,10 +107,13 @@ namespace Ziptide.Visuals
                 tris = mesh.triangles.Length / 3;
             }
 
+            if (fitBody) FitVisualToBody(vis.transform, authoredBodySize);
+
             // Snap existing socket-named children (Grip = XR attach, Muzzle = ray origin) to the
             // recipe's positions so the generated shape and interaction points agree. Grip rotation is
             // canonical identity: item local +Z must match the controller/interactor forward direction.
-            if (recipe.sockets != null)
+            // A fitted (device-tuned) body keeps its own Grip and Muzzle: those ARE the tuned pose.
+            if (recipe.sockets != null && !fitBody)
                 foreach (var s in recipe.sockets)
                 {
                     if (s == null || string.IsNullOrEmpty(s.name)) continue;
@@ -135,6 +155,40 @@ namespace Ziptide.Visuals
             if (box != null) box.size = colliderSize;
             item.transform.localScale = Vector3.one;
             return !rootIsUnit;
+        }
+
+        private static void CarrySocketsOutOfPrimitiveScale(Transform item, Vector3 primitiveScale)
+        {
+            foreach (string name in new[] { "Grip", "Muzzle" })
+            {
+                Transform socket = item.Find(name);
+                if (socket != null) socket.localPosition = Vector3.Scale(socket.localPosition, primitiveScale);
+            }
+        }
+
+        /// <summary>Scale the forged look uniformly so its length (local Z) matches the tuned body, and
+        /// centre it on the item origin where the primitive body was. Recomputed from the mesh bounds on
+        /// every application, so reapplying (ItemRuntime.Awake) lands on the same transform.</summary>
+        private static void FitVisualToBody(Transform vis, Vector3 body)
+        {
+            bool any = false;
+            var bounds = new Bounds();
+            foreach (var r in vis.GetComponentsInChildren<Renderer>(true))
+            {
+                Bounds local = r.localBounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var corner = local.center + Vector3.Scale(local.extents, new Vector3(
+                        (i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                    Vector3 p = vis.InverseTransformPoint(r.transform.TransformPoint(corner));
+                    if (!any) { bounds = new Bounds(p, Vector3.zero); any = true; }
+                    else bounds.Encapsulate(p);
+                }
+            }
+            if (!any || bounds.size.z < 0.001f) return;
+            float s = body.z / bounds.size.z;
+            vis.localScale = Vector3.one * s;
+            vis.localPosition = -bounds.center * s;
         }
 
         private static Vector3 PositiveSize(Vector3 value)

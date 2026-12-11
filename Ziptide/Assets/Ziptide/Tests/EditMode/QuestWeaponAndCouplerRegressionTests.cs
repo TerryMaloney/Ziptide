@@ -84,6 +84,47 @@ namespace Ziptide.Tests.EditMode
             }
         }
 
+        /// <summary>
+        /// Every build re-forges the melee pair (ForgeAuthor), and the forged look used to replace the
+        /// device-tuned body (#66/#69) with the recipe's: a 0.95 m pike and an un-reversed blade grip.
+        /// The committed definitions now carry their recipes, so the family test above exercises the
+        /// forged path in CI; this one pins that the fit survives ItemRuntime.Awake's reapplication.
+        /// </summary>
+        [TestCase("breaker_blade")]
+        [TestCase("tide_pike")]
+        public void ForgedMelee_KeepsItsDeviceTunedBody_AndReapplyIsIdempotent(string itemId)
+        {
+            GameObject item = null;
+            try
+            {
+                item = ItemFactory.Create(itemId, Vector3.zero);
+                Assert.That(item, Is.Not.Null);
+                ItemDefinition def = item.GetComponent<ItemRuntime>().Definition;
+                Assert.That(def, Is.Not.Null);
+                Assert.That(def.forgeRecipeId, Is.Not.Empty, itemId + " should ship forged, as every build makes it.");
+                Assert.That(item.transform.Find(ForgeVisualApplier.VisualChildName), Is.Not.Null,
+                    itemId + " did not receive its Forge look.");
+
+                Transform grip = item.transform.Find("Grip");
+                Vector3 gripPos = grip.localPosition;
+                Quaternion gripRot = grip.localRotation;
+                Bounds first = ActiveRendererBounds(item);
+                Assert.That(first.size.z, Is.EqualTo(def.visualScale.z).Within(0.01f),
+                    itemId + " forged length must match its device-tuned body.");
+
+                Assert.That(ForgeVisualApplier.TryApply(item, def.forgeRecipeId, def.visualScale), Is.True);
+                Bounds second = ActiveRendererBounds(item);
+                AssertVector(second.size, first.size, 0.0001f, itemId + " grew or shrank on reapplication.");
+                AssertVector(grip.localPosition, gripPos, 0.0001f, itemId + " grip moved on reapplication.");
+                Assert.That(Quaternion.Angle(grip.localRotation, gripRot), Is.LessThan(0.01f),
+                    itemId + " grip rotated on reapplication.");
+            }
+            finally
+            {
+                if (item != null) UnityEngine.Object.DestroyImmediate(item);
+            }
+        }
+
         [Test]
         public void ForgedPistol_UsesMetreAuthoredMeshWithoutDoubleScaling_AndIsIdempotent()
         {
