@@ -9,6 +9,57 @@ namespace Ziptide.Tests.EditMode
 {
     public sealed class HeroShipHullBuilderTests
     {
+        /// <summary>
+        /// Spec §4: the Tier-C hero mesh rides as a visual child over the primitive graybox. The
+        /// graybox keeps ShipRefit's skeleton and its colliders but stops rendering; the hero look is
+        /// the only thing drawn, fits the graybox footprint, and stays inside the Quest budget.
+        /// </summary>
+        [Test]
+        public void Build_FitsTheHeroLookOverTheGraybox()
+        {
+            GameObject ship = null;
+            try
+            {
+                ship = new GameObject("Ship_Static_Placeholder");
+                ShipHullBuilder.Build(ship.transform, new Vector3(5f, 3f, 12f), new GlobalPalette());
+
+                Transform hero = ship.transform.Find(ShipHullBuilder.HeroLookName);
+                if (!Ziptide.Editor.Art.ShipHullKitLibrary.IsApprovedForBuilds())
+                {
+                    // Licensing gate closed: the build must keep the primitive hull, fully rendered.
+                    Assert.That(hero, Is.Null, "the hero hull attached while its licence is not approved");
+                    Assert.That(ship.GetComponentsInChildren<Renderer>(true).All(r => r.enabled), Is.True,
+                        "without the hero look the primitive hull must render");
+                    return;
+                }
+                Assert.That(hero, Is.Not.Null, "the Scrapper hero mesh should be registered and attached");
+
+                int heroTris = 0;
+                foreach (MeshFilter mf in hero.GetComponentsInChildren<MeshFilter>(true))
+                    heroTris += mf.sharedMesh.triangles.Length / 3;
+                Assert.That(heroTris, Is.InRange(8000, 15000), "spec budget: build clean at 14k");
+
+                foreach (Renderer r in ship.GetComponentsInChildren<Renderer>(true))
+                {
+                    bool underHero = r.transform.IsChildOf(hero);
+                    Assert.That(r.enabled, Is.EqualTo(underHero),
+                        r.name + (underHero ? " (hero) must render" : " (graybox) must not render over the hero"));
+                }
+
+                Bounds heroBounds = hero.GetComponentInChildren<Renderer>().bounds;
+                Assert.That(heroBounds.size.z, Is.InRange(10.0f, 17.0f));
+                Assert.That(heroBounds.size.x, Is.InRange(4.8f, 9.5f));
+                Assert.That(heroBounds.size.y, Is.InRange(2.5f, 7.5f));
+
+                int solidColliders = ship.GetComponentsInChildren<Collider>(true).Count(c => c.enabled && !c.isTrigger);
+                Assert.That(solidColliders, Is.GreaterThanOrEqualTo(8), "the graybox colliders must survive the swap");
+            }
+            finally
+            {
+                if (ship != null) Object.DestroyImmediate(ship);
+            }
+        }
+
         [Test]
         public void Build_ProducesRefitCompatibleBoundedHeroSilhouette()
         {

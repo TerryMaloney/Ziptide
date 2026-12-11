@@ -8,7 +8,8 @@
     "unityPackagePrefix": "com.unity."
   },
   "knownExternalAssetRoots": [
-    "Ziptide/Assets/Photon"
+    "Ziptide/Assets/Photon",
+    "Ziptide/Assets/Ziptide/Ship/Art/Scrapper"
   ],
   "entries": [
     {
@@ -27,6 +28,23 @@
       "distributionStatus": "hold-verification",
       "shipsInCurrentRecoveryCandidate": false,
       "notes": "Version + import provenance verified 2026-07-23 (docs/licensing/PHOTON_RELEASE_DECISION.md + evidence/photon/EVIDENCE.md). No Photon SDK license.txt exists in the tree; exact license/redistribution/attribution terms remain unproven — the missing artifact is the license.txt of the exact PUN 2.55 package plus Terry's acquisition record. ZIPTIDE_PHOTON is currently ON for Android/Standalone, so Photon compiles into dev builds and the committed live App ID (PhotonServerSettings.asset, a Resources asset) ships in every build; recommendation (not yet executed): defines OFF for release until online ships, strip Demos/.chm at release. The c45b1a2 recovery APK route does not depend on Photon."
+    },
+    {
+      "id": "hunyuan3d-scrapper-hull",
+      "creditsAnchor": "hunyuan3d",
+      "category": "ai-generated-art",
+      "provider": "Tencent Hunyuan3D-2 / Hunyuan3D-2mv (model weights run locally on Terry's PC)",
+      "repositoryPath": "Ziptide/Assets/Ziptide/Ship/Art/Scrapper",
+      "packageId": "",
+      "owner": "art",
+      "exactVersion": "tencent/Hunyuan3D-2mv subfolder hunyuan3d-dit-v2-mv (Hugging Face, lastModified 2025-10-17); code Tencent-Hunyuan/Hunyuan3D-2 @ f8db630",
+      "sourceRecord": "Generated 2026-12-11 from concepts/ship_scavenger_mk1/ship_scavenger_ortho_sheet_v1.png (Terry's concept) with tools/art_pipeline/hunyuan3d; reduced/UV'd/baked in Blender 5.3.1. Terry approved downloading and using the Tencent models (2026-12-11).",
+      "licenseId": "Tencent-Hunyuan-3D-2.0-Community-License",
+      "licenseEvidencePath": "docs/licensing/evidence/hunyuan3d/LICENSE_Hunyuan3D-2.0_Community.txt",
+      "obligations": "From the license text: (1) Territory excludes the EU, UK and South Korea; s5(c) forbids using, distributing or DISPLAYING the Output outside the Territory, so a worldwide store release would breach it. (2) Distributing the model itself needs a Notice file (we do not distribute the model, only its output). (3) Over 1M monthly active users needs a Tencent licence. (4) Outputs may not train other AI models. (5) Tencent claims no rights in Outputs (s6d). Acceptable-use policy applies.",
+      "distributionStatus": "hold-verification",
+      "shipsInCurrentRecoveryCandidate": false,
+      "notes": "Builds do NOT include the hull while this entry is on hold: ShipHullKitLibrary.IsApprovedForBuilds() reads this ledger and only lets ShipHullBuilder attach the hero mesh when distributionStatus is 'approved' (Terry's decision). Until then ToxicCity keeps the primitive Scrapper. A worldwide Quest Store release needs either a region-limited release or the hull regenerated with a generator whose terms allow worldwide output."
     }
   ]
 }
