@@ -43,7 +43,7 @@ namespace Ziptide.Gameplay
         private static readonly string[] ModeRules =
         {
             "Down the bots with any weapon.\nFirst to the score cap wins.",
-            "Every down upgrades your weapon.\nCycle the whole arsenal to win.",
+            "Each down unlocks a new pickup.\nWatch for the ring. First to 7 wins.",
             "Hold the marked zone to bank time.\nMost zone time when it ends wins.",
             "Grab the fragment and KEEP it.\nCarrying scores; dropping stops it.",
             "Drone waves, rising pressure.\nSurvive and clear every wave.",

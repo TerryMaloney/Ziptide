@@ -66,6 +66,10 @@ namespace Ziptide.Editor.Patching
             Cover(a, -10, -8); Cover(a, 10, 8); Cover(a, -12, 6); Cover(a, 12, -6); Cover(a, -4, 14); Cover(a, 4, -14);
             BreakWall(a, "Tunnel_W", V(-9, 1.5f, 0), 90f);
             BreakWall(a, "Tunnel_E", V(9, 1.5f, 0), 90f);
+            BreakWall(a, "Shard_01", V(-14, 1.5f, -3), 0f);
+            BreakWall(a, "Shard_02", V(14, 1.5f, 3), 0f);
+            BreakWall(a, "Shard_03", V(-7, 1.5f, 11), 90f);
+            BreakWall(a, "Shard_04", V(7, 1.5f, -11), 90f);
 
             a.playerSpawn = V(0, 0.1f, -17);
             a.botSpawn = V(0, 1.2f, 17);
@@ -129,6 +133,12 @@ namespace Ziptide.Editor.Patching
             for (int i = 0; i < 6; i++)
                 a.covers.Add(new ArenaBlockDef { blockName = "LowCover_" + i, position = new Vector3(-15f + i * 6f, 0.55f, (i % 2 == 0) ? -6f : 6f), size = new Vector3(2.4f, 1.1f, 1.2f) });
             BreakWall(a, "MidScreen", V(0, 1.5f, 0), 90f);
+            BreakWall(a, "Shard_01", V(-12, 1.5f, 0), 90f);
+            BreakWall(a, "Shard_02", V(12, 1.5f, 0), 90f);
+            BreakWall(a, "Shard_03", V(-7, 1.5f, -10), 0f);
+            BreakWall(a, "Shard_04", V(7, 1.5f, 10), 0f);
+            BreakWall(a, "Shard_05", V(-17, 1.5f, 10), 0f);
+            BreakWall(a, "Shard_06", V(17, 1.5f, -10), 0f);
 
             a.playerSpawn = V(-26, 0.1f, -13);
             a.botSpawn = V(26, 1.2f, 13);

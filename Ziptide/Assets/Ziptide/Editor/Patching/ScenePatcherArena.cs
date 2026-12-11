@@ -224,6 +224,13 @@ namespace Ziptide.Editor.Patching
                 go.transform.rotation = Quaternion.Euler(0f, w.rotY, 0f);
                 var bw = go.AddComponent<BreakableWall>();
                 bw.wallSize = w.size;
+                if (w.wallName.StartsWith("Shard_"))
+                {
+                    bw.cols = 5;
+                    bw.rows = 4;
+                    bw.brickHits = 2;
+                    bw.color = new Color(0.12f, 0.64f, 0.72f);
+                }
             }
         }
 

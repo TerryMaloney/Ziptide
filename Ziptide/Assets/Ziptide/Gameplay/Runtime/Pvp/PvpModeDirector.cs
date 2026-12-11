@@ -29,6 +29,14 @@ namespace Ziptide.Gameplay
 
         private PvpModeKind _mode;
         private GunGameState _gunGame;
+        private float _promotionUntil;
+        private LineRenderer _halo;
+        private Transform _reward;
+        private Material _haloMaterial;
+        private static readonly Color[] StageColors = {
+            Color.cyan, new Color(1f,.63f,.1f), new Color(.65f,.33f,1f),
+            new Color(.2f,1f,.55f), new Color(1f,.35f,.1f), Color.magenta, Color.white
+        };
         private KothState _koth;
         private FragmentRushState _frag;
         private HordeState _horde;
@@ -65,6 +73,7 @@ namespace Ziptide.Gameplay
 
         private void OnDestroy()
         {
+            if (_haloMaterial != null) Destroy(_haloMaterial);
             if (Instance == this) Instance = null;
             if (_dir != null)
             {
@@ -101,7 +110,18 @@ namespace Ziptide.Gameplay
         public void Restart()
         {
             CleanupRound();
+            foreach (var wall in FindObjectsByType<BreakableWall>(FindObjectsSortMode.None))
+                if (wall.gameObject.scene == gameObject.scene) wall.RestoreRound();
+            foreach (var bolt in FindObjectsByType<PvpBolt>(FindObjectsSortMode.None))
+                if (bolt.gameObject.scene == gameObject.scene)
+                {
+                    bolt.gameObject.SetActive(false);
+                    Destroy(bolt.gameObject);
+                }
+            if (_player != null) _player.Respawn();
             ApplyConfig();
+            if (_bots.Count > 0 && _bots[0] != null && _bots[0].gameObject.activeSelf)
+                _bots[0].ResetRound();
         }
 
         private void OnRematch() => Restart();
@@ -109,6 +129,9 @@ namespace Ziptide.Gameplay
         // ── Configure a round from ArenaMatchConfig ──────────────────────────────────────────────
         private void ApplyConfig()
         {
+            _promotionUntil = 0;
+            _reward = null;
+            if (_halo != null) _halo.enabled = false;
             _mode = ArenaMatchConfig.Mode;
             _gunGame = null; _koth = null; _frag = null; _horde = null;
             _betweenWaves = false;
@@ -123,7 +146,7 @@ namespace Ziptide.Gameplay
             switch (_mode)
             {
                 case PvpModeKind.GunGame:
-                    _gunGame = new GunGameState(combatants); // A4: the full six-weapon DefaultLadder
+                    _gunGame = new GunGameState(combatants);
                     RackPlayerWeapon(0);
                     break;
                 case PvpModeKind.KingOfTheHill:
@@ -215,6 +238,21 @@ namespace Ziptide.Gameplay
 
         private void Update()
         {
+            if (_halo != null && _halo.enabled)
+            {
+                float remaining = _promotionUntil - Time.time;
+                if (remaining <= 0 || _reward == null) _halo.enabled = false;
+                else
+                {
+                    _halo.transform.position = _reward.position + Vector3.up * (0.08f + 0.04f * Mathf.Sin(remaining * 7));
+                    _halo.transform.localScale = Vector3.one * (0.22f + 0.04f * Mathf.Cos(remaining * 7));
+                }
+            }
+            if (_dir != null && _dir.Phase == PvpPhase.Ended)
+            {
+                _status = _gunGame != null ? "LADDER COMPLETE" : "";
+                return;
+            }
             switch (_mode)
             {
                 case PvpModeKind.KingOfTheHill: TickKoth(); break;
@@ -222,8 +260,15 @@ namespace Ziptide.Gameplay
                 case PvpModeKind.Horde: TickHorde(); break;
                 case PvpModeKind.GunGame:
                     if (_gunGame != null)
-                        _status = "GUN GAME  " + (_gunGame.Rung(0) + 1) + "/" + _gunGame.Ladder.Count
-                            + "  " + PrettyItem(_gunGame.CurrentWeapon(0));
+                    {
+                        int rung = _gunGame.Rung(0);
+                        int rival = 0;
+                        for (int i = 1; i < (_dir != null ? _dir.PlayerCount : 2); i++)
+                            rival = Mathf.Max(rival, _gunGame.Rung(i));
+                        _status = (Time.time < _promotionUntil ? "PICKUP  " : "STAGE  ")
+                            + (rung + 1) + "/" + _gunGame.Ladder.Count + "  " + PrettyItem(_gunGame.CurrentWeapon(0))
+                            + "  |  RIVAL " + (rival + 1);
+                    }
                     break;
                 default: _status = ""; break;
             }
@@ -410,11 +455,42 @@ namespace Ziptide.Gameplay
             if (item != null)
             {
                 _spawnedEnemies.Add(item); // cleaned up with the round
+                MarkPickup(item.transform, rung);
                 Debug.Log("ZIPTIDE: GUNGAME_RACK item=" + itemId);
             }
         }
 
         // ── Zones / shared helpers ─────────────────────────────────────────────────────────────────
+        // Reuse a single world-space ring. It never parents or moves a grabbed XR item.
+        private void MarkPickup(Transform reward, int rung)
+        {
+            _promotionUntil = Time.time + 3f;
+            _reward = reward;
+            if (_halo == null)
+            {
+                var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Universal Render Pipeline/Lit");
+                if (shader == null) return;
+                _halo = new GameObject("PromotionHalo").AddComponent<LineRenderer>();
+                _halo.transform.SetParent(transform, false);
+                _halo.useWorldSpace = false;
+                _halo.loop = true;
+                _halo.widthMultiplier = 0.015f;
+                _halo.positionCount = 32;
+                _halo.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                _haloMaterial = new Material(shader);
+                _halo.sharedMaterial = _haloMaterial;
+                for (int i = 0; i < 32; i++)
+                {
+                    float angle = i * Mathf.PI / 16;
+                    _halo.SetPosition(i, new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)));
+                }
+            }
+            _haloMaterial.color = StageColors[rung % StageColors.Length];
+            _halo.transform.position = reward.position;
+            _halo.transform.localScale = Vector3.one * 0.22f;
+            _halo.enabled = true;
+        }
+
         private void LoadZonesAndSpawns()
         {
             var group = GameObject.Find("__PVP_ZONES");
