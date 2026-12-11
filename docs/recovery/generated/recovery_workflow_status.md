@@ -1,6 +1,6 @@
 # Recovery Static Workflow Status
 
-Commit: `ffedee1efdd95d1a96d7e7fc11bf2742b41de2b2`
+Commit: `2dd9382ab325483ac787e980f684c209f16b9047`
 
 ## Tool tests
 
