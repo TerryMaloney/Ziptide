@@ -11,6 +11,30 @@ namespace Ziptide.Core
         /// <summary>Default snap reach: each strut end must land this close to a hub (metres).</summary>
         public const float DefaultSnapRadius = 0.08f;
 
+        /// <summary>RILL's hesitation line at a cracked mount nobody has started bracing.</summary>
+        public const string MountIntroLineId = "STRUT_MOUNT_INTRO";
+        /// <summary>RILL's hint after the second strut that wouldn't seat.</summary>
+        public const string WrongGapLineId = "STRUT_WRONG_GAP";
+        /// <summary>How close the player stands before the mount counts as "looked at" (metres).</summary>
+        public const float IntroRadius = 3.0f;
+        /// <summary>How long the player lingers there, with nothing placed, before RILL speaks (seconds).</summary>
+        public const float IntroHesitationSeconds = 12f;
+        /// <summary>Failed releases before the length hint.</summary>
+        public const int WrongGapMisses = 2;
+
+        /// <summary>Should RILL give the length hint after this many misses? Once, on the threshold.</summary>
+        public static bool ShouldHintAfterMiss(int misses) => misses == WrongGapMisses;
+
+        /// <summary>
+        /// The intro's hesitation clock: time near the mount accrues only while nothing is placed;
+        /// stepping away resets it. Returns the new lingering time; speak when it reaches the threshold.
+        /// </summary>
+        public static float AccrueHesitation(float lingered, float dt, float distance, int placed)
+        {
+            if (placed > 0 || distance > IntroRadius) return 0f;
+            return lingered + (dt > 0f ? dt : 0f);
+        }
+
         /// <summary>
         /// May the gated machine's repair start? Same forgiveness law as the cast-off coupler gate:
         /// no brace defined for the machine → open; brace defined but not in the scene (dev warp,

@@ -61,6 +61,48 @@ namespace Ziptide.Tests.EditMode
         }
 
         [Test]
+        public void IntroHesitation_AccruesOnlyNearAnUnstartedMount()
+        {
+            float t = StrutBraceRules.AccrueHesitation(0f, 0.5f, 2f, 0);
+            Assert.AreEqual(0.5f, t, 1e-5f);
+            t = StrutBraceRules.AccrueHesitation(t, 0.5f, 2f, 0);
+            Assert.AreEqual(1f, t, 1e-5f);
+            Assert.AreEqual(0f, StrutBraceRules.AccrueHesitation(t, 0.5f, StrutBraceRules.IntroRadius + 0.1f, 0),
+                "stepping away resets the clock");
+            Assert.AreEqual(0f, StrutBraceRules.AccrueHesitation(t, 0.5f, 1f, 1), "a placed strut means no intro");
+        }
+
+        [Test]
+        public void WrongGapHint_FiresOnceAtTheThreshold()
+        {
+            Assert.IsFalse(StrutBraceRules.ShouldHintAfterMiss(1));
+            Assert.IsTrue(StrutBraceRules.ShouldHintAfterMiss(StrutBraceRules.WrongGapMisses));
+            Assert.IsFalse(StrutBraceRules.ShouldHintAfterMiss(StrutBraceRules.WrongGapMisses + 1));
+        }
+
+        [Test]
+        public void RillLines_ForTheBrace_AreAuthored()
+        {
+            string author = System.IO.File.ReadAllText(
+                System.IO.Path.Combine(Application.dataPath, "Ziptide/Editor/Patching/RillLineAuthor.cs"));
+            StringAssert.Contains("Cue(StrutBraceRules.MountIntroLineId", author);
+            StringAssert.Contains("Cue(StrutBraceRules.WrongGapLineId", author);
+            StringAssert.Contains("StrutBraceRules.BracedFlag(StrutFrameLibrary.W000CouplerFrameId)", author);
+        }
+
+        [Test]
+        public void SliceCompletes_OnceBracedAndArrivedInToxicCity()
+        {
+            Assert.IsTrue(SliceCompletion.IsComplete(ZiptideConstants.SceneToxicCity, braced: true, alreadyLogged: false));
+            Assert.IsFalse(SliceCompletion.IsComplete(ZiptideConstants.SceneToxicCity, braced: false, alreadyLogged: false),
+                "a dev warp past the brace is not the slice");
+            Assert.IsFalse(SliceCompletion.IsComplete(ZiptideConstants.SceneW000, true, false));
+            Assert.IsFalse(SliceCompletion.IsComplete(ZiptideConstants.SceneToxicCity, true, alreadyLogged: true));
+            Assert.AreEqual("ZIPTIDE: SLICE_COMPLETE dest=ToxicCity profile=GoldenSlice",
+                SliceCompletion.Log("ToxicCity", "GoldenSlice"));
+        }
+
+        [Test]
         public void W000CouplerMount_IsAuthoredForTheGateCoupler()
         {
             var spec = StrutFrameLibrary.ForMachine("gate_coupler");

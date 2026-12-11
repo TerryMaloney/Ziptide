@@ -102,6 +102,8 @@ namespace Ziptide.Gameplay
         private void OnReleased(SelectExitEventArgs args)
         {
             if (_brace != null && _brace.TrySnap(this, _hand)) return;
+            // Only a release near the mount counts as a miss; dropping it by the rack is just putting it back.
+            if (_brace != null && _brace.IsNearMount(transform.position)) _brace.NoteMiss();
             ReturnHome();
         }
 

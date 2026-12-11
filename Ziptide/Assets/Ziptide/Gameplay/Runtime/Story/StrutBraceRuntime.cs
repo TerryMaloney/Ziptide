@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -40,6 +41,7 @@ namespace Ziptide.Gameplay
         private TextMesh _label;
         private Material _hubMissingMat, _hubDoneMat;
         private bool _bracedAnnounced;
+        private int _misses;
 
         public string FrameId => _spec != null ? _spec.FrameId : null;
         public bool IsBraced => _graph != null && _graph.IsBraced;
@@ -96,6 +98,53 @@ namespace Ziptide.Gameplay
             else if (_machine != null && _machine.CurrentStage == RepairStage.Panel)
                 Debug.Log(StrutBraceRules.RepairWaitingLog(_spec.GatesMachineId, _spec.FrameId));
             RefreshVisuals();
+            if (Application.isPlaying && !IsBraced) StartCoroutine(WatchForHesitation());
+        }
+
+        // RILL's intro waits for hesitation: the player standing at the mount with nothing placed.
+        // Polled every half second from a coroutine, not Update, and stops once anything is placed.
+        private IEnumerator WatchForHesitation()
+        {
+            const float step = 0.5f;
+            var wait = new WaitForSeconds(step);
+            float lingered = 0f;
+            Vector3 mount = transform.TransformPoint(MountCentreLocal());
+            while (_graph != null && _graph.PlacedCount == 0)
+            {
+                yield return wait;
+                Camera cam = Camera.main;
+                if (cam == null) continue;
+                float distance = (cam.transform.position - mount).magnitude;
+                lingered = StrutBraceRules.AccrueHesitation(lingered, step, distance, _graph.PlacedCount);
+                if (lingered < StrutBraceRules.IntroHesitationSeconds) continue;
+                SayRill(StrutBraceRules.MountIntroLineId);
+                break;
+            }
+        }
+
+        private static void SayRill(string lineId)
+        {
+            var rill = FindObjectOfType<RillCompanion>();
+            if (rill != null) rill.SayById(lineId);
+            Debug.Log("ZIPTIDE: STRUT_RILL_CUE id=" + lineId + " rill=" + (rill != null ? "yes" : "none"));
+        }
+
+        /// <summary>A strut was let go without seating (out of reach of two hubs, or the wrong length).</summary>
+        public void NoteMiss()
+        {
+            _misses++;
+            if (StrutBraceRules.ShouldHintAfterMiss(_misses) && !IsBraced) SayRill(StrutBraceRules.WrongGapLineId);
+        }
+
+        /// <summary>Is this point within reach of the mount (about a metre of its centre)?</summary>
+        public bool IsNearMount(Vector3 world)
+            => (world - transform.TransformPoint(MountCentreLocal())).sqrMagnitude <= 1.0f;
+
+        private Vector3 MountCentreLocal()
+        {
+            Vector3 sum = Vector3.zero;
+            foreach (var h in _spec.Hubs) sum += h.Value;
+            return _spec.Hubs.Count > 0 ? sum / _spec.Hubs.Count : Vector3.zero;
         }
 
         private void OnDestroy()
