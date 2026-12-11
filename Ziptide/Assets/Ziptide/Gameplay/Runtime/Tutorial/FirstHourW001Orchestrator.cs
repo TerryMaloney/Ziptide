@@ -41,6 +41,7 @@ namespace Ziptide.Gameplay
         private CreatureRuntime _signature;
         private float _dwell;
         private float _nextScanAt;
+        private PlayerProfile _profile;
         private bool _observedPublished;
         private bool _payoffPublished;
         private bool _payoffGapLogged;
@@ -81,11 +82,21 @@ namespace Ziptide.Gameplay
             _payoffGapLogged = false;
         }
 
+        private void SyncProfile(PlayerProfile profile)
+        {
+            if (ReferenceEquals(profile, _profile)) return;
+            _profile = profile;
+            _signature = null;
+            _dwell = 0f;
+            _observedPublished = _payoffPublished = _payoffGapLogged = _speciesFallbackLogged = false;
+        }
+
         private void Update()
         {
             if (Time.unscaledTime < _nextScanAt) return;
             _nextScanAt = Time.unscaledTime + ScanIntervalSeconds;
 
+            SyncProfile(SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null);
             string scene = SceneManager.GetActiveScene().name;
             if (scene == ZiptideConstants.SceneToxicCity) TickObservation();
             else if (scene == ZiptideConstants.SceneW000) TickPayoff();
@@ -99,6 +110,12 @@ namespace Ziptide.Gameplay
             if (_signature == null || _signature.IsDisabled) _signature = FindSignature();
             if (_signature == null) return;
 
+            var director = FirstHourDirector.Instance;
+            if (director == null || !director.IsWaitingFor("SIGNATURE_CREATURE_OBSERVED"))
+            {
+                _dwell = 0f;
+                return;
+            }
             Camera cam = Camera.main;
             if (cam == null) return;
 
@@ -157,6 +174,9 @@ namespace Ziptide.Gameplay
 
             PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
             if (profile == null || !profile.HasFlag(ZiptideFlags.W001_COMPLETE)) return;
+
+            var director = FirstHourDirector.Instance;
+            if (director == null || !director.IsWaitingFor("FIRST_HOUR_PAYOFF_OBSERVED")) return;
 
             bool visible = FindDecalPlate() != null;
             if (!visible)
