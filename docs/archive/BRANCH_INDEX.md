@@ -1,7 +1,7 @@
 # Branch index (archive)
 
 Generated 2026-12-11 by `python tools/branch_index.py --fetch` - rerun it to refresh.
-**134 branches on origin. None are deleted:** old work is archived by keeping its branch.
+**135 branches on origin. None are deleted:** old work is archived by keeping its branch.
 The trunk is `main`. A branch with 0 commits "not on main" is fully contained in `main`.
 
 ## Finding something Terry mentions
@@ -24,7 +24,7 @@ Never check out an old branch in another agent's folder (see CLAUDE.md); read it
 |---|---:|---|
 | `recovery/` | 64 | July 2026 recovery work (audits and fixes before the Unity 6 line). |
 | `gpt/` | 33 | GPT / Codex sessions: features, fixes, gates and isolated build candidates. |
-| `claude/` | 13 | Claude Code sessions (local and cloud). claude/quest-recovery-20260929 became main on 2026-12-11. |
+| `claude/` | 14 | Claude Code sessions (local and cloud). claude/quest-recovery-20260929 became main on 2026-12-11. |
 | `gpt56-staging/` | 5 | GPT staging branches from July 2026 (Field Camera, F3.6 wiring, F3.7 signage). |
 | `archive/` | 4 | Things preserved on purpose, e.g. archive/local-stash/* = stashes from Terry's PC. |
 | `planning/` | 3 | Design and planning documents that were proposed through PRs. |
@@ -40,13 +40,14 @@ Never check out an old branch in another agent's folder (see CLAUDE.md); read it
 
 | Branch | Last commit | Author | Not on main | PR | Last commit message |
 |---|---|---|---:|---|---|
+| `claude/archive-branch-index` | 2026-12-11 | Terry | 1 | #105 open | docs(archive): index every branch on origin; never delete, search them first |
 | `archive/local-stash/20260805-unity6-pre-api-updater-b` | 2026-12-11 | Terry | 1 |  | archive: local commit 863046cc (wip: pre-API-updater snapshot on 6000.2.9f1) + stash@{1} from claude/unity6-m… |
 | `archive/local-stash/20260805-unity6-pre-api-updater-a` | 2026-12-11 | Terry | 1 |  | archive: local commit 863046cc (wip: pre-API-updater snapshot on 6000.2.9f1) + stash@{0} from claude/unity6-m… |
 | `claude/quest-recovery-20260929` | 2026-12-11 | Terry | merged |  | Merge main into the Unity 6 line; main becomes the trunk again |
 | `main` | 2026-12-11 | Terry | merged |  | Merge main into the Unity 6 line; main becomes the trunk again |
 | `wip/unity6-local-snapshot-20261211` | 2026-12-11 | Terry | 1 |  | wip: snapshot of uncommitted Unity 6 local work (2026-12-11) |
 | `claude/unity6-migration` | 2026-08-05 | Terry | merged |  | fix(unity6): three real blockers between this branch and an APK |
-| `terry-local-wip` | 2026-08-02 | github-actions[bot] | 2 | #75 merged, #73 merged, #3 open | ci: record verdict for 58ab574 [skip ci] |
+| `terry-local-wip` | 2026-08-02 | github-actions[bot] | 2 | #75 merged, #73 merged, #3 closed | ci: record verdict for 58ab574 [skip ci] |
 | `gpt/quest-sword-height-apk-ba505` | 2026-07-28 | TerryMaloney | 1 |  | ci: build sword and height fix on isolated branch |
 | `archive/local-stash/20260728-terry-local-wip-pre-headset-test` | 2026-07-28 | Terry | 3 |  | On terry-local-wip: pre-headset-test-20260728_131809 |
 | `gpt/m0-homehub-settings-release-20260728` | 2026-07-28 | TerryMaloney | merged | #104 merged | test: respect XRI auto-release after Settings selection |
@@ -81,10 +82,10 @@ Never check out an old branch in another agent's folder (see CLAUDE.md); read it
 | `gpt/round3-early-simulator` | 2026-07-20 | TerryMaloney | 2 | #80 merged | docs: record the complete recovery input harness diagnosis |
 | `gpt/round3-input-session-latch` | 2026-07-20 | TerryMaloney | 6 | #79 merged | docs: correct the PlayMode input-settle miss diagnosis |
 | `gpt/world-improvement-round3` | 2026-07-20 | TerryMaloney | 33 | #78 merged | test: enforce pipeline spine and amendment law |
-| `claude/world-improvement-framework-gate` | 2026-07-20 | TerryMaloney | 73 | #77 open | ci: trigger isolated World Improvement framework proof |
+| `claude/world-improvement-framework-gate` | 2026-07-20 | TerryMaloney | 73 | #77 closed | ci: trigger isolated World Improvement framework proof |
 | `gpt/world-improvement-framework-round2` | 2026-07-20 | TerryMaloney | 72 | #76 merged | Merge latest Architect one-shot framework docs |
-| `gpt/perceptual-gates-round2` | 2026-07-20 | TerryMaloney | 27 | #74 open | audit: invoke PG-4 reach envelope gate |
-| `claude/fullsend-round2-gate1` | 2026-07-20 | TerryMaloney | 72 | #71 open | docs(gate): trigger full-send round 2 integration proof |
+| `gpt/perceptual-gates-round2` | 2026-07-20 | TerryMaloney | 27 | #74 closed | audit: invoke PG-4 reach envelope gate |
+| `claude/fullsend-round2-gate1` | 2026-07-20 | TerryMaloney | 72 | #71 closed | docs(gate): trigger full-send round 2 integration proof |
 | `gpt/fullsend-round2` | 2026-07-20 | TerryMaloney | 71 | #72 merged | Vehicles: compact full-send runtime and fix safe dismount assignment |
 | `gpt-fullsend-drone-presentation` | 2026-07-19 | TerryMaloney | 14 | #70 merged | Drone Excellence: add persistent threat telegraph and phase evidence |
 | `gpt-fullsend-weapon-runtime` | 2026-07-19 | TerryMaloney | 9 |  | Weapon Feel Phase 1: add confirmed taser impact pulse |
@@ -93,13 +94,13 @@ Never check out an old branch in another agent's folder (see CLAUDE.md); read it
 | `claude/recovery-coupler-stripcollider-fix` | 2026-07-19 | TerryMaloney | 1 | #67 merged | Recovery: correct the indicator regression to assert the player-facing interaction contract |
 | `claude/recovery-quest-weapon-coupler-fix` | 2026-07-19 | TerryMaloney | 22 | #66 merged | Recovery: remove unrelated generated-directory marker |
 | `recovery/quest-weapon-coupler-fix` | 2026-07-19 | TerryMaloney | 7 |  | Recovery: make coupler power stage reachable and unambiguous |
-| `planning/post-headset-operator-map` | 2026-07-18 | TerryMaloney | 5 | #65 open | docs(post-recovery): integrate music and world-assembly readiness plans |
-| `planning/orbital-interiors-gravity-doors` | 2026-07-18 | TerryMaloney | 2 | #64 open | docs(design): add horror microworld and material-audio plan |
-| `planning/shooting-range-variant` | 2026-07-17 | TerryMaloney | 1 | #63 open | docs(range): plan canonical all-weapons shooting range variant |
+| `planning/post-headset-operator-map` | 2026-07-18 | TerryMaloney | 5 | #65 closed | docs(post-recovery): integrate music and world-assembly readiness plans |
+| `planning/orbital-interiors-gravity-doors` | 2026-07-18 | TerryMaloney | 2 | #64 closed | docs(design): add horror microworld and material-audio plan |
+| `planning/shooting-range-variant` | 2026-07-17 | TerryMaloney | 1 | #63 closed | docs(range): plan canonical all-weapons shooting range variant |
 | `docs/tdog-weapon-system-handoff` | 2026-07-17 | TerryMaloney | merged | #62 merged | docs: map the existing weapon stack for T-Dog |
-| `fable/post-recovery-master-integration` | 2026-07-17 | Claude | 1 | #61 open | docs(post-recovery): master execution packet — reconciliation, two-outcome switch, integrated 8-PR queue |
-| `fable/first-complete-slice-packet` | 2026-07-17 | Claude | 1 | #60 open | docs(post-recovery): first complete slice packet — the 22-beat contract made executable |
-| `fable/hero-ship-production-packet` | 2026-07-17 | Claude | 1 | #59 open | docs(post-recovery): hero ship production packet — repository truth, reuse matrix, 7-PR sequence |
+| `fable/post-recovery-master-integration` | 2026-07-17 | Claude | 1 | #61 closed | docs(post-recovery): master execution packet — reconciliation, two-outcome switch, integrated 8-PR queue |
+| `fable/first-complete-slice-packet` | 2026-07-17 | Claude | 1 | #60 closed | docs(post-recovery): first complete slice packet — the 22-beat contract made executable |
+| `fable/hero-ship-production-packet` | 2026-07-17 | Claude | 1 | #59 closed | docs(post-recovery): hero ship production packet — repository truth, reuse matrix, 7-PR sequence |
 | `docs/final-quest-checkpoint` | 2026-07-16 | TerryMaloney | 2 |  | docs(recovery): stage Quest authorization for 19b86b6 |
 | `recovery/finalize-verification-system` | 2026-07-16 | TerryMaloney | merged | #58 merged | docs(recovery): add canonical verification system guide |
 | `recovery/cleanup-proof-machinery` | 2026-07-16 | TerryMaloney | 1 |  | ci(recovery): restore normal proof workflow and remove delivery helpers |
@@ -131,7 +132,7 @@ Never check out an old branch in another agent's folder (see CLAUDE.md); read it
 | `recovery/r1-final-two-failures-v2` | 2026-07-15 | TerryMaloney | merged | #32 merged | fix(recovery): close XR teardown and loose ship panel failures |
 | `recovery/r1-presentation-late-hierarchy` | 2026-07-15 | TerryMaloney | 2 | #31 closed | test(recovery): prove late quarters hierarchy is captured next frame |
 | `recovery/r1-final-two-failures` | 2026-07-16 | github-actions[bot] | merged |  | ci(playmode): record observation for 7334779 [skip ci] |
-| `recovery/r1-tmp-canvas-spatial-audit` | 2026-07-15 | TerryMaloney | 5 | #30 open | test(recovery): include world canvas text in actual UI reports |
+| `recovery/r1-tmp-canvas-spatial-audit` | 2026-07-15 | TerryMaloney | 5 | #30 closed | test(recovery): include world canvas text in actual UI reports |
 | `recovery/r1-presentation-guard-cache` | 2026-07-15 | TerryMaloney | merged | #29 merged | test(recovery): prove ship guard steady-state cache |
 | `recovery/governance-paused-lanes` | 2026-07-15 | TerryMaloney | merged | #26 merged | test(recovery): distinguish explicit lane pauses from stale claims |
 | `recovery/r1-performance-sampling` | 2026-07-15 | TerryMaloney | 4 | #27 closed | add performance sample test metadata |
