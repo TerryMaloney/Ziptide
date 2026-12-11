@@ -1,5 +1,7 @@
 # STATUS — LLM dashboard
 
+> **ARCHIVED 2026-12-11 — not current; kept for history.** Current state: the top block of `docs/CURRENT_EXECUTION_CHECKLIST.md`. Agents, folders and branches: `CLAUDE.md`. The trunk is `main` (not `terry-local-wip`).
+
 ⛔ **HARD RULE:** read **`docs/HANDOFF.md`** at the start of every session and append your
 last action at the end. One branch for shared work: **`terry-local-wip`** (green). Pull first.
 

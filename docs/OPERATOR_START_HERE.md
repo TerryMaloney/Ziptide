@@ -26,6 +26,10 @@ gates, and scenes are only ever touched by patchers. Your job is to follow the m
 clever around it. *(This supersedes `FABLE5_START_HERE.md`, kept as a pointer stub.)*
 
 ## The four tracks (pick YOURS from your prompt; never edit another track's files)
+> **2026-12-11:** the tracks are WHAT you work on; `CLAUDE.md` › "Agents, folders and branches" says
+> WHERE (your folder, your branch prefix, who owns the Unity editor). Trunk is `main`, via PRs.
+> Current state: the top block of `docs/CURRENT_EXECUTION_CHECKLIST.md`.
+
 | Track | Takeover prompt | Board | Owns (short) |
 |---|---|---|---|
 | 📖 Story/Ship "T-Dog" | "Read docs/SPRINT.md and continue" | `SPRINT.md` | worlds/CityBuilder/experience builders, RILL/story, creatures, ship+Quarters, jobs |

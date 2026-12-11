@@ -1,3 +1,47 @@
+# ZIPTIDE — CURRENT EXECUTION CHECKLIST
+
+## ▶ Current state — 2026-12-11 (read this block; everything below it is history)
+
+Update THIS block when the state changes (replace it, don't stack another note on top). Every
+claim names its evidence on the same line.
+
+**Trunk, engine and tooling**
+- Trunk is `main` (merge `e780f59a`, then PR #105 → `c9576738`). Protected: PR + `EditMode tests` +
+  `Patch scenes + world audit (no APK)` + `Governance + Python gates` required, admins included.
+- Unity 6000.2.9f1 · URP 17.2 · OpenXR 1.15 · XRI 3.2.1. Last CI on the working line: EditMode and
+  patch + world audit green in CI run 48811386879. CI APK job on `main`: run 48827748934 (pending when written).
+- Terry's PC (RTX 3060) builds locally: FullDevelopment APK built 2026-12-11 by
+  `tools/dev_build_install.ps1`, evidence `Ziptide/Builds/sessions/20261211-063801-040-f2d14e`
+  (AUDIT_OK blockers=0 warnings=180). **Not installed on the Quest yet.**
+- The local Claude session drives the Unity editor through `unity-mcp`. Agents, folders and branches:
+  `CLAUDE.md`. Every branch (never deleted): `docs/archive/BRANCH_INDEX.md`.
+
+**Next, in order**
+1. Headset (needs Terry at home + USB): install and boot-check the 2026-12-11 APK, then the W000
+   checklist — `recovery/HEADSET_CUTOFF_20260930.md` §3–6. RUN-02 is still open.
+2. Level 1 map (Toxic City ring city) up to concepts `concepts/toxic_city_kit/K1–K7`: the layout's
+   structure matches K1 (editor capture 2026-12-11), but wedges are sparse, everything is flat grey,
+   and the harbour quay, stilt houses and beached ships are thin or missing.
+3. SLV-01 Scrapper: the current hull is the 84-renderer primitive Stage-1 blockout from
+   `ShipHullBuilder.cs` (editor capture 2026-12-11); the Tier-C hero mesh in
+   `project_art_plan/SHIP_SCAVENGER_VISUAL_SPEC.md` is not started.
+4. Duet's work awaiting review: PR #106 (Arc Caster) and branch `claude/portal-slice`.
+
+**Blocked or open**
+- Every headset/device gate (Terry + USB).
+- Unity AI generators: no models available until Terry signs in to Unity AI in the editor.
+- `ToxicCity.unity` re-bake still held: it inlines ~1,464 material instances against a cap of 60
+  (commit `1e5d1c8c` heads-up).
+- Unity 6 debt: deprecated XRI `ActionBased*` providers and `FindObjectOfType` calls (editor console);
+  the URP global settings asset names types this URP version lacks.
+
+**Where things live:** tasks `PROJECT_TODO.md` · headset runbooks `QUEST_RECOVERY.md`,
+`TERRY_RUNBOOK.md` · track boards `SPRINT_*.md` · art `project_art_plan/README.md` · vision `GAME_PLAN.md`.
+
+---
+
+## History — status notes from 2026-07-11 to 2026-09-30 (not current)
+
 > **2026-09-30 cutoff:** Source **91d837c2** passed Unity EditMode and generated-scene audit in CI **36709452926**. Android/USB/headset gates remain open. [Exact-revision commands and headset checklist](recovery/HEADSET_CUTOFF_20260930.md). Stop runtime expansion here; tutorial profile-lifecycle follow-up is preserved as an unapplied patch in `recovery/drafts/20260930_profile_lifecycle.patch`.
 
 > **2026-09-30 CI correction:** W000 source 2b26c383 compiled; 1,591/1,592 NUnit cases passed, including all 26 MissionResume cases (run 36708562947). The event-hygiene gate found the new machine-stage subscription lacked explicit teardown. Added retained handlers, duplicate-binding protection, explicit unsubscribe and a behavioral teardown case. Fresh CI required; no further gameplay expansion until green.
@@ -21,7 +65,7 @@
 > Unity 6000.2.9f1. Earlier branch/build commands below are historical; preserve local changes
 > and use the recovery runbook. CI/device acceptance must be established for this candidate.
 
-# ZIPTIDE — CURRENT EXECUTION CHECKLIST
+## History — the 2026-07-11 checklist and its later sections (not current)
 
 **Status date:** 2026-07-11  
 **Purpose:** the current cross-project checklist for any future operator. Read this after `docs/OPERATOR_START_HERE.md`. It records what is actually complete, what is waiting on Terry, what is blocked by another track, and the next safe work.

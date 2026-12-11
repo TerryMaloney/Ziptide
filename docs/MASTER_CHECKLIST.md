@@ -1,5 +1,7 @@
 # ZIPTIDE — MASTER CHECKLIST
 
+> **ARCHIVED 2026-12-11 — not current; kept for history.** Current state: the top block of `docs/CURRENT_EXECUTION_CHECKLIST.md`. Agents, folders and branches: `CLAUDE.md`. The trunk is `main` (not `terry-local-wip`).
+
 **Broad inventory of what exists and where the project is headed.**  
 **Status reconciled:** 2026-07-11
 

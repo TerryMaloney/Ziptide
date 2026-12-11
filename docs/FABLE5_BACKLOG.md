@@ -1,5 +1,7 @@
 # BACKLOG — prioritized task queue (single operator)
 
+> **ARCHIVED 2026-12-11 — not current; kept for history.** Current state: the top block of `docs/CURRENT_EXECUTION_CHECKLIST.md`. Agents, folders and branches: `CLAUDE.md`. The trunk is `main` (not `terry-local-wip`).
+
 > **🎯 The roadmap-of-record is now `docs/GAME_PLAN.md` (milestones M0–M8)** — this backlog is the
 > CURRENT milestone's expanded queue; the active sprint's live state is `docs/SPRINT.md`.
 > Now active: **M0 device-proof (Terry-gated)** ∥ **M1 The Story Speaks (in progress — SPRINT.md)**.
