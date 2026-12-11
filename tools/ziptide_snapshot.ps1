@@ -8,7 +8,7 @@ try {
     Write-Output "Expected Unity: $version"
     & git -C $Repo status --short --branch
     & git -C $Repo log -1 --format='%H %s'
-    $editor = "C:\Program Files\Unity\Hub\Editor\$version\Editor\Unity.exe"
+    $editor = Get-QuestDefaultEditorPath $version
     foreach ($path in @($editor, (Join-Path (Split-Path $editor -Parent) 'Data/PlaybackEngines/AndroidPlayer'), (Join-Path $project 'Temp/UnityLockfile'), (Join-Path $project 'Library/EditorInstance.json'))) {
         Write-Output "Exists=$(Test-Path -LiteralPath $path) $path"
     }

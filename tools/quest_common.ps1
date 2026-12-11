@@ -16,9 +16,26 @@ function Get-QuestEditorVersion([string]$ProjectRoot) {
     if (-not $line) { throw 'ProjectVersion.txt has no editor version.' }
     return $line.Matches[0].Groups[1].Value
 }
+function Get-QuestDefaultEditorPath([string]$Version) {
+    # Hub's default folder, plus the custom install folder set in Hub > Preferences > Installs (if any).
+    $roots = @('C:\Program Files\Unity\Hub\Editor')
+    $hubSetting = Join-Path $env:APPDATA 'UnityHub/secondaryInstallPath.json'
+    if (Test-Path -LiteralPath $hubSetting) {
+        try {
+            $custom = [string](Get-Content -LiteralPath $hubSetting -Raw | ConvertFrom-Json)
+            if ($custom) { $roots = @($custom) + $roots }
+        } catch { }
+    }
+    $found = @($roots | ForEach-Object { Join-Path $_ "$Version\Editor\Unity.exe" } | Where-Object { Test-Path -LiteralPath $_ })
+    # Prefer a copy that has Android Build Support; the same version can exist in two folders.
+    $withAndroid = @($found | Where-Object { Test-Path -LiteralPath (Join-Path (Split-Path $_ -Parent) 'Data/PlaybackEngines/AndroidPlayer') })
+    if ($withAndroid.Count -gt 0) { return $withAndroid[0] }
+    if ($found.Count -gt 0) { return $found[0] }
+    return "C:\Program Files\Unity\Hub\Editor\$Version\Editor\Unity.exe"
+}
 function Resolve-QuestEditor([string]$ProjectRoot, [string]$UnityExe) {
     $version = Get-QuestEditorVersion $ProjectRoot
-    if (-not $UnityExe) { $UnityExe = "C:\Program Files\Unity\Hub\Editor\$version\Editor\Unity.exe" }
+    if (-not $UnityExe) { $UnityExe = Get-QuestDefaultEditorPath $version }
     if (-not (Test-Path -LiteralPath $UnityExe)) { throw "Install Unity $version in Hub, or pass -UnityExe. Missing: $UnityExe" }
     $exe = (Resolve-Path -LiteralPath $UnityExe).Path
     # A custom install location is allowed, but an accidental engine migration is not.
