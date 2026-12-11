@@ -106,7 +106,7 @@ namespace Ziptide.Editor.Art
                 pipe.transform.SetParent(root.transform, false);
                 pipe.transform.localPosition = new Vector3(1.15f, 0f, (D + 0.16f) * 0.5f);
                 pipe.transform.localScale = new Vector3(0.09f, H * 0.5f, 0.09f);
-                ItemFactory.ApplyURPColor(pipe, accent);
+                SharedColor(pipe, accent);
                 var pr = pipe.GetComponent<Renderer>();
                 if (pr != null) pr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
@@ -128,17 +128,29 @@ namespace Ziptide.Editor.Art
             var r = go.GetComponent<Renderer>();
             if (r != null) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
-            var interior = Shader.Find("Ziptide/InteriorMapping");
-            if (interior != null && r != null)
+            // One pane material per tint per bake, shared by every window of that style (it used to
+            // be one per pane). Scene-embedded, so it lives in PatchMaterials and resets per scene.
+            var pane = Ziptide.Editor.Patching.PatchMaterials.InteriorPane(window);
+            if (pane != null && r != null)
             {
-                var mat = new Material(interior);
-                mat.SetColor("_GlassTint", window);
-                r.sharedMaterial = mat;
+                r.sharedMaterial = pane;
             }
             else
             {
-                ItemFactory.ApplyURPColor(go, window); // graceful: the old flat lit pane
+                SharedColor(go, window); // graceful: the old flat lit pane
             }
+        }
+
+        /// <summary>Paint with the bake's SHARED colour material (<see cref="Ziptide.Editor.Patching.PatchMaterials"/>,
+        /// reset per scene by CityBuilder), so every rib of one colour is one material, not one each.</summary>
+        private static void SharedColor(GameObject go, Color color)
+        {
+            var r = go.GetComponent<Renderer>();
+            if (r == null) return;
+            var m = Ziptide.Editor.Patching.PatchMaterials.Get(color);
+            if (m != null) r.sharedMaterial = m;
+            else ItemFactory.ApplyURPColor(go, color);
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
         private static void Piece(GameObject root, string name, Vector3 pos, Vector3 size, Color color, bool collide)
@@ -149,7 +161,7 @@ namespace Ziptide.Editor.Art
             go.transform.SetParent(root.transform, false);
             go.transform.localPosition = pos;
             go.transform.localScale = size;
-            ItemFactory.ApplyURPColor(go, color);
+            SharedColor(go, color);
             var r = go.GetComponent<Renderer>();
             if (r != null) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
