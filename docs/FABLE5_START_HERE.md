@@ -1,5 +1,7 @@
 # ▶ START HERE — the single-operator manual (LEGACY — superseded 2026-07-03)
 
+> **ARCHIVED 2026-12-11 — not current; kept for history.** Current state: the top block of `docs/CURRENT_EXECUTION_CHECKLIST.md`. Agents, folders and branches: `CLAUDE.md`. The trunk is `main` (not `terry-local-wip`).
+
 > **✅ INPUT BLOCKER RESOLVED — 2026-07-20:** Fable 5 closed the Quest recovery/input blocker on source `c45b1a29`; ordinary CI is green, recovery PlayMode is 43/43 twice on the same SHA, and Golden Android succeeded. Read `docs/HANDOFF.md` hwr34–hwr35 for the close-out and `docs/recovery/RECOVERY_DEBUG_FAST_PATH.md` before any future slow XR/input recovery work. The authorized headset retry artifact is `recovery-golden-apk-c45b1a2…` from run `29786604008`.
 
 > ⚠️ **THE CURRENT MANUAL IS `docs/OPERATOR_START_HERE.md`** (model-agnostic: Fable, Opus 4.8,

@@ -1,5 +1,7 @@
 # ZIPTIDE — Shared Agent Session Log
 
+> **ARCHIVED 2026-12-11 — not current; kept for history.** Current state: the top block of `docs/CURRENT_EXECUTION_CHECKLIST.md`. Agents, folders and branches: `CLAUDE.md`. The trunk is `main` (not `terry-local-wip`).
+
 Append-only coordination log for the two AI agents working this repo in parallel.
 **Newest entries at the TOP.** Each entry: date, agent, lane, files touched, status, next.
 
