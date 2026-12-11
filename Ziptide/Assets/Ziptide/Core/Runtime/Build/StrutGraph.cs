@@ -71,6 +71,8 @@ namespace Ziptide.Core
         private readonly Dictionary<string, StrutHub> _hubs = new Dictionary<string, StrutHub>(StringComparer.Ordinal);
         private readonly Dictionary<string, StrutEdge> _edges = new Dictionary<string, StrutEdge>(StringComparer.Ordinal);
         private readonly Dictionary<string, float> _placed = new Dictionary<string, float>(StringComparer.Ordinal);
+        private readonly List<StrutHub> _hubList = new List<StrutHub>();
+        private readonly List<StrutEdge> _edgeList = new List<StrutEdge>();
         private readonly int _requiredCount;
 
         public string FrameId { get; }
@@ -79,6 +81,10 @@ namespace Ziptide.Core
         public int EdgeCount => _edges.Count;
         public int PlacedCount => _placed.Count;
         public int RequiredCount => _requiredCount;
+        /// <summary>Hubs in declaration order (frame-local positions).</summary>
+        public IReadOnlyList<StrutHub> Hubs => _hubList;
+        /// <summary>Edges in declaration order.</summary>
+        public IReadOnlyList<StrutEdge> Edges => _edgeList;
 
         public StrutGraph(string frameId, IEnumerable<StrutHub> hubs, IEnumerable<StrutEdge> edges,
             float lengthTolerance = DefaultLengthTolerance)
@@ -97,6 +103,7 @@ namespace Ziptide.Core
                     throw new ArgumentException($"hub id '{hub.Id}' may not contain ';' or '|'", nameof(hubs));
                 if (_hubs.ContainsKey(hub.Id)) throw new ArgumentException($"duplicate hub '{hub.Id}'", nameof(hubs));
                 _hubs.Add(hub.Id, hub);
+                _hubList.Add(hub);
             }
 
             foreach (var edge in edges)
@@ -108,6 +115,7 @@ namespace Ziptide.Core
                 string key = EdgeKey(edge.HubA, edge.HubB);
                 if (_edges.ContainsKey(key)) throw new ArgumentException($"duplicate edge {key}", nameof(edges));
                 _edges.Add(key, edge);
+                _edgeList.Add(edge);
                 if (edge.Required) _requiredCount++;
             }
         }
