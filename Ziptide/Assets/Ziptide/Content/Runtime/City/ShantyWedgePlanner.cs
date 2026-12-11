@@ -114,10 +114,11 @@ namespace Ziptide.Content
             return (index / (float)Mathf.Max(1, count)) * Mathf.PI * 2f + phase;
         }
 
-        /// <summary>Centre angle (radians) of wedge <paramref name="wedge"/>.</summary>
-        public static float WedgeCentre(int wedge, int wedgeCount)
+        /// <summary>Centre angle (radians) of wedge <paramref name="wedge"/>, rotated by
+        /// <paramref name="phaseRadians"/> (RingCityDef.wedgePhaseDegrees).</summary>
+        public static float WedgeCentre(int wedge, int wedgeCount, float phaseRadians = 0f)
         {
-            return (wedge / (float)Mathf.Max(1, wedgeCount)) * Mathf.PI * 2f;
+            return (wedge / (float)Mathf.Max(1, wedgeCount)) * Mathf.PI * 2f + phaseRadians;
         }
 
         /// <summary>Signed smallest difference a - b, wrapped into (-PI, PI].</summary>
@@ -131,6 +132,15 @@ namespace Ziptide.Content
             int radialCanalCount, float radialCanalWidth, float radialCanalPhase, int seed,
             ShantyWedgeSettings s)
         {
+            return Plan(innerRadius, outerRadius, wedgeCount, 0f, radialCanalCount, radialCanalWidth,
+                radialCanalPhase, seed, s);
+        }
+
+        /// <summary>As above, with the wedges rotated by <paramref name="wedgePhaseRadians"/>.</summary>
+        public static List<ShantyPlot> Plan(float innerRadius, float outerRadius, int wedgeCount,
+            float wedgePhaseRadians, int radialCanalCount, float radialCanalWidth, float radialCanalPhase,
+            int seed, ShantyWedgeSettings s)
+        {
             var plots = new List<ShantyPlot>();
             if (wedgeCount < 1 || outerRadius <= innerRadius) return plots;
 
@@ -143,7 +153,7 @@ namespace Ziptide.Content
 
             for (int w = 0; w < wedgeCount; w++)
             {
-                float centre = WedgeCentre(w, wedgeCount);
+                float centre = WedgeCentre(w, wedgeCount, wedgePhaseRadians);
                 for (int row = 0; row < rows; row++)
                 {
                     float rowInner = innerRadius + row * pitch;

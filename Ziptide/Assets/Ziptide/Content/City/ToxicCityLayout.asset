@@ -74,6 +74,7 @@ MonoBehaviour:
     towerLeanDegrees: 12
     crownCraneCount: 3
     wedgeCount: 5
+    wedgePhaseDegrees: 18
     wedgeOuterRadius: 108
     canalRingRadius: 74
     canalWidth: 9
@@ -83,8 +84,8 @@ MonoBehaviour:
     seaWallHeight: 7
     seaWallThickness: 3.5
     seaWallBreachCount: 2
-    harbourAzimuthDegrees: 180
-    harbourArcDegrees: 46
+    harbourAzimuthDegrees: 270
+    harbourArcDegrees: 90
     breakwaterLength: 58
     outskirtsRadius: 190
     beachedWreckCount: 6
@@ -96,9 +97,9 @@ MonoBehaviour:
     gatePillarHeight: 46
   districts:
   - id: Shipyard
-    anchor: {x: 0, y: 0, z: -30}
+    anchor: {x: 0, y: 0, z: -124}
     bounds: {x: 22, y: 18}
-    buildingStyleId: salvage_row
+    buildingStyleId: 
     heightTier: 1
     useOverride: 0
     paletteOverride:
@@ -128,9 +129,9 @@ MonoBehaviour:
       interiorMarkerId: shipyard_office
     props: []
   - id: Dispatch
-    anchor: {x: 0, y: 0, z: -8}
+    anchor: {x: 0, y: 0, z: -58}
     bounds: {x: 20, y: 18}
-    buildingStyleId: salvage_row
+    buildingStyleId: 
     heightTier: 1
     useOverride: 0
     paletteOverride:
@@ -155,9 +156,9 @@ MonoBehaviour:
       interiorMarkerId: dispatch_inside
     props: []
   - id: Plaza
-    anchor: {x: 0, y: 0, z: 28}
+    anchor: {x: 0, y: 0, z: -30}
     bounds: {x: 24, y: 22}
-    buildingStyleId: toxic_tenement
+    buildingStyleId: 
     heightTier: 2
     useOverride: 0
     paletteOverride:
@@ -185,9 +186,9 @@ MonoBehaviour:
     heroBuildings: []
     props: []
   - id: Market
-    anchor: {x: 26, y: 0, z: 8}
+    anchor: {x: 46, y: 0, z: -16}
     bounds: {x: 22, y: 20}
-    buildingStyleId: toxic_tenement
+    buildingStyleId: 
     heightTier: 1
     useOverride: 0
     paletteOverride:
@@ -209,9 +210,9 @@ MonoBehaviour:
       size: {x: 12, y: 12}
       density: 0.5
   - id: CanalRow
-    anchor: {x: -26, y: 0, z: 8}
+    anchor: {x: -42, y: 0, z: -30}
     bounds: {x: 16, y: 26}
-    buildingStyleId: toxic_tenement
+    buildingStyleId: 
     heightTier: 1
     useOverride: 0
     paletteOverride:
@@ -235,70 +236,141 @@ MonoBehaviour:
       doorLocalPos: {x: 0, y: 0, z: -4}
       interiorMarkerId: relay_node
     props: []
+  - id: Quay
+    anchor: {x: 24, y: 0, z: -142}
+    bounds: {x: 24, y: 12}
+    buildingStyleId: 
+    heightTier: 1
+    useOverride: 0
+    paletteOverride:
+      concrete: {r: 0.34, g: 0.35, b: 0.37, a: 1}
+      metal: {r: 0.28, g: 0.3, b: 0.33, a: 1}
+      toxic: {r: 0.22, g: 0.45, b: 0.12, a: 1}
+      building1: {r: 0.3, g: 0.31, b: 0.34, a: 1}
+      building2: {r: 0.24, g: 0.26, b: 0.3, a: 1}
+      rail: {r: 0.45, g: 0.28, b: 0.18, a: 1}
+      catwalk: {r: 0.4, g: 0.4, b: 0.42, a: 1}
+      facadeWindow: {r: 0.08, g: 0.12, b: 0.14, a: 1}
+      skyline: {r: 0.16, g: 0.17, b: 0.2, a: 1}
+      accent: {r: 0.9, g: 0.75, b: 0.1, a: 1}
+    landmarks:
+    - name: QuayCrane
+      localPos: {x: -6, y: 0, z: 0}
+      height: 12
+      width: 3.5
+      kind: 1
+    heroBuildings:
+    - id: DockmasterBooth
+      localPos: {x: 6, y: 0, z: -2}
+      footprint: {x: 6, y: 6}
+      height: 3.5
+      interior: 1
+      doorLocalPos: {x: 0, y: 0, z: 3}
+      interiorMarkerId: dockmaster_booth
+    props:
+    - kind: Crate
+      center: {x: -2, y: 0, z: 2}
+      size: {x: 14, y: 6}
+      density: 0.5
+  - id: Colonnade
+    anchor: {x: -44, y: 0, z: 6}
+    bounds: {x: 10, y: 12}
+    buildingStyleId: 
+    heightTier: 1
+    useOverride: 0
+    paletteOverride:
+      concrete: {r: 0.34, g: 0.35, b: 0.37, a: 1}
+      metal: {r: 0.28, g: 0.3, b: 0.33, a: 1}
+      toxic: {r: 0.22, g: 0.45, b: 0.12, a: 1}
+      building1: {r: 0.3, g: 0.31, b: 0.34, a: 1}
+      building2: {r: 0.24, g: 0.26, b: 0.3, a: 1}
+      rail: {r: 0.45, g: 0.28, b: 0.18, a: 1}
+      catwalk: {r: 0.4, g: 0.4, b: 0.42, a: 1}
+      facadeWindow: {r: 0.08, g: 0.12, b: 0.14, a: 1}
+      skyline: {r: 0.16, g: 0.17, b: 0.2, a: 1}
+      accent: {r: 0.9, g: 0.75, b: 0.1, a: 1}
+    landmarks:
+    - name: ColonnadeArch
+      localPos: {x: 0, y: 0, z: 0}
+      height: 8
+      width: 2
+      kind: 0
+    heroBuildings: []
+    props: []
   connections:
+  - fromDistrictId: Quay
+    toDistrictId: Shipyard
+    kind: 2
+    width: 5
+    tier: 0
   - fromDistrictId: Shipyard
     toDistrictId: Dispatch
     kind: 0
     width: 8
     tier: 0
   - fromDistrictId: Dispatch
-    toDistrictId: Plaza
+    toDistrictId: Market
     kind: 0
-    width: 8
+    width: 6
     tier: 0
   - fromDistrictId: Plaza
     toDistrictId: Market
     kind: 0
     width: 6
     tier: 0
-  - fromDistrictId: Dispatch
-    toDistrictId: Market
+  - fromDistrictId: Plaza
+    toDistrictId: Colonnade
     kind: 0
-    width: 6
+    width: 5
+    tier: 0
+  - fromDistrictId: Colonnade
+    toDistrictId: CanalRow
+    kind: 0
+    width: 5
+    tier: 0
+  - fromDistrictId: CanalRow
+    toDistrictId: Dispatch
+    kind: 2
+    width: 5
     tier: 0
   - fromDistrictId: Plaza
     toDistrictId: CanalRow
     kind: 1
     width: 5
     tier: 1
-  - fromDistrictId: Dispatch
-    toDistrictId: CanalRow
-    kind: 2
-    width: 5
-    tier: 0
-  - fromDistrictId: CanalRow
-    toDistrictId: Market
-    kind: 3
-    width: 5
-    tier: 0
   canals:
-  - center: {x: -14, y: 0, z: 16}
+  - center: {x: -22, y: 0, z: -46}
     size: {x: 14, y: 30}
     depth: 2.2
     useOverride: 0
     colorOverride: {r: 0.22, g: 0.45, b: 0.12, a: 1}
-  - center: {x: 0, y: 0, z: 10}
+  - center: {x: 22, y: 0, z: -56}
     size: {x: 10, y: 12}
+    depth: 2
+    useOverride: 0
+    colorOverride: {r: 0.22, g: 0.45, b: 0.12, a: 1}
+  - center: {x: 30, y: 0, z: -122}
+    size: {x: 24, y: 6}
     depth: 2
     useOverride: 0
     colorOverride: {r: 0.22, g: 0.45, b: 0.12, a: 1}
   droneZones:
   - id: Tutorial_Dispatch
-    center: {x: 0, y: 0, z: -10}
+    center: {x: 0, y: 0, z: -60}
     radius: 3
     count: 3
     respawnDelay: 0
     combat: 0
     variantId: drone_easy
   - id: Patrol_Market
-    center: {x: 26, y: 0, z: 8}
+    center: {x: 46, y: 0, z: -16}
     radius: 6
     count: 3
     respawnDelay: 14
     combat: 1
     variantId: drone_standard
   - id: Patrol_Canal
-    center: {x: -26, y: 0, z: 26}
+    center: {x: -22, y: 0, z: -25}
     radius: 4
     count: 2
     respawnDelay: 16
@@ -307,44 +379,56 @@ MonoBehaviour:
   hazards:
   - id: Acid_CanalRow
     kind: 2
-    center: {x: -14, y: 0, z: 16}
+    center: {x: -22, y: 0, z: -46}
     size: {x: 14, y: 3, z: 30}
     strength: 1.4
     direction: {x: 1, y: 0, z: 0}
   - id: Acid_DispatchPool
     kind: 2
-    center: {x: 0, y: 0, z: 10}
+    center: {x: 22, y: 0, z: -56}
     size: {x: 10, y: 3, z: 12}
+    strength: 1.2
+    direction: {x: 1, y: 0, z: 0}
+  - id: Acid_CanalOne
+    kind: 2
+    center: {x: 30, y: 0, z: -122}
+    size: {x: 24, y: 3, z: 6}
     strength: 1.2
     direction: {x: 1, y: 0, z: 0}
   creatureZones:
   - id: Swarm_CanalRow
-    center: {x: -26, y: 0, z: 14.5}
+    center: {x: -42, y: 0, z: -23.5}
     radius: 2.5
     count: 4
     respawnDelay: 25
     creatureId: swarm_bug
   - id: Mites_Plaza
-    center: {x: 0, y: 0, z: 28}
+    center: {x: 0, y: 0, z: -30}
     radius: 6
     count: 3
     respawnDelay: 30
     creatureId: witness_mite
   - id: Tendrils_Flats
-    center: {x: 44, y: 0, z: 8}
+    center: {x: 60, y: 0, z: 10}
     radius: 4
     count: 3
     respawnDelay: 0
     creatureId: tendril
-  - id: Molters_Relay
-    center: {x: -14, y: 0, z: -4}
+  - id: Molters_Colonnade
+    center: {x: -54, y: 0, z: 6}
     radius: 3
     count: 2
     respawnDelay: 40
     creatureId: husk_molter
+  - id: Stalker_RingCanal
+    center: {x: -12.9, y: 0, z: 72.9}
+    radius: 26
+    count: 1
+    respawnDelay: 60
+    creatureId: tox_canal_stalker_01
   shipyard:
     enabled: 1
-    berthCenter: {x: 0, y: 0, z: -48}
+    berthCenter: {x: 0, y: 0, z: -142}
     berthSize: {x: 20, y: 16}
     shipLocalPos: {x: 0, y: 1.6, z: 0}
     shipSize: {x: 5, y: 3, z: 12}
