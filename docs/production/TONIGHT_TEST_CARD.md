@@ -29,6 +29,7 @@ Status is honest: **✅ built + gate-proven** · **🟨 built, never rendered a 
 | 2 | Wake on the ship: move, grab the keepsake, holster it | — | ✅ | `INVENTORY_SAVE`, no `XRI_NOT_READY` |
 | 2b | The porthole (wall past the bunk) | walk to it | 🟨 | `PORTHOLE built …` |
 | 2c | **THE ARMOURY** — rack by the hatch; take a weapon, put it on your hip | try DISEMBARK empty-handed first | 🟨 **NEW** | `ARMOURY_RACK built slots=8` · refusing = `SHIP_DISEMBARK_BLOCKED verdict=HoldUnarmed`, then `HoldInHandOnly` if you hold it without belting |
+| 3a | **Brace the coupler mount** — three struts from the rack into the three glowing gaps (the 1.2 m bar fits nothing) | hold a bar up to a gap, let go | 🟨 **NEW** | `STRUT_PLACED` ×3 → `FRAME_BRACED` → `REPAIR_GATE id=gate_coupler open=True`; before that the panel won't come off (`REPAIR_WAITING`) |
 | 3 | Repair the gate coupler: scan → panel → part → power | the four steps | ✅ | repair lines; launch arms |
 | 4 | Board, helm, **PUNCH IT** | press it | ✅ | `FLIGHT_LAUNCH` → `FLIGHT_STREAKS` → `VEIL leg=Ascent` → `FLIGHT_DEPART` |
 | 5 | Space leg: fly the 5 rings | throttle/steer | ✅ | `RING_LIGHTS next=N/5`, `FLIGHT_RING n/5` |

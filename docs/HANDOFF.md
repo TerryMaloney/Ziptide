@@ -41,6 +41,25 @@
 
 ## ENTRIES — newest first
 
+### 2026-12-11 — 🔩 PORTAL SLICE: brace the coupler mount, then fly to Toxic City (cloud Claude, `claude/portal-slice`)
+
+- **Did:** hub-and-strut building's first frame. Pure core `Core/Runtime/Build/StrutGraph.cs` +
+  `StrutBraceRules.cs` + `SliceCompletion.cs`; W000 frame data `Content/.../StrutFrameLibrary.cs`
+  (code, not a pack field, so no `WorldPackDefinition` claim); `Gameplay/.../StrutItem.cs` +
+  `StrutBraceRuntime.cs` attached by `JobDirector` to the gate coupler; `RepairableMachine` gained a
+  generic repair precondition (`SetRepairPrecondition`, logs `REPAIR_GATE`). RILL lines in
+  `RillLineAuthor`. Brace persists as profile flag `STRUT_BRACED_W000_COUPLER_MOUNT` (no schema change).
+- **Tags:** `STRUT_BRACE_SPAWNED`, `STRUT_PLACED/REJECTED/REMOVED/RESTORED`, `FRAME_BRACED`,
+  `REPAIR_WAITING` (deliberately not BLOCKED, to keep problems.txt clean), `REPAIR_GATE`,
+  `STRUT_RILL_CUE`, `SLICE_COMPLETE`.
+- **Build:** GoldenSlice already is the slice (`_Boot`, W000, ToxicCity); no new profile.
+- **Verified:** Fast Preflight + local gates + CI EditMode. Not compiled in a local editor, no APK, no headset.
+- **Next:** Terry's headset pass with `production/PORTAL_SLICE_TEST_CARD.md`; tune snap radius/hub
+  height from feel notes; PR into `main` when Terry asks.
+- **Heads-up:** the coupler panel now stays shut until the mount is braced, in every profile. Any
+  PlayMode route test that drives the W000 repair must place the struts first (none does today).
+
+
 ### 2026-08-05 (rb139) — 🔁 THE RATCHET: docs/ was never visible to the one operator that can see
 
 Terry: *"When Unity AI does a big change like this, I want to analyze what it did and reverse engineer
