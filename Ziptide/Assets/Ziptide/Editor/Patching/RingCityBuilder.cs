@@ -75,7 +75,7 @@ namespace Ziptide.Editor.Patching
                 BuildRadialCanals(root, r, pal, y);
                 BuildCauseways(root, r, pal, y);
             }
-            if (r.buildWedges) BuildWedges(root, r, pal, y, rng);
+            if (r.buildWedges) BuildWedges(root, r, pal, y, rng, kit.cityId, kit.seed);
             if (r.buildSeaWall) BuildSeaWall(root, r, pal, y);
             if (r.buildHarbour) BuildHarbour(root, r, pal, y);
             if (r.buildOutskirts) BuildOutskirts(root, r, pal, y, rng);
@@ -179,67 +179,259 @@ namespace Ziptide.Editor.Patching
             float length = outer - inner;
             for (int i = 0; i < r.radialCanalCount; i++)
             {
-                float a = (i / (float)Mathf.Max(1, r.radialCanalCount)) * Mathf.PI * 2f + 0.35f;
+                // Shared with the shanty planner, which keeps these strips clear of buildings.
+                float a = ShantyWedgePlanner.RadialCanalAngle(i, r.radialCanalCount, RadialCanalPhase);
                 float mid = (inner + outer) * 0.5f;
                 var seg = Cube(radial, "Radial_" + i,
                     new Vector3(Mathf.Cos(a) * mid, -0.35f, Mathf.Sin(a) * mid),
-                    new Vector3(r.canalWidth * 0.8f, 0.2f, length), SlotWater, pal.toxic, emissive: true);
+                    new Vector3(r.canalWidth * RadialCanalWidthScale, 0.2f, length), SlotWater, pal.toxic, emissive: true);
                 seg.transform.localRotation = Quaternion.Euler(0f, -a * Mathf.Rad2Deg + 90f, 0f);
             }
         }
 
         /// <summary>
-        /// The shanty wedges: irregular stacked corrugated tenements filling the arc between the canal
-        /// ring and the sea wall. Deliberately uneven — a regular ring of identical blocks reads as a
-        /// stadium, and the whole point of the concept is a knot of accreted salvage.
+        /// The shanty wedges: dense stacked corrugated tenements filling the arc between the canal
+        /// ring and the sea wall, planned by <see cref="ShantyWedgePlanner"/> (packed plots, alleys,
+        /// a lane every few plots, tallest stacks facing the tower) and meshed ONE mesh per wedge with
+        /// a sub-mesh per material slot. The 2026-12-11 pass replaced a 4-row scatter of single boxes
+        /// (~110 blocks, ~180 renderers, about half the ground covered) with roughly 3x the built
+        /// volume for 5 renderers. Mesh assets live in <see cref="WedgeMeshFolder"/>, updated in place
+        /// so their GUIDs - and the scene's references to them - stay stable across rebuilds.
+        /// Colliders stay one box per shack, so roofs remain solid to land on.
         /// </summary>
         private static void BuildWedges(Transform root, RingCityDef r, GlobalPalette pal, float y,
-            System.Random rng)
+            System.Random rng, string cityId, int seed)
         {
+            // The old scatter drew 5 numbers per block from the SHARED stream (wedges x 22 blocks).
+            // Burn the same count so everything built after the wedges (wrecks, stilt villages, tide
+            // pools) keeps the exact positions it had; the new plan uses its own seeded streams.
+            for (int i = 0; i < r.wedgeCount * 22 * 5; i++) rng.NextDouble();
+
             Transform wedges = Child(root, "ShantyWedges", new Vector3(0f, y, 0f));
             float inner = r.canalRingRadius + r.canalWidth * 0.7f;
             float outer = r.wedgeOuterRadius;
+            List<ShantyPlot> plots = ShantyWedgePlanner.Plan(inner, outer, r.wedgeCount,
+                r.radialCanalCount, r.canalWidth * RadialCanalWidthScale, RadialCanalPhase,
+                seed ^ 0x5A17E, ShantyWedgeSettings.Default);
+            var detail = new System.Random(seed ^ 0x3D1A7);
+
+            var materials = new[]
+            {
+                MaterialFor(SlotTenement, pal.building1, false),
+                MaterialFor(SlotTenementAlt, pal.building2, false),
+                // Warm window light, in two or three warmths per the palette note. The old city's
+                // windows were a cold dark blue, which is why it read as unlit boxes.
+                MaterialFor(SlotWindow, pal.accent, true),
+                MaterialFor(SlotMetal, pal.metal, false),
+            };
 
             for (int w = 0; w < r.wedgeCount; w++)
             {
-                float wedgeCentre = (w / (float)r.wedgeCount) * Mathf.PI * 2f;
                 Transform wedge = Child(wedges, "Wedge_" + w, Vector3.zero);
-
-                const int rows = 4;
-                for (int row = 0; row < rows; row++)
+                Transform colliders = Child(wedge, "Colliders", Vector3.zero);
+                var parts = new WedgeMeshParts(materials.Length);
+                int plotIndex = 0;
+                for (int p = 0; p < plots.Count; p++)
                 {
-                    float radius = Mathf.Lerp(inner, outer, (row + 0.5f) / rows);
-                    // Fewer blocks on the inner rows: the arc is shorter there, and crowding the
-                    // waterline is what makes a ring city read as circular rather than as a wall.
-                    int perRow = 4 + row;
-                    for (int b = 0; b < perRow; b++)
-                    {
-                        float spread = (Mathf.PI * 2f / r.wedgeCount) * 0.78f;
-                        float a = wedgeCentre + Mathf.Lerp(-spread * 0.5f, spread * 0.5f,
-                            (b + 0.5f) / perRow);
-                        float jitterR = (float)(rng.NextDouble() - 0.5) * 6f;
-                        float height = 5f + (float)rng.NextDouble() * 11f;
-                        float footprint = 5f + (float)rng.NextDouble() * 3f;
+                    if (plots[p].Wedge != w) continue;
+                    AddShantyPlot(parts, colliders, plots[p], plotIndex++, detail);
+                }
 
-                        var block = Cube(wedge, "Tenement_" + row + "_" + b,
-                            new Vector3(Mathf.Cos(a) * (radius + jitterR), height * 0.5f,
-                                Mathf.Sin(a) * (radius + jitterR)),
-                            new Vector3(footprint, height, footprint * 0.85f),
-                            (row + b) % 2 == 0 ? SlotTenement : SlotTenementAlt,
-                            (row + b) % 2 == 0 ? pal.building1 : pal.building2,
-                            collider: true);
-                        block.transform.localRotation =
-                            Quaternion.Euler(0f, -a * Mathf.Rad2Deg + (float)(rng.NextDouble() - 0.5) * 24f, 0f);
+                Mesh mesh = SaveWedgeMesh(cityId, w, parts);
+                var go = new GameObject("WedgeMesh");
+                go.transform.SetParent(wedge, false);
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var renderer = go.AddComponent<MeshRenderer>();
+                renderer.sharedMaterials = materials;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
+            }
+        }
 
-                        // Warm window light, in two or three warmths per the palette note. The old
-                        // city's windows were a cold dark blue, which is why it read as unlit boxes.
-                        if (rng.NextDouble() < 0.66)
-                            Cube(block.transform, "Windows",
-                                new Vector3(0f, 0.08f, -0.52f), new Vector3(0.62f, 0.22f, 0.06f),
-                                SlotWindow, pal.accent, emissive: true);
-                    }
+        // ── Wedge meshing ────────────────────────────────────────────────────
+        private const string WedgeMeshFolder = "Assets/Ziptide/Content/Worlds/RingCity";
+        private const float RadialCanalWidthScale = 0.8f;   // matches BuildRadialCanals
+        private const float RadialCanalPhase = 0.35f;       // matches BuildRadialCanals
+        private const float UvTile = 3f;                    // metres per texture repeat
+        private const int SubTenement = 0, SubTenementAlt = 1, SubWindow = 2, SubMetal = 3;
+
+        private sealed class WedgeMeshParts
+        {
+            public readonly List<Vector3> Vertices = new List<Vector3>();
+            public readonly List<Vector3> Normals = new List<Vector3>();
+            public readonly List<Vector2> Uvs = new List<Vector2>();
+            public readonly List<int>[] Triangles;
+
+            public WedgeMeshParts(int subMeshes)
+            {
+                Triangles = new List<int>[subMeshes];
+                for (int i = 0; i < subMeshes; i++) Triangles[i] = new List<int>();
+            }
+
+            /// <summary>A quad facing <paramref name="normal"/>; <paramref name="up"/> must be
+            /// perpendicular to it. right = normal x up keeps the winding front-facing.</summary>
+            public void Quad(int sub, Vector3 centre, Vector3 normal, Vector3 up, float halfWidth, float halfHeight)
+            {
+                Vector3 right = Vector3.Cross(normal, up).normalized * halfWidth;
+                Vector3 u = up.normalized * halfHeight;
+                int start = Vertices.Count;
+                Vertices.Add(centre - right - u);
+                Vertices.Add(centre - right + u);
+                Vertices.Add(centre + right + u);
+                Vertices.Add(centre + right - u);
+                for (int i = 0; i < 4; i++) Normals.Add(normal);
+                float uw = halfWidth * 2f / UvTile, vh = halfHeight * 2f / UvTile;
+                Uvs.Add(new Vector2(0f, 0f));
+                Uvs.Add(new Vector2(0f, vh));
+                Uvs.Add(new Vector2(uw, vh));
+                Uvs.Add(new Vector2(uw, 0f));
+                List<int> t = Triangles[sub];
+                t.Add(start); t.Add(start + 1); t.Add(start + 2);
+                t.Add(start); t.Add(start + 2); t.Add(start + 3);
+            }
+
+            /// <summary>An oriented box: <paramref name="centre"/> and <paramref name="size"/> in the
+            /// frame given by <paramref name="rotation"/> about <paramref name="origin"/>.</summary>
+            public void Box(int sub, Vector3 origin, Quaternion rotation, Vector3 centre, Vector3 size, bool bottom)
+            {
+                Vector3 c = origin + rotation * centre;
+                Vector3 x = rotation * Vector3.right, yAxis = rotation * Vector3.up, z = rotation * Vector3.forward;
+                Vector3 h = size * 0.5f;
+                Quad(sub, c + z * h.z, z, yAxis, h.x, h.y);
+                Quad(sub, c - z * h.z, -z, yAxis, h.x, h.y);
+                Quad(sub, c + x * h.x, x, yAxis, h.z, h.y);
+                Quad(sub, c - x * h.x, -x, yAxis, h.z, h.y);
+                Quad(sub, c + yAxis * h.y, yAxis, z, h.x, h.z);
+                if (bottom) Quad(sub, c - yAxis * h.y, -yAxis, z, h.x, h.z);
+            }
+
+            /// <summary>An upright octagonal prism (water tank) with a flat lid.</summary>
+            public void Tank(int sub, Vector3 baseCentre, float radius, float height)
+            {
+                const int sides = 8;
+                float side = 2f * radius * Mathf.Tan(Mathf.PI / sides);
+                float apothem = radius * Mathf.Cos(Mathf.PI / sides);
+                for (int i = 0; i < sides; i++)
+                {
+                    float a = (i + 0.5f) * Mathf.PI * 2f / sides;
+                    var n = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    Quad(sub, baseCentre + n * apothem + Vector3.up * height * 0.5f, n, Vector3.up,
+                        side * 0.5f, height * 0.5f);
+                }
+                int start = Vertices.Count;
+                Vector3 top = baseCentre + Vector3.up * height;
+                Vertices.Add(top); Normals.Add(Vector3.up); Uvs.Add(new Vector2(0.5f, 0.5f));
+                for (int i = 0; i < sides; i++)
+                {
+                    float a = i * Mathf.PI * 2f / sides;
+                    Vertices.Add(top + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * radius);
+                    Normals.Add(Vector3.up);
+                    Uvs.Add(new Vector2(0.5f + Mathf.Cos(a) * 0.5f, 0.5f + Mathf.Sin(a) * 0.5f));
+                }
+                List<int> t = Triangles[sub];
+                for (int i = 0; i < sides; i++)
+                {
+                    // Clockwise seen from above, so the lid faces up.
+                    t.Add(start); t.Add(start + 1 + (i + 1) % sides); t.Add(start + 1 + i);
                 }
             }
+        }
+
+        private static void AddShantyPlot(WedgeMeshParts parts, Transform colliders, ShantyPlot plot,
+            int index, System.Random detail)
+        {
+            var radial = new Vector3(Mathf.Cos(plot.Angle), 0f, Mathf.Sin(plot.Angle));
+            Vector3 origin = radial * plot.Radius;
+            Quaternion rotation = Quaternion.LookRotation(radial, Vector3.up) * Quaternion.Euler(0f, plot.YawJitter, 0f);
+
+            var holder = new GameObject("Plot_" + plot.Row + "_" + index);
+            holder.transform.SetParent(colliders, false);
+            holder.transform.localPosition = origin;
+            holder.transform.localRotation = rotation;
+
+            for (int s = 0; s < plot.Storeys.Count; s++)
+            {
+                ShantyStorey st = plot.Storeys[s];
+                var centre = new Vector3(st.OffsetX, st.Bottom + st.Height * 0.5f, st.OffsetZ);
+                var size = new Vector3(st.Width, st.Height, st.Depth);
+                // Alternate the corrugated tone floor by floor: mismatched shacks stacked on each other.
+                int sub = (plot.Row + index + s) % 2 == 0 ? SubTenement : SubTenementAlt;
+                parts.Box(sub, origin, rotation, centre, size, bottom: s > 0);
+
+                var box = holder.AddComponent<BoxCollider>();
+                box.center = centre;
+                box.size = size;
+
+                AddWindows(parts, origin, rotation, centre, size, detail);
+            }
+
+            if (plot.Storeys.Count == 0) return;
+            ShantyStorey top = plot.Storeys[plot.Storeys.Count - 1];
+            var roofCentre = new Vector3(top.OffsetX, top.Bottom + top.Height, top.OffsetZ);
+            if (plot.Roof == ShantyRoof.WaterTank)
+            {
+                var offset = new Vector3((float)(detail.NextDouble() - 0.5) * top.Width * 0.5f, 0f,
+                    (float)(detail.NextDouble() - 0.5) * top.Depth * 0.5f);
+                parts.Tank(SubMetal, origin + rotation * (roofCentre + offset),
+                    0.8f + (float)detail.NextDouble() * 0.5f, 1.4f + (float)detail.NextDouble() * 0.6f);
+            }
+            else if (plot.Roof == ShantyRoof.Shed)
+            {
+                var shedSize = new Vector3(Mathf.Min(2.2f, top.Width * 0.6f), 1.7f, Mathf.Min(2f, top.Depth * 0.6f));
+                parts.Box(SubTenementAlt, origin, rotation, roofCentre + new Vector3(0f, shedSize.y * 0.5f, 0f),
+                    shedSize, bottom: false);
+            }
+        }
+
+        /// <summary>Lit windows only (an unlit window is just wall at aerial distance): a row per
+        /// storey on the faces toward the tower and the sea, sparser on the side walls.</summary>
+        private static void AddWindows(WedgeMeshParts parts, Vector3 origin, Quaternion rotation,
+            Vector3 centre, Vector3 size, System.Random detail)
+        {
+            const float lift = 0.15f, inset = 0.03f, halfW = 0.36f, halfH = 0.46f;
+            Vector3 up = rotation * Vector3.up;
+            for (int face = 0; face < 4; face++)
+            {
+                bool longFace = face < 2;                      // +Z / -Z: toward the sea / the tower
+                float faceWidth = longFace ? size.x : size.z;
+                float spacing = longFace ? 1.7f : 1.9f;
+                float chance = longFace ? 0.42f : 0.22f;
+                int count = Mathf.FloorToInt(faceWidth / spacing);
+                Vector3 localNormal = face == 0 ? Vector3.forward : face == 1 ? Vector3.back
+                    : face == 2 ? Vector3.right : Vector3.left;
+                Vector3 localAlong = longFace ? Vector3.right : Vector3.forward;
+                float half = (longFace ? size.z : size.x) * 0.5f + inset;
+                for (int k = 0; k < count; k++)
+                {
+                    if (detail.NextDouble() >= chance) continue;
+                    float along = -faceWidth * 0.5f + (k + 0.5f) * faceWidth / count;
+                    Vector3 local = centre + localNormal * half + localAlong * along + Vector3.up * lift;
+                    parts.Quad(SubWindow, origin + rotation * local, rotation * localNormal, up, halfW, halfH);
+                }
+            }
+        }
+
+        private static Mesh SaveWedgeMesh(string cityId, int wedge, WedgeMeshParts parts)
+        {
+            System.IO.Directory.CreateDirectory(WedgeMeshFolder);
+            string name = (string.IsNullOrEmpty(cityId) ? "city" : cityId) + "_Wedge_" + wedge;
+            string path = WedgeMeshFolder + "/" + name + ".asset";
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            bool created = mesh == null;
+            if (created) mesh = new Mesh();
+            mesh.Clear();
+            mesh.name = name;
+            mesh.indexFormat = parts.Vertices.Count > 65000
+                ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16;
+            mesh.SetVertices(parts.Vertices);
+            mesh.SetNormals(parts.Normals);
+            mesh.SetUVs(0, parts.Uvs);
+            mesh.subMeshCount = parts.Triangles.Length;
+            for (int i = 0; i < parts.Triangles.Length; i++) mesh.SetTriangles(parts.Triangles[i], i);
+            mesh.RecalculateBounds();
+            if (created) AssetDatabase.CreateAsset(mesh, path);
+            else EditorUtility.SetDirty(mesh);
+            return mesh;
         }
 
         private static void BuildCauseways(Transform root, RingCityDef r, GlobalPalette pal, float y)
