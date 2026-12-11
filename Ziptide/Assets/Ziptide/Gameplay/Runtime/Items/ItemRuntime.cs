@@ -29,7 +29,8 @@ namespace Ziptide.Gameplay
             // build-generated ForgeVisual child whose gitignored material asset is unavailable in the
             // current checkout/build, instead of exposing an active null-material renderer.
             if (definition != null && !string.IsNullOrEmpty(definition.forgeRecipeId))
-                Ziptide.Visuals.ForgeVisualApplier.TryApply(gameObject, definition.forgeRecipeId);
+                Ziptide.Visuals.ForgeVisualApplier.TryApply(gameObject, definition.forgeRecipeId,
+                    definition.visualScale);
         }
 
         /// <summary>

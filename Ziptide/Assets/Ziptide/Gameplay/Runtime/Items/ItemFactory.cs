@@ -39,8 +39,10 @@ namespace Ziptide.Gameplay
 
             // Forge look (art track): definitions carrying a forgeRecipeId swap the primitive body for
             // the generated mesh — a look, never a stat; missing recipe = graceful primitive fallback.
+            // A definition with a device-tuned body (visualScale) keeps that size, grip and tip under
+            // the forged look; zero visualScale = the recipe's own metres (see ForgeVisualApplier).
             if (built != null && !string.IsNullOrEmpty(def.forgeRecipeId))
-                Ziptide.Visuals.ForgeVisualApplier.TryApply(built, def.forgeRecipeId);
+                Ziptide.Visuals.ForgeVisualApplier.TryApply(built, def.forgeRecipeId, def.visualScale);
 
             ApplyEquippedCosmetic(built, itemId);
             // Release polish LAST so its selectExited listener runs after RestorePhysicsOnRelease.
