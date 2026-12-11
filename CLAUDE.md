@@ -118,6 +118,9 @@ only one Unity editor may have a given folder open.
   scenes before. Prefer runtime ensures or editor patchers, and have the user verify in Unity.
 
 ## Key docs
+- `docs/archive/BRANCH_INDEX.md` — **every branch on GitHub (none are ever deleted).** If Terry mentions
+  something you cannot find on `main`, it is probably on an old branch: search them all with the
+  commands at the top of that file before saying it does not exist. Refresh: `python tools/branch_index.py --fetch`.
 - `docs/PIPELINE.md` — **THE SPINE: the one ordered route (story bible → live game), 12 stages
   with checkpoints; every doc serves exactly one stage; pipeline changes land ONLY through its
   amendment log (§A).** Check "current position" there first.
