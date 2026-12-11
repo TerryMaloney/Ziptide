@@ -1,7 +1,9 @@
-> **2026-09-29:** Current recovery workflow: `docs/QUEST_RECOVERY.md`.
-> Branch `claude/quest-recovery-20260929`; Unity 6000.2.9f1 / XRI 3.2.1.
-> The older branch/version instructions below are historical. Do not pull another branch into
-> a dirty user checkout or claim current headset proof from earlier test runs.
+> **Current setup (2026-12-11):** the trunk is **`main`**; it now holds the former
+> `claude/quest-recovery-20260929` line. Unity **6000.2.9f1**, URP 17.2, OpenXR 1.15, XRI 3.2.1.
+> Work on a short-lived `<agent>/<topic>` branch off `main` and merge back through a PR once CI and
+> Fast Preflight pass. `terry-local-wip` and `claude/unity6-migration` are retired (history only).
+> Headset install/test runbook: `docs/QUEST_RECOVERY.md`. Do not pull another branch into a dirty
+> user checkout or claim current headset proof from earlier test runs.
 
 # CLAUDE.md — ZIPTIDE project guide for AI sessions
 
@@ -38,8 +40,25 @@ just happens with ~zero errors. That requires the safety net (CI compile + audit
 Protecting the workflow is higher priority than any single feature.
 
 ## What this is
-A **Meta Quest VR game**. Unity **2022.3.62f3**, **URP**, Android/IL2CPP/ARM64, OpenXR + XR
-Interaction Toolkit **2.5.4**. The Unity project lives in the **`Ziptide/`** subfolder.
+A **Meta Quest VR game**. Unity **6000.2.9f1**, **URP**, Android/IL2CPP/ARM64, OpenXR + XR
+Interaction Toolkit **3.2.1**. The Unity project lives in the **`Ziptide/`** subfolder.
+
+## Agents, folders and branches (one Unity editor per folder)
+Several agents work on Ziptide at once. Each has its own folder on Terry's PC and its own branches;
+only one Unity editor may have a given folder open.
+
+| Agent | Folder on Terry's PC | Branches | Unity editor |
+|---|---|---|---|
+| Claude Code, local desktop session | `C:\Ziptide` | `claude/<topic>` | **owns it**; drives it through the `unity-mcp` tools |
+| Gemini / Antigravity (review lane, see `GEMINI.md`) | `C:\Ziptide-review` | `gemini/<topic>` | never |
+| GPT (via Desktop Commander) | its own worktree, e.g. `C:\Ziptide-gpt` | `gpt/<topic>` | only if Terry hands it over |
+| Cloud agents (Claude on the web, Duet, …) | none (GitHub only) | `claude/<topic>` | none |
+
+- Never open a Unity editor on, switch branches in, or commit from another agent's folder.
+- Area lanes are the four tracks in `docs/OPERATOR_START_HERE.md`. Claim shared files
+  (`ZiptideConstants.cs`, `WorldPackDefinition.cs`, build settings) before editing them.
+- Every PR says how far it was verified: Fast Preflight → compiles in the editor → CI → local APK →
+  headset → capture-video review. Daytime work can reach the local APK; Terry closes the rest.
 
 ## Architecture (do not violate)
 - **`_Boot` scene** (build index 0, persistent) owns ALL runtime: the XR Origin rig,
@@ -74,17 +93,24 @@ Interaction Toolkit **2.5.4**. The Unity project lives in the **`Ziptide/`** sub
 - C# files LF, 4-space indent, match surrounding style.
 
 ## Build / test / verify (PowerShell on the user's PC)
-- Snapshot (run first): `tools/ziptide_snapshot.ps1` — branch, commit, build scenes, last ZIPTIDE tags.
-- Build + install to Quest: `tools/dev_build_install.ps1` (uses `Ziptide.Build.BuildAndroid.APK`).
-- Smoke: `tools/quest_smoke.ps1`.
-- CI (`.github/workflows/ci.yml`) compiles + runs EditMode tests on push to `main`, `claude/**`,
-  `terry-local-wip`. Treat CI red as a blocker.
-- **The cloud agent cannot run Unity or a headset.** All gameplay fixes are verified by the user
-  on-device. Diagnose from the `ZIPTIDE:` logcat tags, not guesses.
+- Snapshot (run first): `tools/ziptide_snapshot.ps1` — branch, commit, editor, device.
+- Fast Preflight before every source push: `tools/dev_preflight.ps1` (governance gates + Python tests).
+- Build (headless; the project must NOT be open in an editor):
+  `tools/dev_build_install.ps1 -BuildProfile FullDevelopment -BuildOnly` (about 26 min from a cold
+  Library). It runs the scene-patch pipeline, so the checkout gets generated changes; the build
+  manifest records them. Install + boot check: `tools/quest_install.ps1` (see `docs/QUEST_RECOVERY.md`).
+- Editor: Terry's PC has Unity 6000.2.9f1 **with Android** at `C:\Unity\Editors\6000.2.9f1`
+  (Hub's install folder); the scripts find it. The Program Files copy has no Android support.
+- Outside review: `tools/review_bundle.ps1` packs one subsystem + diff for Gemini (see `GEMINI.md`).
+- CI (`.github/workflows/ci.yml`) compiles + runs EditMode tests on push to `main` and `claude/**`,
+  and on PRs. Treat CI red as a blocker.
+- **Cloud agents cannot run Unity or a headset.** The local session can (editor, headless builds).
+  Gameplay is still verified by Terry on-device; diagnose from `ZIPTIDE:` logcat tags, not guesses.
 
 ## Working rules
 - One issue-sized change per commit; small and reversible. Branch for features.
-- Commit to the branch the user builds from (`terry-local-wip`) so fixes reach the headset.
+- Terry builds headset APKs from `main`. Land work there through a PR from your own branch once
+  CI and Fast Preflight are green; do not push straight to `main`.
 - **Auto-fix OK:** scripts, docs, audits, idempotent patchers, registry refresh, formatting.
 - **Report-only (get confirmation):** XR rig ownership, scene travel, input actions, inventory
   persistence, deleting scene objects, build-settings changes, global material/shader changes.
