@@ -67,6 +67,7 @@ namespace Ziptide.Gameplay
                 Debug.Log("ZIPTIDE: CONQ_SAVE_RESUMED turn=" + _state.turn);
             }
             CheckEnd();   // a finished saved war shows its banner instead of a dead board
+            if (_hotseat && !_gameOver) ShowHandoff();
             Debug.Log("ZIPTIDE: WARTABLE_READY planets=" + _state.planets.Count);
         }
 
@@ -140,12 +141,46 @@ namespace Ziptide.Gameplay
         }
 
         // ── The table body ───────────────────────────────────────────────────
+        private Transform _board, _handoff;
+        private TextMesh _nextPlayer;
+        private float _readyAt;
+
+        private void ShowHandoff()
+        {
+            _newWarArmed = false;
+            _readyAt = Time.unscaledTime + 1f;
+            _board.gameObject.SetActive(false);
+            _nextPlayer.text = "PASS THE HEADSET TO PLAYER " + (_activeSide + 1) +
+                "\n" + SideName(_activeSide) + "  /  ROUND " + _state.turn +
+                "\nSelect READY to reveal your map";
+            _nextPlayer.color = _activeSide == 0 ? PlayerColor : RivalColor;
+            _handoff.gameObject.SetActive(true);
+        }
+
+        private void ReadyPressed()
+        {
+            if (!_handoff.gameObject.activeSelf || Time.unscaledTime < _readyAt) return;
+            _handoff.gameObject.SetActive(false);
+            _board.gameObject.SetActive(true);
+            Debug.Log("ZIPTIDE: WARTABLE_READY_SIDE side=" + _activeSide + " turn=" + _state.turn);
+        }
+
         private void BuildTable()
         {
+            // Hide the complete play surface, including XR targets and dynamically rebuilt racks.
+            _board = new GameObject("PlaySurface").transform;
+            _board.SetParent(transform, false);
+            _handoff = new GameObject("Handoff").transform;
+            _handoff.SetParent(transform, false);
+            _handoff.gameObject.SetActive(false);
+            _nextPlayer = NewText("", new Vector3(0f, 1.48f, -0.25f), 0.009f, _handoff);
+            Tile("READY", new Vector3(0f, 1.12f, -0.4f), ReadyPressed,
+                 new Color(0.15f, 0.45f, 0.32f), _handoff);
+
             var slab = GameObject.CreatePrimitive(PrimitiveType.Cube);
             slab.name = "TableSlab";
             Object.Destroy(slab.GetComponent<Collider>());
-            slab.transform.SetParent(transform, false);
+            slab.transform.SetParent(_board, false);
             slab.transform.localPosition = new Vector3(0f, 0.85f, 0f);
             slab.transform.localScale = new Vector3(1.7f, 0.06f, 1.2f);
             ItemFactory.ApplyURPColor(slab, new Color(0.1f, 0.12f, 0.16f));
@@ -163,13 +198,13 @@ namespace Ziptide.Gameplay
 
                 var orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 orb.name = "Orb_" + p.planetId;
-                orb.transform.SetParent(transform, false);
+                orb.transform.SetParent(_board, false);
                 orb.transform.localPosition = pos;
                 var col = orb.GetComponent<Collider>();
                 if (col != null) col.isTrigger = true;
                 string captured = p.planetId; // closure copy
                 orb.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered
-                   .AddListener(_ => OnPlanetTapped(captured));
+                   .AddListener(_ => { if (orb.activeInHierarchy) OnPlanetTapped(captured); });
                 _orbs[p.planetId] = orb.transform;
 
                 var label = NewText(p.displayName, pos + new Vector3(0f, 0.1f, 0f), 0.006f);
@@ -191,7 +226,7 @@ namespace Ziptide.Gameplay
                     var line = GameObject.CreatePrimitive(PrimitiveType.Cube);
                     line.name = "Lane_" + key;
                     Object.Destroy(line.GetComponent<Collider>());
-                    line.transform.SetParent(transform, false);
+                    line.transform.SetParent(_board, false);
                     line.transform.localPosition = (a + b) * 0.5f - new Vector3(0f, 0.03f, 0f);
                     line.transform.localRotation = Quaternion.LookRotation(b - a);
                     line.transform.localScale = new Vector3(0.008f, 0.008f, Vector3.Distance(a, b));
@@ -297,7 +332,7 @@ namespace Ziptide.Gameplay
         {
             if (_rackRoot != null) Destroy(_rackRoot);
             _rackRoot = new GameObject("FleetRack");
-            _rackRoot.transform.SetParent(transform, false);
+            _rackRoot.transform.SetParent(_board, false);
             var fleet = _state.GetPlayer(_activeSide).fleetVesselIds;
             for (int i = 0; i < fleet.Count && i < 12; i++)
             {
@@ -310,7 +345,7 @@ namespace Ziptide.Gameplay
                 tok.transform.localScale = Vector3.one * (held ? 0.05f : 0.075f);
                 Color c = TokenColor(fleet[i]);
                 ItemFactory.ApplyURPColor(tok, held ? Color.Lerp(c, Color.black, 0.65f) : c);
-                tok.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered.AddListener(_ => ToggleToken(idx));
+                tok.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered.AddListener(_ => { if (tok.activeInHierarchy) ToggleToken(idx); });
             }
             if (fleet.Count > 0)
             {
@@ -376,7 +411,7 @@ namespace Ziptide.Gameplay
         {
             CloseOffer();
             _offerPanel = new GameObject("BattleOffer");
-            _offerPanel.transform.SetParent(transform, false);
+            _offerPanel.transform.SetParent(_board, false);
 
             string pct = "+" + (mission.winTilt * 5) + "%";
             string passLabel = rivalInitiated ? "LET IT RIDE" : "STRIKE NOW";
@@ -504,6 +539,7 @@ namespace Ziptide.Gameplay
         private void EndTurnPressed()
         {
             if (_aiTurnRunning) return;
+            if (!_board.gameObject.activeInHierarchy) return;
             if (_hotseat) { HandOver(); return; }
             StartCoroutine(RunRivalTurn());
         }
@@ -518,15 +554,22 @@ namespace Ziptide.Gameplay
             CloseOffer();
             _heldBack.Clear(); _rackSignature = null;   // the rack re-deals to the new admiral
             Autosave();
-            Refresh();                                   // fog re-fogs to the new side here
-            _card.text = "PASS THE HEADSET\n" + SideName(_activeSide) + " ADMIRAL — your move.";
+            _ticker.text = "";
+            foreach (var stamp in _stamps.Values) stamp.text = "";
+            _card.text = SideName(_activeSide) + " - your move. Select a world.";
+            Refresh();
             Debug.Log("ZIPTIDE: WARTABLE_HANDOVER side=" + _activeSide + " turn=" + _state.turn);
             CheckEnd();
+            if (!_gameOver) ShowHandoff();
         }
 
         private void HotseatPressed()
         {
             if (_aiTurnRunning) return;
+            CloseOffer();
+            _pendingTarget = null;
+            _newWarArmed = false;
+            _card.text = "";
             _hotseat = !_hotseat;
             ConquestSession.Hotseat = _hotseat;
             if (!_hotseat && _activeSide == 1)
@@ -705,6 +748,7 @@ namespace Ziptide.Gameplay
             BuildTable();
             Refresh();
             _ticker.text = "A NEW WAR BEGINS.";
+            if (_hotseat) ShowHandoff();
             Debug.Log("ZIPTIDE: WARTABLE_NEW_WAR");
         }
 
@@ -714,11 +758,11 @@ namespace Ziptide.Gameplay
         {
             var tile = GameObject.CreatePrimitive(PrimitiveType.Cube);
             tile.name = "Tile_" + label.Split('\n')[0];
-            tile.transform.SetParent(parent != null ? parent : transform, false);
+            tile.transform.SetParent(parent != null ? parent : _board, false);
             tile.transform.localPosition = localPos;
             tile.transform.localScale = new Vector3(0.3f, 0.16f, 0.05f);
             ItemFactory.ApplyURPColor(tile, color);
-            tile.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered.AddListener(_ => onSelect());
+            tile.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered.AddListener(_ => { if (tile.activeInHierarchy) onSelect(); });
             var tm = NewText(label, localPos + new Vector3(0f, 0f, -0.05f), 0.007f, parent);
             tm.color = Color.white;
         }
@@ -726,7 +770,7 @@ namespace Ziptide.Gameplay
         private TextMesh NewText(string text, Vector3 localPos, float charSize, Transform parent = null)
         {
             var go = new GameObject("Txt_" + (text.Length > 12 ? text.Substring(0, 12) : text));
-            go.transform.SetParent(parent != null ? parent : transform, false);
+            go.transform.SetParent(parent != null ? parent : _board, false);
             go.transform.localPosition = localPos;
             var tm = go.AddComponent<TextMesh>();
             tm.text = text;
