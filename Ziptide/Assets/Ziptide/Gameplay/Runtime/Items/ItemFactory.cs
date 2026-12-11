@@ -396,6 +396,13 @@ namespace Ziptide.Gameplay
                     muzzle = new Vector3(0f, 0f, 0.31f);             // the tip — the contact point
                     gripEuler = new Vector3(70f, 0f, 0f);            // rides ABOVE the fist — a raised blade, not an aimed barrel
                     break;
+                case ArenaWeaponKind.ArcCaster:
+                    scale = new Vector3(0.08f, 0.10f, 0.42f);        // chunky coil gun (Meshy model replaces this box later)
+                    color = new Color(0.30f, 0.85f, 1f);             // electric cyan: reads as lightning before it fires
+                    grip = new Vector3(0f, -0.02f, -0.12f);
+                    muzzle = new Vector3(0f, 0f, 0.22f);
+                    gripEuler = GunGripTilt;
+                    break;
                 case ArenaWeaponKind.TidePike:
                     scale = new Vector3(0.045f, 0.045f, 1.15f);      // long two-hand-feel shaft
                     color = new Color(0.25f, 0.6f, 0.65f);
@@ -450,6 +457,7 @@ namespace Ziptide.Gameplay
             {
                 case ArenaWeaponKind.SonicThumper: go.AddComponent<SonicThumperRuntime>(); break;
                 case ArenaWeaponKind.PrismBeam: go.AddComponent<PrismBeamRuntime>(); break;
+                case ArenaWeaponKind.ArcCaster: go.AddComponent<ArcCasterRuntime>(); break;
                 case ArenaWeaponKind.BreakerBlade:
                 case ArenaWeaponKind.TidePike: go.AddComponent<MeleeWeaponRuntime>(); break;
                 default: go.AddComponent<StaticNetGunRuntime>(); break;
