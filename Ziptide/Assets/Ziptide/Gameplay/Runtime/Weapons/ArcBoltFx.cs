@@ -23,6 +23,7 @@ namespace Ziptide.Gameplay
         private static readonly Color ForkColor = new Color(0.35f, 0.78f, 1f);
         private static readonly Dictionary<Color, Material> MatCache = new Dictionary<Color, Material>();
         private static int _seedCounter;
+        private static int _liveInstances;
 
         private LineRenderer _main;
         private LineRenderer _forkA;
@@ -75,6 +76,23 @@ namespace Ziptide.Gameplay
             light.renderMode = LightRenderMode.ForcePixel;
             go.AddComponent<ArcFlashFade>();
             return go;
+        }
+
+        private void Awake()
+        {
+            _liveInstances++;
+        }
+
+        // The two bolt materials are shared by every pooled bolt. When the last bolt goes (pool
+        // over its cap, or the scene unloads), destroy them; the next shot rebuilds them.
+        private void OnDestroy()
+        {
+            _liveInstances--;
+            if (_liveInstances > 0) return;
+            _liveInstances = 0;
+            foreach (var mat in MatCache.Values)
+                if (mat != null) Destroy(mat);
+            MatCache.Clear();
         }
 
         private void CreateLines()
