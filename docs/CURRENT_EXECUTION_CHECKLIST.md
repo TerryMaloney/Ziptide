@@ -29,6 +29,15 @@
 > This is the CURRENT status layer, not a replacement for the deeper sources of truth. When detail is needed, follow the linked boards and historical plans below. When this file conflicts with an older unchecked row, prefer the newest implementation log, `HANDOFF.md`, and `CI_VERDICT.md`, then correct this file.
 
 
+## 2026-12-11 — 🟡 portal slice in flight (branch `claude/portal-slice`, cloud agent)
+
+- [x] Strut core (`StrutGraph`, `StrutBraceRules`) + EditMode tests; CI EditMode green.
+- [x] W000 coupler mount authored in code (`StrutFrameLibrary`); repair panel waits for the brace (`REPAIR_GATE`).
+- [x] RILL intro / wrong-gap hint / braced reaction; brace saved as a profile flag; `SLICE_COMPLETE` on Toxic City arrival.
+- [x] Slice build = existing GoldenSlice profile (no build-settings change).
+- [ ] Terry: GoldenSlice APK on a Quest, run `production/PORTAL_SLICE_TEST_CARD.md`, feel notes.
+- [ ] Merge to `main` through a PR once Terry asks for it.
+
 ## 2026-08-05 — CI is green on Unity 6, and Unity AI's ToxicCity pass has been harvested
 
 Read **`docs/HANDOFF.md` rb139** first. Short version:
