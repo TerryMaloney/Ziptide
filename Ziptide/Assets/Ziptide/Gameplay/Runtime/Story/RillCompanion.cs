@@ -34,9 +34,31 @@ namespace Ziptide.Gameplay
         private readonly Queue<RillLine> _pending = new Queue<RillLine>();
         private readonly List<RillLine> _scratch = new List<RillLine>();
         private readonly List<RillLine> _dueFollowUps = new List<RillLine>();
-        private readonly FollowUpTracker _followUps = new FollowUpTracker();
+        private FollowUpTracker _followUps = new FollowUpTracker();
         private readonly HashSet<string> _knownFlags = new HashSet<string>();
-        private bool _flagsPrimed;
+        private PlayerProfile _boundProfile;
+        private AudioSource _voice;
+
+        // Persistent rig, per-profile conversation. Synchronize before event handlers too:
+        // the first callback after Load can arrive before the next Update.
+        private PlayerProfile SyncProfile()
+        {
+            var current = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
+            if (ReferenceEquals(current, _boundProfile)) return current;
+            _boundProfile = current;
+            _pending.Clear();
+            _scratch.Clear();
+            _dueFollowUps.Clear();
+            _followUps = new FollowUpTracker();
+            _knownFlags.Clear();
+            if (current?.flags != null) _knownFlags.UnionWith(current.flags);
+            _lineTimer = _pollTimer = _revealStarted = 0f;
+            _currentFullText = "";
+            if (_text != null) _text.text = "";
+            if (_voice != null) _voice.Stop();
+            Debug.Log("ZIPTIDE: RILL_PROFILE_REBOUND history=" + _knownFlags.Count);
+            return current;
+        }
         private float _lineTimer;
         private float _pollTimer;
         private string _currentFullText = "";
@@ -87,6 +109,7 @@ namespace Ziptide.Gameplay
 
         private void EnqueueGateLine(string destSceneName)
         {
+            var profile = SyncProfile();
             // Ticks unconditionally, before any early-return below — a FollowUp's clock runs on every
             // gate crossing regardless of whether this specific crossing also has an ordinary gate line.
             _dueFollowUps.Clear();
@@ -94,7 +117,6 @@ namespace Ziptide.Gameplay
             for (int i = 0; i < _dueFollowUps.Count; i++) _pending.Enqueue(_dueFollowUps[i]);
 
             if (_library == null) return;
-            var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
 
             _scratch.Clear();
             _library.Collect(RillTrigger.GateDeparture, destSceneName, _scratch);
@@ -126,10 +148,10 @@ namespace Ziptide.Gameplay
         /// </summary>
         public bool SayById(string lineId)
         {
+            var profile = SyncProfile();
             if (_library == null || string.IsNullOrEmpty(lineId)) return false;
             if (!_library.TryGetById(lineId, out RillLine line) || line == null) return false;
 
-            var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
             if (line.once && profile != null)
             {
                 if (profile.HasFlag(SaidFlagPrefix + line.id)) return false;
@@ -142,8 +164,8 @@ namespace Ziptide.Gameplay
 
         private void EnqueueMatching(RillTrigger trigger, string key)
         {
+            var profile = SyncProfile();
             if (_library == null) return;
-            var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
 
             _scratch.Clear();
             _library.Collect(trigger, key, _scratch);
@@ -168,21 +190,12 @@ namespace Ziptide.Gameplay
 
         private void PollFlags()
         {
+            var profile = SyncProfile();
             _pollTimer -= Time.deltaTime;
             if (_pollTimer > 0f) return;
             _pollTimer = PollSeconds;
 
-            var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
             if (profile == null || profile.flags == null) return;
-
-            if (!_flagsPrimed)
-            {
-                // First sight of the profile: treat existing flags as history, not news — a returning
-                // save shouldn't replay every reaction line at once (once-latches also guard this).
-                _flagsPrimed = true;
-                for (int i = 0; i < profile.flags.Count; i++) _knownFlags.Add(profile.flags[i]);
-                return;
-            }
 
             for (int i = 0; i < profile.flags.Count; i++)
             {
@@ -219,7 +232,16 @@ namespace Ziptide.Gameplay
                 _revealStarted = Time.time;
                 _lineTimer = LineSeconds + _currentFullText.Length / CharsPerSecond; // reveal + read time
                 if (line.voClip != null)
-                    AudioSource.PlayClipAtPoint(line.voClip, _orb != null ? _orb.transform.position : transform.position, 0.9f);
+                {
+                    // Keep the source addressable so a profile change can stop old dialogue.
+                    if (_voice == null)
+                    {
+                        _voice = (_orb != null ? _orb : gameObject).AddComponent<AudioSource>();
+                        _voice.playOnAwake = false;
+                        _voice.spatialBlend = 1f;
+                    }
+                    _voice.PlayOneShot(line.voClip, 0.9f);
+                }
                 Debug.Log("ZIPTIDE: RILL_LINE id=" + line.id);
             }
         }

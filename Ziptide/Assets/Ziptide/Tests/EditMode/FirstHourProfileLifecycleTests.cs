@@ -195,6 +195,54 @@ namespace Ziptide.Tests.EditMode
             Assert.AreEqual(0f, Read("_dwell"));
         }
 
+        [Test]
+        public void Rill_ReplacementDropsOldDialogueButRetainsFirstNewCue()
+        {
+            var rill = Component<RillCompanion>();
+            var library = ScriptableObject.CreateInstance<RillLineLibrary>();
+            _owned.Add(library);
+            library.lines.Add(new RillLine { id = "old" });
+            library.lines.Add(new RillLine { id = "fresh" });
+            Set(rill, "_library", library);
+            Assert.IsTrue(rill.SayById("old"));
+            Set(rill, "_currentFullText", "old subtitle");
+            Set(rill, "_lineTimer", 4f);
+            var next = ProfileSerializer.NewProfile();
+            Profile(next);
+            Assert.IsTrue(rill.SayById("fresh"));
+            Assert.IsFalse(rill.SayById("fresh"));
+            Assert.IsFalse(next.HasFlag("RILL_SAID_old"));
+            Assert.IsTrue(next.HasFlag("RILL_SAID_fresh"));
+            var queue = RillField<Queue<RillLine>>(rill, "_pending");
+            Assert.AreEqual(1, queue.Count);
+            Assert.AreEqual("fresh", queue.Peek().id);
+            Assert.AreEqual("", RillField<string>(rill, "_currentFullText"));
+            Assert.AreEqual(0f, RillField<float>(rill, "_lineTimer"));
+        }
+
+        [Test]
+        public void Rill_SameProfileKeepsFollowUpsAndReloadTreatsFlagsAsHistory()
+        {
+            var rill = Component<RillCompanion>();
+            var sync = typeof(RillCompanion).GetMethod("SyncProfile", BindingFlags.Instance | BindingFlags.NonPublic);
+            sync.Invoke(rill, null);
+            var tracker = RillField<FollowUpTracker>(rill, "_followUps");
+            tracker.Register(new RillLine { id = "later", trigger = RillTrigger.FollowUp, crossingsDelay = 2 });
+            sync.Invoke(rill, null);
+            Assert.AreSame(tracker, RillField<FollowUpTracker>(rill, "_followUps"));
+            Assert.AreEqual(1, tracker.PendingCount);
+            var loaded = ProfileSerializer.NewProfile();
+            loaded.playerId = _save.Profile.playerId;
+            loaded.SetFlag("past");
+            Profile(loaded);
+            sync.Invoke(rill, null);
+            Assert.AreEqual(0, RillField<FollowUpTracker>(rill, "_followUps").PendingCount);
+            Assert.IsTrue(RillField<HashSet<string>>(rill, "_knownFlags").Contains("past"));
+        }
+
+        private static T RillField<T>(RillCompanion owner, string name) => (T)typeof(RillCompanion)
+            .GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
+
         private FirstHourProgressCore Core => Get<FirstHourProgressCore>("_core");
         private void Profile(PlayerProfile profile) => Set(_save, "<Profile>k__BackingField", profile);
         private PlayerProfile CompletedThrough(int last)
