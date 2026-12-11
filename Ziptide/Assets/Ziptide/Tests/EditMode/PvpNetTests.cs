@@ -10,6 +10,51 @@ namespace Ziptide.Tests.EditMode
     public class PvpNetTests
     {
         [Test]
+        public void Slipstream_CannotSkipReverseOrStartWide()
+        {
+            var lap = new Ziptide.Gameplay.SlipstreamLap();
+            var p = Ziptide.Gameplay.SlipstreamLap.Route[0] + UnityEngine.Vector3.up;
+            var z = UnityEngine.Vector3.forward;
+            var x = UnityEngine.Vector3.right;
+            Assert.IsFalse(lap.Step(p+z,p-z,1));
+            Assert.IsFalse(lap.Step(p+3*x-z,p+3*x+z,2));
+            Assert.IsTrue(lap.Step(p-z,p+z,3));
+            Assert.IsFalse(lap.Step(p-z,p+z,4));
+            Assert.AreEqual(1,lap.Next);
+            Assert.IsFalse(lap.Step(p,p+6*x,5));
+            Assert.IsFalse(lap.Running);
+            Assert.AreEqual(0,lap.Best);
+        }
+
+        [Test]
+        public void Slipstream_TraversesRealGeometryAndKeepsFasterLap()
+        {
+            var lap = new Ziptide.Gameplay.SlipstreamLap();
+            var route = Ziptide.Gameplay.SlipstreamLap.Route;
+            double time=0;
+            var prev=route[0]+UnityEngine.Vector3.up-UnityEngine.Vector3.forward;
+            Assert.IsTrue(lap.Step(prev,route[0]+UnityEngine.Vector3.up,0));
+            for(int run=1;run<=2;run++)
+            {
+                for(int i=0;i<route.Length;i++)
+                {
+                    var a=route[i]+UnityEngine.Vector3.up;
+                    var b=route[(i+1)%route.Length]+UnityEngine.Vector3.up;
+                    for(int j=0;j<8;j++)
+                    {
+                        time+=run/8.0;
+                        lap.Step(UnityEngine.Vector3.Lerp(a,b,j/8f),
+                            UnityEngine.Vector3.Lerp(a,b,(j+1)/8f),time);
+                    }
+                    Assert.AreEqual((i+2)%route.Length,lap.Next);
+                }
+                Assert.AreEqual(12000*run,lap.Last);
+                Assert.AreEqual(12000,lap.Best);
+            }
+        }
+
+
+        [Test]
         public void Loopback_IsHost_LocalPlayerZero()
         {
             var t = new LoopbackPvpTransport();

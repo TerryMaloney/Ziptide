@@ -36,13 +36,12 @@ namespace ZiptideNet
         {
             if (!RecoveryRuntimeGate.Allows(RecoveryFeatureId.NetBootstrap)) return false;
 
-            if (_launcherGo == null)
-            {
-                _launcherGo = new GameObject("__PhotonPvpLauncher");
-                Object.DontDestroyOnLoad(_launcherGo);
-                var launcher = _launcherGo.AddComponent<PhotonPvpLauncher>();
-                launcher.roomCode = string.IsNullOrEmpty(roomCode) ? "ZIP-001" : roomCode;
-            }
+            if (_launcherGo != null || string.IsNullOrEmpty(roomCode)) return false;
+            if (roomCode.StartsWith("RUN-") && roomCode.Length != 12) return false;
+            _launcherGo = new GameObject("__PhotonPvpLauncher");
+            Object.DontDestroyOnLoad(_launcherGo);
+            var launcher = _launcherGo.AddComponent<PhotonPvpLauncher>();
+            launcher.roomCode = roomCode;
             return true;
         }
 
@@ -50,6 +49,7 @@ namespace ZiptideNet
         {
             if (_launcherGo != null)
             {
+                _launcherGo.GetComponent<PhotonPvpLauncher>().Shutdown();
                 Object.Destroy(_launcherGo);
                 _launcherGo = null;
             }

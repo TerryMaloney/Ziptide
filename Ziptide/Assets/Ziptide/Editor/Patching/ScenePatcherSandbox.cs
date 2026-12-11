@@ -120,6 +120,8 @@ namespace Ziptide.Editor.Patching
             EnsureLighting();
             EnsureEventSystem();
             EnsureFloor();
+            var circuit = PatcherUtil.EnsureRootObject("SlipstreamCircuit", new Vector3(32f, 0f, 0f));
+            PatcherUtil.EnsureComponent<Ziptide.Gameplay.SlipstreamCircuit>(circuit);
             EnsureWorldRuntime();
             EnsureSpawn("player", new Vector3(0f, 0.1f, 0f));
             foreach (var z in Zones)

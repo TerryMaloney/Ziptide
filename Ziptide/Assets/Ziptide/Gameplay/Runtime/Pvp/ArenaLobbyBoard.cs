@@ -182,7 +182,8 @@ namespace Ziptide.Gameplay
                 else
                 {
                     PvpOnlinePresence.Ensure();
-                    bool ok = Ziptide.Multiplayer.PvpNetHub.StartOnline(Ziptide.Multiplayer.PvpNetHub.RoomCode);
+                    var code = Ziptide.Multiplayer.PvpNetHub.RoomCode;
+                    bool ok = Ziptide.Multiplayer.PvpNetHub.StartOnline(code.StartsWith("RUN-") ? "ZIP-001" : code);
                     Debug.Log("ZIPTIDE: LOBBY_ONLINE_START room=" + Ziptide.Multiplayer.PvpNetHub.RoomCode + " ok=" + ok);
                 }
             });
