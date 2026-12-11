@@ -77,6 +77,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Ziptide/Scenes/Arenas/Arena_Void.unity
     guid: f4bec8bcb60afb549849c7870d4d7065
+  - enabled: 1
+    path: Assets/Ziptide/Scenes/SpaceLane_Trial.unity
+    guid: 6bcad909209d6cb429621d4e44d3166b
+  - enabled: 1
+    path: Assets/Scenes/W011_Undercroft.unity
+    guid: a6e9af50ecb8e8d4ebbc9be077b9c8fb
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f,
       type: 2}

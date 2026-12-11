@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3f840fe4219486e8ee06ee2f478847f, type: 3}
+  m_Name: AugmentSureStep
+  m_EditorClassIdentifier: Ziptide.Content::Ziptide.Content.AugmentDefinition
+  itemId: augment_sure_step
+  modelPrefab: {fileID: 0}
+  forgeRecipeId: 
+  mass: 0.5
+  colliderSizeOverride: {x: 0, y: 0, z: 0}
+  damage: 0
+  visualScale: {x: 0, y: 0, z: 0}
+  visualColor: {r: 0, g: 0, b: 0, a: 0}
+  gripLocalPos: {x: 0, y: 0, z: 0}
+  muzzleLocalPos: {x: 0, y: 0, z: 0}
+  gripLocalEuler: {x: 0, y: 0, z: 0}
+  laserSightColor: {r: 0, g: 0, b: 0, a: 0}
+  augmentKind: 1
+  cooldownSeconds: 0
+  durationSeconds: 0
+  effectId: sure_step
+  magnitude: 0.5
+  gemColor: {r: 0.45, g: 0.85, b: 0.5, a: 1}

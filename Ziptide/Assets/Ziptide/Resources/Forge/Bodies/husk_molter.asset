@@ -1,0 +1,201 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32f74e0f803346e5a914dbe6a9955020, type: 3}
+  m_Name: husk_molter
+  m_EditorClassIdentifier: Ziptide.Visuals::Ziptide.Visuals.ForgeCreatureBody
+  bodyId: husk_molter
+  coreParts:
+  - name: Carapace
+    op: 11
+    size: {x: 0.34, y: 0.24, z: 0.4}
+    bevel: 0
+    segments: 16
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.18, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 1
+    noiseAmplitude: 0.015
+    noiseFrequency: 10
+    noiseSeed: 3
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Belly
+    op: 4
+    size: {x: 0.26, y: 0.12, z: 0.32}
+    bevel: 1
+    segments: 12
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.12, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: RidgeFin
+    op: 5
+    size: {x: 0.05, y: 0.13, z: 0.34}
+    bevel: 0
+    segments: 4
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.32, z: -0.02}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: RidgeFin2
+    op: 5
+    size: {x: 0.04, y: 0.08, z: 0.2}
+    bevel: 0
+    segments: 4
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.3, z: -0.16}
+    eulerRotation: {x: -15, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: PlateL
+    op: 0
+    size: {x: 0.05, y: 0.1, z: 0.26}
+    bevel: 0.01
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0.15, y: 0.18, z: 0}
+    eulerRotation: {x: 0, y: 0, z: -25}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: PlateR
+    op: 0
+    size: {x: 0.05, y: 0.1, z: 0.26}
+    bevel: 0.01
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: -0.15, y: 0.18, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 25}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  limbs:
+  - name: LegFront
+    attachLocal: {x: 0.14, y: 0.15, z: 0.13}
+    chainDirection: {x: 0.9, y: -1, z: 0.25}
+    role: 1
+    mirrorX: 1
+    segments:
+    - size: {x: 0.034, y: 0.14, z: 0.038}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.2
+      bendDegrees: -18
+    - size: {x: 0.024, y: 0.12, z: 0.028}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.5
+      bendDegrees: 55
+  - name: LegRear
+    attachLocal: {x: 0.14, y: 0.15, z: -0.13}
+    chainDirection: {x: 0.9, y: -1, z: -0.25}
+    role: 1
+    mirrorX: 1
+    segments:
+    - size: {x: 0.034, y: 0.14, z: 0.038}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.2
+      bendDegrees: -18
+    - size: {x: 0.024, y: 0.12, z: 0.028}
+      paletteSlot: 0
+      rounded: 1
+      taper: 0.5
+      bendDegrees: 55
+  palette:
+  - {r: 0.2, g: 0.26, b: 0.17, a: 1}
+  - {r: 0.35, g: 0.45, b: 0.3, a: 1}
+  - {r: 0.55, g: 0.58, b: 0.45, a: 1}
+  - {r: 1, g: 0.6, b: 0.2, a: 1}
+  slotStyles:
+  - style: 3
+    wear: 0.3
+    grime: 0.55
+    panelDensity: 0
+    cellSize: 0.05
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 3
+    wear: 0.2
+    grime: 0.65
+    panelDensity: 0
+    cellSize: 0.07
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 4
+    wear: 0.35
+    grime: 0.4
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 8
+    wear: 0.35
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 1, g: 0.6, b: 0.2, a: 1}
+    emissiveIntensity: 1.4
+  budgetTris: 10000
+  eyeLocal: {x: 0, y: 0.24, z: 0.21}
+  eyeRadius: 0.035
+  eyePaletteSlot: 3

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a7c91e5b2d84f06a1c3e9d7f5b30a0a, type: 3}
+  m_Name: tide_skiff
+  m_EditorClassIdentifier: Ziptide.Content::Ziptide.Content.VehicleDefinition
+  id: tide_skiff
+  displayName: tide skiff
+  archetype: 2
+  biomeId: tideflats
+  cruiseSpeed: 12
+  boostMultiplier: 1.6
+  hoverHeight: 0.5
+  roamRadius: 220
+  seatLocalPos: {x: 0, y: 0.55, z: -0.2}

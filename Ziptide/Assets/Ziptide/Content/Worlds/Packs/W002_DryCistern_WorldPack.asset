@@ -80,21 +80,27 @@ MonoBehaviour:
   - id: garden_grove_0
     plantId: dew_bulb
     localPosition: {x: -78.88743, y: 2.9779317, z: -73.726105}
+    hazardStrength01: 0
   - id: garden_grove_1
     plantId: rust_fern
     localPosition: {x: -75.68743, y: 2.9779317, z: -73.726105}
+    hazardStrength01: 0
   - id: garden_grove_2
     plantId: glass_reed
     localPosition: {x: -72.487434, y: 2.9779317, z: -73.726105}
+    hazardStrength01: 0
   - id: garden_grove_3
     plantId: dew_bulb
     localPosition: {x: -78.88743, y: 2.9779317, z: -68.9261}
+    hazardStrength01: 0
   - id: garden_grove_4
     plantId: rust_fern
     localPosition: {x: -75.68743, y: 2.9779317, z: -68.9261}
+    hazardStrength01: 0
   - id: garden_grove_5
     plantId: glass_reed
     localPosition: {x: -72.487434, y: 2.9779317, z: -68.9261}
+    hazardStrength01: 0
   sockets:
   - id: socket_works
     resourceId: mineral
@@ -102,8 +108,18 @@ MonoBehaviour:
     ratePerSecond: 0.05
     storageCap: 40
     localPosition: {x: 108.65401, y: 7.747499, z: 73.974396}
-  deliberatelySilent: 0
+  beltFloors:
+  - id: belt_pad_cistern_extractor
+    localPosition: {x: 107.15401, y: 7.067499, z: 72.7744}
+    width: 8
+    depth: 4
+    cellSize: 0.8
+    feedMineId: cistern_extractor
+    payoutResourceId: mineral
+    dispenser: 1
+    conductor: 1
   audioProfile: {fileID: 11400000, guid: 6fbda911a1633ed4eac94eed037a0781, type: 2}
+  deliberatelySilent: 0
   flagsRequired:
   - toxiccity_complete
   flagsGranted:

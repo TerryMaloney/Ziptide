@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ced9f85ce2c5966e612be06a27474e1, type: 3}
+  m_Name: prop_patched_crate
+  m_EditorClassIdentifier: Ziptide.Visuals::Ziptide.Visuals.ForgeRecipeDefinition
+  recipeId: prop_patched_crate
+  schemaVersion: 2
+  surfaceFamily: Salvage
+  storyTags:
+  - prop
+  palette:
+  - {r: 0.38, g: 0.3, b: 0.2, a: 1}
+  - {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  - {r: 0.45, g: 0.28, b: 0.16, a: 1}
+  slotStyles:
+  - style: 0
+    wear: 0.5
+    grime: 0.45
+    panelDensity: 2
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 1
+    wear: 0.6
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 2
+    wear: 0.5
+    grime: 0.5
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  budgetTris: 800
+  parts:
+  - name: Body
+    op: 0
+    size: {x: 0.7, y: 0.62, z: 0.7}
+    bevel: 0.03
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.31, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: BandLow
+    op: 0
+    size: {x: 0.74, y: 0.07, z: 0.74}
+    bevel: 0.01
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.16, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: BandHigh
+    op: 0
+    size: {x: 0.74, y: 0.07, z: 0.74}
+    bevel: 0.01
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.48, z: 0}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: PatchPlate
+    op: 0
+    size: {x: 0.26, y: 0.2, z: 0.03}
+    bevel: 0.008
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0.14, y: 0.34, z: 0.36}
+    eulerRotation: {x: 0, y: 0, z: 5}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: BoltRow
+    op: 6
+    size: {x: 0.04, y: 0.04, z: 0.24}
+    bevel: 0
+    segments: 4
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0.14, y: 0.45, z: 0.375}
+    eulerRotation: {x: 0, y: 90, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  sockets: []
+  qualityState: 0
+  lockedContentHash: 
+  storyRole: "Patched salvage crate \u2014 the E5.3 dressing prop set."
+  storyRefs:
+  - dressing_scatter
+  worldRuleRefs:
+  - W002_DryCistern
+  - ToxicCity
+  tokenRefs:
+  - rusted_metal
