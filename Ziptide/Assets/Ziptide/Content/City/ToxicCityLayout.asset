@@ -370,7 +370,7 @@ MonoBehaviour:
     combat: 1
     variantId: drone_standard
   - id: Patrol_Canal
-    center: {x: -22, y: 0, z: -46}
+    center: {x: -22, y: 0, z: -25}
     radius: 4
     count: 2
     respawnDelay: 16
@@ -415,13 +415,13 @@ MonoBehaviour:
     respawnDelay: 0
     creatureId: tendril
   - id: Molters_Colonnade
-    center: {x: -44, y: 0, z: 6}
+    center: {x: -54, y: 0, z: 6}
     radius: 3
     count: 2
     respawnDelay: 40
     creatureId: husk_molter
   - id: Stalker_RingCanal
-    center: {x: 72.9, y: 0, z: -12.8}
+    center: {x: -12.9, y: 0, z: 72.9}
     radius: 26
     count: 1
     respawnDelay: 60

@@ -1053,7 +1053,7 @@
             "center": {
                 "x": -22,
                 "y": 0,
-                "z": -46
+                "z": -25
             },
             "radius": 4,
             "count": 2,
@@ -1102,7 +1102,7 @@
         {
             "id": "Molters_Colonnade",
             "center": {
-                "x": -44,
+                "x": -54,
                 "y": 0,
                 "z": 6
             },
@@ -1114,9 +1114,9 @@
         {
             "id": "Stalker_RingCanal",
             "center": {
-                "x": 72.9,
+                "x": -12.9,
                 "y": 0,
-                "z": -12.8
+                "z": 72.9
             },
             "radius": 26,
             "count": 1,
