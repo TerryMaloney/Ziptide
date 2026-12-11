@@ -33,7 +33,9 @@ namespace Ziptide.Build
         private const string ToxicCityExitPackPath =
             "Assets/Ziptide/Content/Worlds/Packs/ToxicCityExit_WorldPack.asset";
         private const string GoldenBridgeName = "__RECOVERY_GOLDEN_SHIPYARD_BRIDGE";
-        private static readonly Vector3 GoldenBridgeCenter = new Vector3(0f, -0.5f, -39.5f);
+        // Spans the 1 m seam between the berth's front edge and the Shipyard district's rear edge
+        // (ring re-lay 2026-12-11: berth z=-142 +/- 8, Shipyard z=-124 +/- 9, so the seam is z -134..-133).
+        private static readonly Vector3 GoldenBridgeCenter = new Vector3(0f, -0.5f, -133.5f);
         private static readonly Vector3 GoldenBridgeSize = new Vector3(20f, 1f, 2f);
 
         /// <summary>Exact return scene authorized by the three-scene recovery profile.</summary>

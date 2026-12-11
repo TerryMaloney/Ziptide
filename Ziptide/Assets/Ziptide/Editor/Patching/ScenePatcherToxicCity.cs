@@ -248,10 +248,12 @@ namespace Ziptide.Editor.Patching
             kit.seed = 1337;
             kit.walkwayHeight = 0f;
 
-            // Districts — a coherent dock-to-plaza city.
+            // Districts on the ring city (2026-12-11 re-lay; docs/worldspecs/ToxicCity.spec.json is truth and
+            // overwrites this): the berth -> Shipyard -> Dispatch -> Plaza spine now runs from the SOUTH
+            // harbour through the sea-wall mouth, the wedge lane and the causeway to the tower.
             kit.districts.Add(new DistrictDef
             {
-                id = "Shipyard", anchor = new Vector3(0f, 0f, -30f), bounds = new Vector2(22f, 18f), heightTier = 1,
+                id = "Shipyard", anchor = new Vector3(0f, 0f, -124f), bounds = new Vector2(22f, 18f), heightTier = 1,
                 // 4.5 m, not 2 m: at 16 m tall a 2 m mast is 8:1 and reads as a stick with no surface
                 // to put a ruler on (LandmarkScaleCore.ReadsAsStick). Pulled in from x=8 to x=5 at the
                 // same time — the wider footprint would otherwise intersect the east facade row.
@@ -260,12 +262,12 @@ namespace Ziptide.Editor.Patching
             });
             kit.districts.Add(new DistrictDef
             {
-                id = "Dispatch", anchor = new Vector3(0f, 0f, -8f), bounds = new Vector2(20f, 18f), heightTier = 1,
+                id = "Dispatch", anchor = new Vector3(0f, 0f, -58f), bounds = new Vector2(20f, 18f), heightTier = 1,
                 heroBuildings = { new HeroBuildingDef { id = "DispatchHall", localPos = new Vector3(0f, 0f, 6f), footprint = new Vector2(8f, 7f), height = 4.5f, interior = InteriorKind.JobGiver, doorLocalPos = new Vector3(0f, 0f, -3.5f), interiorMarkerId = "dispatch_inside" } },
             });
             kit.districts.Add(new DistrictDef
             {
-                id = "Plaza", anchor = new Vector3(0f, 0f, 28f), bounds = new Vector2(24f, 22f), heightTier = 2,
+                id = "Plaza", anchor = new Vector3(0f, 0f, -30f), bounds = new Vector2(24f, 22f), heightTier = 2,
                 landmarks =
                 {
                     new LandmarkDef { name = "OligarchTower", localPos = new Vector3(9f, 0f, 6f), height = 40f, width = 6f },
@@ -274,38 +276,36 @@ namespace Ziptide.Editor.Patching
             });
             kit.districts.Add(new DistrictDef
             {
-                id = "Market", anchor = new Vector3(26f, 0f, 8f), bounds = new Vector2(22f, 20f), heightTier = 1,
+                id = "Market", anchor = new Vector3(46f, 0f, -16f), bounds = new Vector2(22f, 20f), heightTier = 1,
                 props = { new PropPatchDef { kind = "Stall", center = Vector3.zero, size = new Vector2(12f, 12f), density = 0.5f } },
             });
             kit.districts.Add(new DistrictDef
             {
-                id = "CanalRow", anchor = new Vector3(-26f, 0f, 8f), bounds = new Vector2(16f, 26f), heightTier = 1,
+                id = "CanalRow", anchor = new Vector3(-42f, 0f, -30f), bounds = new Vector2(16f, 26f), heightTier = 1,
                 heroBuildings = { new HeroBuildingDef { id = "RelayVault", localPos = new Vector3(0f, 0f, 0f), footprint = new Vector2(9f, 8f), height = 5f, interior = InteriorKind.Mission, doorLocalPos = new Vector3(0f, 0f, -4f), interiorMarkerId = "relay_node" } },
             });
 
             // Connections — main boulevard + side streets forming a loop (so it walks as a city).
             kit.connections.Add(new ConnectionDef { fromDistrictId = "Shipyard", toDistrictId = "Dispatch", kind = ConnectionKind.GroundStreet, width = 8f });
-            kit.connections.Add(new ConnectionDef { fromDistrictId = "Dispatch", toDistrictId = "Plaza", kind = ConnectionKind.GroundStreet, width = 8f });
             kit.connections.Add(new ConnectionDef { fromDistrictId = "Plaza", toDistrictId = "Market", kind = ConnectionKind.GroundStreet, width = 6f });
             kit.connections.Add(new ConnectionDef { fromDistrictId = "Dispatch", toDistrictId = "Market", kind = ConnectionKind.GroundStreet, width = 6f });
             kit.connections.Add(new ConnectionDef { fromDistrictId = "Plaza", toDistrictId = "CanalRow", kind = ConnectionKind.ElevatedWalkway, width = 5f, tier = 1 });
             kit.connections.Add(new ConnectionDef { fromDistrictId = "Dispatch", toDistrictId = "CanalRow", kind = ConnectionKind.Bridge, width = 5f });
-            kit.connections.Add(new ConnectionDef { fromDistrictId = "CanalRow", toDistrictId = "Market", kind = ConnectionKind.Ramp, width = 5f });
 
             // Canals — toxic sludge in the gaps the elevated walkway/bridge cross.
-            kit.canals.Add(new CanalRegionDef { center = new Vector3(-14f, 0f, 16f), size = new Vector2(14f, 30f), depth = 2.2f });
-            kit.canals.Add(new CanalRegionDef { center = new Vector3(0f, 0f, 10f), size = new Vector2(10f, 12f), depth = 2f });
+            kit.canals.Add(new CanalRegionDef { center = new Vector3(-22f, 0f, -46f), size = new Vector2(14f, 30f), depth = 2.2f });
+            kit.canals.Add(new CanalRegionDef { center = new Vector3(22f, 0f, -56f), size = new Vector2(10f, 12f), depth = 2f });
 
             // Drone zones — NOT every district. Passive tutorial trio + two combat patrols.
-            kit.droneZones.Add(new DroneZoneDef { id = "Tutorial_Dispatch", center = new Vector3(0f, 0f, -8f), radius = 4f, count = 3, respawnDelay = 0f, combat = false });
-            kit.droneZones.Add(new DroneZoneDef { id = "Patrol_Market", center = new Vector3(26f, 0f, 8f), radius = 6f, count = 3, respawnDelay = 14f, combat = true });
-            kit.droneZones.Add(new DroneZoneDef { id = "Patrol_Canal", center = new Vector3(-14f, 0f, 16f), radius = 4f, count = 2, respawnDelay = 16f, combat = true });
+            kit.droneZones.Add(new DroneZoneDef { id = "Tutorial_Dispatch", center = new Vector3(0f, 0f, -60f), radius = 4f, count = 3, respawnDelay = 0f, combat = false });
+            kit.droneZones.Add(new DroneZoneDef { id = "Patrol_Market", center = new Vector3(46f, 0f, -16f), radius = 6f, count = 3, respawnDelay = 14f, combat = true });
+            kit.droneZones.Add(new DroneZoneDef { id = "Patrol_Canal", center = new Vector3(-22f, 0f, -46f), radius = 4f, count = 2, respawnDelay = 16f, combat = true });
 
-            // Shipyard berth + static ship, just past the shipyard district.
+            // Shipyard berth + static ship in the south harbour, just past the shipyard district.
             kit.shipyard = new ShipyardBerthDef
             {
                 enabled = true,
-                berthCenter = new Vector3(0f, 0f, -48f),
+                berthCenter = new Vector3(0f, 0f, -142f),
                 berthSize = new Vector2(20f, 16f),
                 shipLocalPos = new Vector3(0f, 1.6f, 0f),
                 shipSize = new Vector3(5f, 3f, 12f),

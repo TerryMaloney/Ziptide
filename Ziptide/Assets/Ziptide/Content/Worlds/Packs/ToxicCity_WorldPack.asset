@@ -21,21 +21,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7d9c98203920ce349829191f9bff1b64, type: 2}
   spawnMarkers:
   - markerId: player
-    localPosition: {x: 0, y: 0.1, z: -8}
+    localPosition: {x: 0, y: 0.1, z: -58}
     localEulerAngles: {x: 0, y: 0, z: 0}
   collectibles:
-  - itemId: artifact_half_b
-    displayName: the Dockmaster's paperweight
-    localPosition: {x: -3.2, y: 0.1, z: -30}
+  - placementId: 
+    itemId: artifact_half_b
+    displayName: the humming half
+    localPosition: {x: 151.6, y: 1.4, z: 87.5}
     flagOnCollect: ARTIFACT_HALF_B
     accentColor: {r: 0.45, g: 0.85, b: 0.82, a: 1}
+  - placementId: 
+    itemId: waker_log_flats
+    displayName: survey log slate
+    localPosition: {x: 148.4, y: 0.4, z: 84.6}
+    flagOnCollect: WAKER_LOG_FLATS
+    accentColor: {r: 0.85, g: 0.72, b: 0.35, a: 1}
   choices: []
   machines:
   - machineId: signal_relay
     displayName: signal relay
-    localPosition: {x: -26, y: 0, z: 8}
+    localPosition: {x: -42, y: 0, z: -30}
     partItemId: relay_cell
-    partLocalPosition: {x: -22.8, y: 0, z: 5.6}
+    partLocalPosition: {x: -38.8, y: 0, z: -32.4}
   mines: []
   gardens: []
   sockets: []

@@ -154,6 +154,24 @@ namespace Ziptide.Tests.EditMode
         }
 
         [Test]
+        public void ARotatedRing_LeavesTheHarbourSpineOpen()
+        {
+            // ToxicCity's 2026-12-11 re-lay: the harbour faces south (270°) and the wedges are rotated
+            // 18° so a gap between two wedges lines up with the harbour mouth and the causeway. The
+            // berth -> Shipyard -> Dispatch street (8 m wide) runs down that gap; no shack may stand in it.
+            const float harbour = 270f * Mathf.Deg2Rad;
+            List<ShantyPlot> plots = ShantyWedgePlanner.Plan(Inner, Outer, Wedges, 18f * Mathf.Deg2Rad,
+                Canals, CanalWidth, CanalPhase, Seed, ShantyWedgeSettings.Default);
+            Assert.IsNotEmpty(plots);
+            foreach (ShantyPlot p in plots)
+            {
+                float clearance = Mathf.Abs(ShantyWedgePlanner.AngleDelta(harbour, p.Angle)) * p.Radius
+                    - p.Width * 0.5f;
+                Assert.GreaterOrEqual(clearance, 4f, "a shack stands in the harbour spine at angle " + p.Angle);
+            }
+        }
+
+        [Test]
         public void ADegenerateBand_PlansNothing()
         {
             Assert.IsEmpty(ShantyWedgePlanner.Plan(100f, 90f, Wedges, Canals, CanalWidth, CanalPhase, Seed,

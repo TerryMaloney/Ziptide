@@ -259,6 +259,10 @@ namespace Ziptide.Content
         [Header("2. Shanty wedges + the canal ring")]
         [Tooltip("4-5 irregular wedges of stacked corrugated tenements.")]
         public int wedgeCount = 5;
+        [Tooltip("Rotates the wedges about the tower (degrees). Use it to line a gap between two wedges "
+                 + "up with the harbour mouth and a causeway, so the walk in from the berth is a lane "
+                 + "rather than a wall of shanties. 0 = wedge 0 centred on +X.")]
+        public float wedgePhaseDegrees = 0f;
         public float wedgeOuterRadius = 108f;
         [Tooltip("The ring canal that separates the island knot from the wedges.")]
         public float canalRingRadius = 62f;

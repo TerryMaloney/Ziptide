@@ -211,8 +211,8 @@ namespace Ziptide.Editor.Patching
             float inner = r.canalRingRadius + r.canalWidth * 0.7f;
             float outer = r.wedgeOuterRadius;
             List<ShantyPlot> plots = ShantyWedgePlanner.Plan(inner, outer, r.wedgeCount,
-                r.radialCanalCount, r.canalWidth * RadialCanalWidthScale, RadialCanalPhase,
-                seed ^ 0x5A17E, ShantyWedgeSettings.Default);
+                r.wedgePhaseDegrees * Mathf.Deg2Rad, r.radialCanalCount, r.canalWidth * RadialCanalWidthScale,
+                RadialCanalPhase, seed ^ 0x5A17E, ShantyWedgeSettings.Default);
             var detail = new System.Random(seed ^ 0x3D1A7);
 
             var materials = new[]
