@@ -40,10 +40,32 @@ namespace Ziptide.Editor.Patching
         private static readonly Dictionary<Key, Material> _cache = new Dictionary<Key, Material>();
 
         /// <summary>How many distinct looks this bake has asked for. The number the budget cares about.</summary>
-        public static int Count => _cache.Count;
+        public static int Count => _cache.Count + _panes.Count;
 
         /// <summary>Drop everything. MUST run per scene — these materials live inside the scene file.</summary>
-        public static void Reset() => _cache.Clear();
+        public static void Reset()
+        {
+            _cache.Clear();
+            _panes.Clear();
+        }
+
+        private static readonly Dictionary<Color, Material> _panes = new Dictionary<Color, Material>();
+
+        /// <summary>
+        /// Interior-mapped window glass (BUILDING_INTERIORS Tier A), one instance per tint per bake.
+        /// Building kits used to make one per window, so a styled district carried hundreds of copies.
+        /// Null when the shader is not in the project, so callers fall back to <see cref="Get(Color)"/>.
+        /// </summary>
+        public static Material InteriorPane(Color tint)
+        {
+            if (_panes.TryGetValue(tint, out var cached) && cached != null) return cached;
+            var shader = Shader.Find("Ziptide/InteriorMapping");
+            if (shader == null) return null;
+            var m = new Material(shader) { name = "Pane_" + ColorUtility.ToHtmlStringRGB(tint) };
+            m.SetColor("_GlassTint", tint);
+            _panes[tint] = m;
+            return m;
+        }
 
         /// <summary>An opaque unlit-shaded colour.</summary>
         public static Material Get(Color color) => Get(color, 0f);
