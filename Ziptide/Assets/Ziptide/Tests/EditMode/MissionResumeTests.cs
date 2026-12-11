@@ -52,6 +52,93 @@ namespace Ziptide.Tests.EditMode
             session.Collect("manifest_primary"); session.SetRepairStage("coupler", 3); Commit(session);
         }
 
+        // Pilot-shaped fixtures, independent of a local bake. This checks the save contract,
+        // not the physical identity of respawned encounters or the generated asset bindings.
+        [TestCase(false)]
+        [TestCase(true)]
+        public void SixStepPilot_InterruptAtEachVerb_OnlyOnePayout(bool cistern)
+        {
+            var pack = Pack();
+            var job = pack.jobs[0];
+            job.steps.Clear();
+            pack.collectibles.Clear();
+            pack.flagsGranted.Clear();
+            string world = cistern ? "W002_DryCistern" : "ToxicCity";
+            pack.sceneName = world;
+            job.jobId = cistern ? "w002_pumps" : "toxiccity_contract";
+            job.completionFlag = cistern ? "W002_COMPLETE" : "toxiccity_complete";
+            pack.flagsGranted.Add(cistern ? "W002_COMPLETE" : "W001_COMPLETE");
+            string machine = cistern ? "cistern_pump" : "relay";
+            pack.machines.Clear();
+            pack.machines.Add(new MachineSpawnDefinition { machineId = machine });
+            job.reward.Clear();
+            job.reward.Add(new ResourceCost { resourceId = "credits", amount = cistern ? 60 : 100 });
+            if (cistern) job.reward.Add(new ResourceCost { resourceId = "mineral", amount = 5 });
+            void Marker(string id)
+            {
+                var step = Asset<GoToMarkerStepDefinition>();
+                step.stepId = step.markerId = id;
+                job.steps.Add(step);
+            }
+            Marker("arrival");
+            var drones = Asset<DisableDronesCountStepDefinition>();
+            drones.stepId = "encounter"; drones.count = 3; job.steps.Add(drones);
+            if (cistern)
+            {
+                var collect = Asset<CollectItemIdCountStepDefinition>();
+                collect.stepId = "samples"; collect.itemId = "mineral_sample"; collect.count = 3;
+                job.steps.Add(collect);
+                foreach (var id in new[] { "ruin", "camp", "grove" })
+                    pack.collectibles.Add(new CollectibleSpawnDefinition { placementId = id, itemId = collect.itemId });
+            }
+            Marker("works");
+            var repair = Asset<RepairMachineCountStepDefinition>();
+            repair.stepId = "repair"; repair.machineId = machine; repair.count = 1; job.steps.Add(repair);
+            if (!cistern) Marker("survey");
+            Marker("finish");
+            MissionCheckpointSession Resume(PlayerProfile profile)
+            {
+                Assert.IsTrue(MissionCheckpointSession.TryOpen(profile, world, pack, out var result, out var error), error);
+                return result;
+            }
+            var session = Resume(ProfileSerializer.NewProfile());
+            void Reload()
+            {
+                Commit(session);
+                session = Resume(ProfileSerializer.Deserialize(ProfileSerializer.Serialize(session.Profile)));
+            }
+            if (cistern) { Assert.IsTrue(session.Collect("ruin")); Reload(); }
+            session.StartOrResume();
+            session.Runtime.ReportGoToArrived("arrival");
+            session.Runtime.ReportDroneDisabled(); Reload();
+            Assert.AreEqual(1, session.Runtime.DroneProgress);
+            session.Runtime.ReportDroneDisabled(); session.Runtime.ReportDroneDisabled(); Reload();
+            if (cistern)
+            {
+                Assert.IsFalse(session.Collect("ruin"));
+                Assert.IsTrue(session.Collect("camp")); Reload();
+                Assert.AreEqual(2, session.Runtime.CollectProgress);
+                Assert.IsTrue(session.Collect("grove")); Reload();
+            }
+            session.Runtime.ReportGoToArrived("works");
+            for (int stage = 1; stage <= 3; stage++)
+            {
+                Assert.IsTrue(session.SetRepairStage(machine, stage)); Reload();
+                Assert.AreEqual(stage, session.RepairStageFor(machine));
+            }
+            if (!cistern) { session.Runtime.ReportGoToArrived("survey"); Reload(); }
+            Assert.AreEqual(5, session.Runtime.CurrentStepIndex);
+            Assert.IsFalse(session.Profile.HasFlag(job.completionFlag));
+            session.Runtime.ReportGoToArrived("finish"); Reload();
+            session.StartOrResume(); Reload();
+            Assert.IsTrue(session.Runtime.IsComplete);
+            Assert.IsTrue(session.Profile.HasFlag(job.completionFlag));
+            Assert.IsTrue(session.Profile.HasFlag(pack.flagsGranted[0]));
+            Assert.AreEqual(cistern ? 60 : 100, session.Profile.GetResource("credits"));
+            if (cistern) Assert.AreEqual(5, session.Profile.GetResource("mineral"));
+            Assert.AreEqual(1, session.Profile.GetWorld(world).missionReceipts.Count);
+        }
+
         [Test]
         public void EarlyPickupAndPartialRepair_ReloadThenComplete_PaysOnce()
         {
