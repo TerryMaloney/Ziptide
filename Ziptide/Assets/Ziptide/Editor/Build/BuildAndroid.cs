@@ -62,6 +62,9 @@ namespace Ziptide.Build
                 Ziptide.Editor.Patching.BuildingStyleAuthor.EnsureAllAuthored);
             RunRequired("CosmeticAuthor.EnsureAuthored",
                 Ziptide.Editor.Patching.CosmeticAuthor.EnsureAuthored);
+            // Player avatar prefabs (docs/systems/PLAYER_AVATAR.md): idempotent rebuild from the parts FBX.
+            RunRequired("SuitAvatarAuthor.EnsureAuthored",
+                () => { Ziptide.Editor.Art.SuitAvatarAuthor.EnsureAuthored(); });
             RunRequired("CameraAuthor.EnsureAuthored",
                 () =>
                 {
