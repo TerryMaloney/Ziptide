@@ -35,6 +35,24 @@ obligations, and `distributionStatus: approved`. Unknown terms are written as
   recommendation (defines off until online ships, demos stripped) is in the decision doc.
 - **Owner:** Multiplayer lane.
 
+### hunyuan3d
+
+- **Provider:** Tencent — Hunyuan3D-2 / Hunyuan3D-2mv model weights, run locally on Terry's PC.
+- **Repository path:** `Ziptide/Assets/Ziptide/Ship/Art/Scrapper` (the SLV-01 Scrapper hero hull is
+  the model's OUTPUT; the model itself is not in the repository).
+- **Purpose:** Tier-C hero mesh for the Scrapper, fitted over the primitive hull by `ShipHullBuilder`.
+- **Exact version:** `tencent/Hunyuan3D-2mv` (`hunyuan3d-dit-v2-mv`), code `Tencent-Hunyuan/Hunyuan3D-2`
+  @ `f8db630`; generated 2026-12-11 from `concepts/ship_scavenger_mk1/ship_scavenger_ortho_sheet_v1.png`
+  with `tools/art_pipeline/hunyuan3d`.
+- **License:** Tencent Hunyuan 3D 2.0 Community License — copy in
+  `docs/licensing/evidence/hunyuan3d/LICENSE_Hunyuan3D-2.0_Community.txt`.
+- **Key terms:** the licence does not apply in the EU, UK or South Korea, and §5(c) forbids using or
+  displaying the output there; over 1M monthly users needs a Tencent licence; output may not train other
+  AI models; Tencent claims no rights in the output.
+- **Distribution status:** **HOLD.** Builds keep the primitive hull until Terry approves the entry
+  (`ShipHullKitLibrary.IsApprovedForBuilds()` reads the manifest).
+- **Owner:** Art lane.
+
 ## Unity packages
 
 Unity-owned packages declared in `Ziptide/Packages/manifest.json` are tracked collectively as engine

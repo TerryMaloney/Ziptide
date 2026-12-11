@@ -300,11 +300,72 @@ namespace Ziptide.Editor.Patching
             BuildLeg(ship, "Leg_RL", -1f, Z(0.70f), w, h, hullHalfW, bellyY, steelAlt, gunmetal);
             BuildLeg(ship, "Leg_RR", 1f, Z(0.70f), w, h, hullHalfW, bellyY, steelAlt, gunmetal);
 
-            Debug.Log("ZIPTIDE: HERO_SHIP_HULL model=SLV-01_SCRAPPER renderers="
+            bool hero = AttachHeroLook(ship);
+
+            Debug.Log("ZIPTIDE: HERO_SHIP_HULL model=SLV-01_SCRAPPER heroLook=" + hero + " renderers="
                 + ship.GetComponentsInChildren<Renderer>(true).Length
                 + " materials=" + Materials.Count
                 + " size=" + size.ToString("F1"));
             Materials.Clear();
+        }
+
+        /// <summary>Child name of the Tier-C hero mesh when one is registered.</summary>
+        public const string HeroLookName = "HeroLook";
+
+        /// <summary>
+        /// Spec §4 integration: the hero mesh is a VISUAL child under this root. The primitive parts
+        /// built above stay as the graybox contract — ShipRefit's named skeleton and the colliders the
+        /// berth/ramp rely on — but stop rendering; the hero look is fitted uniformly to their bounds
+        /// (length along +Z, feet on their lowest point). No registered look = the primitive hull,
+        /// exactly as before.
+        /// </summary>
+        private static bool AttachHeroLook(Transform ship)
+        {
+            Ziptide.Editor.Art.ShipHullKitLibrary.EnsureRegistered();
+            if (!Ziptide.Editor.Art.ArtModuleRegistry.TryBuild(Ziptide.Editor.Art.ShipHullKitLibrary.ScrapperHullId,
+                    out GameObject hero))
+                return false;
+
+            Renderer[] primitives = ship.GetComponentsInChildren<Renderer>(true);
+            if (primitives.Length == 0) { Object.DestroyImmediate(hero); return false; }
+            Bounds hull = LocalBounds(ship, primitives);
+
+            hero.name = HeroLookName;
+            hero.transform.SetParent(ship, false);
+            hero.transform.localPosition = Vector3.zero;
+            hero.transform.localRotation = Quaternion.identity;
+            hero.transform.localScale = Vector3.one;
+            Bounds look = LocalBounds(ship, hero.GetComponentsInChildren<Renderer>(true));
+            if (look.size.z < 0.01f) { Object.DestroyImmediate(hero); return false; }
+
+            float s = hull.size.z / look.size.z;
+            hero.transform.localScale = Vector3.one * s;
+            hero.transform.localPosition = new Vector3(hull.center.x - look.center.x * s,
+                hull.min.y - look.min.y * s, hull.center.z - look.center.z * s);
+
+            foreach (Renderer r in primitives) r.enabled = false;   // colliders stay
+            return true;
+        }
+
+        /// <summary>Axis-aligned bounds of <paramref name="renderers"/> in <paramref name="space"/>'s
+        /// local frame (from each renderer's own local bounds, so disabled renderers count too).</summary>
+        private static Bounds LocalBounds(Transform space, Renderer[] renderers)
+        {
+            bool any = false;
+            var b = new Bounds();
+            foreach (Renderer r in renderers)
+            {
+                Bounds lb = r.localBounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var corner = lb.center + Vector3.Scale(lb.extents, new Vector3(
+                        (i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                    Vector3 p = space.InverseTransformPoint(r.transform.TransformPoint(corner));
+                    if (!any) { b = new Bounds(p, Vector3.zero); any = true; }
+                    else b.Encapsulate(p);
+                }
+            }
+            return b;
         }
 
         /// <summary>
