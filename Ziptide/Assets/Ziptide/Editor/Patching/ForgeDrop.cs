@@ -16,6 +16,9 @@ namespace Ziptide.Editor.Patching
         public string sourceHash;
         public string variantId;
         public string unlockFlag;
+        public enum EditionKind { lodge, story }
+        public EditionKind editionKind;
+        public string dispatchLine = "Lodge dispatch: a new pattern is ready for review.";
         public static string Id(ScriptableObject s) => s switch {
             CityLayoutDefinition x => x.cityId,
             ArenaLayoutDefinition x => x.arenaId,
@@ -69,6 +72,9 @@ namespace Ziptide.Editor.Patching
             if(!source || sourceHash!=Fingerprint()) throw new InvalidOperationException("Missing or changed template: "+variantId);
             if(!Enum.IsDefined(typeof(Edition),edition) || variantId!=Key(Id(source),district,edition))
                 throw new InvalidOperationException("Recipe identity changed. Create a new draft.");
+            if(!Enum.IsDefined(typeof(EditionKind), editionKind) || string.IsNullOrWhiteSpace(dispatchLine) ||
+                dispatchLine.Length>120 || dispatchLine.Contains("\n") || dispatchLine.Contains("\r"))
+                throw new InvalidOperationException("Expected a one-line dispatch.");
             Describe();
             var copy=Instantiate(source);
             copy.name=variantId;

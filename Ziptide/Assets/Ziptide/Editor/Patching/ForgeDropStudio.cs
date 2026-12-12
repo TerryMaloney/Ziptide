@@ -54,10 +54,6 @@ namespace Ziptide.Editor.Patching
             if(preview is CityLayoutDefinition && GUILayout.Button("Compare districts in new unsaved scene"))
                 Run(()=>Compare(plan[selected]));
             if(plan.Count==0) return;
-            if(preview is CityLayoutDefinition && EditorUtility.IsPersistent(plan[selected]) &&
-                GUILayout.Button("Apply saved district look to source (Undo available)"))
-                Run(()=>ApplyDistrict(plan[selected]));
-            if(plan.Count==0) return;
             EditorGUILayout.LabelField(plan[selected].Describe());
             EditorGUILayout.ObjectField("Original",plan[selected].source,typeof(ScriptableObject),false);
             scroll=EditorGUILayout.BeginScrollView(scroll);
@@ -127,30 +123,6 @@ namespace Ziptide.Editor.Patching
             return string.Join("\n",lines);
         }
 
-        void ApplyDistrict(ForgeDrop draft)
-        {
-            if(EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
-            var city=(CityLayoutDefinition)draft.source;
-            if(!AssetDatabase.IsOpenForEdit(city)) throw new InvalidOperationException("Layout is read-only.");
-            if(!EditorUtility.DisplayDialog("Apply "+draft.edition+" to "+draft.district+"?",
-                AssetDatabase.GetAssetPath(city)+"\nOnly the district palette and roof kit will change. Rebuild the scene separately. Reconcile any authored world spec before compiling it.",
-                "Apply to layout","Cancel")) return;
-            var copy=(CityLayoutDefinition)draft.Resolve();
-            try
-            {
-                var src=copy.districts.Find(x=>x.id==draft.district);
-                var dest=city.districts.Find(x=>x.id==draft.district);
-                Undo.RecordObject(city,"Apply Forge district look");
-                dest.useOverride=true;
-                dest.paletteOverride=src.paletteOverride;
-                dest.roofKit=src.roofKit;
-                EditorUtility.SetDirty(city);
-                report="Applied to "+city.name+". Undo or save the layout, then rebuild. Previous drafts now require the original layout.";
-                Clear();
-            }
-            finally { DestroyImmediate(copy); }
-        }
-
         // Isolated sample, not the full world bake. Same seed on both sides.
         static void Compare(ForgeDrop draft)
         {
@@ -206,7 +178,7 @@ namespace Ziptide.Editor.Patching
                 string path=PathFor(d);
                 var old=AssetDatabase.LoadAssetAtPath<ForgeDrop>(path);
                 if(old && old.source==d.source && old.variantId==d.variantId && old.edition==d.edition &&
-                    old.sourceHash==d.sourceHash && old.district==d.district && old.unlockFlag==d.unlockFlag) continue;
+                    old.sourceHash==d.sourceHash && old.district==d.district && old.unlockFlag==d.unlockFlag && old.editionKind==d.editionKind && old.dispatchLine==d.dispatchLine) continue;
                 if(old || File.Exists(path) || File.Exists(path+".meta") || AssetDatabase.LoadMainAssetAtPath(path))
                     throw new IOException("Existing asset protected: "+path);
                 pending.Add(d);

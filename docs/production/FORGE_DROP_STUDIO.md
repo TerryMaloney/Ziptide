@@ -4,7 +4,7 @@
 
 1. In Unity 6000.2.9f1 select Assets/Ziptide/Content/City/ToxicCityLayout.asset. Open Ziptide > Forge > Drop Studio. Choose Market and Preview selection. The batch is a snapshot; preview again after changing selection or district.
 2. Inspect Sunwake (solar), Kiln (industrial) and Canopy (garden). Read the field diff and compare districts. The new unsaved additive scene has the original left and candidate right. Close the sample scene without saving before entering Play or baking. These are isolated seeded district samples, not screenshots of the full bake. Adjacent districts, terrain, building grammar, global RNG history, missions and nav are absent.
-3. Save editor drafts. Select one saved ForgeDrop under Assets/Ziptide/Editor/ForgeDrafts and preview again. Only a saved city draft has Apply. This records Undo and dirties the source layout; save intentionally. No auto-build or auto-publish. An old fingerprint prevents silent reapplication. Re-preview the source to create the next revision. Revert the original layout to compare siblings against the original again.
+3. Save editor drafts. Review the saved ForgeDrop. No direct layout writes. Set editionKind (story disturbance or lodge reward) and a short dispatchLine. Promote only through the owning spec and its reviewed compiler path.
 4. If a WorldSpec owns the scene, reconcile the selected district override and roofKit into the reviewed spec before recompiling. Never blindly export over an authored spec. The current compiler writes entire district lists. A legacy spec with no roofKit restores Original. WorldSpec is not a lossless backup of every layout and pack field (notably rings and belt floors).
 5. Bake using the normal world patcher, run level invariants and compare street-level images, approaches, frame times and doors against the baseline on Quest. The extra roof budget is at most 8 facades x 3 primitives per district. It is not a measured frame budget. No production layout was edited in this pass.
 
@@ -16,7 +16,7 @@ The old Forge plans (project_art_plan/FORGE_VI_WORLD_COMPILER, SKIN_AND_VARIANT_
 
 | Family | Current authoring surface | Production gate still required |
 |---|---|---|
-| Cities | District palette and roof kit apply to the same layout | Compare full bake, route, mission marker, collider and performance baselines |
+| Cities | Draft palette and roof kit against the same layout | Compare full bake, route, mission marker, collider and performance baselines |
 | Arenas | Environment palette draft | Same bounds, starts, rules, cover and navigation; paired build compatibility |
 | Buildings / biomes | Style colors / ambient tint draft | Verify consumers actually use each field, lighting, material count and ease of navigation |
 | Skins / gear / equipment | Cosmetic target and ownedFlag retained; unlocked Forge palette templates reset to Proxy | Resolve target, lock policy, visual readability and shared mesh. A visual draft is not a new playable behavior |
