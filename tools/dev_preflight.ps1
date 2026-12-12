@@ -36,6 +36,9 @@ try {
 
     Write-Host '== ZIPTIDE FAST PREFLIGHT ==' -ForegroundColor Cyan
 
+    Write-Host 'Project context: routes and new mechanisms'
+    Invoke-Python @('tools/project_context.py', '--check')
+
     Write-Host '[1/3] Factory governance gate'
     Invoke-Python @('tools/factory_governance_gate.py')
 

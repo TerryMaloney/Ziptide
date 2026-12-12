@@ -1,3 +1,9 @@
+## 2026-12-12 - GPT local World Forge candidate, not trunk or APK
+
+- In the GPT worktree: cf59e490 Drop Studio; 17789e67 structural grid; 7c9f9d85 Phase 2. Use AGENTS.md and docs/SYSTEM_MAP.md first. Run python tools/project_context.py --all to recheck local differences. See docs/production/FORGE_DROP_STUDIO.md and WORLD_FORGE_PHASE_1/2 guides.
+- Unity 6000.2.9f1 on this PC: Builds/Pilot/phase2-results.xml 57/57 focused EditMode, including 6 new. No production scene uses the new terrain or fixed pools. No new Quest evidence. Claude owns build integration; review existing ClimbRuntime, ForgePhotoBooth, ModelReview and SuitAvatarAuthor before Phase 3. Do not regenerate them blindly.
+- Current candidate work is separate from the December 11 build checklist. Check dirty work and branch ancestry before integration. No live level was replaced.
+
 ## 2026-09-29 - Quest recovery tooling (Codex)
 
 - Goal authorized by Terry: clean up and prepare a repeatable Quest build/install path; preserve artistic direction and local work.

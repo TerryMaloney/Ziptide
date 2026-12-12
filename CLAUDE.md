@@ -1,3 +1,5 @@
+> **Start here (2026-12-12):** Read [AGENTS.md](AGENTS.md) and [docs/SYSTEM_MAP.md](docs/SYSTEM_MAP.md). Run `python tools/project_context.py --all` from the repo root before proposing new systems. Check current checkout and latest handoff before following dated branch/status notes below. Update the map and handoff with changed mechanisms.
+
 > **Current setup (2026-12-11):** the trunk is **`main`**; it now holds the former
 > `claude/quest-recovery-20260929` line. Unity **6000.2.9f1**, URP 17.2, OpenXR 1.15, XRI 3.2.1.
 > Work on a short-lived `<agent>/<topic>` branch off `main` and merge back through a PR once CI and

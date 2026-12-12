@@ -1,3 +1,5 @@
+> **Start here (2026-12-12):** Read [AGENTS.md](../AGENTS.md) and [docs/SYSTEM_MAP.md](../docs/SYSTEM_MAP.md). Run `python tools/project_context.py --all` from the repo root before proposing new systems. Check current checkout and latest handoff before following dated branch/status notes below. Update the map and handoff with changed mechanisms.
+
 # BOARD INDEX — which doc is the truth (read this to know where to look)
 
 Three models across three lanes generated many boards. This names the ONE source of truth per purpose so

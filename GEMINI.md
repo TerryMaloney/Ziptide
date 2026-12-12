@@ -1,3 +1,5 @@
+> **Start here (2026-12-12):** Read [AGENTS.md](AGENTS.md) and [docs/SYSTEM_MAP.md](docs/SYSTEM_MAP.md). Run `python tools/project_context.py --all` from the repo root before proposing new systems. Check current checkout and latest handoff before following dated branch/status notes below. Update the map and handoff with changed mechanisms.
+
 # GEMINI.md — rules for Gemini / Antigravity in the Ziptide repo
 
 Ziptide is a Meta Quest VR game (Unity, URP, OpenXR, XR Interaction Toolkit, Android/IL2CPP). Read

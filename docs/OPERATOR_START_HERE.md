@@ -1,3 +1,5 @@
+> **Start here (2026-12-12):** Read [AGENTS.md](../AGENTS.md) and [docs/SYSTEM_MAP.md](../docs/SYSTEM_MAP.md). Run `python tools/project_context.py --all` from the repo root before proposing new systems. Check current checkout and latest handoff before following dated branch/status notes below. Update the map and handoff with changed mechanisms.
+
 > **2026-09-29 recovery entry point:** [QUEST_RECOVERY.md](QUEST_RECOVERY.md).
 > Recovery branch: `claude/quest-recovery-20260929`, based on `claude/unity6-migration`.
 > Unity 6000.2.9f1. Earlier branch/build commands below are historical; preserve local changes
