@@ -147,8 +147,19 @@ namespace Ziptide.Gameplay
             }
         }
 
+        private void OnDestroy()
+        {
+            if (_mat != null) Destroy(_mat);
+        }
+
+        public void ResetRound()
+        {
+            if (_brain != null) Revive();
+        }
+
         private void Update()
         {
+            if (PvpMatchDirector.Instance != null && PvpMatchDirector.Instance.Phase == PvpPhase.Ended) return;
             if (_dead)
             {
                 if (autoRevive && Time.time >= _reviveAt) Revive();
@@ -337,7 +348,8 @@ namespace Ziptide.Gameplay
 
         public void ReceiveHit(PvpWeapon weapon, Vector3 point, Vector3 dir)
         {
-            if (!IsAlive) return;
+            if (!IsAlive || (PvpMatchDirector.Instance != null &&
+                PvpMatchDirector.Instance.Phase == PvpPhase.Ended)) return;
             bool killed = _combatant.ApplyHit(weapon);
             _brain?.NotifyDamaged(Time.time);
             if (weapon == PvpWeapon.Gravity)
@@ -370,6 +382,10 @@ namespace Ziptide.Gameplay
         {
             _combatant.Respawn();
             _dead = false;
+            _detourUntil = _slowUntil = _dodgeUntil = _nextScanAt = 0f;
+            _moveTarget = _home;
+            _patrolIndex = 0;
+            if (_player != null) _lastPlayerPos = _player.position;
             _telegraphing = false;
             transform.position = _home;
             if (_collider != null) _collider.enabled = true;
@@ -388,26 +404,58 @@ namespace Ziptide.Gameplay
             if (_player != null) _lastPlayerPos = _player.position;
         }
 
-        // Stop the move at the nearest solid wall (ignoring the bot itself and the player rig).
+        // Stay on one side of a blocked route long enough to round a panel.
+        private float _detourUntil;
+        private Vector3 _detour;
+        private readonly RaycastHit[] _contacts = new RaycastHit[24];
+
         private Vector3 CollideMove(Vector3 from, Vector3 to)
         {
-            Vector3 delta = to - from;
-            float dist = delta.magnitude;
-            if (dist < 0.0001f) return to;
-            Vector3 dir = delta / dist;
-            const float r = 0.3f;
-            var hits = Physics.SphereCastAll(from, r, dir, dist, ~0, QueryTriggerInteraction.Ignore);
-            float nearest = dist;
-            for (int i = 0; i < hits.Length; i++)
+            float distance = (to - from).magnitude;
+            if (distance < 0.0001f) return from;
+            Vector3 direction = (to - from) / distance;
+            float travel = Sweep(from, direction, distance, out var normal);
+            if (travel >= distance) return to;
+            Vector3 tangent = Vector3.Cross(Vector3.up, normal).normalized;
+            if (tangent.sqrMagnitude < 0.5f) return from + direction * travel;
+            float along = Vector3.Dot(tangent, direction);
+            if (Time.time < _detourUntil && Mathf.Abs(Vector3.Dot(tangent, _detour)) > 0.7f)
             {
-                var col = hits[i].collider;
-                if (col == null) continue;
-                if (col.GetComponentInParent<PvpBot>() != null) continue; // self
-                if (IsPlayerRig(col.transform)) continue;                 // the player
-                if (hits[i].distance < nearest) nearest = hits[i].distance;
+                if (Vector3.Dot(tangent, _detour) < 0) tangent = -tangent;
             }
-            if (nearest < dist) return from + dir * Mathf.Max(0f, nearest - r);
-            return to;
+            else if (along < 0 || (Mathf.Abs(along) < 0.01f && playerIndex % 2 == 0))
+                tangent = -tangent;
+            Vector3 corner = from + direction * travel;
+            float remaining = distance - travel;
+            float slide = Sweep(corner, tangent, remaining, out _);
+            if (slide < remaining * 0.1f)
+            {
+                tangent = -tangent;
+                slide = Sweep(corner, tangent, remaining, out _);
+            }
+            _detour = tangent;
+            _detourUntil = Time.time + 0.65f;
+            return corner + tangent * slide;
+        }
+
+        private float Sweep(Vector3 from, Vector3 dir, float distance, out Vector3 normal)
+        {
+            const float skin = 0.015f;
+            int count = Physics.SphereCastNonAlloc(from, 0.3f, dir, _contacts,
+                distance + skin, ~0, QueryTriggerInteraction.Ignore);
+            normal = Vector3.zero;
+            float nearest = distance;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = _contacts[i];
+                var col = hit.collider;
+                if (col == null || col.GetComponentInParent<PvpBot>() != null || IsPlayerRig(col.transform))
+                    continue;
+                if (Vector3.Dot(dir, hit.normal) >= -0.001f || hit.distance - skin >= nearest) continue;
+                nearest = Mathf.Max(0, hit.distance - skin);
+                normal = hit.normal;
+            }
+            return nearest;
         }
 
         private bool HasLineOfSight()

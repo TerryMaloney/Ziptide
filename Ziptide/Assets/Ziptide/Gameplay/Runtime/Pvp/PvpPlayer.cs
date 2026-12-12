@@ -37,7 +37,8 @@ namespace Ziptide.Gameplay
 
         public void ReceiveHit(PvpWeapon weapon, Vector3 point, Vector3 dir)
         {
-            if (!IsAlive) return;
+            if (!IsAlive || (PvpMatchDirector.Instance != null &&
+                PvpMatchDirector.Instance.Phase == PvpPhase.Ended)) return;
             if (Time.time < _protectedUntil) return; // spawn protection
             bool killed = _combatant.ApplyHit(weapon);
             if (_flash != null) _flash.ApplyStun(0.15f, 1f); // brief flash only (slowFactor 1 = no slow)

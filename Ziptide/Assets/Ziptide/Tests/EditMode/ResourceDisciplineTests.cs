@@ -26,7 +26,6 @@ namespace Ziptide.Tests.EditMode
             "Gameplay/Runtime/Enemies/TetherSwarmBehavior.cs",
             "Gameplay/Runtime/Inventory/BeltRig.cs",         // one persistent rig per session
             "Gameplay/Runtime/Items/ItemFactory.cs",         // THE factory — mats live with their items
-            "Gameplay/Runtime/Pvp/PvpBot.cs",
             "Gameplay/Runtime/Story/ChoiceStation.cs",
             "Gameplay/Runtime/Story/TransmissionConsole.cs",
             "Gameplay/Runtime/Weapons/GravityGunRuntime.cs",
