@@ -107,7 +107,9 @@ namespace Ziptide.Gameplay
             if (_scanTimer <= 0f)
             {
                 _scanTimer = 0.4f;
-                _nearPlot = NearestPlot();
+                var next = NearestPlot();
+                if (next != _nearPlot) _pouredOnPlot = 0f;
+                _nearPlot = next;
             }
             if (_nearPlot == null) return;
 

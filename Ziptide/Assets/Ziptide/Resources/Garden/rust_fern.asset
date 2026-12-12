@@ -21,5 +21,6 @@ MonoBehaviour:
     amount: 25
   - resourceId: mineral
     amount: 3
-  tendToolIds: []
+  tendToolIds:
+  - watering_can
   harvestWith: 1

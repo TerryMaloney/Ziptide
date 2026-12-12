@@ -166,6 +166,8 @@ namespace Ziptide.Editor.Patching
 
             EnsureTraversalCorner();
             EnsureFactoryCorner();
+            var greenhouse = PatcherUtil.EnsureRootObject("BloomWorks", new Vector3(-11f, 0.68f, -3f));
+            PatcherUtil.EnsureComponent<Ziptide.Gameplay.BloomWorks>(greenhouse);
         }
 
         /// <summary>Hardwiring 4.1b: the automation test corner — a source→belts→corner→sink line so

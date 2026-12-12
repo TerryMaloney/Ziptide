@@ -24,8 +24,6 @@ namespace Ziptide.Gameplay
     public class GardenPlotRuntime : MonoBehaviour
     {
         private static readonly Color SoilColor = new Color(0.30f, 0.22f, 0.16f);
-        private static readonly Color SproutColor = new Color(0.40f, 0.65f, 0.35f);
-        private static readonly Color ReadyColor = new Color(0.55f, 0.95f, 0.45f);
         private static readonly Color TextColor = new Color(0.75f, 0.92f, 0.75f);
 
         private GardenSpawnDefinition _def;
@@ -33,7 +31,9 @@ namespace Ziptide.Gameplay
         private PlantDefinition _plant;
         private ToolDefinition _gloves;
         private GameObject _plantVisual;
-        private Renderer _plantRenderer;
+        private GardenCanopy _canopy;
+        private Material _soilMaterial;
+        public event System.Action<PlayerProfile> Harvested;
         private TextMesh _readout;
         private float _refreshTimer;
 
@@ -58,24 +58,22 @@ namespace Ziptide.Gameplay
             soil.transform.SetParent(transform, false);
             soil.transform.localPosition = new Vector3(0f, 0.0f, 0f);
             soil.transform.localScale = new Vector3(1.0f, 0.12f, 0.8f);
-            Paint(soil, SoilColor);
+            _soilMaterial = Paint(soil, SoilColor);
             var interactable = soil.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
             var mgr = Object.FindObjectOfType<XRInteractionManager>();
             if (mgr != null) interactable.interactionManager = mgr;
             interactable.selectEntered.AddListener(_ => OnSelected());
 
-            _plantVisual = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            _plantVisual.name = "Plant";
-            var pc = _plantVisual.GetComponent<Collider>();
-            if (pc != null) Destroy(pc);
+            _plantVisual = new GameObject("Plant");
             _plantVisual.transform.SetParent(transform, false);
-            Paint(_plantVisual, SproutColor);
-            _plantRenderer = _plantVisual.GetComponent<Renderer>();
+            _plantVisual.transform.localPosition = Vector3.up * 0.06f;
+            _canopy = _plantVisual.AddComponent<GardenCanopy>();
+            _canopy.Build(_def.plantId);
             _plantVisual.SetActive(false);
 
             var readoutGo = new GameObject("Readout");
             _readout = readoutGo.AddComponent<TextMesh>();
-            _readout.characterSize = 0.025f;
+            _readout.characterSize = 0.010f;
             _readout.fontSize = 48;
             _readout.anchor = TextAnchor.MiddleCenter;
             _readout.alignment = TextAlignment.Center;
@@ -137,6 +135,7 @@ namespace Ziptide.Gameplay
                 if (planted != null)
                 {
                     planted.plotId = _def.id;
+                    _refreshTimer = 0;
                     Debug.Log("ZIPTIDE: GARDEN_PLANT plot=" + _def.id + " plant=" + _plant.id +
                               " grow=" + planted.growSeconds.ToString("F0") + "s" +
                               (_def.hazardStrength01 > 0f
@@ -157,6 +156,8 @@ namespace Ziptide.Gameplay
                     // Keep the save lean: the harvested plot entry is done — remove it so replanting
                     // doesn't accumulate dead entries across sessions.
                     world.plots.Remove(plot);
+                    _refreshTimer = 0;
+                    Harvested?.Invoke(profile);
                     Debug.Log("ZIPTIDE: GARDEN_HARVEST plot=" + _def.id + " plant=" + _plant.id +
                               " mult=" + result.yieldMultiplier.ToString("F2") + " entries=" + result.yieldEntries +
                               (result.giant ? " GIANT" : ""));
@@ -178,6 +179,8 @@ namespace Ziptide.Gameplay
 
             var plot = Plot();
             long now = Now();
+            _readout.transform.localPosition = Vector3.up * (plot == null ? 0.34f :
+                0.3f + 0.74f * GiantScale(plot) * Mathf.Lerp(0.18f, 1f, (float)plot.GrowthProgress(now)));
             string plantName = _plant != null ? _plant.DisplayName.Replace('_', ' ') : _def.plantId;
 
             if (plot == null)
@@ -191,7 +194,10 @@ namespace Ziptide.Gameplay
                 ShowPlant(t, false, GiantScale(plot));
                 long remain = (long)plot.growSeconds - (now - plot.plantedAtUnix);
                 if (remain < 0) remain = 0;
-                SetReadout(plantName + "  " + Mathf.RoundToInt(t * 100f) + "%\n" + FormatTime(remain) + " to harvest");
+                SetReadout(plantName + "  " + Mathf.RoundToInt(t * 100f) + "%\n" + FormatTime(remain) + " to harvest" +
+                    (plot.appliedTendToolIds != null && plot.appliedTendToolIds.Contains("watering_can")
+                        ? "  /  WATERED" : _plant != null && _plant.tendToolIds != null &&
+                        _plant.tendToolIds.Contains("watering_can") ? "  /  Water to boost" : ""));
             }
             else
             {
@@ -216,18 +222,12 @@ namespace Ziptide.Gameplay
         {
             if (_plantVisual == null) return;
             _plantVisual.SetActive(true);
-            float h = Mathf.Lerp(0.08f, 0.65f, growth) * giantScale;
-            float w = Mathf.Lerp(0.06f, 0.22f, growth) * giantScale;
-            _plantVisual.transform.localScale = new Vector3(w, h, w);
-            _plantVisual.transform.localPosition = new Vector3(0f, 0.06f + h * 0.5f, 0f);
-            if (_plantRenderer != null && _plantRenderer.material != null)
-            {
-                Color c = ready
-                    ? ReadyColor * (0.85f + 0.15f * Mathf.Sin(Time.time * 5f)) // ready shimmer
-                    : Color.Lerp(SproutColor * 0.7f, SproutColor, growth);
-                if (_plantRenderer.material.HasProperty("_BaseColor")) _plantRenderer.material.SetColor("_BaseColor", c);
-                else _plantRenderer.material.color = c;
-            }
+            _canopy.Grow(growth, ready, giantScale);
+        }
+
+        private void OnDestroy()
+        {
+            if (_soilMaterial != null) Destroy(_soilMaterial);
         }
 
         private void SetReadout(string text)
@@ -242,18 +242,19 @@ namespace Ziptide.Gameplay
             return seconds + "s";
         }
 
-        private static void Paint(GameObject go, Color color)
+        private static Material Paint(GameObject go, Color color)
         {
             var r = go.GetComponent<Renderer>();
-            if (r == null) return;
+            if (r == null) return null;
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (shader == null) shader = Shader.Find("Standard");
-            if (shader == null) return;
+            if (shader == null) return null;
             var mat = new Material(shader);
             if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
             else if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
             r.sharedMaterial = mat;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return mat;
         }
     }
 }

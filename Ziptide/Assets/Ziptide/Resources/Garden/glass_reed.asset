@@ -21,5 +21,7 @@ MonoBehaviour:
     amount: 60
   - resourceId: crystal
     amount: 2
-  tendToolIds: []
+  tendToolIds:
+  - watering_can
+  - prune_snips
   harvestWith: 1

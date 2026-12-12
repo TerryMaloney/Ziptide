@@ -1,4 +1,6 @@
 using NUnit.Framework;
+using Ziptide.Gameplay;
+using Ziptide.Core;
 using Ziptide.Content.Automation;
 
 namespace Ziptide.Tests.EditMode
@@ -23,6 +25,37 @@ namespace Ziptide.Tests.EditMode
         private static void Run(BeltLattice b, float seconds, float dt = 0.05f)
         {
             for (float t = 0f; t < seconds; t += dt) b.Tick(dt);
+        }
+
+        [Test]
+        public void BloomWorks_JamPickupReloadAndTwoHarvests_PayExactlyTwice()
+        {
+            var p = new PlayerProfile();
+            double before = p.GetResource("spore");
+            var authored = new BeltCellSpec[6];
+            for (int x=0; x<6; x++)
+                authored[x] = new BeltCellSpec {x=x, z=0, dir=BeltDir.East,
+                    kind=x==0 ? CellKind.Source : x==5 ? CellKind.Sink : CellKind.Belt, resourceId=""};
+            var b = BeltFloorRuntime.CreateGrid(6,1,authored);
+            b.Clear(2,0);
+            BloomDelivery.Queue(p);
+            BloomDelivery.Queue(p);
+            for(int i=0;i<50;i++) { BloomDelivery.Pump(p,b); b.Tick(.05f); }
+            Assert.AreEqual(1,b.Items.Count);
+            Assert.AreEqual(before,p.GetResource("spore"));
+            b.Clear(1,0);
+            Assert.IsFalse(BloomDelivery.Pump(p,b));
+            Assert.AreEqual(2,BloomDelivery.Pending(p));
+            var restored = new PlayerProfile();
+            restored.flags.AddRange(p.flags);
+            double initial = restored.GetResource("spore");
+            b = Line(6);
+            b.PlacePort(0,0,BeltDir.East);
+            b.PlaceSink(5,0);
+            for(int i=0;i<400;i++) { BloomDelivery.Pump(restored,b); b.Tick(.05f); }
+            Assert.AreEqual(0,BloomDelivery.Pending(restored));
+            Assert.AreEqual(initial+2,restored.GetResource("spore"));
+            Assert.AreEqual(0,b.Items.Count);
         }
 
         [Test]

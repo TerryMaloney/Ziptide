@@ -57,6 +57,25 @@ namespace Ziptide.Gameplay
         private void OnEnable() => Active.Add(this);
         private void OnDisable() => Active.Remove(this);
 
+        private readonly Dictionary<Color,Material> _paints = new Dictionary<Color,Material>();
+
+        private void Tint(GameObject go,Color color)
+        {
+            if (!_paints.TryGetValue(color,out var paint))
+            {
+                var before = go.GetComponent<Renderer>().sharedMaterial;
+                ItemFactory.ApplyURPColor(go,color);
+                paint=go.GetComponent<Renderer>().sharedMaterial;
+                if (paint != null && paint != before) _paints[color]=paint;
+            }
+            else go.GetComponent<Renderer>().sharedMaterial=paint;
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var mat in _paints.Values) if (mat != null) Destroy(mat);
+        }
+
         // ── Patch-time authoring (serialized; no scene wiring) ─────────────────────────────────
         public void AuthorBelt(int x, int z, BeltDir dir)
             => cells.Add(new BeltCellSpec { x = x, z = z, kind = CellKind.Belt, dir = dir });
@@ -81,21 +100,30 @@ namespace Ziptide.Gameplay
         public Vector3 GridToWorld(float gx, float gz)
             => transform.TransformPoint(new Vector3((gx + 0.5f) * cellSize, 0f, (gz + 0.5f) * cellSize));
 
-        private void Start()
+        public static BeltLattice CreateGrid(int width,int depth,IEnumerable<BeltCellSpec> cells)
         {
-            RestoreFromProfile(); // 4.1f: cells becomes authored ⊕ the player's saved overlay
-
-            _lattice = new BeltLattice(width, depth);
+            var grid = new BeltLattice(width, depth);
             foreach (var c in cells)
             {
                 switch (c.kind)
                 {
-                    case CellKind.Belt: _lattice.PlaceBelt(c.x, c.z, c.dir); break;
-                    case CellKind.Source: _lattice.PlaceSource(c.x, c.z, c.dir, c.resourceId); break;
-                    case CellKind.Sink: _lattice.PlaceSink(c.x, c.z); break;
-                    case CellKind.Splitter: _lattice.PlaceSplitter(c.x, c.z, c.dir); break;
+                    case CellKind.Belt: grid.PlaceBelt(c.x, c.z, c.dir); break;
+                    case CellKind.Source:
+                        if (string.IsNullOrEmpty(c.resourceId)) grid.PlacePort(c.x, c.z, c.dir);
+                        else grid.PlaceSource(c.x, c.z, c.dir, c.resourceId);
+                        break;
+                    case CellKind.Sink: grid.PlaceSink(c.x, c.z); break;
+                    case CellKind.Splitter: grid.PlaceSplitter(c.x, c.z, c.dir); break;
                 }
             }
+            return grid;
+        }
+
+        private void Start()
+        {
+            RestoreFromProfile(); // 4.1f: cells becomes authored ⊕ the player's saved overlay
+
+            _lattice = CreateGrid(width,depth,cells);
             BuildTiles();
             Debug.Log("ZIPTIDE: BELT_FLOOR ready cells=" + cells.Count +
                       " size=" + width + "x" + depth);
@@ -234,7 +262,7 @@ namespace Ziptide.Gameplay
             tile.transform.SetParent(cellRoot.transform, true);
             tile.transform.position = at + Vector3.up * 0.05f;
             tile.transform.localScale = new Vector3(cellSize * 0.96f, 0.1f, cellSize * 0.96f);
-            ItemFactory.ApplyURPColor(tile,
+            Tint(tile,
                 c.kind == CellKind.Source ? srcCol : c.kind == CellKind.Sink ? sinkCol : tileCol);
 
             if (c.kind == CellKind.Belt || c.kind == CellKind.Source || c.kind == CellKind.Splitter)
@@ -254,7 +282,7 @@ namespace Ziptide.Gameplay
                     chev.transform.rotation = transform.rotation
                         * Quaternion.Euler(0f, 90f * ((int)c.dir + b), 0f);
                     chev.transform.localScale = new Vector3(0.14f, 0.03f, cellSize * (b == 0 ? 0.5f : 0.38f));
-                    ItemFactory.ApplyURPColor(chev, chevCol);
+                    Tint(chev, chevCol);
                     var cr = chev.GetComponent<Renderer>();
                     if (cr != null) cr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 }
@@ -314,7 +342,7 @@ namespace Ziptide.Gameplay
         }
 
         /// <summary>A colliderless, shadowless decorative part — the cell-machine building block.</summary>
-        private static GameObject Deco(Transform parent, PrimitiveType prim, string name,
+        private GameObject Deco(Transform parent, PrimitiveType prim, string name,
             Vector3 pos, Vector3 scale, Quaternion rot, Color color)
         {
             var go = GameObject.CreatePrimitive(prim);
@@ -325,7 +353,7 @@ namespace Ziptide.Gameplay
             go.transform.position = pos;
             go.transform.rotation = parent.rotation * rot;
             go.transform.localScale = scale;
-            ItemFactory.ApplyURPColor(go, color);
+            Tint(go, color);
             var r = go.GetComponent<Renderer>();
             if (r != null) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             return go;
@@ -402,6 +430,8 @@ namespace Ziptide.Gameplay
         private GameObject _ghost;
         private Transform _ghostChev;
         private Renderer _ghostTileR, _ghostChevR;
+        private readonly Transform[] _tips = new Transform[2];
+        private int _ghostState = -1;
 
         public void ShowGhost(Vector3 worldPos, Vector3 worldForward)
         {
@@ -415,8 +445,17 @@ namespace Ziptide.Gameplay
             _ghostChev.position = at + Vector3.up * 0.14f;
             _ghostChev.rotation = transform.rotation * Quaternion.Euler(0f, 90f * (int)dir, 0f);
             var col = ok ? new Color(0.35f, 0.95f, 0.75f) : new Color(0.9f, 0.3f, 0.25f);
-            ItemFactory.ApplyURPColor(_ghostTileR.gameObject, col * 0.9f);
-            ItemFactory.ApplyURPColor(_ghostChevR.gameObject, col);
+            for (int i=0;i<2;i++)
+            {
+                float side = i==0 ? -1f : 1f;
+                _tips[i].position = _ghostChev.TransformPoint(new Vector3(side*.53f,0,.35f));
+                _tips[i].rotation = _ghostChev.rotation * Quaternion.Euler(0,-side*45,0);
+            }
+            if (_ghostState == (ok ? 1 : 0)) return;
+            _ghostState = ok ? 1 : 0;
+            Tint(_ghostTileR.gameObject, col * 0.35f);
+            Tint(_ghostChevR.gameObject, col);
+            foreach(var tip in _tips) Tint(tip.gameObject,col);
         }
 
         public void HideGhost() { if (_ghost != null) _ghost.SetActive(false); }
@@ -453,6 +492,7 @@ namespace Ziptide.Gameplay
                 var qr = quad.GetComponent<Renderer>();
                 if (qr != null) qr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 _bpGhost.Add(quad);
+                _bpGhostFitsState = -1;
             }
 
             bool fits = CanStampBlueprint(bp, ax, az);
@@ -470,7 +510,7 @@ namespace Ziptide.Gameplay
                 var c = bp.Cells[i];
                 g.SetActive(true);
                 g.transform.position = CellCenter(ox + c.Dx, oz + c.Dz) + Vector3.up * 0.16f;
-                if (recolor) ItemFactory.ApplyURPColor(g, col);
+                if (recolor) Tint(g, col);
             }
             _bpGhostRoot.SetActive(true);
         }
@@ -498,6 +538,15 @@ namespace Ziptide.Gameplay
             chev.transform.localScale = new Vector3(0.14f, 0.03f, cellSize * 0.5f);
             _ghostChev = chev.transform;
             _ghostChevR = chev.GetComponent<Renderer>();
+            for(int i=0;i<2;i++)
+            {
+                var tip=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                tip.GetComponent<Collider>().enabled=false;
+                Destroy(tip.GetComponent<Collider>());
+                tip.transform.SetParent(_ghost.transform,false);
+                tip.transform.localScale=new Vector3(.065f,.03f,.21f);
+                _tips[i]=tip.transform;
+            }
             foreach (var r in _ghost.GetComponentsInChildren<Renderer>())
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
@@ -538,7 +587,7 @@ namespace Ziptide.Gameplay
                     string key = "belt_puck_" + shape;
                     go = Ziptide.Core.GamePool.Get(key, () => BuildPuck(shape), Vector3.zero);
                     BeltPuckStyle.ColorOf(it.ResourceId, out float hue, out float sat, out float val);
-                    ItemFactory.ApplyURPColor(go, Color.HSVToRGB(hue, sat, val));
+                    Tint(go, Color.HSVToRGB(hue, sat, val));
                     _pucks[it] = go;
                     _puckPoolKeys[go] = key;
                 }
