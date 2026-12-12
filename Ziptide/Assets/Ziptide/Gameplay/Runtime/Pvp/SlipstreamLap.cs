@@ -21,9 +21,15 @@ namespace Ziptide.Gameplay
         public bool Running { get; private set; }
         public int Best { get; private set; }
         public int Last { get; private set; }
+        public int Completed { get; private set; }
+        public int DeltaMs { get; private set; }
+        public bool HasDelta { get; private set; }
+        public bool NewBest { get; private set; }
+        private readonly int[] splits = new int[Route.Length];
+        private readonly int[] record = new int[Route.Length];
         private double _start;
         public double Elapsed(double now) => Running ? now - _start : 0;
-        public void Cancel() { Running = false; Next = 0; }
+        public void Cancel() { Running = false; Next = 0; HasDelta = NewBest = false; }
         public static Vector3 Forward(int i) =>
             (Route[(i+1)%Route.Length] - Route[(i+Route.Length-1)%Route.Length]).normalized;
 
@@ -40,12 +46,27 @@ namespace Ziptide.Gameplay
             var hit = Vector3.Lerp(from,to,-a/(b-a)) - gate;
             hit.y = 0;
             if (hit.sqrMagnitude > 4) return false;
-            if (!Running) { Running = true; _start = now; }
+            if (!Running) { Running = true; _start = now; HasDelta = NewBest = false; }
             else if (Next == 0)
             {
                 Last = Mathf.Max(1, Mathf.RoundToInt((float)(now-_start)*1000));
-                if (Best == 0 || Last < Best) Best = Last;
+                Completed++;
+                HasDelta = Best > 0;
+                DeltaMs = HasDelta ? Last - Best : 0;
+                NewBest = Best == 0 || Last < Best;
+                if (NewBest)
+                {
+                    Best = Last;
+                    System.Array.Copy(splits,record,splits.Length);
+                }
                 _start = now; // rolling laps
+            }
+            else
+            {
+                splits[Next] = Mathf.RoundToInt((float)(now-_start)*1000);
+                HasDelta = Best > 0;
+                NewBest = false;
+                DeltaMs = HasDelta ? splits[Next] - record[Next] : 0;
             }
             Next = (Next+1)%Route.Length;
             return true;

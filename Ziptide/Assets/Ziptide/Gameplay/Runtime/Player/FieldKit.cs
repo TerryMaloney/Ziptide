@@ -33,6 +33,15 @@ namespace Ziptide.Gameplay
 
     public static class FieldLesson
     {
+        public static bool ReachesDepot(BeltLattice grid, BeltCoord? via=null)
+        {
+            var path=BeltRoute.Trace(grid,0,0);
+            if(path.Count==0) return false;
+            var end=path[path.Count-1];
+            return end.X==5 && end.Z==0 && grid.KindAt(5,0)==CellKind.Sink &&
+                (!via.HasValue || path.Contains(via.Value));
+        }
+
         public static int Gap(BeltLattice grid)
         {
             for(int x=1;x<=4;x++)
@@ -74,6 +83,14 @@ namespace Ziptide.Gameplay
         float refresh, guideRefresh, finishAt;
         bool pressed, suspended;
         BloomWorks station;
+        SlipstreamCircuit race;
+        int confirmLesson, pendingLesson;
+        PlayerProfile pendingOwner;
+        float confirmUntil, pendingUntil;
+        static bool InLab => UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneSandbox;
+        static bool CanVisitLab => ReferenceEquals(RecoveryRuntimeGate.ActiveProfile,RecoveryExposureProfiles.FullDevelopment)
+            && RecoveryRuntimeGate.Allows(RecoveryFeatureId.DevWarpBoard)
+            && Application.CanStreamedLevelBeLoaded(ZiptideConstants.SceneSandbox);
         PlayerProfile guideOwner;
         WateringCanRuntime can;
         BeltTileItem picked;
@@ -137,6 +154,12 @@ namespace Ziptide.Gameplay
             if(kind==0) { Stroke(0,0,.055f,.04f); Stroke(0,.025f,.065f,.007f); }
             if(kind==1) { Stroke(0,-.01f,.006f,.04f); Stroke(-.014f,.008f,.036f,.014f,-35); Stroke(.014f,.016f,.036f,.014f,35); }
             if(kind==2) { Stroke(0,-.016f,.068f,.008f); Stroke(-.018f,.005f,.024f,.024f); Stroke(.015f,.005f,.024f,.024f); }
+            if(kind==4)
+            {
+                Stroke(-.025f,0,.006f,.056f);
+                for(int x=0;x<4;x++) for(int y=0;y<3;y++)
+                    if((x+y)%2==0) Stroke(-.016f+x*.012f,.022f-y*.012f,.012f,.012f);
+            }
             if(kind==3) Caption(parent,"?",new Vector3(0,0,-.023f),.012f).color=Mint;
         }
 
@@ -167,23 +190,23 @@ namespace Ziptide.Gameplay
             });
             prev=Key("<",-.45f,0,.098f,()=>{offset-=4;RefreshPage();});
             next=Key(">",.45f,0,.098f,()=>{offset+=4;RefreshPage();});
-            for(int i=1;i<=2;i++)
+            for(int i=1;i<=3;i++)
             {
                 int id=i;
-                var button=Key(i==1?"Grow":"Build",i==1?-.17f:.17f,-.012f,.29f,()=>Teach(id));
+                var button=Key(i==1?"Grow":i==2?"Build":"Race",(i-2)*.25f,-.012f,.23f,()=>Teach(id));
                 button.transform.Find("Caption").localPosition+=Vector3.right*.035f;
                 var glyph=new GameObject("Icon").transform;
                 glyph.SetParent(button.transform,false);
                 glyph.localPosition=Vector3.left*.08f;
-                Icon(glyph,i);
+                Icon(glyph,i==3?4:i);
                 lessons.Add(button);
             }
-            lessons.Add(Key("Stop",.424f,-.012f,.15f,()=>{StopLesson();ShowPage(3);}));
+            lessons.Add(Key("Stop",.452f,-.012f,.123f,()=>{StopLesson();ShowPage(3);}));
         }
 
         void ShowPage(int id)
         {
-            page=id; offset=0; noticeUntil=0;
+            page=id; offset=0; noticeUntil=0; confirmLesson=0;
             for(int i=0;i<tabs.Count;i++)
                 tabs[i].transform.GetChild(0).GetComponent<Renderer>().sharedMaterial=Shade(i==page?Teal:Ink);
             RefreshPage();
@@ -195,7 +218,7 @@ namespace Ziptide.Gameplay
             var p=Profile;
             bool help=page==3;
             cycle.SetActive(page==1 && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneSandbox);
-            for(int i=0;i<lessons.Count;i++) lessons[i].SetActive(help && (i<2 || lesson!=0));
+            for(int i=0;i<lessons.Count;i++) lessons[i].SetActive(help && (i<3 || lesson!=0));
             readout.transform.localPosition=new Vector3(0,help ? .105f : .025f,-.04f);
             rows.Clear();
             if(help) rows.Add("RILL   /   Show me");
@@ -235,7 +258,7 @@ namespace Ziptide.Gameplay
             offset=Mathf.Clamp(offset,0,(rows.Count-1)/4*4);
             prev.SetActive(offset>0); next.SetActive(offset+4<rows.Count);
             readout.text=string.Join("\n",rows.GetRange(offset,Mathf.Min(4,rows.Count-offset)));
-            pageInfo.text=help?"Sandbox Test Lab   /   BloomWorks":
+            pageInfo.text=help?(InLab ? "Choose a guide" : "Lessons in Sandbox Test Lab"):
                 (rows.Count>4?(offset/4+1)+" / "+((rows.Count+3)/4)+"    ":"")+"Y  CLOSE";
         }
 
@@ -260,13 +283,24 @@ namespace Ziptide.Gameplay
         void TickFieldKit()
         {
             if(!view) view=GetComponentInChildren<Camera>();
-            if (!Application.isFocused) { HideWrist(); return; }
-            if(!view || suspended || TravelCoordinator.IsTravelling || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneBoot)
+
+            if(!view || !Application.isFocused || suspended || TravelCoordinator.IsTravelling || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneBoot)
             {
                 HideWrist();
                 if(guide) guide.SetActive(false);
                 if(badge) badge.SetActive(false);
                 return;
+            }
+            if(pendingLesson!=0)
+            {
+                if(Time.unscaledTime>=pendingUntil || !ReferenceEquals(Profile,pendingOwner))
+                    ClearPending();
+                else if(InLab && Time.unscaledTime>=guideRefresh)
+                {
+                    guideRefresh=Time.unscaledTime+.25f;
+                    int id=pendingLesson;
+                    if(Ready(id)) { ClearPending(); BeginLesson(id); }
+                }
             }
             if(badge)
             {
@@ -329,20 +363,54 @@ namespace Ziptide.Gameplay
             if(wrist && wrist.activeSelf) wrist.SetActive(false);
         }
 
+        void ClearPending()
+        {
+            pendingLesson=0;
+            pendingOwner=null;
+        }
+
+        bool Ready(int id)
+        {
+            if (!InLab || Profile==null) return false;
+            if (id==3)
+            {
+                race=FindFirstObjectByType<SlipstreamCircuit>();
+                return race!=null;
+            }
+            station=FindFirstObjectByType<BloomWorks>();
+            return station && station.Line && station.Line.Lattice!=null;
+        }
+
         void Teach(int id)
         {
-            station=FindFirstObjectByType<BloomWorks>();
-            if(!station || !station.Line || station.Line.Lattice==null || Profile==null)
+            if(TravelCoordinator.IsTravelling) return;
+            if(Ready(id)) { BeginLesson(id); return; }
+            if(!InLab && CanVisitLab && Profile!=null)
             {
-                notice="Visit BloomWorks first";
-                noticeUntil=Time.unscaledTime+3;
-                RefreshPage();
-                return;
+                if(confirmLesson==id && Time.unscaledTime<confirmUntil)
+                {
+                    pendingLesson=id;
+                    pendingOwner=Profile;
+                    pendingUntil=Time.unscaledTime+90;
+                    CloseMenu("rill_trip");
+                    TravelCoordinator.TravelTo(ZiptideConstants.SceneSandbox);
+                    return;
+                }
+                confirmLesson=id;
+                confirmUntil=Time.unscaledTime+5;
+                notice="Tap again to travel to Sandbox";
             }
+            else notice=InLab ? "Lesson unavailable here" : "Needs the full Sandbox build";
+            noticeUntil=Time.unscaledTime+5;
+            RefreshPage();
+        }
+
+        void BeginLesson(int id)
+        {
             StopLesson();
             guideOwner=Profile;
             lesson=id;
-            baseline=id==1 ? station.Delivered : station.Line.ManualPlacements;
+            baseline=id==3 ? race.Completed : id==1 ? station.Delivered : station.Line.ManualPlacements;
             can=FindFirstObjectByType<WateringCanRuntime>();
             if(!guide)
             {
@@ -356,12 +424,12 @@ namespace Ziptide.Gameplay
                 guideText=Caption(guide.transform,"",Vector3.zero,.006f);
                 guideText.color=Mint;
             }
-            CloseMenu("rill_guide");
+            if (_open) CloseMenu("rill_guide");
             Debug.Log("ZIPTIDE: FIELD_LESSON start="+id);
         }
 
         Vector3 waypoint;
-        string hint;
+        string hint, shownHint;
         void Aim(Vector3 target,string message)
         {
             waypoint=target;
@@ -370,7 +438,7 @@ namespace Ziptide.Gameplay
 
         void TickLesson()
         {
-            if(!station || !station.Line || !ReferenceEquals(Profile,guideOwner) ||
+            if((lesson==3 ? !race : !station || !station.Line) || !ReferenceEquals(Profile,guideOwner) ||
                 (finishAt>0 && Time.unscaledTime>=finishAt)) { StopLesson(); return; }
             guide.SetActive(true);
             if(Time.unscaledTime>=guideRefresh && finishAt==0)
@@ -396,7 +464,7 @@ namespace Ziptide.Gameplay
             guide.transform.SetPositionAndRotation(at,Quaternion.LookRotation(at-eye.position));
             guide.transform.localScale=Vector3.one*Mathf.Clamp(Vector3.Distance(at,eye.position),.48f,4);
             guideText.transform.localPosition=Vector3.up*.107f;
-            guideText.text="RILL   /   "+hint;
+            if(shownHint!=hint) { shownHint=hint; guideText.text="RILL   /   "+hint; }
         }
 
         void Complete(Vector3 target)
@@ -408,6 +476,20 @@ namespace Ziptide.Gameplay
 
         void ChooseStep()
         {
+            if (lesson==3)
+            {
+                var centre=race.GatePoint(0);
+                if (race.Completed>baseline) { Complete(centre); return; }
+                var entry=race.GatePoint(2);
+                var direction=(centre-entry).normalized;
+                var delta=view.transform.position-centre;
+                float along=Vector3.Dot(delta,direction);
+                float across=Mathf.Abs(Vector3.Dot(delta,Vector3.Cross(direction,Vector3.up)));
+                bool recover=along>=0 || (along> -1.5f && across>1.9f);
+                Aim(recover ? entry : race.GatePoint(-.85f),recover ? "This side first" :
+                    race.TargetGate==0 ? (race.Racing ? "Finish!" : "Start here") : "Gate "+race.TargetGate);
+                return;
+            }
             var line=station.Line;
             var grid=line.Lattice;
             var soil=station.transform.position;
@@ -416,8 +498,11 @@ namespace Ziptide.Gameplay
             if(lesson==2 || BloomDelivery.Pending(guideOwner)>0)
             {
                 int missing=FieldLesson.Gap(grid);
-                if(missing==0 && lesson==1) { Aim(depot,"Watch the pod"); return; }
-                if(missing==0 && line.ManualPlacements>baseline) { Complete(depot); return; }
+                // Preserve working custom routes. The starter line still teaches one on-route repair.
+                bool custom=missing!=0 && FieldLesson.ReachesDepot(grid);
+                if((custom || missing==0) && lesson==1) { Aim(depot,"Watch the pod"); return; }
+                if(custom || (missing==0 && line.ManualPlacements>baseline &&
+                    FieldLesson.ReachesDepot(grid,line.LastPlacement))) { Complete(depot); return; }
                 if(missing==0) missing=2;
                 var point=line.GridToWorld(missing,0)+Vector3.up*.12f;
                 if(grid.KindAt(missing,0)!=CellKind.Empty)
@@ -425,19 +510,25 @@ namespace Ziptide.Gameplay
                     Aim(point,"Lift this tile");
                     return;
                 }
-                if(!picked || !picked.WasGrabbed)
+                if(!picked || !picked.IsHeld)
                 {
                     picked=null;
+                    var spare=station.Dispenser ? station.Dispenser.Current : null;
+                    float nearest=float.PositiveInfinity;
                     foreach(var tile in FindObjectsByType<BeltTileItem>(FindObjectsSortMode.None))
+                    {
+                        if(tile.gameObject.scene!=line.gameObject.scene) continue;
                         if(tile.IsHeld) { picked=tile; break; }
+                        float d=(tile.transform.position-view.transform.position).sqrMagnitude;
+                        if(d<nearest) { nearest=d; spare=tile; }
+                    }
+                    if(!picked)
+                    {
+                        Aim(spare ? spare.transform.position : point,spare ? "Grab a tile" : "Pick up a tile");
+                        return;
+                    }
                 }
-                if(picked && picked.IsHeld) Aim(point,"Point to gold. Release");
-                else
-                {
-                    picked=null;
-                    var spare=station.Dispenser.Current;
-                    Aim(spare ? spare.transform.position : point,spare ? "Grab a tile" : "Pick up a tile");
-                }
+                Aim(point,"Point to gold. Release");
                 return;
             }
             var world=guideOwner.GetWorld(station.gameObject.scene.name);

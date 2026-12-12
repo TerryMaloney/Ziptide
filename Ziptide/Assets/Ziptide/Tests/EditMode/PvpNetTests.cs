@@ -10,6 +10,33 @@ namespace Ziptide.Tests.EditMode
     public class PvpNetTests
     {
         [Test]
+        public void Slipstream_SplitsFollowTheBestCompleteLapOnly()
+        {
+            var lap=new Ziptide.Gameplay.SlipstreamLap();
+            void Cross(int i,double now)
+            {
+                var centre=Ziptide.Gameplay.SlipstreamLap.Route[i]+UnityEngine.Vector3.up;
+                var f=Ziptide.Gameplay.SlipstreamLap.Forward(i);
+                Assert.IsTrue(lap.Step(centre-f,centre+f,now));
+            }
+            Cross(0,0);
+            for(int i=1;i<=12;i++) Cross(i%12,i);
+            Assert.IsTrue(lap.NewBest);
+            Assert.AreEqual(1,lap.Completed);
+            Cross(1,12.5);
+            Assert.AreEqual(-500,lap.DeltaMs);
+            lap.Cancel();
+            Assert.IsFalse(lap.HasDelta);
+            Cross(0,20);
+            Cross(1,21.25);
+            Assert.AreEqual(250,lap.DeltaMs);
+            for(int i=2;i<=12;i++) Cross(i%12,20+i*1.25);
+            Assert.AreEqual(3000,lap.DeltaMs);
+            Assert.AreEqual(12000,lap.Best);
+            Assert.AreEqual(2,lap.Completed);
+        }
+
+        [Test]
         public void Slipstream_CannotSkipReverseOrStartWide()
         {
             var lap = new Ziptide.Gameplay.SlipstreamLap();

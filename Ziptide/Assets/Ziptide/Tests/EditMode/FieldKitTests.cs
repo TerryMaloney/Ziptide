@@ -40,6 +40,24 @@ namespace Ziptide.Tests.EditMode
         }
 
         [Test]
+        public void WorkingDetourCountsButLoopsAndUnrelatedTilesDoNot()
+        {
+            var grid=new BeltLattice(6,3);
+            grid.PlacePort(0,0,BeltDir.East);
+            grid.PlaceSink(5,0);
+            grid.PlaceBelt(1,0,BeltDir.North);
+            for(int i=1;i<4;i++) grid.PlaceBelt(i,1,BeltDir.East);
+            grid.PlaceBelt(4,1,BeltDir.South);
+            grid.PlaceBelt(4,0,BeltDir.East);
+            grid.PlaceBelt(2,2,BeltDir.East);
+            Assert.IsTrue(FieldLesson.ReachesDepot(grid,new BeltCoord(2,1)));
+            Assert.IsFalse(FieldLesson.ReachesDepot(grid,new BeltCoord(2,2)));
+            grid.Clear(4,0);
+            grid.PlaceBelt(4,0,BeltDir.North);
+            Assert.IsFalse(FieldLesson.ReachesDepot(grid));
+        }
+
+        [Test]
         public void FixingTilesOutOfOrderDoesNotHideAWrongTurn()
         {
             var grid=new BeltLattice(6,3);

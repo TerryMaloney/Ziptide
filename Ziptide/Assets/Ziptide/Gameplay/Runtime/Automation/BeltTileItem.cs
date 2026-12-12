@@ -76,10 +76,15 @@ namespace Ziptide.Gameplay
             _grab.selectExited.AddListener(OnReleased);
         }
 
+        private float _lostBelow;
+        private void Start() => _lostBelow = transform.position.y - 6f;
+
         private void Update()
         {
             if (_grab == null || !_grab.isSelected)
             {
+                // Free a dispenser slot if a loose tile falls through the play area.
+                if (transform.position.y < _lostBelow) Destroy(gameObject);
                 if (_hoverFloor != null) { _hoverFloor.HideGhost(); _hoverFloor = null; }
                 return;
             }

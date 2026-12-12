@@ -9,10 +9,20 @@ namespace Ziptide.Gameplay
     {
         public static ICircuitRoom Room;
         readonly SlipstreamLap lap = new SlipstreamLap();
+        public int Completed => lap.Completed;
+        public int TargetGate => lap.Next;
+        public bool Racing => lap.Running;
+        public Vector3 GatePoint(float approach)
+        {
+            return transform.TransformPoint(SlipstreamLap.Route[lap.Next] -
+                SlipstreamLap.Forward(lap.Next)*approach + Vector3.up*1.25f);
+        }
+
         readonly List<Renderer> arches = new List<Renderer>();
         readonly List<Material> materials = new List<Material>();
         Material hull, trim, cyan, gold, slate;
-        TextMesh scores, pairing, prompt;
+        TextMesh scores, pairing, prompt, split;
+        int highlighted = -1;
         Transform rotor, pointer;
         SuitAvatar displaySuit;
         Vector3 previous;
@@ -133,6 +143,7 @@ namespace Ziptide.Gameplay
             Part("Console",V(-9.4f,1.57f,-2.6f),V(.18f,2.94f,4.6f),slate,true);
             scores=Sign("",V(-9.53f,2.64f,-2.6f),90,.009f);
             pairing=Sign("",V(-9.53f,2,-2.6f),90,.0075f);
+            split=Sign("",V(0,0,0),0,.009f);
             prompt=Sign("",V(-13,4,0),0,.01f);
             Sign("PAIR HERE  /  OR RUN SOLO\nFace START and follow the amber gates",V(-10,3.55f,-2.6f),90,.009f);
             for(int i=0;i<10;i++)
@@ -218,8 +229,8 @@ namespace Ziptide.Gameplay
                 var bearing=pointer.localPosition-pos;
                 bearing.y=0;
                 if (bearing.sqrMagnitude>.01f) pointer.localRotation=Quaternion.LookRotation(bearing);
-                bool wasRunning=lap.Running;
-                if(sampled && lap.Step(previous,pos,now) && wasRunning && lap.Next==1)
+                int before=lap.Completed;
+                if(sampled && lap.Step(previous,pos,now) && lap.Completed!=before)
                 {
                     if(paired && Room!=null && Room.Paired && (onlineBest==0 || lap.Last<onlineBest)) onlineBest=lap.Last;
                     Debug.Log("ZIPTIDE: SLIPSTREAM_LAP ms="+lap.Last);
@@ -239,8 +250,18 @@ namespace Ziptide.Gameplay
                 PvpNetHub.Status=reason;
             }
             if(paired && onlineBest!=published && Room.Publish(onlineBest)) published=onlineBest;
-            for(int i=0;i<arches.Count;i++)
-                arches[i].sharedMaterial=i==lap.Next?gold:cyan;
+            if(highlighted!=lap.Next)
+            {
+                if(highlighted>=0) arches[highlighted].sharedMaterial=cyan;
+                highlighted=lap.Next;
+                arches[highlighted].sharedMaterial=gold;
+            }
+            split.transform.position=GatePoint(0)+Vector3.up*2.58f+Vector3.right*1.45f;
+            if(cam!=null) split.transform.rotation=Quaternion.LookRotation(split.transform.position-cam.transform.position);
+            split.text=lap.NewBest ? "PERSONAL BEST  "+TimeText(lap.Best) :
+                !lap.HasDelta ? "" : lap.DeltaMs==0 ? "EVEN" :
+                (lap.DeltaMs<0 ? "AHEAD  " : "BEHIND  ")+TimeText(Mathf.Abs(lap.DeltaMs));
+            split.color=lap.NewBest || lap.DeltaMs<=0 ? new Color(.34f,1,.72f) : new Color(1,.74f,.35f);
             string next=lap.Next==0?(lap.Running?"FINISH":"START"):lap.Next.ToString("00");
             prompt.text=lap.Running?"NEXT  "+next+"   /   "+lap.Elapsed(now).ToString("0.0")+"s":"CROSS HERE  TO  01";
             scores.text="SLIPSTREAM    /    "+(paired?"DUEL":"TIME TRIAL")+"\n"+

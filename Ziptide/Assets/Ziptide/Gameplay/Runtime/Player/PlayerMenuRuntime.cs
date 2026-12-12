@@ -40,6 +40,7 @@ namespace Ziptide.Gameplay
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
             _toggleAction?.Disable();
+            ClearPending();
             ResetGuide();
             if (_open) CloseMenu("component_disabled");
         }
@@ -67,6 +68,7 @@ namespace Ziptide.Gameplay
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if(scene.name!=ZiptideConstants.SceneSandbox && mode==LoadSceneMode.Single) ClearPending();
             ResetGuide();
             if (_open) CloseMenu("scene_loaded");
         }

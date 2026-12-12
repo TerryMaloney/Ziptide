@@ -21,6 +21,8 @@ namespace Ziptide.Gameplay
         private const float PlotReach = 1.6f;        // pour must be near-ish the soil — no sprinkler sniping
         private const float RefillTiltMaxDeg = 25f;  // upright near soil = refill
 
+        private Vector3 _home;
+        private Rigidbody _body;
         private CanState _can = CanState.Full;
         private float _pouredOnPlot;
         private GardenPlotRuntime _nearPlot;
@@ -50,6 +52,8 @@ namespace Ziptide.Gameplay
 
         private void Start()
         {
+            _home = transform.position;
+            _body = GetComponent<Rigidbody>();
             _canTool = Resources.Load<ToolDefinition>("Garden/watering_can");
 
             BuildVisual();
@@ -92,6 +96,18 @@ namespace Ziptide.Gameplay
 
         private void Update()
         {
+            if (_body && transform.position.y < _home.y - 6f && !IsHeld && !_body.isKinematic)
+            {
+                _body.linearVelocity = Vector3.zero;
+                _body.angularVelocity = Vector3.zero;
+                _body.position = _home;
+                _body.rotation = Quaternion.identity;
+                _can = CanState.Full;
+                _pouredOnPlot = 0f;
+                _nearPlot = null;
+                _scanTimer = 0f;
+                return;
+            }
             float tilt = Vector3.Angle(transform.up, Vector3.up);
             _can = PourCore.Tick(_can, tilt, Time.deltaTime, out float poured);
 
