@@ -1,10 +1,9 @@
 # ZIPTIDE — STORY BIBLE v2: *The Foundry*
 
-> **Status: PROPOSED v2 (2026-12-12).** Terry commissioned this upgrade of the v1 bible
-> (`STORY_BIBLE.md`, locked 2026-07-06). It becomes canon when Terry signs it off; until then v1
-> stays authoritative and nothing built is changed. On sign-off, v1, `THE_TRANSMISSION.md` and
-> `THEMATIC_SPINE.md` keep their places as the detailed references this document builds on, and every
-> place they disagree with v2, v2 wins.
+> **Status: CANON (2026-12-12).** Terry signed v2 off: *"V2 is the official story… everything is
+> approved."* It supersedes v1 (`STORY_BIBLE.md`, 2026-07-06). v1, `THE_TRANSMISSION.md` and
+> `THEMATIC_SPINE.md` remain the detailed references this document builds on; wherever they disagree
+> with v2, v2 wins. Future changes go through the same gate: a Terry-reviewed edit here.
 >
 > **Companions:** `v2/WORLD_CATALOG_V2.md` (every system, people and world: the human table) and
 > `v2/story_world_catalog_v2.json` (the same data, machine-readable, with World Forge biome seeds).
@@ -298,11 +297,13 @@ Seam has a Lodge crew, a Choir listener or a Warden.
 | **New** | | In-fiction reasons for multiplayer, PvP, conquest, races, the Forge, editions and suits |
 | **Cut** | The "contracted by whom?" open question | Answered: nobody contracted it; the Architects built it to survive |
 
-## 13. Open for Terry
+## 13. Decided, and still open
 
-1. **Sign off v2 as canon?** Or mark what to change. Until then v1 stays authoritative.
-2. **Names to confirm:** Lantern (the ringed giant), Ember (its star), the Moss and Cinder (its moons),
-   the Trojan Project, the Undertow, Lowtide, patternwrite.
-3. **The partner's name**, and the Architects' name for themselves. Still open, as in v1.
-4. **How villainous the Trojan Project should feel.** Proposed: sympathetic and wrong, with one person
-   on the team who suspects the truth and is the partner's only contact.
+**Approved by Terry (2026-12-12):** v2 as canon, and the names Lantern, Ember, the Moss, Cinder, the
+Trojan Project, the Undertow, Lowtide, patternwrite, the Proving Floors, Claims, Tide-running and
+the Lodge; the Trojan Project as sympathetic-and-wrong with one insider who is the partner's contact.
+
+**Still open:**
+
+1. **The partner's name**, and the Architects' name for themselves.
+2. The Trojan Project insider's name.

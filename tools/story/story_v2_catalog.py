@@ -171,7 +171,7 @@ def main():
         assert w["systemId"] in ids, w
         assert w["peopleId"] in PEOPLES, w
     data = {
-        "schemaVersion": 1, "status": "PROPOSED v2 - pending Terry's canon sign-off",
+        "schemaVersion": 1, "status": "CANON v2 - Terry signed off 2026-12-12",
         "source": "tools/story/story_v2_catalog.py (generated; edit the script, not this file)",
         "bible": "docs/storyboard/STORY_BIBLE_V2.md",
         "peoples": [{"id": k, "name": v[0], "summary": v[1]} for k, v in PEOPLES.items()],

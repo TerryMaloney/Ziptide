@@ -1,7 +1,7 @@
 # ZIPTIDE — STORY BIBLE
 
-> 🆕 **A proposed v2 exists: [`STORY_BIBLE_V2.md`](STORY_BIBLE_V2.md) (2026-12-12).** This v1 stays
-> authoritative until Terry signs v2 off.
+> ⚠️ **SUPERSEDED (2026-12-12): the canon is now [`STORY_BIBLE_V2.md`](STORY_BIBLE_V2.md)** (Terry signed
+> it off). This v1 stays as the detailed reference v2 builds on; where they disagree, v2 wins.
 
 **The connective tissue for all 80 worlds.** This locks the previously-open meta (Architects, the Bloom,
 Earth, the Pattern, the endings) with artistic interpretation, and explains *why every mechanic exists in
