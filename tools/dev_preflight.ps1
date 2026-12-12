@@ -39,6 +39,9 @@ try {
     Write-Host '[1/3] Factory governance gate'
     Invoke-Python @('tools/factory_governance_gate.py')
 
+    Write-Host 'Strict level invariants: staged content and working content (requires PyYAML)'
+    Invoke-Python @('tools/check_level_inputs.py')
+
     Write-Host '[2/3] Fast Python gate tests'
     Invoke-Python @('-m', 'unittest', 'discover', '-s', 'tools/tests', '-p', 'test_*_gate.py', '-v')
 

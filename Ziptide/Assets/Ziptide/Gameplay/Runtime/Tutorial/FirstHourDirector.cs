@@ -41,6 +41,8 @@ namespace Ziptide.Gameplay
 
         private FirstHourContractDefinition _contract;
         private FirstHourProgressCore _core;
+        private PlayerProfile _profile;
+        private bool _bootReadyObserved;
         private RillCompanion _rill;
 
         private readonly List<RepairableMachine> _machines = new List<RepairableMachine>();
@@ -78,7 +80,8 @@ namespace Ziptide.Gameplay
                 return;
             }
 
-            _core = new FirstHourProgressCore(MapBeats(_contract), CompletedBeatIdsFromProfile());
+            _profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
+            _core = new FirstHourProgressCore(MapBeats(_contract), CompletedBeatIdsFromProfile(_profile));
             if (!_core.IsEnabled)
             {
                 Disable(_core.DisabledReasonCode);
@@ -87,6 +90,7 @@ namespace Ziptide.Gameplay
 
             Debug.Log("ZIPTIDE: FIRST_HOUR_DIRECTOR ready beats=" + _contract.beats.Count
                 + " resumedAt=" + (_core.CurrentBeatId ?? "complete"));
+            RestoreOutboundEvidence();
             Subscribe();
             OnBeatChanged();
         }
@@ -122,10 +126,9 @@ namespace Ziptide.Gameplay
         /// A returning save must resume where it stopped, not replay the tutorial. Completed beats are
         /// stored one flag each so the record survives any save-schema change that adds fields.
         /// </summary>
-        private static IEnumerable<string> CompletedBeatIdsFromProfile()
+        private static IEnumerable<string> CompletedBeatIdsFromProfile(PlayerProfile profile)
         {
             var done = new List<string>();
-            PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
             if (profile == null || profile.flags == null) return done;
 
             for (int i = 0; i < profile.flags.Count; i++)
@@ -135,6 +138,34 @@ namespace Ziptide.Gameplay
                     done.Add(flag.Substring(BeatFlagPrefix.Length));
             }
             return done;
+        }
+
+        // Profile identity, not playerId, is the lifecycle boundary: Load can replace the same
+        // player's object with a different saved point. Never retain that object's old core/latches.
+        private bool RefreshProfile()
+        {
+            PlayerProfile current = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
+            if (ReferenceEquals(_profile, current)) return false;
+            _profile = current;
+            UnbindSceneOwners();
+            FirstHourObservationAdapter.Instance?.CancelBeat();
+            _rill = null;
+            _outboundTravelDone = false;
+            _core = current != null && _contract != null
+                ? new FirstHourProgressCore(MapBeats(_contract), CompletedBeatIdsFromProfile(current)) : null;
+            RestoreOutboundEvidence();
+            _rebindAt = Time.unscaledTime + RebindDelaySeconds;
+            OnBeatChanged();
+            Debug.Log("ZIPTIDE: FIRST_HOUR_PROFILE_REBOUND beat=" + (_core?.CurrentBeatId ?? "none"));
+            return true;
+        }
+
+        private void RestoreOutboundEvidence()
+        {
+            if (_core == null || !_core.IsEnabled || _contract == null) return;
+            foreach (var beat in _contract.beats)
+                if (beat?.completionSignal?.id == "TRAVEL_W000_TO_W001_COMPLETE" && _core.IsBeatComplete(beat.id))
+                    _outboundTravelDone = true;
         }
 
         private void Disable(string reason)
@@ -185,6 +216,7 @@ namespace Ziptide.Gameplay
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            RefreshProfile();
             // Runtime-created machines, ziplines and targets do not exist yet on the frame a scene
             // finishes loading — JobDirector materialises them in its own Start. Rebind a moment later.
             _rebindAt = Time.unscaledTime + RebindDelaySeconds;
@@ -252,8 +284,22 @@ namespace Ziptide.Gameplay
 
         // ── Signal translation ───────────────────────────────────────────────
 
-        private void OnBootReady(bool canContinue) => Accept("BOOT_PRESENTATION_READY");
-        private void OnNewGameProfile(PlayerProfile profile) => Accept("NEW_GAME_PROFILE_CREATED");
+        private void OnBootReady(bool canContinue)
+        {
+            _bootReadyObserved = true;
+            RefreshProfile();
+            Accept("BOOT_PRESENTATION_READY");
+        }
+
+        private void OnNewGameProfile(PlayerProfile profile)
+        {
+            if (profile == null || SaveSystem.Instance == null || !ReferenceEquals(profile, SaveSystem.Instance.Profile)) return;
+            RefreshProfile();
+            // The visible Home Hub precedes profile creation. Carry only that actually observed
+            // fact into the new profile; no gameplay/teaching beat is fabricated or replayed.
+            if (_bootReadyObserved) Accept("BOOT_PRESENTATION_READY");
+            Accept("NEW_GAME_PROFILE_CREATED");
+        }
         private void OnComfortConfirmed(ComfortPreset preset) => Accept("COMFORT_PRESET_CONFIRMED");
         private void OnBunkObjectGrabbed(string itemId) => Accept("NAMED_BUNK_OBJECT_GRABBED");
         private void OnFirstDestinationSelected(string destination) => Accept("HELM_FIRST_DESTINATION_SELECTED");
@@ -262,6 +308,7 @@ namespace Ziptide.Gameplay
 
         private void OnTravelCompleted(string sceneName)
         {
+            RefreshProfile();
             if (string.IsNullOrEmpty(sceneName)) return;
             if (sceneName == ZiptideConstants.SceneToxicCity)
             {
@@ -292,9 +339,25 @@ namespace Ziptide.Gameplay
 
         private void OnJobStepChanged()
         {
+            if (RefreshProfile()) return;
             bool live = _job != null && _job.Definition != null;
-            if (live && !_jobWasLive) Accept("FIRST_JOB_ACCEPTED");
             _jobWasLive = live;
+            if (live) ReconcileCityJob(SceneManager.GetActiveScene().name);
+        }
+
+        // A kiosk can start the job before the delayed scene bind, or during arrival.
+        // Reconcile only the still-bound city contract, never an unrelated live job.
+        private void ReconcileCityJob(string scene)
+        {
+            if (scene == ZiptideConstants.SceneToxicCity && _jobWasLive &&
+                _job?.Definition?.jobId == "toxiccity_contract" && IsWaitingFor("FIRST_JOB_ACCEPTED"))
+                Accept("FIRST_JOB_ACCEPTED");
+        }
+
+        internal bool IsWaitingFor(string signal)
+        {
+            RefreshProfile();
+            return !_disabled && _profile != null && _core != null && _core.CurrentSignalId == signal;
         }
 
         private void OnJobCompleted() => Accept("FIRST_JOB_REWARD_ROUTED");
@@ -343,7 +406,9 @@ namespace Ziptide.Gameplay
         /// </summary>
         public void Accept(string signalId)
         {
-            if (_disabled || _core == null) return;
+            // If a departing owner discovers replacement, drop its in-flight signal. Explicit
+            // boot/New Game/travel handlers synchronize before delivering their authoritative event.
+            if (RefreshProfile() || _profile == null || _disabled || _core == null) return;
 
             FirstHourSignalResult result = _core.AcceptSignal(signalId);
             if (!result.Advanced) return;
@@ -363,14 +428,13 @@ namespace Ziptide.Gameplay
         private void PersistBeat(string beatId)
         {
             if (string.IsNullOrEmpty(beatId)) return;
-            PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
-            profile?.SetFlag(BeatFlagPrefix + beatId);
+            _profile?.SetFlag(BeatFlagPrefix + beatId);
         }
 
         private void GrantFlags(IReadOnlyList<string> flags)
         {
             if (flags == null || flags.Count == 0) return;
-            PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
+            PlayerProfile profile = _profile;
             if (profile == null) return;
 
             for (int i = 0; i < flags.Count; i++)
@@ -392,13 +456,14 @@ namespace Ziptide.Gameplay
 
             // Hand the observation beats to their adapter — it owns look/move/arrival measurement.
             var adapter = FirstHourObservationAdapter.Instance;
-            if (adapter == null || string.IsNullOrEmpty(_watchedBeatId)) return;
-            if (!adapter.BeginBeat(_watchedBeatId)) adapter.CancelBeat();
+            if (adapter == null) return;
+            if (string.IsNullOrEmpty(_watchedBeatId) || !adapter.BeginBeat(_watchedBeatId)) adapter.CancelBeat();
         }
 
         private void Update()
         {
-            if (_disabled || _core == null) return;
+            RefreshProfile();
+            if (_profile == null || _disabled || _core == null) return;
 
             if (_rebindAt > 0f && Time.unscaledTime >= _rebindAt)
             {
@@ -406,6 +471,9 @@ namespace Ziptide.Gameplay
                 BindSceneOwners();
                 OnBeatChanged();
             }
+
+            if (_jobWasLive && _core.CurrentSignalId == "FIRST_JOB_ACCEPTED")
+                ReconcileCityJob(SceneManager.GetActiveScene().name);
 
             // The beat can change without a signal we heard (a save restore, a blocked prerequisite
             // clearing), so keep the hesitation clock honest.
