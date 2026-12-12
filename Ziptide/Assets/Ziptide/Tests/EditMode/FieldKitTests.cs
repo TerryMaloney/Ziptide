@@ -8,6 +8,22 @@ namespace Ziptide.Tests.EditMode
     public class FieldKitTests
     {
         [Test]
+        public void SenseIsPerOwnerAndOnlyShowsMatureUnpickedPlants()
+        {
+            var p=new PlayerProfile();
+            var plot=new PlotState { plantedAtUnix=10,growSeconds=100 };
+            p.GetWorld("lab",true).plots.Add(plot);
+            Assert.IsFalse(FieldRewards.Ready(p,110));
+            Assert.IsTrue(FieldRewards.Deliver(p));
+            Assert.IsFalse(FieldRewards.Deliver(p));
+            Assert.IsFalse(FieldRewards.Ready(p,109));
+            Assert.IsTrue(FieldRewards.Ready(p,110));
+            Assert.IsFalse(new PlayerProfile().HasFlag(FieldRewards.HarvestSense));
+            plot.harvested=true;
+            Assert.IsFalse(FieldRewards.Ready(p,120));
+        }
+
+        [Test]
         public void InterruptedSelectionCannotAccumulateOrRepeat()
         {
             var h = new WristHold();

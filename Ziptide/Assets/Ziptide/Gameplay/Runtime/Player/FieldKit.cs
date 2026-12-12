@@ -7,6 +7,30 @@ using Selectable = UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInte
 
 namespace Ziptide.Gameplay
 {
+    // Saved ownership is separate from tutorial state: free play earns the same rewards.
+    public static class FieldRewards
+    {
+        public const string HarvestSense="ability:harvest_sense";
+        public const string FirstDelivery="earned:bloom_delivery";
+        public static bool Deliver(PlayerProfile profile)
+        {
+            if(profile==null || profile.HasFlag(FirstDelivery)) return false;
+            profile.SetFlag(FirstDelivery);
+            profile.SetFlag(HarvestSense);
+            SeedJournal.Record(profile,"glass_reed");
+            return true;
+        }
+
+        public static bool Ready(PlayerProfile profile,long now)
+        {
+            if(profile==null || !profile.HasFlag(HarvestSense)) return false;
+            foreach(var world in profile.worlds)
+                if(world?.plots!=null) foreach(var plot in world.plots)
+                    if(plot!=null && !plot.harvested && plot.IsReady(now)) return true;
+            return false;
+        }
+    }
+
     public static class SeedJournal
     {
         const string Prefix="seed:grown:";
@@ -78,6 +102,9 @@ namespace Ziptide.Gameplay
         float noticeUntil;
         string notice;
         Transform fill, arrow;
+        GameObject sprout;
+        float nextSense;
+        PlayerProfile senseOwner;
         Camera view;
         int page, offset, lesson, baseline;
         float refresh, guideRefresh, finishAt;
@@ -238,6 +265,7 @@ namespace Ziptide.Gameplay
                             rows.Add(NameOf(plot.plantId)+"   "+(plot.IsReady(now)?"READY":
                                 Mathf.FloorToInt((float)plot.GrowthProgress(now)*100)+"%")+"   "+NameOf(world.worldId));
                 if(rows.Count==0) rows.Add("No crops growing");
+                if(p.HasFlag(FieldRewards.HarvestSense)) rows.Add("Harvest Sense   /   Sprout = ready");
                 foreach(var id in SeedJournal.List(p)) rows.Add("Seed   /   "+NameOf(id));
             }
             else
@@ -340,11 +368,25 @@ namespace Ziptide.Gameplay
                 wrist=Block(transform,"Hold HUD",Vector3.zero,new Vector3(.125f,.068f,.028f),Teal,true);
                 Caption(wrist.transform,"HUD",new Vector3(0,.06f,-.57f),.076f);
                 fill=Block(wrist.transform,"Hold progress",new Vector3(0,-.37f,-.6f),new Vector3(.01f,.09f,.04f),Mint).transform;
+                sprout=new GameObject("Harvest Sense");
+                sprout.transform.SetParent(wrist.transform,false);
+                sprout.transform.localPosition=new Vector3(.69f,0,0);
+                Block(sprout.transform,"Stem",Vector3.zero,new Vector3(.035f,.52f,.18f),Mint);
+                for(int side=-1;side<=1;side+=2)
+                    Block(sprout.transform,"Leaf",new Vector3(side*.078f,.16f,0),
+                        new Vector3(.18f,.15f,.24f),Mint).transform.localRotation=Quaternion.Euler(0,0,side*30);
+                sprout.SetActive(false);
                 var key=wrist.AddComponent<Selectable>();
                 key.selectEntered.AddListener(_=>pressed=true);
                 key.selectExited.AddListener(_=>pressed=false);
             }
             wrist.SetActive(true);
+            if(Time.unscaledTime>=nextSense || !ReferenceEquals(Profile,senseOwner))
+            {
+                senseOwner=Profile;
+                nextSense=Time.unscaledTime+1;
+                sprout.SetActive(FieldRewards.Ready(senseOwner,System.DateTimeOffset.UtcNow.ToUnixTimeSeconds()));
+            }
             var at=view.transform.position+delta-grip*Vector3.forward*.105f+Vector3.up*.065f;
             wrist.transform.SetPositionAndRotation(at,Quaternion.LookRotation(at-view.transform.position));
             bool open=hold.Tick(true,pressed,Time.unscaledDeltaTime);

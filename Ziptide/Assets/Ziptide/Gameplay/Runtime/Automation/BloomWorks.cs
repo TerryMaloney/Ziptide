@@ -34,6 +34,7 @@ namespace Ziptide.Gameplay
                 if (RewardRouter.Grant(p,LedgerSource.Factory,"spore",1,"bloom_delivery","sandbox_bloom")<=0)
                     return false;
                 p.ClearFlag(ticket);
+                FieldRewards.Deliver(p);
                 return true;
             }
             for(int i=0;i<line.Items.Count;i++)
@@ -95,6 +96,7 @@ namespace Ziptide.Gameplay
             Debug.Log("ZIPTIDE: BLOOMWORKS_READY");
         }
 
+        bool firstDelivery;
         void Update()
         {
             if (Time.time<nextCheck || line.Lattice==null) return;
@@ -102,8 +104,11 @@ namespace Ziptide.Gameplay
             var p=SaveSystem.Instance!=null ? SaveSystem.Instance.Profile : null;
             if (p==null) return;
             var grid=line.Lattice;
+            bool newGrower=!p.HasFlag(FieldRewards.FirstDelivery);
             if (BloomDelivery.Pump(p,grid))
             {
+                firstDelivery=newGrower;
+                if(firstDelivery) Debug.Log("ZIPTIDE: FIELD_REWARD harvest_sense glass_reed");
                 Delivered++;
                 paidUntil=Time.time+4;
                 Debug.Log("ZIPTIDE: BLOOM_DELIVERED spore=1");
@@ -116,7 +121,7 @@ namespace Ziptide.Gameplay
             status.color=jam ? new Color(1,.6f,.18f) : new Color(.48f,1,.86f);
             status.text="BLOOMWORKS   /   "+p.GetResource("spore").ToString("0.##")+" SPORES\n"+
                 (jam ? "Paused: reconnect blue port to gold bin\nGrip a tile, turn it and release" :
-                 Time.time<paidUntil ? "Delivered  +1 spore" :
+                 Time.time<paidUntil ? (firstDelivery ? "+1 spore   /   Glass Reed\nHarvest Sense unlocked" : "Delivered  +1 spore") :
                  pending>0 ? "In transit   /   "+pending+" left" :
                  "Plant  >  Water  >  Harvest\nDeliver a pod for +1 spore");
             var cam=Camera.main;

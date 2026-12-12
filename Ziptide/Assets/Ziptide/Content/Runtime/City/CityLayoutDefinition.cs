@@ -348,11 +348,15 @@ namespace Ziptide.Content
         public Color accent = new Color(0.90f, 0.75f, 0.10f);
     }
 
+    // Zero preserves pre-Forge worlds and the original random sequence.
+    public enum RoofKit { Original, Solar, Foundry, Garden }
+
     /// <summary>A walkable district: a ground/plaza slab ringed by facade buildings, with optional hero buildings.</summary>
     [Serializable]
     public class DistrictDef
     {
         public string id = "District";
+        public RoofKit roofKit;
         [Tooltip("District origin in world space. Ground slab top sits at walkwayHeight.")]
         public Vector3 anchor = Vector3.zero;
         [Tooltip("XZ footprint of the district plaza in meters.")]

@@ -200,7 +200,7 @@ namespace Ziptide.Editor.Patching
         }
 
         // ── Districts ─────────────────────────────────────────────────────────
-        private static void BuildDistrict(Transform root, CityLayoutDefinition kit, DistrictDef d)
+        internal static void BuildDistrict(Transform root, CityLayoutDefinition kit, DistrictDef d)
         {
             var districtRoot = NewChild(root, "District_" + d.id);
             districtRoot.localPosition = d.anchor;
@@ -212,6 +212,7 @@ namespace Ziptide.Editor.Patching
                 new Vector3(d.bounds.x, SlabThickness, d.bounds.y), pal.concrete, true);
 
             BuildFacadeRing(districtRoot, kit, d, pal);
+            DressRoofs(districtRoot, d.roofKit, pal);
 
             if (d.landmarks != null)
                 foreach (var lm in d.landmarks)
@@ -317,6 +318,52 @@ namespace Ziptide.Editor.Patching
             rig.gameObject.AddComponent<CraneHookRuntime>().Init(
                 hookGo.transform, cable.transform,
                 CraneHookCore.DefaultMinDrop, CraneHookCore.DefaultMaxDrop, CraneHookCore.DefaultPeriod);
+        }
+
+        // No RNG or colliders. Keep the roof silhouette inside the existing footprint.
+        // Window positions and facade gaps consume exactly the legacy stream.
+        public static int DressRoofs(Transform district, RoofKit kit, GlobalPalette pal)
+        {
+            if (kit == RoofKit.Original) return 0;
+            int count = 0, seen = 0;
+            int original = district.childCount;
+            for (int i = 0; i < original && seen < 8; i++)
+            {
+                var face = district.GetChild(i);
+                if (!face.name.StartsWith("Facade_", System.StringComparison.Ordinal)) continue;
+                seen++;
+                var size = face.localScale;
+                var top = face.localPosition + Vector3.up * (size.y * .5f);
+                var root = NewChild(district, "Crown_" + i);
+                if (root.childCount != 0) continue;
+                root.localPosition = top;
+                root.localRotation = Quaternion.Euler(0, size.z > size.x ? 90 : 0, 0);
+                float width = Mathf.Max(size.x, size.z) * .78f;
+                void Panel(string name, float x, float y, float w, float h, float depth, Color color, float tilt=0)
+                {
+                    var part = Cube(root, name, new Vector3(x,y,0), new Vector3(w,h,depth), color, false);
+                    part.transform.localRotation = Quaternion.Euler(tilt,0,0);
+                }
+                switch (kit)
+                {
+                    case RoofKit.Solar:
+                        Panel("Spine",0,.33f,.4f,.66f,.4f,pal.metal);
+                        Panel("Collector",0,.68f,width,.16f,2,pal.facadeWindow,-25);
+                        break;
+                    case RoofKit.Foundry:
+                        Panel("Stack",-.55f,1,.77f,2,.8f,pal.metal);
+                        Panel("Cap",-.55f,2,.94f,.23f,.96f,pal.accent);
+                        Panel("Vent",.56f,.62f,.78f,1.24f,.81f,pal.building2);
+                        break;
+                    case RoofKit.Garden:
+                        Panel("Tray",0,.18f,width,.36f,1.7f,pal.metal);
+                        Panel("Canopy",0,.6f,width*.9f,.55f,1.52f,pal.accent);
+                        Panel("Crown",.33f,1,width*.48f,.37f,1.15f,pal.building2);
+                        break;
+                }
+                count++;
+            }
+            return count;
         }
 
         // Facades line the district edges with GAPS (walkable streets pass between them).

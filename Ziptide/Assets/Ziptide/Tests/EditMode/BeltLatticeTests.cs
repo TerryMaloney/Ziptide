@@ -46,6 +46,7 @@ namespace Ziptide.Tests.EditMode
             b.Clear(1,0);
             Assert.IsFalse(BloomDelivery.Pump(p,b));
             Assert.AreEqual(2,BloomDelivery.Pending(p));
+            Assert.IsFalse(p.HasFlag(FieldRewards.HarvestSense));
             var restored = new PlayerProfile();
             restored.flags.AddRange(p.flags);
             double initial = restored.GetResource("spore");
@@ -54,6 +55,8 @@ namespace Ziptide.Tests.EditMode
             b.PlaceSink(5,0);
             for(int i=0;i<400;i++) { BloomDelivery.Pump(restored,b); b.Tick(.05f); }
             Assert.AreEqual(0,BloomDelivery.Pending(restored));
+            Assert.IsTrue(restored.HasFlag(FieldRewards.HarvestSense));
+            Assert.AreEqual(1,restored.flags.FindAll(x=>x==FieldRewards.FirstDelivery).Count);
             Assert.AreEqual(initial+2,restored.GetResource("spore"));
             Assert.AreEqual(0,b.Items.Count);
         }
