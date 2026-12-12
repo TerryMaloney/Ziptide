@@ -262,6 +262,8 @@ namespace Ziptide.Gameplay
             {
                 _orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 _orb.name = "__RillOrb";
+                var menu = GetComponent<PlayerMenuRuntime>();
+                if (menu != null) menu.AttachRillHelp(_orb.transform);
                 var col = _orb.GetComponent<Collider>();
                 if (col != null) Destroy(col);
                 _orb.transform.localScale = Vector3.one * 0.07f;

@@ -29,6 +29,7 @@ namespace Ziptide.Gameplay
         private ToolDefinition _canTool;
         private Transform _stream;
         private Transform _waterLevel;
+        public bool IsHeld => TryGetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>(out var grab) && grab.isSelected;
 
         /// <summary>Spawn one can beside the first plot of a scene (idempotent).</summary>
         public static void EnsureNear(Vector3 position)

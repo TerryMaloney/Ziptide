@@ -64,12 +64,7 @@ namespace Ziptide.Gameplay
             if (mgr != null) interactable.interactionManager = mgr;
             interactable.selectEntered.AddListener(_ => OnSelected());
 
-            _plantVisual = new GameObject("Plant");
-            _plantVisual.transform.SetParent(transform, false);
-            _plantVisual.transform.localPosition = Vector3.up * 0.06f;
-            _canopy = _plantVisual.AddComponent<GardenCanopy>();
-            _canopy.Build(_def.plantId);
-            _plantVisual.SetActive(false);
+            RebuildCanopy();
 
             var readoutGo = new GameObject("Readout");
             _readout = readoutGo.AddComponent<TextMesh>();
@@ -82,13 +77,52 @@ namespace Ziptide.Gameplay
             readoutGo.transform.localPosition = new Vector3(0f, 0.9f, 0f);
         }
 
+        private void RebuildCanopy()
+        {
+            if (_plantVisual) { _plantVisual.SetActive(false); Destroy(_plantVisual); }
+            _plantVisual = new GameObject("Plant");
+            _plantVisual.transform.SetParent(transform, false);
+            _plantVisual.transform.localPosition = Vector3.up * 0.06f;
+            _canopy = _plantVisual.AddComponent<GardenCanopy>();
+            _canopy.Build(_plant != null ? _plant.id : _def.plantId);
+            _plantVisual.SetActive(false);
+
+        }
+
+        private bool SelectVariety(string id)
+        {
+            if (_plant != null && _plant.id == id) return true;
+            var next = Resources.Load<PlantDefinition>("Garden/" + id);
+            if (next == null) return false;
+            _plant = next;
+            RebuildCanopy();
+            _refreshTimer = 0;
+            return true;
+        }
+
+        public bool CycleSeed(PlayerProfile profile)
+        {
+            if (profile == null || _def.id != "sandbox_bloom" || Plot() != null) return false;
+            var seeds = SeedJournal.List(profile);
+            int start = seeds.IndexOf(_plant != null ? _plant.id : "");
+            for (int i=1; i<seeds.Count; i++)
+                if (SelectVariety(seeds[(start+i)%seeds.Count])) return true;
+            return false;
+        }
+
         private PlotState Plot()
         {
             var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
             if (profile == null) return null;
             var world = profile.GetWorld(_worldId, createIfMissing: true);
             if (world.plots == null) return null;
-            return world.plots.Find(p => p != null && p.plotId == _def.id && !p.harvested);
+            var saved = world.plots.Find(p => p != null && p.plotId == _def.id && !p.harvested);
+            if (_def.id == "sandbox_bloom")
+            {
+                var variety = SeedJournal.Variety(profile, saved, _plant != null ? _plant.id : _def.plantId);
+                if (!SelectVariety(variety)) _plant = null;
+            }
+            return saved;
         }
 
         private static long Now() => System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -117,9 +151,10 @@ namespace Ziptide.Gameplay
         private void OnSelected()
         {
             var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
-            if (profile == null || _plant == null) return;
+            if (profile == null) return;
             var world = profile.GetWorld(_worldId, createIfMissing: true);
             var plot = Plot();
+            if (_plant == null) return;
 
             if (plot == null)
             {
@@ -157,6 +192,7 @@ namespace Ziptide.Gameplay
                     // doesn't accumulate dead entries across sessions.
                     world.plots.Remove(plot);
                     _refreshTimer = 0;
+                    SeedJournal.Record(profile,_plant.id);
                     Harvested?.Invoke(profile);
                     Debug.Log("ZIPTIDE: GARDEN_HARVEST plot=" + _def.id + " plant=" + _plant.id +
                               " mult=" + result.yieldMultiplier.ToString("F2") + " entries=" + result.yieldEntries +

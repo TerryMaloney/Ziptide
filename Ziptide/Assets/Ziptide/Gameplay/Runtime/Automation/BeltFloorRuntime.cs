@@ -95,6 +95,7 @@ namespace Ziptide.Gameplay
 
         /// <summary>The live sim — read-only consumers (4.1h conductor route tracing). Null before Start.</summary>
         public BeltLattice Lattice => _lattice;
+        public int ManualPlacements { get; private set; }
 
         /// <summary>Interpolated grid coordinates → world (cell CENTER is x.0, the BeltRoute convention).</summary>
         public Vector3 GridToWorld(float gx, float gz)
@@ -399,6 +400,7 @@ namespace Ziptide.Gameplay
             cells.Add(spec);
             BuildCellVisual(spec);
             PersistPlace(spec); // 4.1f: player factories survive quit/reload
+            ManualPlacements++;
             Debug.Log("ZIPTIDE: BELT_PLACE x=" + x + " z=" + z + " dir=" + dir + " kind=" + kind);
             return true;
         }

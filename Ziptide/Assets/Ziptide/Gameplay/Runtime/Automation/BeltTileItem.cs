@@ -20,6 +20,7 @@ namespace Ziptide.Gameplay
         public Ziptide.Content.Automation.CellKind kind = Ziptide.Content.Automation.CellKind.Belt;
 
         /// <summary>True once a hand has taken this tile — the dispenser's restock signal.</summary>
+        public bool IsHeld => _grab != null && _grab.isSelected;
         public bool WasGrabbed { get; private set; }
 
         /// <summary>Spawn a ready-to-grab tile (dispenser + belt-pickup both use this).</summary>

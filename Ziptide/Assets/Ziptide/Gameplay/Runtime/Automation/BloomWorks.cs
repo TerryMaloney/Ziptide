@@ -46,6 +46,10 @@ namespace Ziptide.Gameplay
     public sealed class BloomWorks : MonoBehaviour
     {
         BeltFloorRuntime line;
+        public BeltFloorRuntime Line => line;
+        public GardenPlotRuntime Planter { get; private set; }
+        public int Delivered { get; private set; }
+        public BeltDispenserRuntime Dispenser { get; private set; }
         TextMesh status;
         float nextCheck, paidUntil, lastAdvance;
         int lastCell = -1;
@@ -61,6 +65,7 @@ namespace Ziptide.Gameplay
         void Start()
         {
             var plot=Child("Dew bulb",new Vector3(0,0,0)).AddComponent<GardenPlotRuntime>();
+            Planter=plot;
             plot.Init(new GardenSpawnDefinition {id="sandbox_bloom",plantId="dew_bulb"},gameObject.scene.name);
             plot.Harvested += BloomDelivery.Queue;
             var baseGo=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -82,7 +87,7 @@ namespace Ziptide.Gameplay
             for(int i=1;i<5;i++) line.AuthorBelt(i,0,BeltDir.East);
             // No generic payout: only BloomDelivery can redeem these pods.
             line.AuthorSink(5,0,"");
-            Child("Spare tiles",new Vector3(4.95f,-.68f,.28f)).AddComponent<BeltDispenserRuntime>();
+            Dispenser=Child("Spare tiles",new Vector3(4.95f,-.68f,.28f)).AddComponent<BeltDispenserRuntime>();
             status=Child("Dispatch",new Vector3(2.9f,1.03f,-.6f)).AddComponent<TextMesh>();
             status.anchor=TextAnchor.MiddleCenter;
             status.alignment=TextAlignment.Center;
@@ -99,6 +104,7 @@ namespace Ziptide.Gameplay
             var grid=line.Lattice;
             if (BloomDelivery.Pump(p,grid))
             {
+                Delivered++;
                 paidUntil=Time.time+4;
                 Debug.Log("ZIPTIDE: BLOOM_DELIVERED spore=1");
             }

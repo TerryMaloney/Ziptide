@@ -1,0 +1,485 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR;
+using Ziptide.Core;
+using Ziptide.Content.Automation;
+using Selectable = UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable;
+
+namespace Ziptide.Gameplay
+{
+    public static class SeedJournal
+    {
+        const string Prefix="seed:grown:";
+        const string Starter="dew_bulb";
+        public static bool Known(PlayerProfile p,string id) => id==Starter || p.HasFlag(Prefix+id);
+        public static string Variety(PlayerProfile p, PlotState planted, string selected)
+            => planted!=null ? planted.plantId : Known(p,selected) ? selected : Starter;
+        public static void Record(PlayerProfile p,string id)
+        {
+            if (!string.IsNullOrEmpty(id)) p.SetFlag(Prefix+id);
+        }
+        public static List<string> List(PlayerProfile p)
+        {
+            var seeds=new List<string>{Starter};
+            foreach(var flag in p.flags)
+                if(flag!=null && flag.StartsWith(Prefix,System.StringComparison.Ordinal) && flag.Length>Prefix.Length)
+                {
+                    string id=flag.Substring(Prefix.Length);
+                    if(!seeds.Contains(id)) seeds.Add(id);
+                }
+            return seeds;
+        }
+    }
+
+    public static class FieldLesson
+    {
+        public static int Gap(BeltLattice grid)
+        {
+            for(int x=1;x<=4;x++)
+                if(grid.KindAt(x,0)!=CellKind.Belt || grid.DirAt(x,0)!=BeltDir.East) return x;
+            return 0;
+        }
+    }
+
+    public sealed class WristHold
+    {
+        public float Progress { get; private set; }
+        private bool latched;
+        public bool Tick(bool visible, bool pressed, float dt)
+        {
+            if (!visible || !pressed) { Progress=0; latched=false; return false; }
+            if (latched) return false;
+            Progress=Mathf.Min(1,Progress+Mathf.Clamp(dt,0,.1f)/.65f);
+            return latched=Progress>=1;
+        }
+    }
+
+    public sealed partial class PlayerMenuRuntime
+    {
+        readonly WristHold hold=new WristHold();
+        readonly List<string> rows=new List<string>();
+        readonly List<GameObject> lessons=new List<GameObject>();
+        readonly List<GameObject> tabs=new List<GameObject>();
+        readonly List<Material> kitMaterials=new List<Material>();
+        static readonly Color Ink=new Color(.095f,.19f,.26f);
+        static readonly Color Teal=new Color(.07f,.43f,.42f);
+        static readonly Color Mint=new Color(.45f,1,.79f);
+        TextMesh readout, pageInfo, guideText;
+        GameObject wrist, badge, guide, prev, next, cycle;
+        float noticeUntil;
+        string notice;
+        Transform fill, arrow;
+        Camera view;
+        int page, offset, lesson, baseline;
+        float refresh, guideRefresh, finishAt;
+        bool pressed, suspended;
+        BloomWorks station;
+        PlayerProfile guideOwner;
+        WateringCanRuntime can;
+        BeltTileItem picked;
+        static PlayerProfile Profile => SaveSystem.Instance!=null ? SaveSystem.Instance.Profile : null;
+
+        static TextMesh Caption(Transform parent,string label,Vector3 at,float size)
+        {
+            var text=new GameObject("Caption").AddComponent<TextMesh>();
+            text.transform.SetParent(parent,false);
+            text.transform.localPosition=at;
+            text.anchor=TextAnchor.MiddleCenter;
+            text.alignment=TextAlignment.Center;
+            text.fontSize=56;
+            text.characterSize=size;
+            text.text=label;
+            return text;
+        }
+
+        Material Shade(Color color)
+        {
+            foreach(var m in kitMaterials) if(m && m.color==color) return m;
+            var shader=Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var material=new Material(shader){color=color};
+            kitMaterials.Add(material);
+            return material;
+        }
+
+        GameObject Block(Transform parent,string name,Vector3 at,Vector3 size,Color color,bool solid=false)
+        {
+            var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name=name;
+            go.transform.SetParent(parent,false);
+            go.transform.localPosition=at;
+            go.transform.localScale=size;
+            if(!solid) { go.GetComponent<Collider>().enabled=false; StripCollider(go); }
+            var r=go.GetComponent<Renderer>();
+            r.sharedMaterial=Shade(color);
+            r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            return go;
+        }
+
+        GameObject Key(string label,float x,float y,float width,System.Action action)
+        {
+            var root=new GameObject("Key_"+label);
+            root.transform.SetParent(_menuRoot.transform,false);
+            root.transform.localPosition=new Vector3(x,y,-.055f);
+            var tile=Block(root.transform,label,Vector3.zero,new Vector3(width,.105f,.032f),Ink,true);
+            tile.AddComponent<Selectable>().selectEntered.AddListener(_=>{if(_open && root.activeInHierarchy) action();});
+            Caption(root.transform,label,new Vector3(0,0,-.02f),.0054f);
+            return root;
+        }
+
+        // Small geometric pictograms: crate, sprout, belt, question mark. No emoji font required.
+        void Icon(Transform parent,int kind)
+        {
+            void Stroke(float x,float y,float w,float h,float angle=0)
+            {
+                var g=Block(parent,"Glyph",new Vector3(x,y,-.022f),new Vector3(w,h,.003f),Mint);
+                g.transform.localRotation=Quaternion.Euler(0,0,angle);
+            }
+            if(kind==0) { Stroke(0,0,.055f,.04f); Stroke(0,.025f,.065f,.007f); }
+            if(kind==1) { Stroke(0,-.01f,.006f,.04f); Stroke(-.014f,.008f,.036f,.014f,-35); Stroke(.014f,.016f,.036f,.014f,35); }
+            if(kind==2) { Stroke(0,-.016f,.068f,.008f); Stroke(-.018f,.005f,.024f,.024f); Stroke(.015f,.005f,.024f,.024f); }
+            if(kind==3) Caption(parent,"?",new Vector3(0,0,-.023f),.012f).color=Mint;
+        }
+
+        void BuildFieldKit()
+        {
+            string[] labels={"Cargo","Garden","Factory","RILL"};
+            for(int i=0;i<4;i++)
+            {
+                int id=i;
+                var key=Key(labels[i],(i-1.5f)*.236f,.229f,.219f,()=>ShowPage(id));
+                key.transform.Find("Caption").localPosition+=Vector3.right*.032f;
+                var glyph=new GameObject("Icon").transform;
+                glyph.SetParent(key.transform,false);
+                glyph.localPosition=Vector3.left*.069f;
+                Icon(glyph,i);
+                tabs.Add(key);
+            }
+            readout=Caption(_menuRoot.transform,"",new Vector3(0,.035f,-.04f),.0059f);
+            pageInfo=Caption(_menuRoot.transform,"",new Vector3(0,-.139f,-.04f),.0049f);
+            pageInfo.color=Mint;
+            cycle=Key("Seed >",.419f,-.124f,.165f,()=>{
+                var bloom=FindFirstObjectByType<BloomWorks>();
+                offset=0;
+                notice=bloom && bloom.Planter && bloom.Planter.CycleSeed(Profile)
+                    ? "Seed changed at BloomWorks" : "Need empty soil and another variety";
+                noticeUntil=Time.unscaledTime+3;
+                RefreshPage();
+            });
+            prev=Key("<",-.45f,0,.098f,()=>{offset-=4;RefreshPage();});
+            next=Key(">",.45f,0,.098f,()=>{offset+=4;RefreshPage();});
+            for(int i=1;i<=2;i++)
+            {
+                int id=i;
+                var button=Key(i==1?"Grow":"Build",i==1?-.17f:.17f,-.012f,.29f,()=>Teach(id));
+                button.transform.Find("Caption").localPosition+=Vector3.right*.035f;
+                var glyph=new GameObject("Icon").transform;
+                glyph.SetParent(button.transform,false);
+                glyph.localPosition=Vector3.left*.08f;
+                Icon(glyph,i);
+                lessons.Add(button);
+            }
+            lessons.Add(Key("Stop",.424f,-.012f,.15f,()=>{StopLesson();ShowPage(3);}));
+        }
+
+        void ShowPage(int id)
+        {
+            page=id; offset=0; noticeUntil=0;
+            for(int i=0;i<tabs.Count;i++)
+                tabs[i].transform.GetChild(0).GetComponent<Renderer>().sharedMaterial=Shade(i==page?Teal:Ink);
+            RefreshPage();
+        }
+
+        void RefreshPage()
+        {
+            refresh=Time.unscaledTime+.5f;
+            var p=Profile;
+            bool help=page==3;
+            cycle.SetActive(page==1 && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneSandbox);
+            for(int i=0;i<lessons.Count;i++) lessons[i].SetActive(help && (i<2 || lesson!=0));
+            readout.transform.localPosition=new Vector3(0,help ? .105f : .025f,-.04f);
+            rows.Clear();
+            if(help) rows.Add("RILL   /   Show me");
+            else if(p==null) rows.Add("Waiting for profile");
+            else if(page==0)
+            {
+                foreach(var r in p.resources)
+                    if(r!=null && r.amount>0) rows.Add(NameOf(r.id)+"    "+r.amount.ToString("0.##"));
+                if(rows.Count==0) rows.Add("No cargo yet");
+            }
+            else if(page==1)
+            {
+                long now=System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                foreach(var world in p.worlds)
+                    if(world?.plots!=null) foreach(var plot in world.plots)
+                        if(plot!=null && !plot.harvested)
+                            rows.Add(NameOf(plot.plantId)+"   "+(plot.IsReady(now)?"READY":
+                                Mathf.FloorToInt((float)plot.GrowthProgress(now)*100)+"%")+"   "+NameOf(world.worldId));
+                if(rows.Count==0) rows.Add("No crops growing");
+                foreach(var id in SeedJournal.List(p)) rows.Add("Seed   /   "+NameOf(id));
+            }
+            else
+            {
+                int machines=0, edits=0;
+                foreach(var world in p.worlds)
+                {
+                    if(world==null) continue;
+                    machines+=(world.factory?.Count??0)+(world.mines?.Count??0);
+                    if(world.beltFloors!=null) foreach(var f in world.beltFloors) edits+=f?.placed?.Count??0;
+                }
+                rows.Add("Machines   "+machines);
+                rows.Add("Tiles placed   "+edits);
+                rows.Add("Pods pending   "+BloomDelivery.Pending(p));
+                rows.Add("Local lines   "+BeltFloorRuntime.Active.Count);
+            }
+            if(Time.unscaledTime<noticeUntil) rows[0]=notice;
+            offset=Mathf.Clamp(offset,0,(rows.Count-1)/4*4);
+            prev.SetActive(offset>0); next.SetActive(offset+4<rows.Count);
+            readout.text=string.Join("\n",rows.GetRange(offset,Mathf.Min(4,rows.Count-offset)));
+            pageInfo.text=help?"Sandbox Test Lab   /   BloomWorks":
+                (rows.Count>4?(offset/4+1)+" / "+((rows.Count+3)/4)+"    ":"")+"Y  CLOSE";
+        }
+
+        static string NameOf(string id)
+        {
+            var name=(id??"").Replace('_',' ');
+            return name.Length>16 ? name.Substring(0,15)+"." : name;
+        }
+
+        public void AttachRillHelp(Transform orb)
+        {
+            if(badge) Destroy(badge);
+            badge=Block(orb,"Ask RILL",new Vector3(0,-1.03f,0),new Vector3(.9f,.9f,.35f),Teal,true);
+            Caption(badge.transform,"?",new Vector3(0,0,-.6f),.14f);
+            badge.AddComponent<Selectable>().selectEntered.AddListener(_=>{
+                if(!isActiveAndEnabled || _open || TravelCoordinator.IsTravelling) return;
+                OpenMenu();
+                if(_open) ShowPage(3);
+            });
+        }
+
+        void TickFieldKit()
+        {
+            if(!view) view=GetComponentInChildren<Camera>();
+            if (!Application.isFocused) { HideWrist(); return; }
+            if(!view || suspended || TravelCoordinator.IsTravelling || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneBoot)
+            {
+                HideWrist();
+                if(guide) guide.SetActive(false);
+                if(badge) badge.SetActive(false);
+                return;
+            }
+            if(badge)
+            {
+                badge.SetActive(!_open);
+                badge.transform.rotation=Quaternion.LookRotation(badge.transform.position-view.transform.position);
+            }
+            if(_open)
+            {
+                if(guide) guide.SetActive(false);
+                if(Time.unscaledTime>=refresh) RefreshPage();
+                return;
+            }
+            TickWrist();
+            if(lesson!=0 && !_open) TickLesson();
+        }
+
+        void TickWrist()
+        {
+            var device=InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+            if(!device.isValid || !device.TryGetFeatureValue(CommonUsages.isTracked,out bool tracked) || !tracked ||
+               !device.TryGetFeatureValue(CommonUsages.devicePosition,out Vector3 pos) ||
+               !device.TryGetFeatureValue(CommonUsages.deviceRotation,out Quaternion rot))
+            { HideWrist(); return; }
+            var head=InputDevices.GetDeviceAtXRNode(XRNode.Head);
+            if(!head.TryGetFeatureValue(CommonUsages.devicePosition,out Vector3 eyes) ||
+                !head.TryGetFeatureValue(CommonUsages.deviceRotation,out Quaternion gaze))
+            { HideWrist(); return; }
+            var localToWorld=view.transform.rotation*Quaternion.Inverse(gaze);
+            var delta=localToWorld*(pos-eyes);
+            var grip=localToWorld*rot;
+            float palm=Vector3.Dot(grip*Vector3.left,Vector3.up);
+            if(palm<(pressed ? .24f : .54f) || delta.magnitude<.22f || delta.magnitude>.95f ||
+                Vector3.Dot(delta.normalized,view.transform.forward)<.54f)
+            { HideWrist(); return; }
+            if(!wrist)
+            {
+                wrist=Block(transform,"Hold HUD",Vector3.zero,new Vector3(.125f,.068f,.028f),Teal,true);
+                Caption(wrist.transform,"HUD",new Vector3(0,.06f,-.57f),.076f);
+                fill=Block(wrist.transform,"Hold progress",new Vector3(0,-.37f,-.6f),new Vector3(.01f,.09f,.04f),Mint).transform;
+                var key=wrist.AddComponent<Selectable>();
+                key.selectEntered.AddListener(_=>pressed=true);
+                key.selectExited.AddListener(_=>pressed=false);
+            }
+            wrist.SetActive(true);
+            var at=view.transform.position+delta-grip*Vector3.forward*.105f+Vector3.up*.065f;
+            wrist.transform.SetPositionAndRotation(at,Quaternion.LookRotation(at-view.transform.position));
+            bool open=hold.Tick(true,pressed,Time.unscaledDeltaTime);
+            fill.localScale=new Vector3(.02f+.89f*hold.Progress,.09f,.04f);
+            if(open)
+            {
+                device.SendHapticImpulse(0,.35f,.055f);
+                OpenMenu();
+            }
+        }
+
+        void HideWrist()
+        {
+            pressed=false;
+            hold.Tick(false,false,0);
+            if(wrist && wrist.activeSelf) wrist.SetActive(false);
+        }
+
+        void Teach(int id)
+        {
+            station=FindFirstObjectByType<BloomWorks>();
+            if(!station || !station.Line || station.Line.Lattice==null || Profile==null)
+            {
+                notice="Visit BloomWorks first";
+                noticeUntil=Time.unscaledTime+3;
+                RefreshPage();
+                return;
+            }
+            StopLesson();
+            guideOwner=Profile;
+            lesson=id;
+            baseline=id==1 ? station.Delivered : station.Line.ManualPlacements;
+            can=FindFirstObjectByType<WateringCanRuntime>();
+            if(!guide)
+            {
+                guide=new GameObject("RILL Guide");
+                guide.transform.SetParent(transform,false);
+                arrow=new GameObject("Pointer").transform;
+                arrow.SetParent(guide.transform,false);
+                for(int side=-1;side<=1;side+=2)
+                    Block(arrow,"Wing",new Vector3(.048f*side,0,0),new Vector3(.145f,.028f,.022f),Mint)
+                        .transform.localRotation=Quaternion.Euler(0,0,side*43);
+                guideText=Caption(guide.transform,"",Vector3.zero,.006f);
+                guideText.color=Mint;
+            }
+            CloseMenu("rill_guide");
+            Debug.Log("ZIPTIDE: FIELD_LESSON start="+id);
+        }
+
+        Vector3 waypoint;
+        string hint;
+        void Aim(Vector3 target,string message)
+        {
+            waypoint=target;
+            hint=message;
+        }
+
+        void TickLesson()
+        {
+            if(!station || !station.Line || !ReferenceEquals(Profile,guideOwner) ||
+                (finishAt>0 && Time.unscaledTime>=finishAt)) { StopLesson(); return; }
+            guide.SetActive(true);
+            if(Time.unscaledTime>=guideRefresh && finishAt==0)
+            {
+                guideRefresh=Time.unscaledTime+.15f;
+                ChooseStep();
+            }
+            var eye=view.transform;
+            var dir=waypoint-eye.position;
+            float depth=Vector3.Dot(dir,eye.forward);
+            float side=Vector3.Dot(dir,eye.right);
+            bool off=depth<=0 || Mathf.Abs(side)>depth*.64f || Mathf.Abs(Vector3.Dot(dir,eye.up))>depth*.54f;
+            var at=waypoint+Vector3.up*(.19f+.034f*Mathf.Sin(Time.unscaledTime*4));
+            if(off)
+            {
+                var planar=new Vector2(side,Vector3.Dot(dir,eye.up));
+                if(planar.sqrMagnitude<.001f || depth<0) planar=new Vector2(side<0?-1:1,0);
+                planar.Normalize();
+                at=eye.position+eye.forward*.85f+eye.right*planar.x*.33f+eye.up*planar.y*.23f;
+                arrow.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(planar.y,planar.x)*Mathf.Rad2Deg+90);
+            }
+            else arrow.localRotation=Quaternion.identity;
+            guide.transform.SetPositionAndRotation(at,Quaternion.LookRotation(at-eye.position));
+            guide.transform.localScale=Vector3.one*Mathf.Clamp(Vector3.Distance(at,eye.position),.48f,4);
+            guideText.transform.localPosition=Vector3.up*.107f;
+            guideText.text="RILL   /   "+hint;
+        }
+
+        void Complete(Vector3 target)
+        {
+            Aim(target,"Done!");
+            finishAt=Time.unscaledTime+2.5f;
+            Debug.Log("ZIPTIDE: FIELD_LESSON complete="+lesson);
+        }
+
+        void ChooseStep()
+        {
+            var line=station.Line;
+            var grid=line.Lattice;
+            var soil=station.transform.position;
+            var depot=line.GridToWorld(5,0)+Vector3.up*.36f;
+            if(lesson==1 && station.Delivered>baseline) { Complete(depot); return; }
+            if(lesson==2 || BloomDelivery.Pending(guideOwner)>0)
+            {
+                int missing=FieldLesson.Gap(grid);
+                if(missing==0 && lesson==1) { Aim(depot,"Watch the pod"); return; }
+                if(missing==0 && line.ManualPlacements>baseline) { Complete(depot); return; }
+                if(missing==0) missing=2;
+                var point=line.GridToWorld(missing,0)+Vector3.up*.12f;
+                if(grid.KindAt(missing,0)!=CellKind.Empty)
+                {
+                    Aim(point,"Lift this tile");
+                    return;
+                }
+                if(!picked || !picked.WasGrabbed)
+                {
+                    picked=null;
+                    foreach(var tile in FindObjectsByType<BeltTileItem>(FindObjectsSortMode.None))
+                        if(tile.IsHeld) { picked=tile; break; }
+                }
+                if(picked && picked.IsHeld) Aim(point,"Point to gold. Release");
+                else
+                {
+                    picked=null;
+                    var spare=station.Dispenser.Current;
+                    Aim(spare ? spare.transform.position : point,spare ? "Grab a tile" : "Pick up a tile");
+                }
+                return;
+            }
+            var world=guideOwner.GetWorld(station.gameObject.scene.name);
+            var plot=world?.plots?.Find(x=>x!=null && x.plotId=="sandbox_bloom" && !x.harvested);
+            if(plot==null) { Aim(soil,"Tap soil"); return; }
+            long now=System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if(plot.IsReady(now)) { Aim(soil,"Harvest"); return; }
+            if(can && !(plot.appliedTendToolIds?.Contains("watering_can")??false))
+            {
+                if(can.IsHeld) Aim(soil,"Tip the can");
+                else Aim(can.transform.position,"Grab the can");
+                return;
+            }
+            Aim(soil,"Growing   "+(int)(plot.GrowthProgress(now)*100)+"%");
+        }
+
+        void StopLesson()
+        {
+            lesson=0; guideOwner=null; picked=null; can=null;
+            guideRefresh=finishAt=0;
+            if(guide) guide.SetActive(false);
+        }
+        void ResetGuide()
+        {
+            StopLesson();
+            HideWrist();
+            if(badge) badge.SetActive(false);
+        }
+        void OnApplicationPause(bool pause)
+        {
+            suspended=pause;
+            if(!pause) return;
+            HideWrist();
+            if(_open) CloseMenu("paused");
+            if(guide) guide.SetActive(false);
+        }
+        void DisposeFieldKit()
+        {
+            if(guide) Destroy(guide);
+            if(wrist) Destroy(wrist);
+            if(badge) Destroy(badge);
+            foreach(var m in kitMaterials) if(m) Destroy(m);
+        }
+    }
+}

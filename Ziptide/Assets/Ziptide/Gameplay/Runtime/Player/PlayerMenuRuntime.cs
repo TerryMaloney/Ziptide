@@ -13,7 +13,7 @@ namespace Ziptide.Gameplay
     /// deterministic recenter/unstuck operation when the player is already in W000.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class PlayerMenuRuntime : MonoBehaviour
+    public sealed partial class PlayerMenuRuntime : MonoBehaviour
     {
         private const float MenuDistance = 0.85f;
         private const float MenuDrop = 0.12f;
@@ -40,17 +40,20 @@ namespace Ziptide.Gameplay
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
             _toggleAction?.Disable();
+            ResetGuide();
             if (_open) CloseMenu("component_disabled");
         }
 
         private void OnDestroy()
         {
+            DisposeFieldKit();
             _toggleAction?.Dispose();
             if (_menuRoot != null) Destroy(_menuRoot);
         }
 
         private void Update()
         {
+            TickFieldKit();
             if (_toggleAction == null || !_toggleAction.WasPressedThisFrame()) return;
             if (TravelCoordinator.IsTravelling)
             {
@@ -64,6 +67,7 @@ namespace Ziptide.Gameplay
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            ResetGuide();
             if (_open) CloseMenu("scene_loaded");
         }
 
@@ -90,7 +94,9 @@ namespace Ziptide.Gameplay
             _menuRoot.transform.SetPositionAndRotation(
                 cam.transform.position + flat * MenuDistance + Vector3.down * MenuDrop,
                 Quaternion.LookRotation(flat, Vector3.up));
+            HideWrist();
             _menuRoot.SetActive(true);
+            ShowPage(0);
             SuspendPlayerMotion();
             _open = true;
             Debug.Log("ZIPTIDE: PLAYER_MENU open scene=" + SceneManager.GetActiveScene().name);
@@ -172,11 +178,11 @@ namespace Ziptide.Gameplay
             Paint(board, new Color(0.045f, 0.07f, 0.10f));
             StripCollider(board);
 
-            AddLabel(board.transform, "FIELD MENU\nY TO RESUME", new Vector3(0f, 0.20f, -0.56f), 0.018f);
-            AddTile("RESUME", new Vector3(-0.28f, -0.12f, -0.16f),
-                new Color(0.20f, 0.68f, 0.52f), () => CloseMenu("resume_tile"));
-            AddTile("RETURN TO SHIP", new Vector3(0.28f, -0.12f, -0.16f),
-                new Color(0.78f, 0.48f, 0.18f), ReturnToShip);
+            BuildFieldKit();
+            AddTile("RESUME", new Vector3(-0.22f, -0.235f, -0.06f),
+                new Color(0.12f, 0.46f, 0.36f), () => CloseMenu("resume_tile"));
+            AddTile("RETURN TO SHIP", new Vector3(0.22f, -0.235f, -0.06f),
+                new Color(0.54f, 0.30f, 0.09f), ReturnToShip);
 
             _menuRoot.SetActive(false);
         }
@@ -187,7 +193,7 @@ namespace Ziptide.Gameplay
             tile.name = "Tile_" + text.Replace(' ', '_');
             tile.transform.SetParent(_menuRoot.transform, false);
             tile.transform.localPosition = localPosition;
-            tile.transform.localScale = new Vector3(0.25f, 0.15f, 0.08f);
+            tile.transform.localScale = new Vector3(0.36f, 0.095f, 0.04f);
             Paint(tile, color);
 
             UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable interactable = tile.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
@@ -195,7 +201,7 @@ namespace Ziptide.Gameplay
             if (manager != null) interactable.interactionManager = manager;
             interactable.selectEntered.AddListener(_ => selected());
 
-            AddLabel(tile.transform, text, new Vector3(0f, 0f, -0.56f), 0.018f);
+            Caption(_menuRoot.transform, text, localPosition - Vector3.forward * .024f, .0056f);
         }
 
         private void RebindInteractables()

@@ -15,6 +15,7 @@ namespace Ziptide.Gameplay
 
         private const float RestockDelay = 0.6f;
         private BeltTileItem _current;
+        public BeltTileItem Current => _current;
         private float _restockAt = -1f;
 
         private void Start()
