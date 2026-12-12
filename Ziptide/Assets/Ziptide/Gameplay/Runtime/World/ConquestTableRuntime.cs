@@ -627,6 +627,8 @@ namespace Ziptide.Gameplay
             _pendingTarget=null;
             _newWarArmed=false;
             if(Online) { SendDuel("pass"); return; }
+            var profile=CurrentProfile;
+            profile?.SetFlag("lodge:turn");
             if(_state.League) { LeagueTurn(); return; }
             if (_hotseat) { HandOver(); return; }
             StartCoroutine(RunRivalTurn());

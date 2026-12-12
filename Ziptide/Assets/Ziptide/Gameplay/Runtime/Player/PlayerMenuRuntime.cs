@@ -98,7 +98,7 @@ namespace Ziptide.Gameplay
                 Quaternion.LookRotation(flat, Vector3.up));
             HideWrist();
             _menuRoot.SetActive(true);
-            ShowPage(0);
+            ShowPage(PlayEnabled ? 4 : 0);
             SuspendPlayerMotion();
             _open = true;
             Debug.Log("ZIPTIDE: PLAYER_MENU open scene=" + SceneManager.GetActiveScene().name);

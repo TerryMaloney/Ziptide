@@ -1,3 +1,19 @@
+## 2026-12-12 - Family night | gpt/family-night-1212
+
+Build from C:/Ziptide-gpt, NOT main. Use C:/Unity/Editors/6000.2.9f1/Editor/Unity.exe and FullDevelopment.
+The Android prerequisite check passed. No APK built or installed this round. Use tools/dev_build_install.ps1
+with -BuildOnly; verify the new manifest, then tools/quest_install.ps1 -ManifestPath <that manifest> -Logcat.
+Capture evidence alongside that install. Keep the existing local save unless deliberately testing a new campaign.
+Build patches generated content; preserve this commit as the pre-generation reference.
+
+On device: Y on the left controller opens Play. Select Race twice, follow the arrow to the start, and finish a lap.
+Then Fly, GUIDE on, forward two thirds, five gates. Try Arena in Cistern. Select Grow or Build for RILL's guide.
+Claims guides to the table; use HOTSEAT for two local players. League START twice replaces the local campaign.
+Check wrist hold, Y close, button reach and size, travel back, stamps after relaunch and headset comfort.
+Evidence: Builds/Pilot/family-results.xml 6/6 focused PlayMode including menu page changes and interaction binding;
+Builds/family-fast.log 244 Python tests, 25 operator checks, preflight pass. No live scene transfers or device proof.
+Source map 24 routes / 907 sources. Next: headset pass before art iteration.
+
 ## 2026-12-12 - Flight director, relay and local league review
 
 gpt/flight-league-1212 builds on gpt/claims-online-1212 (8bade05f), not main. Review the delta only.

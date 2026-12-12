@@ -233,6 +233,12 @@ namespace Ziptide.Gameplay
                 if(sampled && lap.Step(previous,pos,now) && lap.Completed!=before)
                 {
                     if(paired && Room!=null && Room.Paired && (onlineBest==0 || lap.Last<onlineBest)) onlineBest=lap.Last;
+                    var save=SaveSystem.Instance;
+                    if(save && save.Profile!=null && !save.Profile.HasFlag("lodge:lap"))
+                    {
+                        save.Profile.SetFlag("lodge:lap");
+                        save.TrySave();
+                    }
                     Debug.Log("ZIPTIDE: SLIPSTREAM_LAP ms="+lap.Last);
                 }
                 previous=pos;

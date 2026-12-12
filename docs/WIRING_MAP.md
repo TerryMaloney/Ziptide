@@ -162,3 +162,9 @@ ScenePatcherSpaceLane -> ShipFlightRuntime -> FlightDirector + ApproachGauge (Re
 FlightCourseCore -> FlightSignals.GateCleared -> ConquestMissionRuntime -> MissionAttempt -> ConquestTableRuntime.
 ConquestTableLeague -> ClaimsLeague -> ConquestState / ConquestAI -> ConquestSave L and F records.
 ClaimsMatch rejects league snapshots; local and remote modes have separate save boundaries.
+
+## FullDevelopment Play
+PlayerRigPersistence -> PlayerMenuRuntime (Y or FieldKit wrist) -> LodgePlay. First tap arms for six seconds.
+Race/Grow/Build/Claims -> Teach -> SandboxTestLab -> RILL guide. Fly -> SpaceLane_Trial; Arena -> Arena_Cistern.
+All use TravelCoordinator. Race finish, flight qualification, first delivery, guided belt completion and a local
+Claims end-turn light five profile stamps. Arena is free play. No APK or device readiness inferred from menu tests.

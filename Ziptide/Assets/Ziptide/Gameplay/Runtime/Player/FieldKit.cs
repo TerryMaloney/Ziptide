@@ -204,16 +204,18 @@ namespace Ziptide.Gameplay
 
         void BuildFieldKit()
         {
-            string[] labels={"Cargo","Garden","Factory","RILL"};
-            for(int i=0;i<4;i++)
+            string[] labels={"Cargo","Garden","Factory","RILL","Play"};
+            int count=PlayEnabled ? 5 : 4;
+            if(PlayEnabled) BuildPlay();
+            for(int i=0;i<count;i++)
             {
                 int id=i;
-                var key=Key(labels[i],(i-1.5f)*.236f,.229f,.219f,()=>ShowPage(id));
+                var key=Key(labels[i],(i-(count-1)*.5f)*(.99f/count),.229f,.94f/count,()=>ShowPage(id));
                 key.transform.Find("Caption").localPosition+=Vector3.right*.032f;
                 var glyph=new GameObject("Icon").transform;
                 glyph.SetParent(key.transform,false);
                 glyph.localPosition=Vector3.left*.069f;
-                Icon(glyph,i);
+                Icon(glyph,i==4?4:i);
                 tabs.Add(key);
             }
             readout=Caption(_menuRoot.transform,"",new Vector3(0,.035f,-.04f),.0059f);
@@ -247,7 +249,7 @@ namespace Ziptide.Gameplay
 
         void ShowPage(int id)
         {
-            page=id; offset=0; noticeUntil=0; confirmLesson=0;
+            page=id; armed=-1; menuOwner=Profile; offset=0; noticeUntil=0; confirmLesson=0;
             for(int i=0;i<tabs.Count;i++)
                 tabs[i].transform.GetChild(0).GetComponent<Renderer>().sharedMaterial=Shade(i==page?Teal:Ink);
             RefreshPage();
@@ -265,6 +267,14 @@ namespace Ziptide.Gameplay
             needTile.SetActive(choosing);
             cycle.SetActive(page==1 && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneSandbox);
             for(int i=0;i<lessons.Count;i++) lessons[i].SetActive(help && !choosing && (i<3 || lesson!=0));
+            foreach(var activity in activities) if(activity) activity.SetActive(page==4);
+            readout.gameObject.SetActive(page!=4);
+            if(page==4)
+            {
+                prev.SetActive(false); next.SetActive(false);
+                PaintPlay();
+                return;
+            }
             readout.transform.localPosition=new Vector3(0,help ? .105f : .025f,-.04f);
             rows.Clear();
             if(choosing) rows.Add(WorkOrders.Advice(shownOrder));
@@ -446,6 +456,11 @@ namespace Ziptide.Gameplay
         bool Ready(int id)
         {
             if (!InLab || Profile==null) return false;
+            if(id==4)
+            {
+                tableGuide=FindFirstObjectByType<ConquestTableRuntime>();
+                return tableGuide!=null;
+            }
             if (id==3)
             {
                 race=FindFirstObjectByType<SlipstreamCircuit>();
@@ -458,15 +473,24 @@ namespace Ziptide.Gameplay
         void Teach(int id)
         {
             if(TravelCoordinator.IsTravelling) return;
-            if(Ready(id)) { BeginLesson(id); return; }
+            if(TripBlocked())
+            {
+                notice="Finish mission or leave room first";
+                noticeUntil=Time.unscaledTime+3;
+                RefreshPage();
+                return;
+            }
+            if(Ready(id)) { ClearPending(); BeginLesson(id); return; }
             if(!InLab && CanVisitLab && Profile!=null)
             {
                 if(confirmLesson==id && Time.unscaledTime<confirmUntil)
                 {
+                    StopLesson();
                     pendingLesson=id;
                     pendingOwner=Profile;
                     pendingUntil=Time.unscaledTime+90;
                     CloseMenu("rill_trip");
+                    FlightSignals.DockRequested?.Invoke();
                     TravelCoordinator.TravelTo(ZiptideConstants.SceneSandbox);
                     return;
                 }
@@ -484,7 +508,7 @@ namespace Ziptide.Gameplay
             StopLesson();
             guideOwner=Profile;
             lesson=id;
-            baseline=id==3 ? race.Completed : id==1 ? station.Delivered : station.Line.ManualPlacements;
+            baseline=id==4 ? 0 : id==3 ? race.Completed : id==1 ? station.Delivered : station.Line.ManualPlacements;
             can=FindFirstObjectByType<WateringCanRuntime>();
             if(!guide)
             {
@@ -512,7 +536,7 @@ namespace Ziptide.Gameplay
 
         void TickLesson()
         {
-            if((lesson==3 ? !race : !station || !station.Line) || !ReferenceEquals(Profile,guideOwner) ||
+            if((lesson==4 ? !tableGuide : lesson==3 ? !race : !station || !station.Line) || !ReferenceEquals(Profile,guideOwner) ||
                 (finishAt>0 && Time.unscaledTime>=finishAt)) { StopLesson(); return; }
             guide.SetActive(true);
             if(Time.unscaledTime>=guideRefresh && finishAt==0)
@@ -543,6 +567,11 @@ namespace Ziptide.Gameplay
 
         void Complete(Vector3 target)
         {
+            if(lesson==2 && !guideOwner.HasFlag("lodge:line"))
+            {
+                guideOwner.SetFlag("lodge:line");
+                SaveSystem.Instance.TrySave();
+            }
             Aim(target,"Done!");
             finishAt=Time.unscaledTime+2.5f;
             Debug.Log("ZIPTIDE: FIELD_LESSON complete="+lesson);
@@ -550,6 +579,17 @@ namespace Ziptide.Gameplay
 
         void ChooseStep()
         {
+            if(lesson==4)
+            {
+                var front=tableGuide.transform.TransformPoint(new Vector3(0,1.15f,-.85f));
+                if(Vector3.Distance(view.transform.position,front)<1.65f)
+                {
+                    Aim(front,"Select a cyan world");
+                    finishAt=Time.unscaledTime+3;
+                }
+                else Aim(front,"Claims table");
+                return;
+            }
             if (lesson==3)
             {
                 var centre=race.GatePoint(0);

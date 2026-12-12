@@ -18,6 +18,7 @@ namespace Ziptide.Gameplay
         Transform keypad;
         TextMesh roomText, duelStatus;
         bool Online => link!=null;
+        public bool BusyForTravel => Online || (_aiTurnRunning && !_gameOver) || _offerPanel || (_handoff && _handoff.gameObject.activeSelf);
         PlayerProfile CurrentProfile => SaveSystem.Instance!=null ? SaveSystem.Instance.Profile : null;
         string SavedDuel => CurrentProfile?.flags.Find(x=>x!=null && x.StartsWith(ClaimsMatch.Prefix,System.StringComparison.Ordinal));
 
