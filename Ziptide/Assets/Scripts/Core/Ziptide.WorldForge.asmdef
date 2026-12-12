@@ -1,4 +1,9 @@
 {
     "name": "Ziptide.WorldForge",
-    "rootNamespace": "Ziptide.WorldForge"
+    "rootNamespace": "Ziptide.WorldForge",
+    "references": [
+        "Unity.Burst",
+        "Unity.Collections",
+        "Ziptide.Content"
+    ]
 }
