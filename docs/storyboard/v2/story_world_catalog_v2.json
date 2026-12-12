@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED v2 - pending Terry's canon sign-off",
+  "source": "tools/story/story_v2_catalog.py (generated; edit the script, not this file)",
+  "bible": "docs/storyboard/STORY_BIBLE_V2.md",
+  "peoples": [
+    {
+      "id": "tideborn",
+      "name": "Tideborn",
+      "summary": "Canal salvagers of the Lantern moons. Stilt cities, haulage, dispatch boards, lanterns in every window. Practical, superstitious about the gates, proud of fixing things."
+    },
+    {
+      "id": "kilnfolk",
+      "name": "Kilnfolk",
+      "summary": "Glass-and-fire tenders of the Ember Reach. They fire the crystal mesas the Foundry seeded and ring them like bells to read weather."
+    },
+    {
+      "id": "choir",
+      "name": "The Choir",
+      "summary": "Listeners who live inside relay stations and archive the static. They believe the noise is a voice. They are right."
+    },
+    {
+      "id": "growers",
+      "name": "Canopy Growers",
+      "summary": "Clans who farm the Bloom in the green worlds of Verdance. They prune it, eat it, live in it, and know it answers."
+    },
+    {
+      "id": "sable",
+      "name": "Sable",
+      "summary": "Miners of the Sable Reach whose home districts were re-forged out from under them by an outside edit. Now breakers: they want the wall open to reach whoever did it."
+    },
+    {
+      "id": "wake",
+      "name": "Wake Guild",
+      "summary": "Gate-runners and couriers who have seen the edge. Mara's people. They want out, and they quietly reprogrammed RILL to be their key."
+    },
+    {
+      "id": "wardens",
+      "name": "Wardens",
+      "summary": "The Foundry's immune system: machines that hunt foreign writes. They erase outside edits and they hunt anything carrying a forge key. One of them, Aegis-Nine, learns to choose."
+    },
+    {
+      "id": "lodge",
+      "name": "The Lodge",
+      "summary": "Every contract technician in the network: the player's people and every other player. Crews hold Claims, spar on the Proving Floors, race the tides."
+    },
+    {
+      "id": "architects",
+      "name": "The Architects",
+      "summary": "The people who built the Foundry as an ark when their own stars failed. Gone from the worlds: only their halls, tombs and unfinished blueprints remain. Cal is one of them."
+    },
+    {
+      "id": "trojan",
+      "name": "The Trojan Project",
+      "summary": "A small human research team at Jupiter's L4 point who found the Foundry's door and have been running editions on it for a decade, outside time. They think it is a very old machine. They are wrong about the people inside."
+    }
+  ],
+  "systems": [
+    {
+      "id": "lantern",
+      "name": "The Lantern System",
+      "chapters": "0-1",
+      "star": "Ember, a single warm K-type star (amber dusks)",
+      "feature": "Lantern, a banded ringed giant filling a third of the sky; every Chapter 1 world is one of its moons",
+      "peoples": [
+        "tideborn",
+        "choir"
+      ],
+      "identity": "Home. Canals, lanterns, rust and green haze under a giant you can always see. In-system hops, no gate until the Tomb.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "lantern",
+        "terrain": {
+          "octaves": 4,
+          "frequency": 0.018,
+          "amplitude": 8
+        },
+        "skyboxHex": "#2E4A3C",
+        "fogHex": "#5C7A52",
+        "allowedStructureKitIds": [
+          "salvage_row",
+          "toxic_tenement"
+        ]
+      }
+    },
+    {
+      "id": "ember_reach",
+      "name": "The Ember Reach",
+      "chapters": "2",
+      "star": "Kiln, a white star; glass worlds",
+      "feature": "A dust-ringed brown dwarf and salt flats that mirror the sky",
+      "peoples": [
+        "kilnfolk",
+        "sable"
+      ],
+      "identity": "Bright, dry, reflective. Mining and glasswork; Sable's homeland and its wound.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "ember_reach",
+        "terrain": {
+          "octaves": 5,
+          "frequency": 0.012,
+          "amplitude": 22
+        },
+        "skyboxHex": "#6B5A44",
+        "fogHex": "#C9B48A",
+        "allowedStructureKitIds": [
+          "salvage_row"
+        ]
+      }
+    },
+    {
+      "id": "verdance",
+      "name": "Verdance",
+      "chapters": "2",
+      "star": "Twin green-white stars (the first binary)",
+      "feature": "Jungle moons and a tidal ocean world under a shared green giant",
+      "peoples": [
+        "growers"
+      ],
+      "identity": "Alive. The Bloom is a crop here, not a threat; gardens, hives, tide power.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "verdance",
+        "terrain": {
+          "octaves": 4,
+          "frequency": 0.02,
+          "amplitude": 14
+        },
+        "skyboxHex": "#1F3D2A",
+        "fogHex": "#7FA36A",
+        "allowedStructureKitIds": [
+          "toxic_tenement"
+        ]
+      }
+    },
+    {
+      "id": "the_rim",
+      "name": "The Rim",
+      "chapters": "2-3",
+      "star": "None; the Shell itself glows",
+      "feature": "The wall of the Foundry, a lattice of light across half the sky",
+      "peoples": [
+        "wake"
+      ],
+      "identity": "Where the cage becomes visible. Seams, jump points and the Wake Guild's hidden harbours.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "the_rim",
+        "terrain": {
+          "octaves": 2,
+          "frequency": 0.01,
+          "amplitude": 4
+        },
+        "skyboxHex": "#0B1622",
+        "fogHex": "#2A4C66",
+        "allowedStructureKitIds": [
+          "salvage_row"
+        ]
+      }
+    },
+    {
+      "id": "the_deep",
+      "name": "The Deep",
+      "chapters": "3",
+      "star": "A dim red star behind permanent cloud",
+      "feature": "An ocean world and its volcanic moon",
+      "peoples": [
+        "wake",
+        "growers"
+      ],
+      "identity": "Pressure, dark water, memory. The Wake Guild's harbour city, Lowtide, and the first Pattern zone.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "the_deep",
+        "terrain": {
+          "octaves": 5,
+          "frequency": 0.016,
+          "amplitude": 18
+        },
+        "skyboxHex": "#0E2230",
+        "fogHex": "#2F5C64",
+        "allowedStructureKitIds": [
+          "salvage_row"
+        ]
+      }
+    },
+    {
+      "id": "copper_belt",
+      "name": "The Copper Belt",
+      "chapters": "4",
+      "star": "An orange giant star",
+      "feature": "An asteroid belt of half-forged worlds and copper coasts",
+      "peoples": [
+        "sable",
+        "wardens"
+      ],
+      "identity": "War country. Sable's campaign, the Warden graveyard, scaffolds of worlds the Foundry never finished.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "copper_belt",
+        "terrain": {
+          "octaves": 5,
+          "frequency": 0.014,
+          "amplitude": 20
+        },
+        "skyboxHex": "#4A2E1E",
+        "fogHex": "#B07A4E",
+        "allowedStructureKitIds": [
+          "salvage_row"
+        ]
+      }
+    },
+    {
+      "id": "the_loom",
+      "name": "The Loom",
+      "chapters": "5",
+      "star": "A blue star whose light breaks into geometry",
+      "feature": "Worlds where the Pattern shows through the ground and sky",
+      "peoples": [
+        "choir",
+        "growers"
+      ],
+      "identity": "The Foundry waking up. Beautiful and wrong: cities half-made, shores that rearrange.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "the_loom",
+        "terrain": {
+          "octaves": 4,
+          "frequency": 0.02,
+          "amplitude": 12
+        },
+        "skyboxHex": "#16263F",
+        "fogHex": "#6E86B8",
+        "allowedStructureKitIds": [
+          "toxic_tenement"
+        ]
+      }
+    },
+    {
+      "id": "bastion",
+      "name": "The Bastion",
+      "chapters": "6",
+      "star": "A white dwarf, hard light",
+      "feature": "The Wardens' home worlds: parliament, listening posts, the Glass Bloom",
+      "peoples": [
+        "wardens",
+        "wake"
+      ],
+      "identity": "The cage's conscience. Ally or enemy Wardens; Mara's final offer; the Architect's chamber.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "bastion",
+        "terrain": {
+          "octaves": 3,
+          "frequency": 0.012,
+          "amplitude": 10
+        },
+        "skyboxHex": "#1C1F26",
+        "fogHex": "#8A93A3",
+        "allowedStructureKitIds": [
+          "salvage_row"
+        ]
+      }
+    },
+    {
+      "id": "old_core",
+      "name": "The Old Core",
+      "chapters": "7",
+      "star": "Two dead stars and one dying one",
+      "feature": "What is left of the Architects' first forged worlds",
+      "peoples": [
+        "architects"
+      ],
+      "identity": "RILL's memory and Cal's. Tombs, the memory sea, the first world RILL ever watched.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "old_core",
+        "terrain": {
+          "octaves": 5,
+          "frequency": 0.015,
+          "amplitude": 16
+        },
+        "skyboxHex": "#20141E",
+        "fogHex": "#6A4A5E",
+        "allowedStructureKitIds": [
+          "salvage_row"
+        ]
+      }
+    },
+    {
+      "id": "the_door",
+      "name": "The Door",
+      "chapters": "8-12",
+      "star": "The Sun (ours), seen from Jupiter's L4",
+      "feature": "The Foundry's heart, the Trojan door, the cloaked Architect ship, Earth",
+      "peoples": [
+        "architects",
+        "trojan"
+      ],
+      "identity": "The outside. The revelation, the Earth Approach and the four endings.",
+      "forgeBiome": {
+        "schemaVersion": 1,
+        "biomeId": "the_door",
+        "terrain": {
+          "octaves": 2,
+          "frequency": 0.01,
+          "amplitude": 4
+        },
+        "skyboxHex": "#05070C",
+        "fogHex": "#1A2333",
+        "allowedStructureKitIds": [
+          "salvage_row"
+        ]
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "id": "W000",
+      "name": "The Drift In",
+      "systemId": "lantern",
+      "peopleId": "lodge",
+      "verb": "repair",
+      "beat": "Cal's ship slots into the Lantern network. Prime the gate coupler. It reads a frequency with no sender: the first outside edit."
+    },
+    {
+      "id": "W001",
+      "name": "Toxic Venice",
+      "systemId": "lantern",
+      "peopleId": "tideborn",
+      "verb": "repair",
+      "beat": "Tideborn canal city on the Moss, a drowned moon. First contract; RILL boots; the relay's signature matches nothing in the network, because a human edit wrote it."
+    },
+    {
+      "id": "W002",
+      "name": "The Dry Cistern",
+      "systemId": "lantern",
+      "peopleId": "tideborn",
+      "verb": "mine",
+      "beat": "Cinder, the grey sibling moon. Restart the pumps beneath an older-than-anyone cistern: Architect works under Tideborn mines."
+    },
+    {
+      "id": "W003",
+      "name": "Glass Shelf",
+      "systemId": "lantern",
+      "peopleId": "kilnfolk",
+      "verb": "anchor",
+      "beat": "A wind-glass moon where Kilnfolk ring the crystal mesas. The crystals ring at the relay's frequency."
+    },
+    {
+      "id": "W004",
+      "name": "The Broadcast Tomb",
+      "systemId": "lantern",
+      "peopleId": "choir",
+      "verb": "listen",
+      "beat": "The Choir's relay station on Lantern's ring and the first gate out. First Transmission fragment: static addressed to someone."
+    },
+    {
+      "id": "W005",
+      "name": "Oxidized Canopy",
+      "systemId": "verdance",
+      "peopleId": "growers",
+      "verb": "harvest",
+      "beat": "Grower clans farm the Bloom in rusted forest. Learn the Bloom answers when you tend it. First Grower contract."
+    },
+    {
+      "id": "W006",
+      "name": "The Mirror Flats",
+      "systemId": "ember_reach",
+      "peopleId": "sable",
+      "verb": "survey",
+      "beat": "Salt flats that mirror the sky. Sable claims here were edited out overnight: whole districts gone, the flats perfectly smooth."
+    },
+    {
+      "id": "W007",
+      "name": "Sable Station",
+      "systemId": "ember_reach",
+      "peopleId": "sable",
+      "verb": "negotiate",
+      "beat": "Sable's orbital hub. Their grievance is real: someone outside rewrote their homes. Branch seeds."
+    },
+    {
+      "id": "W008",
+      "name": "The Sealed Archive",
+      "systemId": "ember_reach",
+      "peopleId": "choir",
+      "verb": "decode",
+      "beat": "A Choir archive that kept a copy of the erased Sable districts: proof of the edit."
+    },
+    {
+      "id": "W009",
+      "name": "Chitinwall",
+      "systemId": "verdance",
+      "peopleId": "growers",
+      "verb": "defend",
+      "beat": "A city inside a living carapace wall; the swarm is the city's own immune response to an edit."
+    },
+    {
+      "id": "W010",
+      "name": "Tidal Array",
+      "systemId": "verdance",
+      "peopleId": "growers",
+      "verb": "build",
+      "beat": "Tide-power arrays on Verdance's ocean world. First real conveyor build: power the Growers' season."
+    },
+    {
+      "id": "W011",
+      "name": "The Hum",
+      "systemId": "ember_reach",
+      "peopleId": "kilnfolk",
+      "verb": "tune",
+      "beat": "A resonant mine under the Kiln. Tune the resonators; the Hum is the Foundry's heartbeat, audible."
+    },
+    {
+      "id": "W012",
+      "name": "Mara's Last Jump",
+      "systemId": "the_rim",
+      "peopleId": "wake",
+      "verb": "fly",
+      "beat": "The Rim. The Shell at full intensity, the wall unmissable. Mara jumps for the edge and doesn't come back the way she left."
+    },
+    {
+      "id": "W013",
+      "name": "Memory Reef",
+      "systemId": "the_deep",
+      "peopleId": "growers",
+      "verb": "dive",
+      "beat": "A reef that grows from remembered blueprints; RILL accesses memory for the first time."
+    },
+    {
+      "id": "W014",
+      "name": "Ashfield Relay",
+      "systemId": "the_deep",
+      "peopleId": "wake",
+      "verb": "repair",
+      "beat": "A relay on the volcanic moon, kept running by Guild couriers. Repair it to spec or to need: the first real work-order choice."
+    },
+    {
+      "id": "W015",
+      "name": "The Soft Geometry",
+      "systemId": "the_loom",
+      "peopleId": "choir",
+      "verb": "observe",
+      "beat": "First Pattern zone: ground that rearranges when you are not looking."
+    },
+    {
+      "id": "W016",
+      "name": "Sable Outpost B",
+      "systemId": "copper_belt",
+      "peopleId": "sable",
+      "verb": "infiltrate",
+      "beat": "A Sable forward base building a wall-breaker from Architect scrap."
+    },
+    {
+      "id": "W017",
+      "name": "The Long Descent",
+      "systemId": "the_deep",
+      "peopleId": "tideborn",
+      "verb": "climb",
+      "beat": "A Tideborn deep-mine elevator down to the ocean floor and an Architect pressure hall."
+    },
+    {
+      "id": "W018",
+      "name": "Lowtide",
+      "systemId": "the_deep",
+      "peopleId": "wake",
+      "verb": "talk",
+      "beat": "The Wake Guild's harbour city (their HQ). Mara names the Architects. RILL refuses to break a seal."
+    },
+    {
+      "id": "W019",
+      "name": "The Unmade World",
+      "systemId": "the_rim",
+      "peopleId": "lodge",
+      "verb": "stabilise",
+      "beat": "A world abandoned mid-forge: half blueprint lattice, half ground. Seam kit."
+    },
+    {
+      "id": "W020",
+      "name": "Copper Shore",
+      "systemId": "copper_belt",
+      "peopleId": "sable",
+      "verb": "salvage",
+      "beat": "Acid copper coast; Sable's war arrives. Ally or oppose (C4 branch)."
+    },
+    {
+      "id": "W021",
+      "name": "The Lattice",
+      "systemId": "the_rim",
+      "peopleId": "lodge",
+      "verb": "route",
+      "beat": "A Seam where blueprint lattice is walkable. Route power across raw Foundry structure."
+    },
+    {
+      "id": "W022",
+      "name": "Bloom Nursery",
+      "systemId": "verdance",
+      "peopleId": "growers",
+      "verb": "grow",
+      "beat": "Where the Growers raise new Bloom strains. The Bloom is the Foundry repairing itself."
+    },
+    {
+      "id": "W023",
+      "name": "Sable Vault",
+      "systemId": "copper_belt",
+      "peopleId": "sable",
+      "verb": "open",
+      "beat": "Sable's vault of stolen Warden parts. Branch payoff."
+    },
+    {
+      "id": "W024",
+      "name": "The Named Color",
+      "systemId": "the_rim",
+      "peopleId": "lodge",
+      "verb": "look",
+      "beat": "A Seam lit by one color RILL has chased for forty thousand years. RILL names it."
+    },
+    {
+      "id": "W025",
+      "name": "Echoes of Nine",
+      "systemId": "copper_belt",
+      "peopleId": "wardens",
+      "verb": "listen",
+      "beat": "A Warden relay full of recorded Warden voices; one of them is Nine's, from the future of its arc."
+    },
+    {
+      "id": "W026",
+      "name": "The Scaffold",
+      "systemId": "copper_belt",
+      "peopleId": "lodge",
+      "verb": "build",
+      "beat": "A world still on its scaffold. Lodge crews finish what the Foundry started."
+    },
+    {
+      "id": "W027",
+      "name": "Warden Graveyard",
+      "systemId": "copper_belt",
+      "peopleId": "wardens",
+      "verb": "salvage",
+      "beat": "Where Wardens go when Sable breaks them. The first Warden that looks at RILL and stops."
+    },
+    {
+      "id": "W028",
+      "name": "The World That Won't Complete",
+      "systemId": "the_rim",
+      "peopleId": "lodge",
+      "verb": "wait",
+      "beat": "No job. A world stuck loading. RILL speaks unbidden."
+    },
+    {
+      "id": "W029",
+      "name": "Pattern Shore",
+      "systemId": "the_loom",
+      "peopleId": "growers",
+      "verb": "harvest",
+      "beat": "A shore whose tides are geometry. The Pattern bleeds into the visor."
+    },
+    {
+      "id": "W030",
+      "name": "The Low City",
+      "systemId": "the_loom",
+      "peopleId": "tideborn",
+      "verb": "repair",
+      "beat": "A flooded Tideborn colony city; the Pattern is rebuilding it in a shape nobody asked for."
+    },
+    {
+      "id": "W031",
+      "name": "Warden Watch",
+      "systemId": "bastion",
+      "peopleId": "wardens",
+      "verb": "evade",
+      "beat": "A Warden watch-ring hunting foreign writes, which now includes Cal's key."
+    },
+    {
+      "id": "W032",
+      "name": "The Drowned Lab",
+      "systemId": "the_loom",
+      "peopleId": "architects",
+      "verb": "decode",
+      "beat": "An Architect forge-lab under water: the first blueprint in Cal's own hand."
+    },
+    {
+      "id": "W033",
+      "name": "Bloom Cathedral",
+      "systemId": "the_loom",
+      "peopleId": "growers",
+      "verb": "tend",
+      "beat": "The Growers' holiest place, where the Bloom has started to sing."
+    },
+    {
+      "id": "W034",
+      "name": "The Half-Built City",
+      "systemId": "the_loom",
+      "peopleId": "lodge",
+      "verb": "build",
+      "beat": "A city the Pattern is building. Lodge crews and the Pattern build side by side."
+    },
+    {
+      "id": "W035",
+      "name": "Signal Crest",
+      "systemId": "the_loom",
+      "peopleId": "choir",
+      "verb": "boost",
+      "beat": "The Choir's highest station. Boost the signal: it carries further than they meant it to."
+    },
+    {
+      "id": "W036",
+      "name": "The Last Relay",
+      "systemId": "the_loom",
+      "peopleId": "lodge",
+      "verb": "choose",
+      "beat": "Repair the seal or destroy it. Accumulated-weight flag for the ending."
+    },
+    {
+      "id": "W037",
+      "name": "Warden Standoff",
+      "systemId": "bastion",
+      "peopleId": "wardens",
+      "verb": "stand",
+      "beat": "Aegis-Nine recognises RILL. Ally or enemy (C6 branch)."
+    },
+    {
+      "id": "W038",
+      "name": "The Edge",
+      "systemId": "the_rim",
+      "peopleId": "lodge",
+      "verb": "look",
+      "beat": "A Seam at the very edge, looking out through the glass. Something is looking back."
+    },
+    {
+      "id": "W039",
+      "name": "Pattern City",
+      "systemId": "the_loom",
+      "peopleId": "choir",
+      "verb": "navigate",
+      "beat": "A city the Pattern finished. RILL: it is spreading toward your memories."
+    },
+    {
+      "id": "W040",
+      "name": "The Tendril Farm",
+      "systemId": "verdance",
+      "peopleId": "growers",
+      "verb": "harvest",
+      "beat": "A Grower farm gone strange; the Bloom answers questions now."
+    },
+    {
+      "id": "W041",
+      "name": "Sable Last Stand",
+      "systemId": "copper_belt",
+      "peopleId": "sable",
+      "verb": "decide",
+      "beat": "Sable's last stand. Payoff of the Sable branch."
+    },
+    {
+      "id": "W042",
+      "name": "The Listening Post",
+      "systemId": "bastion",
+      "peopleId": "choir",
+      "verb": "listen",
+      "beat": "A Transmission fragment in which Cal recognises the voice as her own."
+    },
+    {
+      "id": "W043",
+      "name": "Warden Parliament",
+      "systemId": "bastion",
+      "peopleId": "wardens",
+      "verb": "argue",
+      "beat": "The Wardens vote on what Cal is. Nine speaks."
+    },
+    {
+      "id": "W044",
+      "name": "The Glass Bloom",
+      "systemId": "bastion",
+      "peopleId": "kilnfolk",
+      "verb": "harvest",
+      "beat": "Kilnfolk glass grown by the Bloom: the two crafts become one."
+    },
+    {
+      "id": "W045",
+      "name": "Signal Flood",
+      "systemId": "bastion",
+      "peopleId": "choir",
+      "verb": "contain",
+      "beat": "The signal Cal boosted floods a coast. Consequence."
+    },
+    {
+      "id": "W046",
+      "name": "Mara's Final Offer",
+      "systemId": "bastion",
+      "peopleId": "wake",
+      "verb": "choose",
+      "beat": "Mara returns from the edge with a way out, and a price."
+    },
+    {
+      "id": "W047",
+      "name": "The Architect's Chamber",
+      "systemId": "bastion",
+      "peopleId": "architects",
+      "verb": "decode",
+      "beat": "The Architects' plan: the Foundry was an ark. They begged, at the end, to be let out."
+    },
+    {
+      "id": "W048",
+      "name": "Chitinwall Two",
+      "systemId": "verdance",
+      "peopleId": "growers",
+      "verb": "defend",
+      "beat": "Chitinwall again, changed by everything Cal did since."
+    },
+    {
+      "id": "W049",
+      "name": "Warden Ally Base",
+      "systemId": "bastion",
+      "peopleId": "wardens",
+      "verb": "build",
+      "beat": "Nine's base, if allied: Wardens learning to repair instead of erase."
+    },
+    {
+      "id": "W050",
+      "name": "The Convergence",
+      "systemId": "the_rim",
+      "peopleId": "lodge",
+      "verb": "hold",
+      "beat": "Every hazard at once at a Seam: the Foundry straining against the outside edits."
+    },
+    {
+      "id": "W051",
+      "name": "RILL Names Itself",
+      "systemId": "the_rim",
+      "peopleId": "lodge",
+      "verb": "listen",
+      "beat": "A Seam that holds still for RILL. It chooses a name."
+    },
+    {
+      "id": "W052",
+      "name": "The Memory Sea",
+      "systemId": "old_core",
+      "peopleId": "architects",
+      "verb": "dive",
+      "beat": "RILL's forty thousand years, unsealed."
+    },
+    {
+      "id": "W053",
+      "name": "RILL's First World",
+      "systemId": "old_core",
+      "peopleId": "architects",
+      "verb": "remember",
+      "beat": "The world RILL first watched. The near-confession."
+    },
+    {
+      "id": "W054",
+      "name": "The Broken Pattern",
+      "systemId": "old_core",
+      "peopleId": "architects",
+      "verb": "mend",
+      "beat": "A Pattern torn by an outside edit. Mend it, or let it heal its own way."
+    },
+    {
+      "id": "W055",
+      "name": "Sable Peace",
+      "systemId": "copper_belt",
+      "peopleId": "sable",
+      "verb": "negotiate",
+      "beat": "Sable at peace, if the branch allowed it."
+    },
+    {
+      "id": "W056",
+      "name": "The Wake Guild End",
+      "systemId": "the_rim",
+      "peopleId": "wake",
+      "verb": "farewell",
+      "beat": "The Guild's end; Mara's last message depends on the flag."
+    },
+    {
+      "id": "W057",
+      "name": "Transit Void",
+      "systemId": "the_rim",
+      "peopleId": "lodge",
+      "verb": "transit",
+      "beat": "Transit only. Silence."
+    },
+    {
+      "id": "W058",
+      "name": "The Second Cistern",
+      "systemId": "old_core",
+      "peopleId": "architects",
+      "verb": "mine",
+      "beat": "The Architect original of the Dry Cistern. Everything rhymes."
+    },
+    {
+      "id": "W059",
+      "name": "Warden's Homeland",
+      "systemId": "bastion",
+      "peopleId": "wardens",
+      "verb": "witness",
+      "beat": "Where the Wardens were forged. Payoff of the Warden branch."
+    },
+    {
+      "id": "W060",
+      "name": "The Architect's Tomb",
+      "systemId": "old_core",
+      "peopleId": "architects",
+      "verb": "listen",
+      "beat": "The name moment: the Transmission says Cal's name, in her own voice."
+    },
+    {
+      "id": "W061",
+      "name": "RILL's Last Memory",
+      "systemId": "old_core",
+      "peopleId": "architects",
+      "verb": "remember",
+      "beat": "The last sealed memory: RILL was built by Cal and her partner."
+    },
+    {
+      "id": "W062",
+      "name": "The Revelation Chamber",
+      "systemId": "the_door",
+      "peopleId": "architects",
+      "verb": "understand",
+      "beat": "The Foundry's heart. It kept the unmaking out and the worlds alive; humans found the door and have been editing it. You built it, and went in on purpose."
+    },
+    {
+      "id": "W063",
+      "name": "The Branching",
+      "systemId": "the_door",
+      "peopleId": "architects",
+      "verb": "choose",
+      "beat": "The choice. Ouroboros logs in Cal's own handwriting."
+    },
+    {
+      "id": "W064",
+      "name": "Ending A: The Steward",
+      "systemId": "the_door",
+      "peopleId": "lodge",
+      "verb": "reseal",
+      "beat": "Reseal the door from inside. The worlds keep living; the partner is left outside."
+    },
+    {
+      "id": "W065",
+      "name": "Ending B: The Crossing",
+      "systemId": "the_door",
+      "peopleId": "trojan",
+      "verb": "cross",
+      "beat": "The Earth Approach: the Trojan door, the cloaked ship, Earth, the lab, the partner."
+    },
+    {
+      "id": "W066",
+      "name": "Ending C: The Reset",
+      "systemId": "the_door",
+      "peopleId": "architects",
+      "verb": "forget",
+      "beat": "Wipe again. The loop continues. You will do all this again."
+    },
+    {
+      "id": "W067",
+      "name": "Ending D: The Pattern",
+      "systemId": "the_door",
+      "peopleId": "architects",
+      "verb": "become",
+      "beat": "Merge with the waking Foundry. The worlds author themselves; no edit can reach them."
+    },
+    {
+      "id": "W068",
+      "name": "The Final World",
+      "systemId": "the_door",
+      "peopleId": "lodge",
+      "verb": "resolve",
+      "beat": "The ending's last image and RILL's last line."
+    }
+  ]
+}

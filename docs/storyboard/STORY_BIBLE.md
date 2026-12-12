@@ -1,5 +1,8 @@
 # ZIPTIDE — STORY BIBLE
 
+> 🆕 **A proposed v2 exists: [`STORY_BIBLE_V2.md`](STORY_BIBLE_V2.md) (2026-12-12).** This v1 stays
+> authoritative until Terry signs v2 off.
+
 **The connective tissue for all 80 worlds.** This locks the previously-open meta (Architects, the Bloom,
 Earth, the Pattern, the endings) with artistic interpretation, and explains *why every mechanic exists in
 the fiction* so story, map, and gameplay are one thing. It **honors** the existing canon
