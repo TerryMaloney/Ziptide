@@ -12,7 +12,12 @@ namespace Ziptide.Tests.PlayMode
     public class ConquestHandoffTests
     {
         [UnityTest]
-        public IEnumerator PassTwice_HidesIntelAndAdvancesExactlyOneRound()
+        public IEnumerator PassTwice_HidesIntelAndAdvancesExactlyOneRound() => Pass(false);
+
+        [UnityTest]
+        public IEnumerator Claims_PagesWrapAndHandoffOpensAtHome() => Pass(true);
+
+        private IEnumerator Pass(bool large)
         {
             var oldState = ConquestSession.State;
             var oldPending = ConquestSession.Pending;
@@ -20,7 +25,8 @@ namespace Ziptide.Tests.PlayMode
             var oldMode = ConquestSession.Hotseat;
             var oldScene = ConquestSession.ReturnScene;
             var root = new GameObject("HandoffTest");
-            var state = ConquestGalaxy.BuildTwoPlayer(ConquestGalaxy.ChapterOneTwoSeeds());
+            var oldProtect = ConquestSession.ProtectSave;
+            var state = large ? ClaimsMap.Create() : ConquestGalaxy.BuildTwoPlayer(ConquestGalaxy.ChapterOneTwoSeeds());
             var first = state.turn;
             try
             {
@@ -30,6 +36,14 @@ namespace Ziptide.Tests.PlayMode
                 yield return null;
 
                 var board = root.transform.Find("PlaySurface");
+                if (large)
+                {
+                    board.Find("Tile_< SECTOR").GetComponent<XRSimpleInteractable>().selectEntered.Invoke(null);
+                    Assert.IsTrue(board.Find("Sector_9").gameObject.activeInHierarchy);
+                    Assert.IsFalse(board.Find("Sector_0").gameObject.activeInHierarchy);
+                    board.Find("Tile_SECTOR >").GetComponent<XRSimpleInteractable>().selectEntered.Invoke(null);
+                    Assert.IsTrue(board.Find("Sector_0").gameObject.activeInHierarchy);
+                }
                 var gate = root.transform.Find("Handoff");
                 var end = board.Find("Tile_END TURN").GetComponent<XRSimpleInteractable>();
                 var ready = gate.Find("Tile_READY").GetComponent<XRSimpleInteractable>();
@@ -59,6 +73,7 @@ namespace Ziptide.Tests.PlayMode
                         ready.selectEntered.Invoke(null);
                         Assert.IsTrue(board.gameObject.activeInHierarchy);
                         Assert.IsFalse(gate.gameObject.activeInHierarchy);
+                        if (large) Assert.IsTrue(board.Find(i==0 ? "Sector_5" : "Sector_0").gameObject.activeInHierarchy);
                         Assert.IsTrue(System.Array.Exists(board.GetComponentsInChildren<TextMesh>(),
                             t => t.text.Contains("FLUX") && t.text.Contains(i == 0 ? "RED" : "CYAN")));
                     }
@@ -69,6 +84,7 @@ namespace Ziptide.Tests.PlayMode
             {
                 root.SetActive(false);
                 Object.Destroy(root);
+                ConquestSession.ProtectSave = oldProtect;
                 ConquestSession.State = oldState;
                 ConquestSession.Pending = oldPending;
                 ConquestSession.ActiveSide = oldSide;
