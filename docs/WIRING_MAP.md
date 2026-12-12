@@ -156,3 +156,9 @@ See architecture/FIRST_CONTRACT_RESUME_20260930.md for supported scope and evide
 ScenePatcherSandbox -> ConquestTableRuntime / ConquestTableOnline -> ClaimsMatch -> existing ConquestState and ConquestResolver.
 NetBootstrap installs PhotonClaimsLink only with the existing Photon gate. Reliable event 42 uses CLAIMS1- rooms.
 Host snapshot -> SaveSystem profile flag. Guest view -> table only. See docs/10_TIDEFRONT.md for restart and limitations.
+
+## Flight and league integration
+ScenePatcherSpaceLane -> ShipFlightRuntime -> FlightDirector + ApproachGauge (Resources/FlightGauge.shader).
+FlightCourseCore -> FlightSignals.GateCleared -> ConquestMissionRuntime -> MissionAttempt -> ConquestTableRuntime.
+ConquestTableLeague -> ClaimsLeague -> ConquestState / ConquestAI -> ConquestSave L and F records.
+ClaimsMatch rejects league snapshots; local and remote modes have separate save boundaries.

@@ -24,7 +24,7 @@ namespace Ziptide.Multiplayer.Conquest
         public const int ScanObjectives = 3;          // grid nodes to hold position at
         public const int BeaconObjectives = 1;        // one beacon, carried to the uplink pad
         public const int RepairObjectives = 4;        // arcing conduits to fix by hand
-        public const int SpaceDefenseObjectives = 3;  // interceptors to disable FROM THE HELM
+        public const int SpaceDefenseObjectives = 3;  // relay gates
     }
 
     /// <summary>One offered contract: what you'd play, where, and what winning/losing is worth.</summary>
@@ -49,6 +49,16 @@ namespace Ziptide.Multiplayer.Conquest
     /// </summary>
     public static class ConquestMissionLibrary
     {
+        public static ConquestMission Relay(string id,MissionSide side,bool underdog)
+        {
+            var m=Offer(id,side,underdog);
+            m.kind=MissionKind.SpaceDefense;
+            m.title="RELAY RUN";
+            m.brief="Take the helm. Fly three relay gates in order.";
+            m.objectiveCount=ConquestMissionRules.SpaceDefenseObjectives;
+            return m;
+        }
+
         public static ConquestMission Offer(string planetId, MissionSide side, bool isUnderdog)
         {
             // Deterministic per world+side (a char-sum, so the pick is reasoned about offline):
@@ -94,8 +104,8 @@ namespace Ziptide.Multiplayer.Conquest
                     break;
                 case MissionKind.SpaceDefense:
                     m.objectiveCount = ConquestMissionRules.SpaceDefenseObjectives;
-                    m.title = "SCRAMBLE THE SHIP";
-                    m.brief = "Their strike wing is inbound. Take the helm - stun bolts, three interceptors, before the clock.";
+                    m.title = "RELAY RUN";
+                    m.brief = "Take the helm. Fly three relay gates in order.";
                     break;
                 default: // DroneDefense
                     m.objectiveCount = ConquestMissionRules.DroneDefenseObjectives;

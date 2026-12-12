@@ -36,7 +36,7 @@ namespace Ziptide.Gameplay
         private bool _hotseat;
         private int _activeSide;
 
-        private string SideName(int side) => side == 0 ? "TIDE (CYAN)" : "RIVAL (RED)";
+        private string SideName(int side) => _state.League ? (side+1)+" "+ClaimsLeague.Name(side) : side == 0 ? "TIDE (CYAN)" : "RIVAL (RED)";
 
         private static readonly Color PlayerColor = new Color(0.3f, 0.85f, 0.95f);  // tide cyan
         private static readonly Color RivalColor = new Color(0.95f, 0.35f, 0.3f);   // rival red
@@ -79,6 +79,7 @@ namespace Ziptide.Gameplay
             if (_protectSave || profile == null || _state == null) return;
             profile.flags.RemoveAll(f => f.StartsWith(ConquestSave.FlagPrefix, System.StringComparison.Ordinal));
             profile.flags.Add(ConquestSave.FlagPrefix + ConquestSave.Serialize(_state, _hotseat, _activeSide));
+            if(_state.League && !SaveSystem.Instance.TrySave()) _ticker.text="Save failed";
         }
 
         private ConquestState TryLoadCampaign()
@@ -295,9 +296,10 @@ namespace Ziptide.Gameplay
             Tile("END TURN", new Vector3(0.95f, 0.95f, -0.45f), EndTurnPressed,
                  new Color(0.85f, 0.7f, 0.25f));
             MakeNetworkControls();
+            LeagueControls();
             if(!Online) Tile("NEW WAR", new Vector3(0.95f, 0.95f, 0.35f), NewWarPressed,
                  new Color(0.45f, 0.3f, 0.35f));
-            if(!Online) Tile("HOTSEAT", new Vector3(0.95f, 0.75f, 0.35f), HotseatPressed,
+            if(!Online && !_state.League) Tile("HOTSEAT", new Vector3(0.95f, 0.75f, 0.35f), HotseatPressed,
                  new Color(0.3f, 0.5f, 0.45f));
             // THE FULL CATALOG (the richness bar: 8 defenses + 8 vessels, not two tiles) — every
             // label and cost is pulled straight from ConquestCatalog, zero rules in this component.
@@ -459,7 +461,9 @@ namespace Ziptide.Gameplay
             int seed = _state.turn * 8191 + ClaimsMap.StableSeed(targetId);
             // B3 — the gulag: strike at base odds, or fly a 2–3 minute mission IN that world to
             // tilt them. Declining costs nothing.
-            bool underdog = _state.CountOwned(_activeSide) < _state.CountOwned(1 - _activeSide);
+            int rival=_state.GetPlanet(targetId).ownerId;
+            bool underdog = _state.League ? rival>=0 && _state.CountOwned(_activeSide)<_state.CountOwned(rival) :
+                _state.CountOwned(_activeSide)<_state.CountOwned(1-_activeSide);
             var mission = ConquestMissionLibrary.Offer(targetId, MissionSide.Attack, underdog);
             ShowBattleOffer(order, seed, mission, rivalInitiated: false);
         }
@@ -472,17 +476,33 @@ namespace Ziptide.Gameplay
             _offerPanel.transform.SetParent(_board, false);
 
             string destination = ConquestSession.SceneForMission(mission);
-            bool canFly = !string.IsNullOrEmpty(destination) && Application.CanStreamedLevelBeLoaded(destination);
+            bool flightAvailable=RecoveryRuntimeGate.Allows(RecoveryFeatureId.ConquestMissionInjector) &&
+                Application.CanStreamedLevelBeLoaded(ZiptideConstants.SceneSpaceLane);
+            if(flightAvailable && (string.IsNullOrEmpty(destination) || !Application.CanStreamedLevelBeLoaded(destination)))
+            {
+                mission=ConquestMissionLibrary.Relay(mission.planetId,mission.side,
+                    mission.winTilt==ConquestMissionRules.UnderdogWinTilt);
+                destination=ConquestSession.SceneForMission(mission);
+            }
+            bool canFly = RecoveryRuntimeGate.Allows(RecoveryFeatureId.ConquestMissionInjector) && !string.IsNullOrEmpty(destination) && Application.CanStreamedLevelBeLoaded(destination);
             string pct = "+" + (mission.winTilt * 5) + "%";
             string passLabel = rivalInitiated ? "LET IT RIDE" : "STRIKE NOW";
             string flyLabel = (rivalInitiated ? "DEFEND\n" : "FLY THE MISSION\n") + pct;
-            Tile(passLabel, new Vector3(-0.28f, 1.3f, -0.35f),
+            Tile(passLabel, new Vector3(-0.36f, 1.3f, -0.35f),
                  () => { CloseOffer(); ResolveNow(order, seed, rivalInitiated); },
                  new Color(0.85f, 0.55f, 0.3f), _offerPanel.transform);
-            if(canFly) Tile(flyLabel, new Vector3(0.28f, 1.3f, -0.35f),
+            if(canFly) Tile(flyLabel, new Vector3(0.36f, 1.3f, -0.35f),
                  () => { CloseOffer(); LaunchMission(order, seed, mission, rivalInitiated); },
                  new Color(0.3f, 0.85f, 0.95f), _offerPanel.transform);
 
+            if(canFly && flightAvailable && mission.kind!=MissionKind.SpaceDefense)
+            {
+                var relay=ConquestMissionLibrary.Relay(mission.planetId,mission.side,
+                    mission.winTilt==ConquestMissionRules.UnderdogWinTilt);
+                Tile("RELAY RUN",new Vector3(0,1.3f,-.35f),
+                     ()=>{ CloseOffer(); LaunchMission(order,seed,relay,rivalInitiated); },
+                     new Color(.35f,.75f,.45f),_offerPanel.transform);
+            }
             _card.text = (rivalInitiated ? "Defend " : "Claim ") + _state.GetPlanet(order.targetPlanetId).displayName + "\n" +
                          (!canFly ? "Relay only / Resolve at table" : mission.title + "\n" + mission.brief +
                          "\nOptional — passing keeps your base odds.");
@@ -607,6 +627,7 @@ namespace Ziptide.Gameplay
             _pendingTarget=null;
             _newWarArmed=false;
             if(Online) { SendDuel("pass"); return; }
+            if(_state.League) { LeagueTurn(); return; }
             if (_hotseat) { HandOver(); return; }
             StartCoroutine(RunRivalTurn());
         }
@@ -714,7 +735,7 @@ namespace Ziptide.Gameplay
         private void Refresh()
         {
             for(int i=0;i<_pages.Length;i++) _pages[i].gameObject.SetActive(i==_sector);
-            _summary.text=Large ? "CLAIMS   /   SECTOR "+(_sector+1)+" OF 10   /   HOLD 6 TO WIN"+
+            _summary.text=_state.League ? Standings() : Large ? "CLAIMS   /   SECTOR "+(_sector+1)+" OF 10   /   HOLD 6 TO WIN"+
                 "\nCYAN "+(Online ? match.Cyan : ClaimsMap.Held(_state,0))+"   RED "+(Online ? match.Red : ClaimsMap.Held(_state,1))+"   /   +1 BLOOM PER SECTOR"
                 : "CLAIMS   /   CLASSIC";
             foreach (var p in _state.planets)
@@ -723,8 +744,9 @@ namespace Ziptide.Gameplay
                 if(!orb.parent.gameObject.activeSelf) continue;
                 bool scouted = Scouted(p);
                 Color c = p.ownerId == 0 ? PlayerColor : p.ownerId == 1 ? RivalColor : NeutralColor;
+                if(_state.League && p.ownerId>=0) c=CrewColors[p.ownerId];
                 if (!scouted) c = NeutralColor*.44f;
-                else if (_selected!=null && p.ownerId!=_activeSide && p.adjacentPlanetIds.Contains(_selected))
+                else if (_selected!=null && !_state.Allied(_activeSide,p.ownerId) && p.adjacentPlanetIds.Contains(_selected))
                     c = new Color(1,.7f,.12f);   // fog of war
                 if (p.planetId == _selected) c = Color.Lerp(c, Color.white, 0.35f);
                 var r = orb.GetComponent<Renderer>();
@@ -754,7 +776,7 @@ namespace Ziptide.Gameplay
         /// in hotseat the map re-fogs to the other side's knowledge at every handover.</summary>
         private bool Scouted(PlanetNode p)
         {
-            if (p.ownerId == _activeSide) return true;
+            if (_state.Allied(_activeSide,p.ownerId)) return true;
             foreach (var adjId in p.adjacentPlanetIds)
             {
                 var n = _state.GetPlanet(adjId);
@@ -771,6 +793,8 @@ namespace Ziptide.Gameplay
                 return;
             }
             string owner = p.ownerId == _activeSide ? "YOURS" : p.ownerId >= 0 ? "ENEMY" : "NEUTRAL";
+            if(_state.League && p.ownerId>=0) owner=SideName(p.ownerId)+(_state.Allied(_activeSide,p.ownerId)?" ALLIED":"");
+            if(_state.Works.Contains(p.planetId)) owner+=" WORKS +1";
             string built = p.builtDefenseIds.Count > 0
                 ? "\nSTANDING: " + string.Join(" · ", p.builtDefenseIds.ConvertAll(TitleCase)) : "";
             _card.text = p.displayName.ToUpperInvariant() + " (" + owner + ")  DEF " + p.defenseLevel +
@@ -781,7 +805,14 @@ namespace Ziptide.Gameplay
         private void CheckEnd()
         {
             int mine = _state.CountOwned(0), theirs = _state.CountOwned(1);
-            if(ClaimsMap.Held(_state,0)>=6 || ClaimsMap.Held(_state,1)>=6)
+            if(_state.League)
+            {
+                int winner=ClaimsLeague.Winner(_state);
+                if(winner<0 && ClaimsLeague.HumanAlive(_state)) return;
+                _card.text=winner<0 ? "Human crews eliminated" :
+                    (_state.Teams ? (winner%2==0?"ODD":"EVEN") : SideName(winner))+" WINS";
+            }
+            else if(ClaimsMap.Held(_state,0)>=6 || ClaimsMap.Held(_state,1)>=6)
                 _card.text = SideName(ClaimsMap.Held(_state,0)>=6?0:1)+" HOLDS SIX SECTORS.\nNEW WAR for the rematch.";
             else if (theirs == 0) _card.text = _hotseat
                 ? SideName(0) + " HOLDS THE NETWORK.\nNEW WAR for the rematch."
@@ -792,7 +823,11 @@ namespace Ziptide.Gameplay
             else return;
             _gameOver = true;
             _aiTurnRunning = true;          // freezes normal input; NEW WAR bypasses it
-            if (!_protectSave) ClearCampaignSave();            // a finished war never resumes
+            if (!_protectSave)
+            {
+                ClearCampaignSave();
+                if(_state.League && SaveSystem.Instance!=null) SaveSystem.Instance.TrySave();
+            }
             ConquestSession.State = null;
             Debug.Log("ZIPTIDE: WARTABLE_END mine=" + mine + " theirs=" + theirs);
         }
@@ -813,6 +848,7 @@ namespace Ziptide.Gameplay
             _protectSave=false;
             ClearCampaignSave();
             ConquestSession.Clear();
+            if(_state.League) _hotseat=false;
             ConquestSession.Hotseat = _hotseat;   // a rematch keeps the mode; the fresh war starts on cyan
             _activeSide = 0;
             for (int i = transform.childCount - 1; i >= 0; i--)

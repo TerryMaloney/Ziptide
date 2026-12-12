@@ -56,7 +56,20 @@ namespace Ziptide.Ship
 
         private const float SeatStrayExit = 2.5f; // rig moved away (respawn etc.) → auto-dock
 
-        private bool _flying;
+        private bool _flying, _guide=true;
+        private float _elapsed, _nextReadout;
+        private int _best;
+        private PlayerProfile _pilot;
+        private FlightBoundLevel _warning;
+        private TextMesh _instruments;
+        private ApproachGauge _gauge;
+
+        private void OnEnable() => FlightSignals.DockRequested+=ExitFlight;
+        private void OnDisable()
+        {
+            FlightSignals.DockRequested-=ExitFlight;
+            ExitFlight();
+        }
         private FlightState _state;
         private FlightParams _params;
         private FlightYawLatch _yawLatch;
@@ -238,16 +251,40 @@ namespace Ziptide.Ship
             _returnPanel.transform.localPosition = new Vector3(0f, -0.18f, -0.6f);
             _returnPanel.transform.localScale = new Vector3(0.72f, 0.2f, 0.4f);
             ItemFactory.ApplyURPColor(_returnPanel, new Color(0.25f, 0.45f, 0.8f));
-            AddTileLabel(_returnPanel.transform, "RETURN HOME");
+            AddTileLabel(_returnPanel.transform, "RETURN");
             var ret = _returnPanel.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
             WireManager(ret);
             ret.selectEntered.AddListener(_ =>
             {
                 Debug.Log("ZIPTIDE: FLIGHT_RETURN target=" + returnScene);
                 if (_flying) ExitFlight();
-                TravelCoordinator.TravelTo(returnScene);
+                if(FlightSignals.ReturnToTable!=null) FlightSignals.ReturnToTable.Invoke();
+                else TravelCoordinator.TravelTo(returnScene);
             });
 
+            MakeTile(console.transform,"Tile_GUIDE",new Vector3(.96f,.42f,-.6f),
+                new Color(.12f,.46f,.63f),"GUIDE",()=>{
+                    if(_flying) return;
+                    _guide=!_guide;
+                    _instruments.text=_guide ? "GUIDE ON" : "MANUAL";
+                    _statusText.text=_guide ? "GUIDE ON / fly forward" : "MANUAL / you steer";
+                });
+            var gauge=new GameObject("FlightPath");
+            gauge.transform.SetParent(transform,false);
+            gauge.transform.localPosition=new Vector3(0,1.58f,1.2f);
+            _gauge=gauge.AddComponent<ApproachGauge>();
+            var display=new GameObject("ApproachDirector");
+            display.transform.SetParent(transform,false);
+            display.transform.localPosition=new Vector3(-.69f,1.45f,1.14f);
+            display.transform.localRotation=Quaternion.Euler(0,-25,0);
+            _instruments=display.AddComponent<TextMesh>();
+            _instruments.anchor=TextAnchor.MiddleCenter;
+            _instruments.alignment=TextAlignment.Center;
+            _instruments.characterSize=.0045f;
+            _instruments.fontSize=48;
+            _instruments.color=Color.cyan;
+            _instruments.text="GUIDE ON\nToggle before departure";
+            _statusText.characterSize=.009f;
             ObjectiveBeacon.Attach(console, new Color(0.3f, 0.8f, 0.9f), 6f);
         }
 
@@ -318,6 +355,9 @@ namespace Ziptide.Ship
             _targets = laneContent.GetComponentsInChildren<SpaceTargetRuntime>(true);
             _lastFireTime = float.NegativeInfinity;
             BuildBounds();
+            _pilot=SaveSystem.Instance!=null ? SaveSystem.Instance.Profile : null;
+            _best=FlightDirector.Best(_pilot,gameObject.scene.name,_guide);
+            _elapsed=_nextReadout=0;
             _flying = true;
             UpdateStatus();
             Debug.Log("ZIPTIDE: FLIGHT_MODE on scene=" + gameObject.scene.name +
@@ -330,6 +370,8 @@ namespace Ziptide.Ship
         {
             if (!_flying) return;
             _flying = false;
+            if(_gauge) _gauge.Hide();
+            if(_instruments && !_course.IsComplete) _instruments.text="DOCKED\n"+(_guide?"GUIDE":"MANUAL");
             _leftStick.Disable();
             _rightStick.Disable();
             _boostStickClick.Disable();
@@ -380,6 +422,12 @@ namespace Ziptide.Ship
                 _state = FlightModel.StartBarrelRoll(_state, +1);
                 Debug.Log("ZIPTIDE: FLIGHT_ROLL dir=right");
             }
+            var previous=_state.position;
+            if(!_course.IsComplete)
+            {
+                _elapsed+=Time.deltaTime;
+                if(_guide) FlightDirector.Assist(_state,_params,ringPositions[_course.NextRing],ref frame);
+            }
             _state = FlightModel.Tick(_state, _params, frame.Throttle, frame.Pitch, frame.Strafe,
                 boost, Time.deltaTime);
             TickBounds(Time.deltaTime);
@@ -396,14 +444,32 @@ namespace Ziptide.Ship
                     (frame.YawSnap != 0 ? 1f : 0f) + Mathf.Abs(frame.Pitch) * 0.4f
                         + (_state.rollDirection != 0 ? 1f : 0f)); // barrel roll = full tunnel pulse
 
-            if (_course.Advance(_state.position))
+            if(!_course.IsComplete)
+                _gauge.Show(_state,_params,ringPositions[_course.NextRing],_warning>=FlightBoundLevel.Correcting);
+            if(!_course.IsComplete && Time.time>=_nextReadout)
+            {
+                _nextReadout=Time.time+.15f;
+                _instruments.color=_warning>=FlightBoundLevel.Correcting ? new Color(1,.55f,.14f) : Color.cyan;
+                _instruments.text=(_guide?"GUIDE":"MANUAL")+"  "+Mathf.RoundToInt(_state.speed)+" m/s"+
+                    (boost?"  BOOST":"")+"\n"+FlightDirector.Cue(_state,_params,ringPositions[_course.NextRing])+
+                    "\n"+_elapsed.ToString("F1")+"s"+(_best>0?"   BEST "+(_best*.001f).ToString("F1"):"");
+            }
+            if (_course.Advance(previous,_state.position))
             {
                 Debug.Log("ZIPTIDE: FLIGHT_RING " + _course.NextRing + "/" + _course.RingCount);
                 // The passed gate's sequencer goes steady green (CLEAR) on its own —
                 // RingCourseLightsRuntime watches NextRingIndex and owns every lamp.
                 UpdateStatus();
+                FlightSignals.GateCleared?.Invoke(_course.NextRing);
                 if (_course.IsComplete)
                 {
+                    _gauge.Hide();
+                    int ms=Mathf.Max(1,Mathf.RoundToInt(_elapsed*1000));
+                    bool record=SaveSystem.Instance!=null && ReferenceEquals(_pilot,SaveSystem.Instance.Profile) &&
+                        FlightDirector.Record(_pilot,gameObject.scene.name,_guide,ms);
+                    if(record) SaveSystem.Instance.TrySave();
+                    _instruments.color=new Color(1,.82f,.25f);
+                    _instruments.text=(record?"NEW BEST":"FINISH")+"\n"+_elapsed.ToString("F2")+" s";
                     Debug.Log("ZIPTIDE: FLIGHT_COURSE_DONE rings=" + _course.RingCount);
                     // Past the last gate is THE OVERRUN — where everything that missed the catch
                     // ends up, which is also why there is anything worth salvaging out here.
@@ -473,6 +539,7 @@ namespace Ziptide.Ship
         {
             var sample = SampleBounds();
             var reading = FlightBoundsCore.Evaluate(_state.position, sample, _bounds);
+            _warning=reading.Level;
             _state = FlightBoundsCore.Apply(_state, reading, _bounds, dt);
 
             if (!FlightBoundsVoiceCore.ShouldSpeak(ref _boundsVoice, reading, Time.time, out string lineId))

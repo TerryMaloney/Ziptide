@@ -7,5 +7,8 @@ namespace Ziptide.Core
     public static class FlightSignals
     {
         public static System.Action<string> TargetDisabled;
+        public static System.Action<int> GateCleared;
+        public static System.Action DockRequested;
+        public static System.Action ReturnToTable;
     }
 }

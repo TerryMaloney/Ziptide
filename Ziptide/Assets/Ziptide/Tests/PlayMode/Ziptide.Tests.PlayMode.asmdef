@@ -4,6 +4,8 @@
     "references": [
         "Ziptide.Core",
         "Ziptide.Gameplay",
+        "Ziptide.Ship",
+        "Ziptide.Content",
         "Ziptide.Multiplayer",
         "UnityEngine.TestRunner",
         "Unity.XR.Interaction.Toolkit",
