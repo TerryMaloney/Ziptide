@@ -22,7 +22,7 @@ namespace Ziptide.Gameplay
     /// async-multiplayer property the sim was built for. First attack sets CONQUEST_ATTACKED (RILL:
     /// "The Wardens will notice this." — the spec's own line).
     /// </summary>
-    public class ConquestTableRuntime : MonoBehaviour
+    public partial class ConquestTableRuntime : MonoBehaviour
     {
         private ConquestState _state;
         private readonly Dictionary<string, Transform> _orbs = new Dictionary<string, Transform>();
@@ -294,9 +294,10 @@ namespace Ziptide.Gameplay
 
             Tile("END TURN", new Vector3(0.95f, 0.95f, -0.45f), EndTurnPressed,
                  new Color(0.85f, 0.7f, 0.25f));
-            Tile("NEW WAR", new Vector3(0.95f, 0.95f, 0.35f), NewWarPressed,
+            MakeNetworkControls();
+            if(!Online) Tile("NEW WAR", new Vector3(0.95f, 0.95f, 0.35f), NewWarPressed,
                  new Color(0.45f, 0.3f, 0.35f));
-            Tile("HOTSEAT", new Vector3(0.95f, 0.75f, 0.35f), HotseatPressed,
+            if(!Online) Tile("HOTSEAT", new Vector3(0.95f, 0.75f, 0.35f), HotseatPressed,
                  new Color(0.3f, 0.5f, 0.45f));
             // THE FULL CATALOG (the richness bar: 8 defenses + 8 vessels, not two tiles) — every
             // label and cost is pulled straight from ConquestCatalog, zero rules in this component.
@@ -447,6 +448,7 @@ namespace Ziptide.Gameplay
                 return;
             }
             _pendingTarget = null;
+            if(Online) { SendDuel("claim",_selected,targetId); return; }
             var order = new AttackOrder
             {
                 attackerId = _activeSide,
@@ -577,6 +579,7 @@ namespace Ziptide.Gameplay
         {
             if (_aiTurnRunning) return;
             if (_selected == null) { _ticker.text = "Select one of YOUR worlds first, then build there."; return; }
+            if(Online) { SendDuel("build",_selected,defenseId); return; }
             bool ok = _state.BuildDefense(_activeSide, _selected, defenseId);
             _ticker.text = ok ? TitleCase(defenseId) + " raised at " + _selected
                               : "Can't build " + TitleCase(defenseId) + " — cost, or one already stands there.";
@@ -587,6 +590,7 @@ namespace Ziptide.Gameplay
         private void BuildVesselTile(string vesselId)
         {
             if (_aiTurnRunning) return;
+            if(Online) { SendDuel("fleet",vesselId); return; }
             bool ok = _state.BuildVessel(_activeSide, vesselId);
             _ticker.text = ok ? TitleCase(vesselId) + " joins your fleet (" + _state.GetPlayer(_activeSide).fleetVesselIds.Count + " vessels)"
                               : "Can't afford a " + TitleCase(vesselId) + ".";
@@ -602,6 +606,7 @@ namespace Ziptide.Gameplay
             CloseOffer();
             _pendingTarget=null;
             _newWarArmed=false;
+            if(Online) { SendDuel("pass"); return; }
             if (_hotseat) { HandOver(); return; }
             StartCoroutine(RunRivalTurn());
         }
@@ -710,7 +715,7 @@ namespace Ziptide.Gameplay
         {
             for(int i=0;i<_pages.Length;i++) _pages[i].gameObject.SetActive(i==_sector);
             _summary.text=Large ? "CLAIMS   /   SECTOR "+(_sector+1)+" OF 10   /   HOLD 6 TO WIN"+
-                "\nCYAN "+ClaimsMap.Held(_state,0)+"   RED "+ClaimsMap.Held(_state,1)+"   /   +1 BLOOM PER SECTOR"
+                "\nCYAN "+(Online ? match.Cyan : ClaimsMap.Held(_state,0))+"   RED "+(Online ? match.Red : ClaimsMap.Held(_state,1))+"   /   +1 BLOOM PER SECTOR"
                 : "CLAIMS   /   CLASSIC";
             foreach (var p in _state.planets)
             {

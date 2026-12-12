@@ -1,8 +1,26 @@
 # 10 — TIDEFRONT (galaxy strategy layer)
 
-**Future metadata-first planet-control layer. Design-only. Not an immediate
-multiplayer implementation — Tidefront stays design-only until the
-content/registry architecture is stable.**
+## Claims, December 12 prototype
+
+The Sandbox table is the current entry point. The ship and asynchronous services below are design targets.
+Classic saves retain 12 worlds. New tables use 80 territories, ten sectors of eight and a six-sector or elimination win.
+Gold gates connect neighboring sectors. Tap an owned world, then an adjacent target twice. Fleet tokens hold ships back.
+
+### Private duel test
+
+Use two FullDevelopment clients with ZIPTIDE_PHOTON, NetBootstrap enabled and the same Photon app/version and region.
+Leave other online games first. Load a profile on each. Select ONLINE at the Sandbox table.
+Host selects HOST, guest enters the six digits and selects JOIN. Invitations are bearer codes; use trusted partners.
+Cyan hosts and opens, red joins. Play goes through the table only. No away missions, AI, or pass-the-headset during a duel.
+Each crew has 12 fleet slots. End both turns to advance one production round. Test crossing a gate and completing a sector.
+Verify a repeated selection during a pending order spends only once. Check opponent inventory is absent on the guest.
+Disconnect during red's turn. Both leave the duel, host selects ONLINE then RESUME and shares a fresh code.
+Verify same turn, fleet, territory and stock. A different invited guest can take the red seat. LEAVE restores local play.
+A new HOST requires a second confirmation if a duel exists. The old duel is replaced when paired.
+Only one separate host checkpoint per profile (CLAIMS_DUEL1:), cleared on victory. If saving fails the UI warns.
+No host migration, account binding, cloud saves or background turns. Host is trusted and holds full state.
+Guest snapshot is redacted. Revisions reject repeated or stale orders; the guest polls for sync during an outstanding order.
+Confirm actual Photon connection, suspend/resume, both clients' results and Quest frame time before release.
 
 > Source brainstorm: `docs/GPT_ADDITIONS/2026-06-16_Ziptide_Planning/03_tidefront_multiplayer_plan.md`.
 > This module is the curated summary; the source file has the full detail.
