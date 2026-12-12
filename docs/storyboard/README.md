@@ -29,6 +29,7 @@ Cal — an **alien contract technician** (not human; Earth is earned near the en
 ## ⭐ The Story Bible + 80-world system (start here)
 | Doc | What it is |
 |---|---|
+| [`STORY_BIBLE_V2.md`](STORY_BIBLE_V2.md) | **⭐ CANON v2, *The Foundry* (Terry signed off 2026-12-12).** Upgrades v1: the Foundry, peoples, 10 systems, fiction for multiplayer and the Forge. Catalog in [`v2/`](v2/WORLD_CATALOG_V2.md); GPT handoff [`v2/GPT_HANDOFF_STORY_V2.md`](v2/GPT_HANDOFF_STORY_V2.md). Supersedes v1 below. |
 | [`STORY_BIBLE.md`](STORY_BIBLE.md) | **The connective tissue** — locks the meta (the Shell/contained universe, Architects, Earth=the lab, Bloom, Pattern, RILL, the 4 endings) + the in-fiction reason for every mechanic + tone charter. **⭐ Terry review gate.** |
 | [`_WORLD_TEMPLATE.md`](_WORLD_TEMPLATE.md) | Per-world README template — every section maps to a **real authorable data field** so story → buildable. Copy to `W<NNN>_<Name>/README.md`. |
 | **80-world seed catalog** (chapter files) | A distinct seed for every world across all axes. [`CHAPTER_0-1_ARRIVAL`](CHAPTER_0-1_ARRIVAL.md) · [`CHAPTER_2_DISCOVERY`](CHAPTER_2_DISCOVERY.md) · [`CHAPTER_3_ARCHITECTS`](CHAPTER_3_ARCHITECTS.md) · [`CHAPTER_4_SABLE`](CHAPTER_4_SABLE.md) · [`CHAPTER_5_PATTERN`](CHAPTER_5_PATTERN.md) · [`CHAPTER_6_WARDENS`](CHAPTER_6_WARDENS.md) · [`CHAPTER_7_RILL`](CHAPTER_7_RILL.md) · [`CHAPTER_8-12_ENDGAME`](CHAPTER_8-12_ENDGAME.md) · [`DLC`](DLC.md) |

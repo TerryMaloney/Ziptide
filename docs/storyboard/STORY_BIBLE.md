@@ -1,5 +1,8 @@
 # ZIPTIDE — STORY BIBLE
 
+> ⚠️ **SUPERSEDED (2026-12-12): the canon is now [`STORY_BIBLE_V2.md`](STORY_BIBLE_V2.md)** (Terry signed
+> it off). This v1 stays as the detailed reference v2 builds on; where they disagree, v2 wins.
+
 **The connective tissue for all 80 worlds.** This locks the previously-open meta (Architects, the Bloom,
 Earth, the Pattern, the endings) with artistic interpretation, and explains *why every mechanic exists in
 the fiction* so story, map, and gameplay are one thing. It **honors** the existing canon
