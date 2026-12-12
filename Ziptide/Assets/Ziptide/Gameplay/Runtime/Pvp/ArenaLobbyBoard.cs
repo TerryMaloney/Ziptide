@@ -76,7 +76,7 @@ namespace Ziptide.Gameplay
 
             // characterSize multiplies fontSize(64): 0.09/0.045 rendered ~6x oversize, sprawling
             // every label across its neighbors (Test Day 1: "text that runs on top of other text").
-            MakeLabel("MATCH BOARD", new Vector3(0f, 1.5f + h / 2f + 0.12f, 0f), 0.022f);
+            MakeLabel("PROVING FLOORS", new Vector3(0f, 1.5f + h / 2f + 0.12f, 0f), 0.022f);
 
             BuildRow(0, Row(0), ModeLabels());
             BuildRow(1, Row(1), UpperAll(Difficulties));

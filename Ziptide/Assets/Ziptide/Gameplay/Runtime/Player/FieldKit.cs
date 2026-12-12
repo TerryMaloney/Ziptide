@@ -1,3 +1,4 @@
+using WorkOrders = Ziptide.Content.WorkOrders;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR;
@@ -190,6 +191,17 @@ namespace Ziptide.Gameplay
             if(kind==3) Caption(parent,"?",new Vector3(0,0,-.023f),.012f).color=Mint;
         }
 
+        GameObject specTile, needTile;
+        string shownOrder;
+        PlayerProfile orderOwner;
+        void Decide(bool need)
+        {
+            if(!ReferenceEquals(Profile,orderOwner) || !WorkOrders.Close(Profile,shownOrder,need)) return;
+            SaveSystem.Instance.Save();
+            shownOrder=null;
+            ShowPage(0);
+        }
+
         void BuildFieldKit()
         {
             string[] labels={"Cargo","Garden","Factory","RILL"};
@@ -215,6 +227,8 @@ namespace Ziptide.Gameplay
                 noticeUntil=Time.unscaledTime+3;
                 RefreshPage();
             });
+            specTile=Key("To spec",-.17f,-.012f,.27f,()=>Decide(false));
+            needTile=Key("To need",.17f,-.012f,.27f,()=>Decide(true));
             prev=Key("<",-.45f,0,.098f,()=>{offset-=4;RefreshPage();});
             next=Key(">",.45f,0,.098f,()=>{offset+=4;RefreshPage();});
             for(int i=1;i<=3;i++)
@@ -244,17 +258,28 @@ namespace Ziptide.Gameplay
             refresh=Time.unscaledTime+.5f;
             var p=Profile;
             bool help=page==3;
+            orderOwner=p;
+            shownOrder=help ? WorkOrders.Next(p) : null;
+            bool choosing=shownOrder!=null;
+            specTile.SetActive(choosing);
+            needTile.SetActive(choosing);
             cycle.SetActive(page==1 && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneSandbox);
-            for(int i=0;i<lessons.Count;i++) lessons[i].SetActive(help && (i<3 || lesson!=0));
+            for(int i=0;i<lessons.Count;i++) lessons[i].SetActive(help && !choosing && (i<3 || lesson!=0));
             readout.transform.localPosition=new Vector3(0,help ? .105f : .025f,-.04f);
             rows.Clear();
-            if(help) rows.Add("RILL   /   Show me");
+            if(choosing) rows.Add(WorkOrders.SuggestNeed(shownOrder)
+                ? "RILL: Keep the locals' fix?" : "RILL: Restore the blueprint?");
+            else if(help) rows.Add("RILL   /   Show me");
             else if(p==null) rows.Add("Waiting for profile");
             else if(page==0)
             {
                 foreach(var r in p.resources)
                     if(r!=null && r.amount>0) rows.Add(NameOf(r.id)+"    "+r.amount.ToString("0.##"));
-                if(rows.Count==0) rows.Add("No cargo yet");
+                if(WorkOrders.Next(p)!=null) rows.Insert(0,"Repair done   /   Ask RILL");
+                rows.Add("Lodge   /   Spec "+WorkOrders.Count(p,false)+"   Need "+WorkOrders.Count(p,true));
+                rows.Add("Patternwrite   /   "+WorkOrders.PatternLabel(p));
+                var world=Ziptide.Content.FoundryCatalog.Current.ForScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+                if(world!=null) rows.Add(world.id=="W002" ? "Cinder   /   Dry Cistern" : world.name);
             }
             else if(page==1)
             {
@@ -286,7 +311,7 @@ namespace Ziptide.Gameplay
             offset=Mathf.Clamp(offset,0,(rows.Count-1)/4*4);
             prev.SetActive(offset>0); next.SetActive(offset+4<rows.Count);
             readout.text=string.Join("\n",rows.GetRange(offset,Mathf.Min(4,rows.Count-offset)));
-            pageInfo.text=help?(InLab ? "Choose a guide" : "Lessons in Sandbox Test Lab"):
+            pageInfo.text=choosing ? NameOf(shownOrder.Split('/')[0])+"  /  Both pay equally" : help?(InLab ? "Choose a guide" : "Lessons in Sandbox Test Lab"):
                 (rows.Count>4?(offset/4+1)+" / "+((rows.Count+3)/4)+"    ":"")+"Y  CLOSE";
         }
 

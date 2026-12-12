@@ -78,6 +78,7 @@ namespace Ziptide.Content
                 if (grant.Value > 0)
                     RewardRouter.Grant(profile, LedgerSource.Campaign, grant.Key, grant.Value,
                         reason: job.jobId, relatedId: runId, worldId: worldId, nowUnix: nowUnix);
+            if (!importLegacy) WorkOrders.Offer(profile, job, worldId);
             profile.SetFlag(job.completionFlag);
             if (job.grantsWorldCompletion && worldFlags != null)
                 foreach (var flag in worldFlags) profile.SetFlag(flag);

@@ -406,6 +406,7 @@ namespace Ziptide.Gameplay
             if (profile != null && _runtime.Definition != null)
             {
                 JobRewards.Grant(_runtime.Definition, profile);
+                WorkOrders.Offer(profile, _runtime.Definition, gameObject.scene.name);
                 Debug.Log("ZIPTIDE: JOB_REWARD_GRANTED job=" + _runtime.Definition.jobId);
 
                 // World-level story flags (RILL beat + Signal threshold + W###_COMPLETE) that a single

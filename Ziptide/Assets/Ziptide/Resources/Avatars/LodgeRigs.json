@@ -1,0 +1,20 @@
+{
+  "looks": [
+    {
+      "id": "goliath",
+      "prefab": "Avatars/SuitAvatar_goliath",
+      "liverySlots": [
+        "body",
+        "accent"
+      ]
+    },
+    {
+      "id": "apex",
+      "prefab": "Avatars/SuitAvatar_apex",
+      "liverySlots": [
+        "body",
+        "accent"
+      ]
+    }
+  ]
+}

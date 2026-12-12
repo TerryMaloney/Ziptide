@@ -97,7 +97,7 @@ namespace Ziptide.Gameplay
                 foreach(int side in new[]{-1,1})
                     Part("East",p+V(0,0,side*.3f),V(.88f,.015f,.10f),cyan,false,side*45);
             }
-            Sign("SLIPSTREAM  /  TIME TRIAL",V(-28,1.65f,0),90,.009f);
+            Sign("TIDE-RUNNING  /  TIME TRIAL",V(-28,1.65f,0),90,.009f);
             Sign("TURN RIGHT TO THE CONSOLE",V(-15.7f,1.9f,0),90,.006f);
             Part("Reactor",V(0,3,0),V(6,3,6),slate,true,0,PrimitiveType.Cylinder);
             rotor=new GameObject("Tidal rotor").transform;
@@ -145,7 +145,7 @@ namespace Ziptide.Gameplay
             pairing=Sign("",V(-9.53f,2,-2.6f),90,.0075f);
             split=Sign("",V(0,0,0),0,.009f);
             prompt=Sign("",V(-13,4,0),0,.01f);
-            Sign("PAIR HERE  /  OR RUN SOLO\nFace START and follow the amber gates",V(-10,3.55f,-2.6f),90,.009f);
+            Sign("WAKE GUILD  /  PAIR HERE  /  OR RUN SOLO\nFace START and follow the amber gates",V(-10,3.55f,-2.6f),90,.009f);
             for(int i=0;i<10;i++)
             {
                 int key=i;
@@ -264,7 +264,7 @@ namespace Ziptide.Gameplay
             split.color=lap.NewBest || lap.DeltaMs<=0 ? new Color(.34f,1,.72f) : new Color(1,.74f,.35f);
             string next=lap.Next==0?(lap.Running?"FINISH":"START"):lap.Next.ToString("00");
             prompt.text=lap.Running?"NEXT  "+next+"   /   "+lap.Elapsed(now).ToString("0.0")+"s":"CROSS HERE  TO  01";
-            scores.text="SLIPSTREAM    /    "+(paired?"DUEL":"TIME TRIAL")+"\n"+
+            scores.text="TIDE-RUNNING    /    "+(paired?"DUEL":"TIME TRIAL")+"\n"+
                 "LAST  "+TimeText(lap.Last)+"     BEST  "+TimeText(lap.Best)+"\n"+
                 (paired?"YOU  "+TimeText(onlineBest)+"    PARTNER  "+TimeText(Room.PeerBest):
                 "NEXT  "+next+"    /    11 CHECKPOINTS");

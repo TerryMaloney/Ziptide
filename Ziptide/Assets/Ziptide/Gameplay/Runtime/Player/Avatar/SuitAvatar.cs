@@ -24,7 +24,12 @@ namespace Ziptide.Gameplay
         public const string ResourcePrefix = "Avatars/SuitAvatar_";
         public const string LookGoliath = "goliath";
         public const string LookApex = "apex";
-        public static readonly string[] Looks = { LookGoliath, LookApex };
+        [System.Serializable] public sealed class Look { public string id, prefab; public string[] liverySlots; }
+        [System.Serializable] private sealed class Catalog { public Look[] looks; }
+        private static Look[] catalog;
+        public static Look[] CatalogEntries => catalog ??= JsonUtility.FromJson<Catalog>(
+            Resources.Load<TextAsset>("Avatars/LodgeRigs").text).looks;
+        public static string[] Looks => System.Array.ConvertAll(CatalogEntries, item => item.id);
 
         [Header("Parts (assigned by SuitAvatarAuthor)")]
         public Transform helmet;
@@ -64,7 +69,8 @@ namespace Ziptide.Gameplay
         /// <summary>Instantiate the avatar for <paramref name="lookId"/>; null if that look is not shipped.</summary>
         public static SuitAvatar Spawn(string lookId, Transform parent = null)
         {
-            var prefab = Resources.Load<GameObject>(ResourcePrefix + lookId);
+            var look = System.Array.Find(CatalogEntries, item => item.id == lookId);
+            var prefab = look == null ? null : Resources.Load<GameObject>(look.prefab);
             if (prefab == null)
             {
                 Debug.LogWarning("ZIPTIDE: AVATAR_LOOK_MISSING look=" + lookId);
