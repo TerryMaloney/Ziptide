@@ -1,3 +1,8 @@
+## 2026-12-12 - Private Claims prototype, gpt/claims-online-1212
+
+Read AGENTS.md and docs/10_TIDEFRONT.md. Extends combined 93f85637. Review the isolated delta on gpt/review-duel-1212 after #117; do not merge the integration branch wholesale. NetBootstrap also changes in Tide-running, retain the Claims busy guard when integrating both. See docs/WIRING_MAP.md.
+Local Unity 6000.2.9f1: Builds/Pilot/online-results.xml 1677/1677 EditMode, room-results.xml 3/3 PlayMode (guest UI against in-memory host plus both hotseat boards). Fast preflight passed. No APK, live Photon session or headset evidence. Next: exercise HOST/JOIN/RESUME with a real pair, monitor SaveSystem failures and profile switching. No automatic host migration. Host can see full game state; use private trusted pairs.
+
 ## 2026-12-12 - Integration review, not an APK
 
 Start at AGENTS.md. gpt/dec12-review (base cceb5679) is the combined evidence branch, not a merge target. Review independent PRs #117 Claims, #118 arena and #119 first hour first. Do not merge the whole branch over them. Race, suit, Field Kit, Forge, context and story changes are still integration-only. Compare #107 again before taking the Field Kit; a clean merge-tree is not a gameplay test. Claude owns avatar anchors, the city spec and device builds.

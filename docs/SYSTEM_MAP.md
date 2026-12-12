@@ -25,6 +25,6 @@ Read AGENTS.md first. This is a routing table, not certification. Source names b
 | Creatures | CreatureDefinition CreatureVariantAuthor ForgeCreatureBody ForgeGaitMotor | Verify body, animation, spawn references, habitat and population costs. |
 | Ships and vehicles | ShipDefinition ShipLoadoutCore ShipHullBuilder VehicleAuthor VehicleDefinition | Keep doors, slots, seats, handling and saves compatible; definitions alone do not prove spawn. |
 | Arena, race and multiplayer | ArenaLayoutDefinition BotBrain PvpNetHub SlipstreamCircuit SlipstreamLap | Separate local round logic from remote replication. Two clients required for paired claims. |
-| Strategy | ClaimsMap ConquestTableRuntime ConquestCatalog ConquestRules ConquestSave ConquestMissionRuntime | Verify strategic outcome and world handoff together. |
+| Strategy | ClaimsMatch PhotonClaimsLink ConquestTableOnline ClaimsMap ConquestTableRuntime ConquestCatalog ConquestRules ConquestSave ConquestMissionRuntime | Online: host saves, guest syncs; table only. Verify two devices before promotion. |
 | Audio, sky and effects | AudioDirector VfxFactory VfxRecipeDefinition SkyVistaAuthor ThemeAuthor | Check pooled lifetime, scene transitions, shared materials, silent fallbacks. |
 | Build, audit, headset | BuildAndroid RecoveryBuildAndroid WorldPackAuditRules | tools/dev_preflight.ps1 first. docs/QUEST_RECOVERY.md for device steps. Distinguish editor, APK and headset evidence. |

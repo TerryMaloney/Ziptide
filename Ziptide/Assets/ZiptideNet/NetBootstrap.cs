@@ -27,6 +27,7 @@ namespace ZiptideNet
                 return;
             }
 
+            Ziptide.Gameplay.ClaimsMatch.Connect = PhotonClaimsLink.Open;
             PvpNetHub.OnlineStarter = StartOnline;
             PvpNetHub.OnlineStopper = StopOnline;
             Debug.Log("ZIPTIDE: NET_STARTER_INSTALLED (Photon)");
@@ -36,7 +37,7 @@ namespace ZiptideNet
         {
             if (!RecoveryRuntimeGate.Allows(RecoveryFeatureId.NetBootstrap)) return false;
 
-            if (_launcherGo != null || string.IsNullOrEmpty(roomCode)) return false;
+            if (PhotonClaimsLink.Busy || _launcherGo != null || string.IsNullOrEmpty(roomCode)) return false;
             if (roomCode.StartsWith("RUN-") && roomCode.Length != 12) return false;
             _launcherGo = new GameObject("__PhotonPvpLauncher");
             Object.DontDestroyOnLoad(_launcherGo);
@@ -47,6 +48,7 @@ namespace ZiptideNet
 
         private static void StopOnline()
         {
+            if (PhotonClaimsLink.Busy) return;
             if (_launcherGo != null)
             {
                 _launcherGo.GetComponent<PhotonPvpLauncher>().Shutdown();
