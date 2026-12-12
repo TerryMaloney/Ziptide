@@ -1,7 +1,0 @@
-{
-    "name": "Ziptide.WorldForge.Runtime",
-    "references": [
-        "Ziptide.Core",
-        "Ziptide.WorldForge"
-    ]
-}

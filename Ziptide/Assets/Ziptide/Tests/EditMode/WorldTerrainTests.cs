@@ -11,7 +11,7 @@ namespace Ziptide.WorldForge.Tests
         private WorldBiomeConfig config;
         [SetUp]
         public void Load() => config = JsonUtility.FromJson<WorldBiomeConfig>(
-            File.ReadAllText(Path.Combine(Application.dataPath,"Data/Schemas/WorldBiomeConfig.json")));
+            File.ReadAllText(Path.Combine(Application.dataPath,"Ziptide/ForgeExamples/Schemas/WorldBiomeConfig.json")));
 
         [Test]
         public void NeighboursAgreeAcrossNegativeCoordinatesAndSchedulingOrder()
@@ -94,7 +94,7 @@ namespace Ziptide.WorldForge.Tests
         {
             var item=new object();
             int resets=0;
-            var pool=new ObjectPoolManager<object>(new[]{item}, _=>resets++);
+            var pool=new Ziptide.Core.FixedBank<object>(new[]{item}, _=>resets++);
             Assert.IsTrue(pool.TryRent(out var first));
             Assert.IsFalse(pool.TryRent(out _));
             Assert.AreEqual(1,pool.Misses);
@@ -104,7 +104,7 @@ namespace Ziptide.WorldForge.Tests
             Assert.AreEqual(1,resets);
             Assert.IsTrue(pool.TryRent(out var again));
             Assert.AreSame(first,again);
-            Assert.Throws<ArgumentException>(()=>new ObjectPoolManager<object>(new[]{item,item}));
+            Assert.Throws<ArgumentException>(()=>new Ziptide.Core.FixedBank<object>(new[]{item,item}));
         }
     }
 }

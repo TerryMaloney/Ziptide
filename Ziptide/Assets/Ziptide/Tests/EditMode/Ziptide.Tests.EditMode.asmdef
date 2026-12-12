@@ -3,6 +3,8 @@
     "rootNamespace": "Ziptide.Tests.EditMode",
     "references": [
         "Ziptide.Core",
+        "Ziptide.WorldForge",
+        "Unity.Collections",
         "Ziptide.Content",
         "Ziptide.Gameplay",
         "Ziptide.Multiplayer",

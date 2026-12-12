@@ -1,3 +1,5 @@
+> Parked for outposts. Repairs use hub-and-strut sockets; campaign terrain uses WorldSpecCompiler and WorldExperienceBuilder. No scene integration.
+
 # World Forge: Phase 1
 
 Open Ziptide/ in Unity 6000.2.9f1. Under Window > General > Test Runner > EditMode, run WorldGridTests.
@@ -7,20 +9,20 @@ The new assembly Ziptide.WorldForge has no dependency on gameplay or scene objec
 
 ```
 Assets/
-  Data/Schemas/
+  Ziptide/ForgeExamples/Schemas/
     WorldBiomeConfig.json
     ModularPieceConfig.json
     ModularEntityConfig.json
-  Scripts/Core/
+  Ziptide/WorldForge/Core/
     Ziptide.WorldForge.asmdef
     Grid/WorldGridManager.cs
     Schemas/Blueprints.cs
-  Tests/EditMode/
-    Ziptide.WorldForge.Tests.asmdef
+  Ziptide/Tests/EditMode/
+    Ziptide.Tests.EditMode.asmdef
     WorldGridTests.cs
 ```
 
-Reserved, not created: Scripts/Core/Terrain, Scripts/Core/Structures, Scripts/Runtime/{Terrain,Pooling,Building,Entities,Rendering,Traversal}, Editor/IconStudio, Data/Icons. Scene binding, WFC/grammar, physics and rendering are not implemented by this phase.
+Reserved, not created: Ziptide/WorldForge/Core/Terrain, Ziptide/WorldForge/Core/Structures, Scripts/Runtime/{Terrain,Pooling,Building,Entities,Rendering,Traversal}, Editor/IconStudio, Data/Icons. Scene binding, WFC/grammar, physics and rendering are not implemented by this phase.
 
 ## Contract
 

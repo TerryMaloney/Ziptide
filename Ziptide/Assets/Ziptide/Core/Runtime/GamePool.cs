@@ -25,6 +25,19 @@ namespace Ziptide.Core
     /// </summary>
     public static class GamePool
     {
+        /// <summary>Bind inactive scene instances without runtime growth. See FixedBank.</summary>
+        public static FixedBank<GameObject> BindFixed(IReadOnlyList<GameObject> objects, Action<GameObject> reset = null)
+        {
+            if (objects == null) throw new ArgumentNullException(nameof(objects));
+            foreach (var obj in objects)
+                if (!obj || obj.activeSelf || !obj.scene.isLoaded)
+                    throw new ArgumentException("Expected an inactive instance in a loaded scene.");
+            return new FixedBank<GameObject>(objects, obj => {
+                obj.SetActive(false);
+                reset?.Invoke(obj);
+            });
+        }
+
         private const int DefaultMaxRetained = 64; // per-key cap — Quest-safe, prevents runaway pools
 
         private static readonly Dictionary<string, PoolCore<GameObject>> _pools =

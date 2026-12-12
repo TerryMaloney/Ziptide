@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
-using Ziptide.Core;
 
-namespace Ziptide.WorldForge
+
+namespace Ziptide.Core
 {
     /// <summary>Scene-owned, hard-cap adapter over PoolCore. One per prebuilt prefab or buffer type.
     /// Supply distinct inactive instances at load. No factory calls, spawning or destruction during play.</summary>
-    public sealed class ObjectPoolManager<T> where T : class
+    public sealed class FixedBank<T> where T : class
     {
         private sealed class Identity : IEqualityComparer<T>
         {
@@ -23,7 +23,7 @@ namespace Ziptide.WorldForge
         public int InUse => live.Count;
         public int Misses { get; private set; }
 
-        public ObjectPoolManager(IReadOnlyList<T> initial, Action<T> onReturn = null)
+        public FixedBank(IReadOnlyList<T> initial, Action<T> onReturn = null)
         {
             if (initial == null || initial.Count == 0) throw new ArgumentException("Empty pool.");
             live = new HashSet<T>(new Identity());
@@ -54,20 +54,4 @@ namespace Ziptide.WorldForge
         }
     }
 
-    /// <summary>Use separate inactive banks for chunks, pieces, foliage and entities.
-    /// Acquire inactive, configure pose and appearance, then activate. Never share banks across scenes.</summary>
-    public static class ScenePool
-    {
-        public static ObjectPoolManager<GameObject> Bind(IReadOnlyList<GameObject> objects, Action<GameObject> reset = null)
-        {
-            if (objects == null) throw new ArgumentNullException(nameof(objects));
-            foreach (var obj in objects)
-                if (!obj || obj.activeSelf || !obj.scene.isLoaded)
-                    throw new ArgumentException("Expected an inactive instance in a loaded scene.");
-            return new ObjectPoolManager<GameObject>(objects, obj => {
-                obj.SetActive(false);
-                reset?.Invoke(obj);
-            });
-        }
-    }
 }
