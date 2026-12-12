@@ -177,6 +177,8 @@ def main():
         "peoples": [{"id": k, "name": v[0], "summary": v[1]} for k, v in PEOPLES.items()],
         "systems": systems, "worlds": worlds,
     }
+    runtime = ROOT / "Ziptide/Assets/Ziptide/Resources/Story/story_world_catalog_v2.json"
+    runtime.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
     (OUT / "story_world_catalog_v2.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     md = ["# World catalog v2 (generated)", "",

@@ -4,6 +4,7 @@
     "references": [
         "Ziptide.Core",
         "Ziptide.Gameplay",
+        "Ziptide.Multiplayer",
         "UnityEngine.TestRunner",
         "Unity.XR.Interaction.Toolkit",
         "Unity.InputSystem"
