@@ -53,7 +53,7 @@ namespace Ziptide.Gameplay
                 _state = TryLoadCampaign();     // also restores hotseat mode into the session
                 resumedFromDisk = _state != null;
                 if (_state == null)
-                    _state = ConquestGalaxy.BuildTwoPlayer(ConquestGalaxy.ChapterOneTwoSeeds());
+                    _state = ClaimsMap.Create();
                 ConquestSession.State = _state;
             }
             _hotseat = ConquestSession.Hotseat;      // statics survive travel AND the save round-trip
@@ -66,7 +66,9 @@ namespace Ziptide.Gameplay
                 _ticker.text = "CAMPAIGN RESUMED — TURN " + _state.turn;
                 Debug.Log("ZIPTIDE: CONQ_SAVE_RESUMED turn=" + _state.turn);
             }
+            if(_protectSave) _ticker.text="Save unreadable. Practice only until NEW WAR.";
             CheckEnd();   // a finished saved war shows its banner instead of a dead board
+            if (_hotseat && !_gameOver) ShowHandoff();
             Debug.Log("ZIPTIDE: WARTABLE_READY planets=" + _state.planets.Count);
         }
 
@@ -74,7 +76,7 @@ namespace Ziptide.Gameplay
         private void Autosave()
         {
             var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
-            if (profile == null || _state == null) return;
+            if (_protectSave || profile == null || _state == null) return;
             profile.flags.RemoveAll(f => f.StartsWith(ConquestSave.FlagPrefix, System.StringComparison.Ordinal));
             profile.flags.Add(ConquestSave.FlagPrefix + ConquestSave.Serialize(_state, _hotseat, _activeSide));
         }
@@ -87,13 +89,14 @@ namespace Ziptide.Gameplay
                 if (f.StartsWith(ConquestSave.FlagPrefix, System.StringComparison.Ordinal))
                 {
                     string data = f.Substring(ConquestSave.FlagPrefix.Length);
-                    var loaded = ConquestSave.Deserialize(data, ConquestGalaxy.ChapterOneTwoSeeds());
+                    var loaded = ClaimsMap.Create(data);
                     if (loaded != null)
                     {
                         ConquestSave.ReadMode(data, out bool hs, out int side);
                         ConquestSession.Hotseat = hs;
                         ConquestSession.ActiveSide = side;
                     }
+                    _protectSave = loaded == null;
                     return loaded;
                 }
             return null;
@@ -140,18 +143,94 @@ namespace Ziptide.Gameplay
         }
 
         // ── The table body ───────────────────────────────────────────────────
+        private Transform _board, _handoff;
+        private TextMesh _nextPlayer;
+        private float _readyAt;
+
+        private void ShowHandoff()
+        {
+            _newWarArmed = false;
+            _readyAt = Time.unscaledTime + 1f;
+            _board.gameObject.SetActive(false);
+            _nextPlayer.text = "PASS THE HEADSET TO PLAYER " + (_activeSide + 1) +
+                "\n" + SideName(_activeSide) + "  /  ROUND " + _state.turn +
+                "\nSelect READY to reveal your map";
+            _nextPlayer.color = _activeSide == 0 ? PlayerColor : RivalColor;
+            _handoff.gameObject.SetActive(true);
+        }
+
+        private void ReadyPressed()
+        {
+            if (!_handoff.gameObject.activeSelf || Time.unscaledTime < _readyAt) return;
+            _handoff.gameObject.SetActive(false);
+            _board.gameObject.SetActive(true);
+            Debug.Log("ZIPTIDE: WARTABLE_READY_SIDE side=" + _activeSide + " turn=" + _state.turn);
+        }
+
+        private int _sector;
+        private Transform[] _pages;
+        private TextMesh _summary;
+        private bool _protectSave
+        {
+            get => ConquestSession.ProtectSave;
+            set => ConquestSession.ProtectSave=value;
+        }
+        private bool Large => _state.IsClaims;
+
+        private void Page(int direction)
+        {
+            if (!Large || _aiTurnRunning || !_board.gameObject.activeInHierarchy || _offerPanel) return;
+            _sector=(_sector+direction+_pages.Length)%_pages.Length;
+            _pendingTarget=null;
+            _newWarArmed=false;
+            _card.text="Select your world, then its neighbour.\nGold gates link adjacent sectors.";
+            Refresh();
+        }
+
+        private void Home()
+        {
+            if(!Large) return;
+            int i=_state.planets.FindIndex(p=>p.ownerId==_activeSide);
+            _sector=i<0 ? 0 : ClaimsMap.Sector(i);
+        }
+
         private void BuildTable()
         {
+            // Hide the complete play surface, including XR targets and dynamically rebuilt racks.
+            _board = new GameObject("PlaySurface").transform;
+            _board.SetParent(transform, false);
+            _handoff = new GameObject("Handoff").transform;
+            _handoff.SetParent(transform, false);
+            _handoff.gameObject.SetActive(false);
+            _nextPlayer = NewText("", new Vector3(0f, 1.48f, -0.25f), 0.009f, _handoff);
+            Tile("READY", new Vector3(0f, 1.12f, -0.4f), ReadyPressed,
+                 new Color(0.15f, 0.45f, 0.32f), _handoff);
+
             var slab = GameObject.CreatePrimitive(PrimitiveType.Cube);
             slab.name = "TableSlab";
             Object.Destroy(slab.GetComponent<Collider>());
-            slab.transform.SetParent(transform, false);
+            slab.transform.SetParent(_board, false);
             slab.transform.localPosition = new Vector3(0f, 0.85f, 0f);
             slab.transform.localScale = new Vector3(1.7f, 0.06f, 1.2f);
             ItemFactory.ApplyURPColor(slab, new Color(0.1f, 0.12f, 0.16f));
 
             // Planet orbs on a two-row arc (chain order = story order — W001 near you, W012 far).
             int n = _state.planets.Count;
+            _pages=new Transform[Large ? 10 : 1];
+            Home();
+            for(int page=0;page<_pages.Length;page++)
+            {
+                var root=new GameObject("Sector_"+page).transform;
+                root.SetParent(_board,false);
+                _pages[page]=root;
+                root.gameObject.SetActive(page==_sector);
+            }
+            _summary=NewText("",new Vector3(0,1.88f,0),.006f);
+            if(Large)
+            {
+                Tile("< SECTOR",new Vector3(-.48f,1.18f,-.58f),()=>Page(-1),PlayerColor);
+                Tile("SECTOR >",new Vector3(.48f,1.18f,-.58f),()=>Page(1),PlayerColor);
+            }
             for (int i = 0; i < n; i++)
             {
                 var p = _state.planets[i];
@@ -161,21 +240,30 @@ namespace Ziptide.Gameplay
                     1.02f,
                     (i % 2 == 0 ? -0.22f : 0.22f) + Mathf.Sin(t * Mathf.PI) * 0.14f);
 
+                int page=Large ? ClaimsMap.Sector(i) : 0;
+                int slot=i%8;
+                if(Large)
+                {
+                    float angle=(slot-3)*Mathf.PI/4;
+                    pos=new Vector3(Mathf.Sin(angle)*.63f,1.02f,Mathf.Cos(angle)*.39f);
+                }
                 var orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 orb.name = "Orb_" + p.planetId;
-                orb.transform.SetParent(transform, false);
+                orb.transform.SetParent(_pages[page], false);
                 orb.transform.localPosition = pos;
                 var col = orb.GetComponent<Collider>();
                 if (col != null) col.isTrigger = true;
                 string captured = p.planetId; // closure copy
                 orb.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered
-                   .AddListener(_ => OnPlanetTapped(captured));
+                   .AddListener(_ => { if (orb.activeInHierarchy) OnPlanetTapped(captured); });
                 _orbs[p.planetId] = orb.transform;
 
-                var label = NewText(p.displayName, pos + new Vector3(0f, 0.1f, 0f), 0.006f);
-                label.color = new Color(0.8f, 0.85f, 0.95f);
+                bool gate=Large && (slot==2 || slot==4);
+                string caption=gate ? (slot==2 ? "< " : "> ")+p.displayName : p.displayName;
+                var label = NewText(caption,pos+Vector3.up*.1f,Large ? .004f : .006f,_pages[page]);
+                label.color = gate ? new Color(1,.76f,.25f) : new Color(0.8f, 0.85f, 0.95f);
 
-                var stamp = NewText("", pos + new Vector3(0f, 0.2f, 0f), 0.012f);
+                var stamp = NewText("", pos + new Vector3(0f, 0.2f, 0f), 0.012f,_pages[page]);
                 _stamps[p.planetId] = stamp;
             }
 
@@ -187,11 +275,12 @@ namespace Ziptide.Gameplay
                     string key = string.CompareOrdinal(p.planetId, adjId) < 0
                         ? p.planetId + "|" + adjId : adjId + "|" + p.planetId;
                     if (!drawn.Add(key) || !_orbs.ContainsKey(adjId)) continue;
+                    if(_orbs[p.planetId].parent != _orbs[adjId].parent) continue;
                     Vector3 a = _orbs[p.planetId].localPosition, b = _orbs[adjId].localPosition;
                     var line = GameObject.CreatePrimitive(PrimitiveType.Cube);
                     line.name = "Lane_" + key;
                     Object.Destroy(line.GetComponent<Collider>());
-                    line.transform.SetParent(transform, false);
+                    line.transform.SetParent(_orbs[p.planetId].parent, false);
                     line.transform.localPosition = (a + b) * 0.5f - new Vector3(0f, 0.03f, 0f);
                     line.transform.localRotation = Quaternion.LookRotation(b - a);
                     line.transform.localScale = new Vector3(0.008f, 0.008f, Vector3.Distance(a, b));
@@ -257,7 +346,9 @@ namespace Ziptide.Gameplay
 
             if (p.ownerId == _activeSide)
             {
+                _pendingTarget=null;
                 _selected = planetId;
+                Refresh();
                 ShowCard(p, "YOUR WORLD — select an adjacent target to attack, or build here.");
                 return;
             }
@@ -297,7 +388,7 @@ namespace Ziptide.Gameplay
         {
             if (_rackRoot != null) Destroy(_rackRoot);
             _rackRoot = new GameObject("FleetRack");
-            _rackRoot.transform.SetParent(transform, false);
+            _rackRoot.transform.SetParent(_board, false);
             var fleet = _state.GetPlayer(_activeSide).fleetVesselIds;
             for (int i = 0; i < fleet.Count && i < 12; i++)
             {
@@ -310,7 +401,7 @@ namespace Ziptide.Gameplay
                 tok.transform.localScale = Vector3.one * (held ? 0.05f : 0.075f);
                 Color c = TokenColor(fleet[i]);
                 ItemFactory.ApplyURPColor(tok, held ? Color.Lerp(c, Color.black, 0.65f) : c);
-                tok.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered.AddListener(_ => ToggleToken(idx));
+                tok.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered.AddListener(_ => { if (tok.activeInHierarchy) ToggleToken(idx); });
             }
             if (fleet.Count > 0)
             {
@@ -363,7 +454,7 @@ namespace Ziptide.Gameplay
                 targetPlanetId = targetId,
                 vesselIds = wave,   // only the committed tokens ride — losses only bite the wave
             };
-            int seed = _state.turn * 8191 + targetId.GetHashCode();
+            int seed = _state.turn * 8191 + ClaimsMap.StableSeed(targetId);
             // B3 — the gulag: strike at base odds, or fly a 2–3 minute mission IN that world to
             // tilt them. Declining costs nothing.
             bool underdog = _state.CountOwned(_activeSide) < _state.CountOwned(1 - _activeSide);
@@ -376,27 +467,30 @@ namespace Ziptide.Gameplay
         {
             CloseOffer();
             _offerPanel = new GameObject("BattleOffer");
-            _offerPanel.transform.SetParent(transform, false);
+            _offerPanel.transform.SetParent(_board, false);
 
+            string destination = ConquestSession.SceneForMission(mission);
+            bool canFly = !string.IsNullOrEmpty(destination) && Application.CanStreamedLevelBeLoaded(destination);
             string pct = "+" + (mission.winTilt * 5) + "%";
             string passLabel = rivalInitiated ? "LET IT RIDE" : "STRIKE NOW";
             string flyLabel = (rivalInitiated ? "DEFEND\n" : "FLY THE MISSION\n") + pct;
             Tile(passLabel, new Vector3(-0.28f, 1.3f, -0.35f),
                  () => { CloseOffer(); ResolveNow(order, seed, rivalInitiated); },
                  new Color(0.85f, 0.55f, 0.3f), _offerPanel.transform);
-            Tile(flyLabel, new Vector3(0.28f, 1.3f, -0.35f),
+            if(canFly) Tile(flyLabel, new Vector3(0.28f, 1.3f, -0.35f),
                  () => { CloseOffer(); LaunchMission(order, seed, mission, rivalInitiated); },
                  new Color(0.3f, 0.85f, 0.95f), _offerPanel.transform);
 
-            _card.text = mission.title + "\n" + mission.brief +
-                         "\nOptional — passing keeps your base odds.";
+            _card.text = (rivalInitiated ? "Defend " : "Claim ") + _state.GetPlanet(order.targetPlanetId).displayName + "\n" +
+                         (!canFly ? "Relay only / Resolve at table" : mission.title + "\n" + mission.brief +
+                         "\nOptional — passing keeps your base odds.");
             Debug.Log("ZIPTIDE: CONQ_MISSION_OFFER planet=" + mission.planetId +
                       " side=" + mission.side + " tilt=" + pct);
         }
 
         private void CloseOffer()
         {
-            if (_offerPanel != null) Destroy(_offerPanel);
+            if (_offerPanel != null) { _offerPanel.SetActive(false); Destroy(_offerPanel); }
             _offerPanel = null;
         }
 
@@ -504,6 +598,10 @@ namespace Ziptide.Gameplay
         private void EndTurnPressed()
         {
             if (_aiTurnRunning) return;
+            if (!_board.gameObject.activeInHierarchy) return;
+            CloseOffer();
+            _pendingTarget=null;
+            _newWarArmed=false;
             if (_hotseat) { HandOver(); return; }
             StartCoroutine(RunRivalTurn());
         }
@@ -518,15 +616,23 @@ namespace Ziptide.Gameplay
             CloseOffer();
             _heldBack.Clear(); _rackSignature = null;   // the rack re-deals to the new admiral
             Autosave();
-            Refresh();                                   // fog re-fogs to the new side here
-            _card.text = "PASS THE HEADSET\n" + SideName(_activeSide) + " ADMIRAL — your move.";
+            _ticker.text = "";
+            foreach (var stamp in _stamps.Values) stamp.text = "";
+            Home();
+            _card.text = SideName(_activeSide) + " - your move. Select a world.";
+            Refresh();
             Debug.Log("ZIPTIDE: WARTABLE_HANDOVER side=" + _activeSide + " turn=" + _state.turn);
             CheckEnd();
+            if (!_gameOver) ShowHandoff();
         }
 
         private void HotseatPressed()
         {
             if (_aiTurnRunning) return;
+            CloseOffer();
+            _pendingTarget = null;
+            _newWarArmed = false;
+            _card.text = "";
             _hotseat = !_hotseat;
             ConquestSession.Hotseat = _hotseat;
             if (!_hotseat && _activeSide == 1)
@@ -565,7 +671,7 @@ namespace Ziptide.Gameplay
                             _ticker.text = "RIVAL commissions a " + action.catalogId;
                         break;
                     case ConquestAction.Kind.Attack when action.attack != null:
-                        int aiSeed = _state.turn * 4093 + action.attack.targetPlanetId.GetHashCode();
+                        int aiSeed = _state.turn * 4093 + ClaimsMap.StableSeed(action.attack.targetPlanetId);
                         var struck = _state.GetPlanet(action.attack.targetPlanetId);
                         if (struck != null && struck.ownerId == 0)
                         {
@@ -590,6 +696,7 @@ namespace Ziptide.Gameplay
                 }
                 Refresh();
             }
+            if (_gameOver) yield break;
             _state.EndTurn(); // production for everyone, upkeep, attack counters reset
             Autosave();
             _aiTurnRunning = _gameOver;   // a finished war stays frozen (NEW WAR still works)
@@ -601,12 +708,19 @@ namespace Ziptide.Gameplay
         // ── Display ──────────────────────────────────────────────────────────
         private void Refresh()
         {
+            for(int i=0;i<_pages.Length;i++) _pages[i].gameObject.SetActive(i==_sector);
+            _summary.text=Large ? "CLAIMS   /   SECTOR "+(_sector+1)+" OF 10   /   HOLD 6 TO WIN"+
+                "\nCYAN "+ClaimsMap.Held(_state,0)+"   RED "+ClaimsMap.Held(_state,1)+"   /   +1 BLOOM PER SECTOR"
+                : "CLAIMS   /   CLASSIC";
             foreach (var p in _state.planets)
             {
                 if (!_orbs.TryGetValue(p.planetId, out var orb)) continue;
+                if(!orb.parent.gameObject.activeSelf) continue;
                 bool scouted = Scouted(p);
                 Color c = p.ownerId == 0 ? PlayerColor : p.ownerId == 1 ? RivalColor : NeutralColor;
-                if (!scouted) c = Color.Lerp(c, Color.black, 0.72f);   // fog of war
+                if (!scouted) c = NeutralColor*.44f;
+                else if (_selected!=null && p.ownerId!=_activeSide && p.adjacentPlanetIds.Contains(_selected))
+                    c = new Color(1,.7f,.12f);   // fog of war
                 if (p.planetId == _selected) c = Color.Lerp(c, Color.white, 0.35f);
                 var r = orb.GetComponent<Renderer>();
                 if (r != null)
@@ -662,7 +776,9 @@ namespace Ziptide.Gameplay
         private void CheckEnd()
         {
             int mine = _state.CountOwned(0), theirs = _state.CountOwned(1);
-            if (theirs == 0) _card.text = _hotseat
+            if(ClaimsMap.Held(_state,0)>=6 || ClaimsMap.Held(_state,1)>=6)
+                _card.text = SideName(ClaimsMap.Held(_state,0)>=6?0:1)+" HOLDS SIX SECTORS.\nNEW WAR for the rematch.";
+            else if (theirs == 0) _card.text = _hotseat
                 ? SideName(0) + " HOLDS THE NETWORK.\nNEW WAR for the rematch."
                 : "THE NETWORK IS YOURS.\nEvery gate answers to you now.\nNEW WAR starts another.";
             else if (mine == 0) _card.text = _hotseat
@@ -671,7 +787,7 @@ namespace Ziptide.Gameplay
             else return;
             _gameOver = true;
             _aiTurnRunning = true;          // freezes normal input; NEW WAR bypasses it
-            ClearCampaignSave();            // a finished war never resumes
+            if (!_protectSave) ClearCampaignSave();            // a finished war never resumes
             ConquestSession.State = null;
             Debug.Log("ZIPTIDE: WARTABLE_END mine=" + mine + " theirs=" + theirs);
         }
@@ -689,6 +805,7 @@ namespace Ziptide.Gameplay
                 return;
             }
             StopAllCoroutines();
+            _protectSave=false;
             ClearCampaignSave();
             ConquestSession.Clear();
             ConquestSession.Hotseat = _hotseat;   // a rematch keeps the mode; the fresh war starts on cyan
@@ -696,15 +813,18 @@ namespace Ziptide.Gameplay
             for (int i = transform.childCount - 1; i >= 0; i--)
                 Destroy(transform.GetChild(i).gameObject);
             _orbs.Clear(); _stamps.Clear();
+            _sector=0;
             _rackRoot = null; _heldBack.Clear(); _rackSignature = null;   // swept with the children
             _selected = null; _pendingTarget = null; _offerPanel = null;
             _aiTurnRunning = false; _gameOver = false; _newWarArmed = false; _awaitingDefense = false;
 
-            _state = ConquestGalaxy.BuildTwoPlayer(ConquestGalaxy.ChapterOneTwoSeeds());
+            _state = ClaimsMap.Create();
             ConquestSession.State = _state;
             BuildTable();
             Refresh();
-            _ticker.text = "A NEW WAR BEGINS.";
+            _ticker.text = "CLAIMS   /   Select your home world";
+            Autosave();
+            if (_hotseat) ShowHandoff();
             Debug.Log("ZIPTIDE: WARTABLE_NEW_WAR");
         }
 
@@ -714,11 +834,11 @@ namespace Ziptide.Gameplay
         {
             var tile = GameObject.CreatePrimitive(PrimitiveType.Cube);
             tile.name = "Tile_" + label.Split('\n')[0];
-            tile.transform.SetParent(parent != null ? parent : transform, false);
+            tile.transform.SetParent(parent != null ? parent : _board, false);
             tile.transform.localPosition = localPos;
             tile.transform.localScale = new Vector3(0.3f, 0.16f, 0.05f);
             ItemFactory.ApplyURPColor(tile, color);
-            tile.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered.AddListener(_ => onSelect());
+            tile.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().selectEntered.AddListener(_ => { if (tile.activeInHierarchy) onSelect(); });
             var tm = NewText(label, localPos + new Vector3(0f, 0f, -0.05f), 0.007f, parent);
             tm.color = Color.white;
         }
@@ -726,7 +846,7 @@ namespace Ziptide.Gameplay
         private TextMesh NewText(string text, Vector3 localPos, float charSize, Transform parent = null)
         {
             var go = new GameObject("Txt_" + (text.Length > 12 ? text.Substring(0, 12) : text));
-            go.transform.SetParent(parent != null ? parent : transform, false);
+            go.transform.SetParent(parent != null ? parent : _board, false);
             go.transform.localPosition = localPos;
             var tm = go.AddComponent<TextMesh>();
             tm.text = text;

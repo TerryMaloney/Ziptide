@@ -39,6 +39,13 @@ namespace Ziptide.Multiplayer.Conquest
         public List<PlanetNode> planets = new List<PlanetNode>();
         public List<ConquestPlayer> players = new List<ConquestPlayer>();
         public int turn = 1;
+        public bool IsClaims;
+        public int SectorCount(int start,int side)
+        {
+            int count=0;
+            for(int i=start;i<start+8;i++) if(planets[i].ownerId==side) count++;
+            return count;
+        }
 
         public PlanetNode GetPlanet(string id)
         {
@@ -79,6 +86,14 @@ namespace Ziptide.Multiplayer.Conquest
             }
             foreach (var pl in players)
             {
+                // Lodge stipend prevents an early fleet loss from permanently stranding a crew.
+                if (IsClaims && CountOwned(pl.playerId)>0)
+                {
+                    pl.flux += 2;
+                    pl.alloy += 2;
+                    for (int start=0; start<80; start+=8)
+                        if(SectorCount(start,pl.playerId)==8) pl.bloommatter++;
+                }
                 int upkeep = pl.fleetVesselIds.Count / ConquestRules.VesselsPerUpkeepFlux;
                 pl.flux = Math.Max(0, pl.flux - upkeep);
                 pl.attacksThisTurn = 0;
