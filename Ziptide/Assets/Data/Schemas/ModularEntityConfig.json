@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "entityId": "canal_tender",
+  "baseRigId": "service_rig",
+  "hardpoints": [
+    {
+      "socket": "socket_head",
+      "allowedMeshIds": [
+        "visor"
+      ]
+    },
+    {
+      "socket": "socket_spine",
+      "allowedMeshIds": [
+        "dome"
+      ]
+    },
+    {
+      "socket": "socket_limb_L",
+      "allowedMeshIds": [
+        "bucket_l"
+      ]
+    },
+    {
+      "socket": "socket_limb_R",
+      "allowedMeshIds": [
+        "bucket_r"
+      ]
+    }
+  ],
+  "palette": {
+    "primaryHex": "#284259",
+    "trimHex": "#EDCA58",
+    "emissionHex": "#52FEE4",
+    "wear": 0.3
+  }
+}

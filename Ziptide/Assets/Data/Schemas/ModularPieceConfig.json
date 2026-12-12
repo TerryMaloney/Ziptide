@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "pieceId": "salvage_deck",
+  "materialId": "salvage_steel",
+  "gridSize": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "socketTags": [
+    "North",
+    "South",
+    "East",
+    "West",
+    "Top",
+    "Bottom"
+  ],
+  "isFoundation": false,
+  "maxHealth": 120,
+  "isClimbable": true,
+  "palette": {
+    "primaryHex": "#19485A",
+    "trimHex": "#F9B745",
+    "emissionHex": "#5CEAF2",
+    "wear": 0.45
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "biomeId": "canal_reclamation",
+  "worldSeed": 731942,
+  "terrain": {
+    "octaves": 4,
+    "frequency": 0.018,
+    "amplitude": 12
+  },
+  "buildZones": [
+    {
+      "gridX": 0,
+      "gridY": 0,
+      "gridZ": 0,
+      "flattenRadius": 18,
+      "blendWidth": 9
+    },
+    {
+      "gridX": 32,
+      "gridY": 2,
+      "gridZ": -8,
+      "flattenRadius": 12,
+      "blendWidth": 6
+    }
+  ],
+  "skyboxHex": "#183D56",
+  "fogHex": "#78AFA8",
+  "foliage": {
+    "minRadius": 2.5,
+    "maxSlopeAngle": 32
+  },
+  "allowedStructureKitIds": [
+    "salvage_row",
+    "toxic_tenement"
+  ]
+}
