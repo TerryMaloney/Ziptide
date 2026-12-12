@@ -180,6 +180,7 @@ namespace Ziptide.Multiplayer.Conquest
     public static class ConquestSession
     {
         public static ConquestState State;
+        public static bool ProtectSave; // preserve unreadable saves across scene travel
         public static PendingBattle Pending;
         public static string ReturnScene = "";
         public static bool Hotseat;       // B4: both admirals human, pass the headset
@@ -207,6 +208,6 @@ namespace Ziptide.Multiplayer.Conquest
         }
 
         public static void Clear()
-        { State = null; Pending = null; ReturnScene = ""; Hotseat = false; ActiveSide = 0; }
+        { State = null; ProtectSave = false; Pending = null; ReturnScene = ""; Hotseat = false; ActiveSide = 0; }
     }
 }

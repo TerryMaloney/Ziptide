@@ -131,9 +131,19 @@ namespace Ziptide.Multiplayer.Conquest
                     if (target == null || target.ownerId == playerId) continue;
                     if (!state.CanAttack(playerId, from.planetId, adjId)) continue;
                     float odds = EstimateOdds(state, playerId, adjId);
-                    if (odds >= profile.MinAttackOdds && odds > bestOdds)
+                    if (odds < profile.MinAttackOdds) continue;
+                    float score = odds;
+                    if (state.IsClaims)
                     {
-                        bestOdds = odds;
+                        int start = state.planets.IndexOf(target) / 8 * 8;
+                        int owned = state.SectorCount(start, playerId);
+                        score += owned == 7 ? .35f : owned * .018f;
+                        if (target.ownerId >= 0 && state.SectorCount(start,target.ownerId)==8)
+                            score += .25f;
+                    }
+                    if (score > bestOdds)
+                    {
+                        bestOdds = score;
                         best = new AttackOrder
                         {
                             attackerId = playerId,

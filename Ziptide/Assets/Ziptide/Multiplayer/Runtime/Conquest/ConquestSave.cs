@@ -30,6 +30,7 @@ namespace Ziptide.Multiplayer.Conquest
         {
             if (s == null) return "";
             var sb = new StringBuilder(Header);
+            if (s.IsClaims) sb.Append("|map=claims80v1");
             sb.Append("|t=").Append(s.turn);
             if (hotseat) sb.Append("|H=1,").Append(activeSide);
 
