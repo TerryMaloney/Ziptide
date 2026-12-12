@@ -14,6 +14,7 @@ namespace Ziptide.Gameplay
         Material hull, trim, cyan, gold, slate;
         TextMesh scores, pairing, prompt;
         Transform rotor, pointer;
+        SuitAvatar displaySuit;
         Vector3 previous;
         bool sampled, requested, paired;
         string digits = "";
@@ -145,7 +146,33 @@ namespace Ziptide.Gameplay
             Button("CLEAR",-2.15f,1.13f,()=>{ if(!requested) digits=""; },.75f);
             Button("LEAVE",-1.25f,1.13f,Leave,.75f);
             Button("RESET LAP",-2.6f,.61f,()=>lap.Cancel(),1.55f);
+            // Inside the curve, clear of the race and the console. One static suit at a time.
+            Part("Suit plinth",V(-7,.075f,2.8f),V(1.65f,.075f,1.65f),slate,true,0,PrimitiveType.Cylinder);
+            Part("Suit trim",V(-7,.15f,2.8f),V(1.63f,.012f,1.63f),cyan,false,0,PrimitiveType.Cylinder);
+            Sign("SUIT BAY",V(-7,2.4f,2.8f),90,.012f);
+            SuitKey("GOLIATH",SuitAvatar.LookGoliath,2.28f);
+            SuitKey("APEX",SuitAvatar.LookApex,3.32f);
             Debug.Log("ZIPTIDE: SLIPSTREAM_READY gates="+route.Length);
+        }
+
+        void SuitKey(string label,string look,float z)
+        {
+            var key=Part(label,V(-7.9f,.88f,z),V(.1f,.27f,.82f),hull,true);
+            Sign(label,V(-7.96f,.88f,z),90,.008f);
+            key.gameObject.AddComponent<XRSimpleInteractable>().selectEntered.AddListener(_ =>
+            {
+                bool hide=displaySuit!=null && displaySuit.lookId==look;
+                if(displaySuit!=null) Destroy(displaySuit.gameObject);
+                displaySuit=null;
+                if(hide) return;
+                displaySuit=SuitAvatar.Spawn(look,transform);
+                if(displaySuit==null) return;
+                displaySuit.transform.localPosition=V(-7,.17f,2.8f);
+                displaySuit.transform.localRotation=Quaternion.Euler(0,-90,0);
+                displaySuit.Tick(0);
+                displaySuit.enabled=false;
+                Debug.Log("ZIPTIDE: SUIT_PREVIEW "+look);
+            });
         }
 
         void Button(string name,float z,float y,System.Action action,float width=.32f)

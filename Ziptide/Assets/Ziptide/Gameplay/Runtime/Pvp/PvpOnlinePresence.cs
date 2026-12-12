@@ -36,6 +36,7 @@ namespace Ziptide.Gameplay
         private class Remote
         {
             public Transform root, head, lHand, rHand, weapon;
+            public SuitAvatar suit;
             public float lastSeen;
         }
         private readonly Dictionary<int, Remote> _remotes = new Dictionary<int, Remote>();
@@ -51,10 +52,19 @@ namespace Ziptide.Gameplay
             PvpNetHub.TransportChanged -= Rebind;
             if (_bound != null) _bound.OnPose -= OnRemotePose;
             _bound = null;
+            ClearRemotes();
+        }
+
+        private void ClearRemotes()
+        {
+            foreach (var r in _remotes.Values)
+                if (r.root != null) Destroy(r.root.gameObject);
+            _remotes.Clear();
         }
 
         private void Rebind(IPvpTransport t)
         {
+            if (_bound != t) ClearRemotes();
             if (_bound != null) _bound.OnPose -= OnRemotePose;
             _bound = t;
             if (_bound != null) _bound.OnPose += OnRemotePose;
@@ -62,7 +72,7 @@ namespace Ziptide.Gameplay
 
         private void Update()
         {
-            if (!EnsureLocalRig()) return;
+            if (!PvpNetHub.IsOnline || !EnsureLocalRig()) return;
 
             _sendTimer -= Time.deltaTime;
             if (_sendTimer <= 0f)
@@ -123,6 +133,14 @@ namespace Ziptide.Gameplay
                 Debug.Log("ZIPTIDE: NET_PRESENCE remote=" + m.playerId + " joined");
             }
             r.lastSeen = Time.time;
+            if (r.suit != null)
+            {
+                // The sender uses the head position as a missing-controller sentinel.
+                r.suit.SetTrackedPose(m.headPos, m.headRot,
+                    m.lHandPos, m.lHandRot, m.lHandPos != m.headPos,
+                    m.rHandPos, m.rHandRot, m.rHandPos != m.headPos);
+                return;
+            }
             r.head.SetPositionAndRotation(m.headPos, m.headRot);
             r.lHand.SetPositionAndRotation(m.lHandPos, m.lHandRot);
             r.rHand.SetPositionAndRotation(m.rHandPos, m.rHandRot);
@@ -132,6 +150,8 @@ namespace Ziptide.Gameplay
         private Remote BuildRemote(int id)
         {
             var root = new GameObject("__RemotePlayer_" + id);
+            var suit = SuitAvatar.Spawn(id == 0 ? SuitAvatar.LookGoliath : SuitAvatar.LookApex, root.transform);
+            if (suit != null) return new Remote { root = root.transform, suit = suit };
             var head = new GameObject("Head").transform; head.SetParent(root.transform, false);
             // Helmet + visor so the peer reads as a person, not a floating cube.
             Part(head, "Skull", Vector3.zero, Vector3.zero, new Vector3(0.20f, 0.24f, 0.24f), Plate);
