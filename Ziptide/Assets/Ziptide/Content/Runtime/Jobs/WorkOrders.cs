@@ -21,10 +21,19 @@ namespace Ziptide.Content
         }
         public static bool SuggestNeed(string id)
         {
-            int sum=0;
-            foreach(char c in id) sum+=c;
-            return (sum & 1)!=0;
+            return id!=null && (id.StartsWith("ToxicCity/",StringComparison.Ordinal) ||
+                id.StartsWith("W005_",StringComparison.Ordinal) || id.StartsWith("W009_",StringComparison.Ordinal));
         }
+        /// <summary>Ambient advice, separate from the authored arc beats. Neither choice changes pay.</summary>
+        public static string Advice(string id)
+        {
+            if(SuggestNeed(id)) return id.StartsWith("ToxicCity/",StringComparison.Ordinal)
+                ? "RILL: Canals change. Keep their fix?" : "RILL: They live here. Keep their fix?";
+            if(id!=null && id.StartsWith("W002_",StringComparison.Ordinal))
+                return "RILL: Dry enough. Seal it to spec?";
+            return "RILL: Spare parts fit the blueprint.";
+        }
+
         public static bool Close(PlayerProfile p,string id,bool need)
         {
             if(string.IsNullOrEmpty(id) || Next(p)!=id || p.HasFlag(Spec+id) || p.HasFlag(Need+id)) return false;
@@ -46,6 +55,10 @@ namespace Ziptide.Content
             if(p.HasFlag(ZiptideFlags.FRAGMENT_T2_FOUND)) return 2;
             return p.HasFlag(ZiptideFlags.FRAGMENT_T1_FOUND)?1:0;
         }
+        public enum Pattern { Livery=1, Gear=2, Ship=3, District=4 }
+        public static bool CanWrite(PlayerProfile p,Pattern pattern) =>
+            (int)pattern>=1 && (int)pattern<=PatternTier(p);
+
         public static string PatternLabel(PlayerProfile p) => PatternTier(p) switch {
             4=>"District editions", 3=>"Ship parts", 2=>"Gear variants", 1=>"Liveries", _=>"Find a fragment"
         };

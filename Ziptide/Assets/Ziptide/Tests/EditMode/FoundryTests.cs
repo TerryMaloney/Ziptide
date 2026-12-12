@@ -32,6 +32,33 @@ namespace Ziptide.Tests.EditMode
             Debug.Log("FOUNDRY: packs="+found.Count+" catalogOnly="+(69-found.Count));
         }
 
+        [Test] public void PatternAccessAndDispatchFollowTheProfile()
+        {
+            var p=new PlayerProfile();
+            var line=ScriptableObject.CreateInstance<LodgeDispatch>();
+            try
+            {
+                line.editionKind="lodge";
+                line.dispatchLine="Canal lights";
+                line.unlockFlag="canal";
+                Assert.IsFalse(line.Visible(p));
+                p.SetFlag("canal");
+                Assert.IsFalse(line.Visible(p));
+                p.SetFlag(ZiptideFlags.FRAGMENT_T3_FOUND);
+                Assert.IsTrue(WorkOrders.CanWrite(p,WorkOrders.Pattern.Ship));
+                Assert.IsFalse(line.Visible(p));
+                p.SetFlag(ZiptideFlags.FRAGMENT_T4_FOUND);
+                Assert.IsTrue(line.Visible(p));
+                line.editionKind="story";
+                Assert.IsTrue(line.Caption.StartsWith("Disturbance"));
+                line.dispatchLine="bad\nline";
+                Assert.IsFalse(line.Visible(p));
+                Assert.IsTrue(WorkOrders.SuggestNeed("ToxicCity/abc"));
+                Assert.IsFalse(WorkOrders.SuggestNeed("W002_DryCistern/abc"));
+            }
+            finally { Object.DestroyImmediate(line); }
+        }
+
         [Test] public void OrderIsOneDecisionPerJobPerSceneAndDoesNotPayTwice()
         {
             var job=ScriptableObject.CreateInstance<JobDefinition>();

@@ -267,8 +267,7 @@ namespace Ziptide.Gameplay
             for(int i=0;i<lessons.Count;i++) lessons[i].SetActive(help && !choosing && (i<3 || lesson!=0));
             readout.transform.localPosition=new Vector3(0,help ? .105f : .025f,-.04f);
             rows.Clear();
-            if(choosing) rows.Add(WorkOrders.SuggestNeed(shownOrder)
-                ? "RILL: Keep the locals' fix?" : "RILL: Restore the blueprint?");
+            if(choosing) rows.Add(WorkOrders.Advice(shownOrder));
             else if(help) rows.Add("RILL   /   Show me");
             else if(p==null) rows.Add("Waiting for profile");
             else if(page==0)
@@ -279,7 +278,15 @@ namespace Ziptide.Gameplay
                 rows.Add("Lodge   /   Spec "+WorkOrders.Count(p,false)+"   Need "+WorkOrders.Count(p,true));
                 rows.Add("Patternwrite   /   "+WorkOrders.PatternLabel(p));
                 var world=Ziptide.Content.FoundryCatalog.Current.ForScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
-                if(world!=null) rows.Add(world.id=="W002" ? "Cinder   /   Dry Cistern" : world.name);
+                if(world!=null)
+                {
+                    rows.Add(world.id=="W002" ? "Cinder   /   Dry Cistern" : world.name);
+                    var catalog=Ziptide.Content.FoundryCatalog.Current;
+                    var people=System.Array.Find(catalog.peoples,x=>x.id==world.peopleId);
+                    rows.Add(people.name+"   /   "+world.verb);
+                }
+                foreach(var dispatch in Ziptide.Content.LodgeDispatch.Published)
+                    if(dispatch.Visible(p)) rows.Add(dispatch.Caption);
             }
             else if(page==1)
             {

@@ -61,7 +61,7 @@ namespace Ziptide.Gameplay
             string modeLine = PvpModeDirector.Instance != null && PvpModeDirector.Instance.StatusLine.Length > 0
                 ? "\n" + PvpModeDirector.Instance.StatusLine : "";
 
-            _text.text = "HP " + hp + "/" + PvpRules.MaxHealth + "    You " + you + " - " + opp
+            _text.text = "PROVING FLOORS\nHP " + hp + "/" + PvpRules.MaxHealth + "    You " + you + " - " + opp
                 + (dir != null && dir.PlayerCount > 2 ? " Bots" : " Bot")
                 + modeLine
                 + (dir != null && dir.Phase == PvpPhase.Ended

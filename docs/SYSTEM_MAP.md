@@ -6,7 +6,7 @@ Read AGENTS.md first. This is a routing table, not certification. Source names b
 |---|---|---|
 | Startup, exposure, XR | ScenePatcherBoot RecoveryExposureProfile RecoveryRuntimeGate | _Boot owns the persistent rig. Check FullDevelopment vs GoldenSlice before diagnosing absent features. |
 | Travel, worlds and mission identity | TravelCoordinator WorldRuntime WorldPackDefinition WorldPackValidator WorldGating | 69 catalog rows, 13 authored campaign packs. Preserve return path and spawn markers. Replay a round trip with the same profile. |
-| Jobs and story | WorkOrders MissionRewards JobDefinition JobDirector FirstHourContractAuthor RillLineLibrary | Trace author to live marker, completion receipt and resume. See architecture/MISSION_PERSISTENCE_CONTRACT.md. |
+| Jobs and story | WorkOrders LodgeDispatch MissionRewards JobDefinition JobDirector FirstHourContractAuthor RillLineLibrary | Trace author to live marker, completion receipt and resume. See architecture/MISSION_PERSISTENCE_CONTRACT.md. |
 | Help, inventory and tutorial | FieldKit PlayerMenuRuntime RillCompanion WristScanner | Extend existing partial menu and RILL guides. Check device input conflicts and owner changes. |
 | Profile and currency | PlayerProfile ProfileSerializer SaveSystem ResourceLedger | RewardRouter lives in ResourceLedger. Preserve idempotent receipts; test reload and old saves. |
 | Definitions and crafting | DefinitionRegistry RecipeDefinition EconomyAuthor | Check IDs and Resources paths, producer and consumer. Legacy item, pack, skin and ship keys differ. |

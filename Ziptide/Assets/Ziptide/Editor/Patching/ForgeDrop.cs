@@ -19,6 +19,19 @@ namespace Ziptide.Editor.Patching
         public enum EditionKind { lodge, story }
         public EditionKind editionKind;
         public string dispatchLine = "Lodge dispatch: a new pattern is ready for review.";
+        /// <summary>Copies reviewed announcement fields only. No publishing or asset writes.</summary>
+        public void CopyDispatchTo(LodgeDispatch destination)
+        {
+            if(!destination || !(source is CityLayoutDefinition) || sourceHash!=Fingerprint() ||
+               string.IsNullOrWhiteSpace(unlockFlag) || !Enum.IsDefined(typeof(EditionKind),editionKind) ||
+               string.IsNullOrWhiteSpace(dispatchLine) || dispatchLine.Length>120 ||
+               dispatchLine.Contains("\n") || dispatchLine.Contains("\r"))
+                throw new InvalidOperationException("Review district, dispatch and release flag first.");
+            destination.editionKind=editionKind.ToString();
+            destination.dispatchLine=dispatchLine;
+            destination.unlockFlag=unlockFlag;
+        }
+
         public static string Id(ScriptableObject s) => s switch {
             CityLayoutDefinition x => x.cityId,
             ArenaLayoutDefinition x => x.arenaId,
