@@ -151,3 +151,8 @@ running proof that every seam has all four.
 Diagnostics: MISSION_RESTORED, MISSION_RESTORE_BLOCKED, MISSION_PROFILE_REPLACED,
 MISSION_COMMIT_FAIL, MISSION_CHECKPOINT_SAVED, plus existing SAVE_OK/SAVE_FAIL tags.
 See architecture/FIRST_CONTRACT_RESUME_20260930.md for supported scope and evidence boundaries.
+
+## Private Claims prototype
+ScenePatcherSandbox -> ConquestTableRuntime / ConquestTableOnline -> ClaimsMatch -> existing ConquestState and ConquestResolver.
+NetBootstrap installs PhotonClaimsLink only with the existing Photon gate. Reliable event 42 uses CLAIMS1- rooms.
+Host snapshot -> SaveSystem profile flag. Guest view -> table only. See docs/10_TIDEFRONT.md for restart and limitations.
