@@ -15,11 +15,11 @@ Read AGENTS.md first. This is a routing table, not certification. Source names b
 | Machines and conveyors | MachineDefinition BeltLattice BeltRoute BeltFloorRuntime BeltBlueprintTests | Conveyor cells are NOT structural voxels. Check route, jam, blueprint and persistence. |
 | Story world authoring | WorldSpecCompiler WorldLayoutLibrary CityLayoutDefinition ScenePatcherToxicCity | Compiler replaces lists; reconcile spec before reimport. Inspect actual layout and build hook, not just JSON. |
 | Districts and architecture | CityBuilder RingCityBuilder BuildingBuilder BuildingStyleDefinition | Keep roads, anchors, doors and RNG order stable. Sample comparison omits full city bake. |
-| Batch variants and skins | ForgeDrop ForgeDropStudio CosmeticAuthor CosmeticLocker | Drop Studio previews 13 families. Saved district looks apply with Undo; other families draft only. See production/FORGE_DROP_STUDIO.md. |
+| Batch variants and skins | ForgeDrop ForgeDropStudio CosmeticAuthor CosmeticLocker | Drop Studio previews 13 families. All outputs are drafts. Promote through reviewed specs only. See production/FORGE_DROP_STUDIO.md. |
 | Visual recipes and review | ForgeRecipeDefinition ForgeBaker ForgeDependencyAuditor ForgePhotoBooth ModelReview ArtModuleRegistry | Preserve locked work. Validate source, bake, actual visual consumer and headset cost. |
 | Terrain and foliage | TerrainField ScatterField WorldExperienceBuilder WorldDressingBuilder TerrainChunks | Campaign bake uses first four. Phase 2 reuses Fbm and Poisson; Burst height buffers only, no live streamer. |
 | Building and collapse | Blueprints WorldGridManager WorldGridTests | JSON to 3m socket placement to island events. No WFC, scene physics or player binding. See production/WORLD_FORGE_PHASE_1.md. |
-| Pooling and chunk budgets | PoolCore GamePool ObjectPoolManager WorldTerrainTests | Elastic legacy vs preplaced hard cap. Separate bank per family. See production/WORLD_FORGE_PHASE_2.md. |
+| Pooling and chunk budgets | PoolCore GamePool FixedBank WorldTerrainTests | Elastic legacy vs preplaced hard cap. Separate bank per family. See production/WORLD_FORGE_PHASE_2.md. |
 | Traversal and comfort | DashLocomotion ClimbRuntime GrappleAnchorRuntime ZiplineCore | Check rig authority, existing climb and input semantics before mantle work. |
 | Heroes and companions | SuitAvatar SuitAvatarAuthor PlayerAvatarRig RillCompanion | Goliath/Apex look IDs, head hiding, local hands and remote pose fallback. JSON hardpoints are contracts only. |
 | Creatures | CreatureDefinition CreatureVariantAuthor ForgeCreatureBody ForgeGaitMotor | Verify body, animation, spawn references, habitat and population costs. |

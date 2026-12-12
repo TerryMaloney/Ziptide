@@ -13,8 +13,7 @@ DOCS = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "docs/BOARD_INDEX.md",
         "docs/WIRING_MAP.md", "docs/HOW_TO_CHANGE_ANYTHING.md", "docs/00_LOCKED_CONTRACTS.md",
         "docs/production/WORLD_FORGE_PHASE_1.md", "docs/production/WORLD_FORGE_PHASE_2.md",
         "docs/production/FORGE_DROP_STUDIO.md")
-AREAS = ("Ziptide/Assets/Ziptide", "Ziptide/Assets/Scripts", "Ziptide/Assets/Tests",
-         "Ziptide/Assets/Data", "Ziptide/Assets/ZiptideNet")
+AREAS = ("Ziptide/Assets/Ziptide", "Ziptide/Assets/ZiptideNet")
 DECL = re.compile(r"\b(?:class|struct|enum|interface|record)\s+([A-Za-z_]\w*)")
 FACTORY = re.compile(r"(?:Author|Forge|Studio|Compiler|Registry|Factory|Builder|Manager|Definition|Service|Pool|Generator)\.cs$")
 

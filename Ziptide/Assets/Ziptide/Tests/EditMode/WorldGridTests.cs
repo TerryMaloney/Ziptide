@@ -16,7 +16,7 @@ namespace Ziptide.WorldForge.Tests
 
         private static T Read<T>() where T : Blueprint
         {
-            string path = Path.Combine(Application.dataPath, "Data", "Schemas", typeof(T).Name + ".json");
+            string path = Path.Combine(Application.dataPath, "Ziptide", "ForgeExamples", "Schemas", typeof(T).Name + ".json");
             var data = JsonUtility.FromJson<T>(File.ReadAllText(path));
             data.Validate();
             return data;
