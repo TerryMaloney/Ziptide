@@ -40,6 +40,29 @@ namespace Ziptide.Multiplayer.Conquest
         public List<ConquestPlayer> players = new List<ConquestPlayer>();
         public int turn = 1;
         public bool IsClaims;
+        public int Humans;
+        public bool Teams;
+        public bool League => Humans>0;
+        public List<string> Works=new List<string>();
+        public bool Allied(int a,int b) => a>=0 && b>=0 && (a==b || (Teams && a%2==b%2));
+
+        public void ConfigureLeague(int seats,int humans,bool teams)
+        {
+            if(seats<4 || seats>8 || humans<1 || humans>seats || (teams && seats%2!=0))
+                throw new ArgumentException("Invalid crew setup");
+            Humans=humans; Teams=teams;
+            while(players.Count<seats) players.Add(new ConquestPlayer { playerId=players.Count });
+        }
+
+        public bool BuildWorks(int side,string id)
+        {
+            var crew=GetPlayer(side);
+            if(!League || crew==null || GetPlanet(id)?.ownerId!=side || Works.Contains(id) ||
+               !crew.CanAfford(3,3,0)) return false;
+            crew.Pay(3,3,0);
+            Works.Add(id);
+            return true;
+        }
         public int SectorCount(int start,int side)
         {
             int count=0;
@@ -80,7 +103,7 @@ namespace Ziptide.Multiplayer.Conquest
                 if (owner == null) continue;
                 float penalty = 1f - p.instabilityLevel * ConquestRules.InstabilityProductionPenalty;
                 int produced = (int)Math.Floor(p.resourceProductionRate * Math.Max(0f, penalty));
-                owner.AddStock(p.resourceType, produced);
+                owner.AddStock(p.resourceType, produced + (League && Works.Contains(p.planetId) ? 1 : 0));
                 p.instabilityLevel = Math.Max(0f, p.instabilityLevel - ConquestRules.InstabilityDecayPerTurn);
                 if (p.conflictState == ConflictState.UnderAttack) p.conflictState = ConflictState.Contested;
             }
@@ -140,7 +163,7 @@ namespace Ziptide.Multiplayer.Conquest
             var target = GetPlanet(targetId);
             var player = GetPlayer(playerId);
             if (from == null || target == null || player == null) return false;
-            if (from.ownerId != playerId || target.ownerId == playerId) return false;
+            if (from.ownerId != playerId || Allied(playerId,target.ownerId)) return false;
             if (!from.adjacentPlanetIds.Contains(targetId)) return false;
             if (player.attacksThisTurn >= ConquestRules.MaxAttacksPerTurn) return false;
             return true;

@@ -1,5 +1,19 @@
 # Controls Framework — On-foot (Xbox-like) + Space Flight
 
+## Flight director prototype | December 12
+
+Use FullDevelopment and SpaceLane_Trial. GUIDE is on initially; toggle it before TAKE THE HELM.
+For the first run hold the left stick forward about two thirds. The guide nudges pitch and slide
+only when their own axes are idle. It does not snap yaw, change the camera or alter comfort limits.
+Align the moving cross with the four white marks. Green means near the center line. Amber means
+correction or gate behind. The lower bar shows speed, the white tick is normal cruise, amber is reverse.
+The left display shows distance and approximate braking travel (ignores obstacles and boost).
+Complete five gates for the course record. Compare GUIDE and MANUAL personal bests separately.
+Check both eyes on Quest for alignment and legibility, including the final ring and after a dock.
+Run another course using boost and check an off-center near miss, a reverse recovery and a seat exit.
+Relay mission rules and save limits: docs/10_TIDEFRONT.md. Star system vistas remain with SkyVistaLibrary.
+
+
 Target feel: an Xbox-style shooter, mapped to Meta Quest controllers. Aiming follows the **Quest
 shooter standard**: physical iron-sights (raise the gun to your eye to aim precisely), not an
 artificial button-zoom — that's what RE4 VR / Onward / Pop:One do and it avoids nausea. Decisions:

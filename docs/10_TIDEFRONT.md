@@ -6,6 +6,25 @@ The Sandbox table is the current entry point. The ship and asynchronous services
 Classic saves retain 12 worlds. New tables use 80 territories, ten sectors of eight and a six-sector or elimination win.
 Gold gates connect neighboring sectors. Tap an owned world, then an adjacent target twice. Fleet tokens hold ships back.
 
+### Local leagues and relay missions (flight-league candidate)
+
+On the Sandbox board, LEAGUE opens setup. CREWS cycles 4 through 8; HUMANS cycles 1 through all seats.
+ALLIANCE pairs odd-numbered seats against even-numbered seats and rounds an odd crew count up.
+START twice replaces the local campaign, not the hosted duel. BACK cancels. Use a disposable profile first.
+Play alone or pass one headset after END TURN. AI crews use the cautious, aggressive or balanced rules,
+pay normal costs, and take their turns before production. Last surviving crew/team wins; alternatively
+control four sectors individually or six as a team. If all humans are eliminated, the session ends.
+WORKS costs 3 flux and 3 alloy on an owned world. It increases that world's yield by one per round;
+the new owner inherits the upgrade on capture. First garden delivery grants +1 bloom, and a completed
+five-gate flight grants +2 flux at creation of one-human leagues only. No real-time or offline income.
+End a round, quit, then verify the correct human seat, works, fleets and stock on resume.
+
+Local missions only: confirm a bordering world with a fleet. RELAY RUN offers three flight gates as an
+alternative to a ground contract. For a destination with no surface scene, the flight run replaces the missing
+mission if SpaceLane_Trial is available. Complete gates 1-3 once in order within 150 seconds. DOCK lets
+you retry the lane without counting earlier gates again. RETURN abandons for no modifier. A timeout counts as
+a loss. The table resolves the held order on return; closing the application mid-flight is not a mission checkpoint.
+
 ### Private duel test
 
 Use two FullDevelopment clients with ZIPTIDE_PHOTON, NetBootstrap enabled and the same Photon app/version and region.

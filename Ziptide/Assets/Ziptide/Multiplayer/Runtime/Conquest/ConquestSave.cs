@@ -31,6 +31,11 @@ namespace Ziptide.Multiplayer.Conquest
             if (s == null) return "";
             var sb = new StringBuilder(Header);
             if (s.IsClaims) sb.Append("|map=claims80v1");
+            if(s.League)
+            {
+                sb.Append("|L=").Append(s.players.Count).Append(',').Append(s.Humans).Append(',').Append(s.Teams?1:0);
+                if(s.Works.Count>0) sb.Append("|F=").Append(string.Join("+",s.Works));
+            }
             sb.Append("|t=").Append(s.turn);
             if (hotseat) sb.Append("|H=1,").Append(activeSide);
 
@@ -70,6 +75,14 @@ namespace Ziptide.Multiplayer.Conquest
             var state = ConquestGalaxy.BuildTwoPlayer(seeds);
             try
             {
+                foreach(var part in parts)
+                    if(part.StartsWith("L=",StringComparison.Ordinal))
+                    {
+                        if(!data.Contains("|map=claims80v1|") || state.League || seeds.Count!=80) return null;
+                        var setup=part.Substring(2).Split(',');
+                        if(setup.Length!=3 || (setup[2]!="0" && setup[2]!="1")) return null;
+                        state.ConfigureLeague(int.Parse(setup[0]),int.Parse(setup[1]),setup[2]=="1");
+                    }
                 for (int i = 1; i < parts.Length; i++)
                 {
                     var rec = parts[i];
@@ -78,7 +91,16 @@ namespace Ziptide.Multiplayer.Conquest
                     string key = rec.Substring(0, eq);
                     string val = rec.Substring(eq + 1);
 
-                    if (key == "t")
+                    if(key=="F")
+                    {
+                        if(!state.League) return null;
+                        foreach(var id in val.Split('+'))
+                        {
+                            if(state.GetPlanet(id)==null || state.Works.Contains(id)) return null;
+                            state.Works.Add(id);
+                        }
+                    }
+                    else if (key == "t")
                     {
                         state.turn = int.Parse(val, CultureInfo.InvariantCulture);
                     }
@@ -131,7 +153,7 @@ namespace Ziptide.Multiplayer.Conquest
                     hotseat = f.Length > 0 && f[0] == "1";
                     if (f.Length > 1) int.TryParse(f[1], NumberStyles.Integer,
                         CultureInfo.InvariantCulture, out activeSide);
-                    if (activeSide != 0 && activeSide != 1) activeSide = 0;
+                    if (activeSide<0 || activeSide>=(data.Contains("|L=")?8:2)) activeSide = 0;
                     return;
                 }
         }

@@ -113,7 +113,7 @@ namespace Ziptide.Gameplay
                 !Number(f[4],out int cyan) || !Number(f[5],out int red) || cyan>10 || red>10 || cyan+red>10 ||
                 f[6].Length>100 || !f[7].Contains(ClaimsMap.Marker)) return null;
             var board=ClaimsMap.Create(f[7]);
-            if(board==null || board.turn<1 || board.players.Exists(p=>p.fleetVesselIds.Count>12)) return null;
+            if(board==null || board.League || board.turn<1 || board.players.Exists(p=>p.fleetVesselIds.Count>12)) return null;
             return new ClaimsMatch { Board=board,Revision=rev,Side=side,Winner=win-1,Cyan=cyan,Red=red,Notice=f[6] };
         }
     }

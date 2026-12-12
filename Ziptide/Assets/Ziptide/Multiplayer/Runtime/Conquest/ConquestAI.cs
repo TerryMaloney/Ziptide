@@ -162,7 +162,7 @@ namespace Ziptide.Multiplayer.Conquest
             foreach (var id in p.adjacentPlanetIds)
             {
                 var n = state.GetPlanet(id);
-                if (n != null && n.ownerId != playerId && n.ownerId >= 0) return true;
+                if (n != null && !state.Allied(playerId,n.ownerId) && n.ownerId >= 0) return true;
             }
             return false;
         }

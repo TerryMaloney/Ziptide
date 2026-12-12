@@ -52,8 +52,11 @@ namespace Ziptide.Gameplay
                 foreach(string record in save.Split('|'))
                     if(!keys.Add(record.Split('=')[0])) return null;
                 if(!keys.Contains("P0") || !keys.Contains("P1") || !keys.Contains("t")) return null;
+                for(int i=0;i<state.players.Count;i++) if(!keys.Contains("P"+i)) return null;
+                ConquestSave.ReadMode(save,out _,out int active);
+                if(state.League && active>=state.Humans) return null;
                 foreach(var node in nodes)
-                    if(!keys.Contains("W"+node.planetId) || node.ownerId < -1 || node.ownerId>1) return null;
+                    if(!keys.Contains("W"+node.planetId) || node.ownerId < -1 || node.ownerId>=state.players.Count) return null;
             }
             // Ten sectors, each a ring with two shortcuts and distinct outward gates.
             void Link(int a,int b)

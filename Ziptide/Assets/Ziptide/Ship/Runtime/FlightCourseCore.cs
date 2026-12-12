@@ -26,10 +26,15 @@ namespace Ziptide.Ship
 
         /// <summary>Advance against the ship's current position. Returns true the frame a ring is
         /// newly passed (the runtime logs / dings on true).</summary>
-        public bool Advance(Vector3 shipPosition)
+        public bool Advance(Vector3 shipPosition) => Advance(shipPosition,shipPosition);
+
+        /// <summary>Closest point on this frame's path prevents tunneling at boost speed.</summary>
+        public bool Advance(Vector3 previous,Vector3 shipPosition)
         {
             if (IsComplete) return false;
-            if ((shipPosition - _rings[NextRing]).sqrMagnitude > _radiusSqr) return false;
+            var step=shipPosition-previous;
+            float t=step.sqrMagnitude<1e-8f ? 1 : Mathf.Clamp01(Vector3.Dot(_rings[NextRing]-previous,step)/step.sqrMagnitude);
+            if ((previous+step*t-_rings[NextRing]).sqrMagnitude > _radiusSqr) return false;
             NextRing++;
             return true;
         }

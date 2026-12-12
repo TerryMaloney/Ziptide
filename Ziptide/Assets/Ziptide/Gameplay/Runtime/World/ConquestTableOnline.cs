@@ -133,9 +133,9 @@ namespace Ziptide.Gameplay
 
         void ReplaceSurface()
         {
-            foreach(var t in new[]{_board,_handoff,keypad})
+            foreach(var t in new[]{_board,_handoff,keypad,leagueMenu})
                 if(t) { t.gameObject.SetActive(false); Destroy(t.gameObject); }
-            keypad=null;
+            keypad=leagueMenu=null;
             _orbs.Clear(); _stamps.Clear(); _heldBack.Clear();
             _rackRoot=null; _rackSignature=null;
             _selected=_pendingTarget=null;

@@ -1,3 +1,15 @@
+## 2026-12-12 - Flight director, relay and local league review
+
+gpt/flight-league-1212 builds on gpt/claims-online-1212 (8bade05f), not main. Review the delta only.
+Read docs/design/CONTROLS_AND_FLIGHT.md and docs/10_TIDEFRONT.md for test routes. Local Unity 6000.2.9f1:
+Builds/Pilot/gauge-results.xml 1687/1687 EditMode including shader import, flight math and league saves;
+relay-results.xml 5/5 focused PlayMode (before packaged gauge shader swap; callback flow, mesh, both hotseat
+boards and simulated guest). Builds/flight-final.log preflight pass. No device, live Photon, APK or visual proof.
+Next: check FullDevelopment lane availability, controller feel, gauge visibility in both eyes, actual travel back
+after three gates, profile reload and 4/8 crew handoff. Local league only. Hosted duels remain two seats and
+table-only. Keep scene travel off live rooms until a disconnect/rejoin protocol handles outstanding missions.
+The local game slot is replaced only on confirmed league start. Test with a disposable profile.
+
 ## 2026-12-12 - Private Claims prototype, gpt/claims-online-1212
 
 Read AGENTS.md and docs/10_TIDEFRONT.md. Extends combined 93f85637. Review the isolated delta on gpt/review-duel-1212 after #117; do not merge the integration branch wholesale. NetBootstrap also changes in Tide-running, retain the Claims busy guard when integrating both. See docs/WIRING_MAP.md.

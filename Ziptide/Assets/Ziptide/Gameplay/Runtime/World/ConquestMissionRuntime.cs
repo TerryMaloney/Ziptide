@@ -87,6 +87,11 @@ namespace Ziptide.Gameplay
 
             switch (_attempt.mission.kind)
             {
+                case MissionKind.SpaceDefense:
+                    _flightHooked=true;
+                    FlightSignals.GateCleared+=OnGate;
+                    FlightSignals.ReturnToTable+=ReturnEarly;
+                    break;
                 case MissionKind.Sabotage: BuildPylons(anchor); break;
                 case MissionKind.Scan: BuildScanGrid(anchor); break;
                 case MissionKind.Beacon: BuildBeaconRun(anchor); break;
@@ -105,10 +110,24 @@ namespace Ziptide.Gameplay
         private void OnDestroy()
         {
             DroneRuntime.OnDroneDisabled -= OnDroneDown;
-            if (_flightHooked) Ziptide.Core.FlightSignals.TargetDisabled -= OnFlightTargetDisabled;
+            if (_flightHooked)
+            {
+                FlightSignals.GateCleared-=OnGate;
+                FlightSignals.ReturnToTable-=ReturnEarly;
+            }
         }
 
-        private void OnFlightTargetDisabled(string targetName) => ObjectiveDown();
+        private void OnGate(int gate)
+        {
+            if(!_ending && gate==_attempt.objectivesDone+1) ObjectiveDown();
+        }
+
+        private void ReturnEarly()
+        {
+            if(_ending || _attempt.IsTerminal) return;
+            _attempt.Abandon();
+            StartCoroutine(EndSequence());
+        }
 
         private Vector3 FindAnchor()
         {
@@ -351,6 +370,7 @@ namespace Ziptide.Gameplay
         private IEnumerator EndSequence()
         {
             _ending = true;
+            if(_flightHooked) FlightSignals.DockRequested?.Invoke();
             bool won = _attempt.phase == MissionPhase.Won;
             _board.text = won ? "MISSION COMPLETE\nreturning to the table…"
                               : "MISSION FAILED\nreturning to the table…";
@@ -359,7 +379,8 @@ namespace Ziptide.Gameplay
                       " tilt=" + _attempt.ResultTilt());
 
             var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
-            profile?.SetFlag("CONQUEST_MISSION_FLOWN");
+            if(_attempt.phase==MissionPhase.Declined) _board.text="RETURNING TO TABLE";
+            else profile?.SetFlag("CONQUEST_MISSION_FLOWN");
 
             yield return new WaitForSeconds(2.5f);
             string back = string.IsNullOrEmpty(ConquestSession.ReturnScene)
