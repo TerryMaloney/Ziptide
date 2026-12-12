@@ -68,6 +68,7 @@ MonoBehaviour:
     buildHarbour: 1
     buildOutskirts: 1
     buildGatePillars: 1
+    buildInnerInfill: 1
     islandRadius: 26
     towerDeckCount: 7
     towerHeight: 78

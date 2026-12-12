@@ -76,6 +76,7 @@ namespace Ziptide.Editor.Patching
                 BuildCauseways(root, r, pal, y);
             }
             if (r.buildWedges) BuildWedges(root, r, pal, y, rng, kit.cityId, kit.seed);
+            if (r.buildInnerInfill) BuildInnerInfill(root, kit, pal, y);
             if (r.buildSeaWall) BuildSeaWall(root, r, pal, y);
             if (r.buildHarbour) BuildHarbour(root, r, pal, y);
             if (r.buildOutskirts) BuildOutskirts(root, r, pal, y, rng);
@@ -248,6 +249,63 @@ namespace Ziptide.Editor.Patching
             }
         }
 
+        /// <summary>
+        /// THE INNER RING, filled (K1): the densest stacks in the city, between the tower island and
+        /// the canal ring, rising toward the tower. Planned by the same shanty planner as the wedges
+        /// (inner-ring tuning), then every plot on ground the level needs open is removed by
+        /// <see cref="CityInfillPlanner"/> (districts, streets, the spawn plaza's sightlines, creature
+        /// zones, drones, hazards, POIs, causeways). Meshed like the wedges: one mesh per sector, a
+        /// sub-mesh per material, a box collider per shack so roofs are solid. Its own seeded stream,
+        /// so nothing else in the ring city moves.
+        /// </summary>
+        private static void BuildInnerInfill(Transform root, CityLayoutDefinition kit, GlobalPalette pal, float y)
+        {
+            RingCityDef r = kit.rings;
+            float inner = r.islandRadius + 6f;
+            float outer = r.canalRingRadius - r.canalWidth * 0.7f;
+            const int sectors = 6;
+            List<ShantyPlot> planned = ShantyWedgePlanner.Plan(inner, outer, sectors, 0f, 0, 0f, 0f,
+                kit.seed ^ 0x1AF111, CityInfillPlanner.InnerRingSettings);
+            List<ShantyPlot> plots = CityInfillPlanner.Filter(planned, CityInfillPlanner.KeepClearFor(kit), out int dropped);
+            var detail = new System.Random(kit.seed ^ 0x51A7E);
+
+            var materials = new[]
+            {
+                MaterialFor(SlotTenement, pal.building1, false),
+                MaterialFor(SlotTenementAlt, pal.building2, false),
+                MaterialFor(SlotWindow, pal.accent, true),
+                MaterialFor(SlotMetal, pal.metal, false),
+            };
+
+            Transform infill = Child(root, "InnerInfill", new Vector3(0f, y, 0f));
+            int storeys = 0;
+            for (int w = 0; w < sectors; w++)
+            {
+                Transform sector = Child(infill, "Sector_" + w, Vector3.zero);
+                Transform colliders = Child(sector, "Colliders", Vector3.zero);
+                var parts = new WedgeMeshParts(materials.Length);
+                int plotIndex = 0;
+                foreach (var plot in plots)
+                {
+                    if (plot.Wedge != w) continue;
+                    AddShantyPlot(parts, colliders, plot, plotIndex++, detail);
+                    storeys += plot.Storeys.Count;
+                }
+                if (plotIndex == 0) { Object.DestroyImmediate(sector.gameObject); continue; }
+
+                Mesh mesh = SaveCityMesh((string.IsNullOrEmpty(kit.cityId) ? "city" : kit.cityId) + "_InnerInfill_" + w, parts);
+                var go = new GameObject("InfillMesh");
+                go.transform.SetParent(sector, false);
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var renderer = go.AddComponent<MeshRenderer>();
+                renderer.sharedMaterials = materials;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
+            }
+            Debug.Log("ZIPTIDE: CITY_INNER_INFILL plots=" + plots.Count + " storeys=" + storeys
+                + " keptClear=" + dropped + " band=" + inner.ToString("F0") + "-" + outer.ToString("F0"));
+        }
+
         // ── Wedge meshing ────────────────────────────────────────────────────
         private const string WedgeMeshFolder = "Assets/Ziptide/Content/Worlds/RingCity";
         private const float RadialCanalWidthScale = 0.8f;   // matches BuildRadialCanals
@@ -411,10 +469,14 @@ namespace Ziptide.Editor.Patching
             }
         }
 
-        private static Mesh SaveWedgeMesh(string cityId, int wedge, WedgeMeshParts parts)
+        private static Mesh SaveWedgeMesh(string cityId, int wedge, WedgeMeshParts parts) =>
+            SaveCityMesh((string.IsNullOrEmpty(cityId) ? "city" : cityId) + "_Wedge_" + wedge, parts);
+
+        /// <summary>Write <paramref name="parts"/> to a mesh asset named <paramref name="name"/>, updated in
+        /// place so its GUID (and every scene reference to it) survives rebuilds.</summary>
+        private static Mesh SaveCityMesh(string name, WedgeMeshParts parts)
         {
             System.IO.Directory.CreateDirectory(WedgeMeshFolder);
-            string name = (string.IsNullOrEmpty(cityId) ? "city" : cityId) + "_Wedge_" + wedge;
             string path = WedgeMeshFolder + "/" + name + ".asset";
             var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
             bool created = mesh == null;
