@@ -74,6 +74,30 @@ MonoBehaviour:
     position: {x: 0, y: 1.5, z: 0}
     rotY: 90
     size: {x: 4, y: 3, z: 0.3}
+  - wallName: Shard_01
+    position: {x: -12, y: 1.5, z: 0}
+    rotY: 90
+    size: {x: 4, y: 3, z: 0.3}
+  - wallName: Shard_02
+    position: {x: 12, y: 1.5, z: 0}
+    rotY: 90
+    size: {x: 4, y: 3, z: 0.3}
+  - wallName: Shard_03
+    position: {x: -7, y: 1.5, z: -10}
+    rotY: 0
+    size: {x: 4, y: 3, z: 0.3}
+  - wallName: Shard_04
+    position: {x: 7, y: 1.5, z: 10}
+    rotY: 0
+    size: {x: 4, y: 3, z: 0.3}
+  - wallName: Shard_05
+    position: {x: -17, y: 1.5, z: 10}
+    rotY: 0
+    size: {x: 4, y: 3, z: 0.3}
+  - wallName: Shard_06
+    position: {x: 17, y: 1.5, z: -10}
+    rotY: 0
+    size: {x: 4, y: 3, z: 0.3}
   playerSpawn: {x: -26, y: 0.1, z: -13}
   botSpawn: {x: 26, y: 1.2, z: 13}
   waypoints:

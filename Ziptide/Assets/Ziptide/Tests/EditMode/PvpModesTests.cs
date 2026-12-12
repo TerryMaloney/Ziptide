@@ -49,6 +49,26 @@ namespace Ziptide.Tests.EditMode
 
         // ── Gun Game ─────────────────────────────────────────────────────────
         [Test]
+        public void GunGame_CloseDuel_BotCanWinAfterSixTies()
+        {
+            var ladder = new GunGameState(2);
+            var match = new PvpMatch(2, ArenaModeSetup.KillsToWinFor(PvpModeKind.GunGame));
+            match.Begin();
+            for (int i = 0; i < 6; i++)
+                for (int side = 0; side < 2; side++)
+                {
+                    Assert.IsFalse(match.RegisterKill(side));
+                    Assert.IsFalse(ladder.OnKill(side));
+                    Assert.AreEqual(match.Score(side), ladder.Rung(side));
+                }
+            Assert.IsFalse(match.RegisterKill(1));
+            Assert.IsTrue(ladder.OnKill(1));
+            match.EndByRule();
+            Assert.AreEqual(1, match.WinnerIndex);
+            Assert.AreEqual(6, match.Score(0));
+        }
+
+        [Test]
         public void GunGame_KillsClimbTheLadder_FinishWins()
         {
             var g = new GunGameState(playerCount: 2, ladder: new[] { "taser_dart_gun", "pistol", "gravity_gun" });

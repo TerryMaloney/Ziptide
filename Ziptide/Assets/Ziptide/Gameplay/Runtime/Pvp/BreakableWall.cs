@@ -24,7 +24,21 @@ namespace Ziptide.Gameplay
 
         private WallState _state;
         private GameObject[] _bricks;   // index = row * cols + col
-        private Material[] _mats;       // cached per brick to tint cracks without churning materials
+        private Material[] _palette;
+        private Renderer[] _faces;
+
+        public void RestoreRound()
+        {
+            if (_state == null || !_state.AnyDamaged) return;
+            _state = new WallState(cols, rows, brickHits);
+            ApplyState();
+        }
+
+        private void OnDestroy()
+        {
+            if (_palette != null)
+                foreach (var mat in _palette) if (mat != null) Destroy(mat);
+        }
 
         private void Awake()
         {
@@ -35,6 +49,7 @@ namespace Ziptide.Gameplay
 
         private void Update()
         {
+            if (!_state.AnyDamaged) return;
             int before = _state.BrokenCount;
             bool wasDamaged = _state.AnyDamaged;
             _state.Tick(Time.time);
@@ -112,14 +127,7 @@ namespace Ziptide.Gameplay
             var r = go.GetComponent<Renderer>();
             if (r != null)
             {
-                var shader = Shader.Find("Universal Render Pipeline/Lit");
-                if (shader == null) shader = Shader.Find("Standard");
-                if (shader != null)
-                {
-                    var mat = new Material(shader);
-                    SetMatColor(mat, Color.Lerp(color, CrackedColor, 0.35f)); // broken faces read darker
-                    r.sharedMaterial = mat;
-                }
+                if (_palette[brickHits] != null) r.sharedMaterial = _palette[brickHits];
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
             var rb = go.AddComponent<Rigidbody>();
@@ -163,7 +171,20 @@ namespace Ziptide.Gameplay
         {
             int count = cols * rows;
             _bricks = new GameObject[count];
-            _mats = new Material[count];
+            _faces = new Renderer[count];
+            _palette = new Material[brickHits + 1];
+            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            for (int i = 0; shader != null && i <= brickHits; i++)
+            {
+                var mat = _palette[i] = new Material(shader) { enableInstancing = true };
+                float t = i == brickHits ? 0.35f : (float)i / brickHits;
+                SetMatColor(mat, Color.Lerp(color, CrackedColor, t));
+                if (i > 0 && mat.HasProperty("_EmissionColor"))
+                {
+                    mat.EnableKeyword("_EMISSION");
+                    mat.SetColor("_EmissionColor", new Color(1f, 0.22f, 0.035f) * (0.35f + t));
+                }
+            }
             float sx = wallSize.x / cols, sy = wallSize.y / rows;
             for (int row = 0; row < rows; row++)
             {
@@ -180,15 +201,7 @@ namespace Ziptide.Gameplay
                     var r = seg.GetComponent<Renderer>();
                     if (r != null)
                     {
-                        var shader = Shader.Find("Universal Render Pipeline/Lit");
-                        if (shader == null) shader = Shader.Find("Standard");
-                        if (shader != null)
-                        {
-                            var mat = new Material(shader);
-                            SetMatColor(mat, color);
-                            r.sharedMaterial = mat;
-                            _mats[i] = mat;
-                        }
+                        _faces[i] = r;
                         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                     }
                     _bricks[i] = seg;
@@ -207,11 +220,10 @@ namespace Ziptide.Gameplay
                     if (b == null) continue;
                     bool broken = _state.IsBroken(col, row);
                     if (b.activeSelf == broken) b.SetActive(!broken);
-                    if (!broken && _mats[i] != null)
+                    if (!broken && _faces[i] != null)
                     {
-                        int hits = _state.HitsOn(col, row);
-                        float t = brickHits > 0 ? (float)hits / brickHits : 0f;
-                        SetMatColor(_mats[i], Color.Lerp(color, CrackedColor, t));
+                        var mat = _palette[_state.HitsOn(col, row)];
+                        if (mat != null) _faces[i].sharedMaterial = mat;
                     }
                 }
             }
