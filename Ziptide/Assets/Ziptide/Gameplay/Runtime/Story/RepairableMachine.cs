@@ -53,6 +53,14 @@ namespace Ziptide.Gameplay
         private AudioClip _panelReleaseClip;
         private AudioClip _partSeatClip;
         private AudioClip _powerOnClip;
+        private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable _panelGrab;
+        private System.Func<bool> _repairPrecondition;
+        private string _preconditionHint;
+        private bool _lastRepairOpen = true;
+
+        /// <summary>False while something else (e.g. a strut brace) must be finished before the panel
+        /// can come off. Only the first stage is gated; a repair already under way is never re-locked.</summary>
+        public bool RepairOpen => _repairPrecondition == null || _repairPrecondition();
 
         /// <summary>Build and arm the machine. The spawner calls this immediately after AddComponent.</summary>
         public void Init(MachineSpawnDefinition def, JobDirector director)
@@ -60,6 +68,28 @@ namespace Ziptide.Gameplay
             _def = def ?? new MachineSpawnDefinition();
             _director = director;
             Build();
+        }
+
+        /// <summary>
+        /// PORTAL SLICE step 5: hold the repair until <paramref name="isOpen"/> says yes. While closed,
+        /// the access panel can't be grabbed and the label shows <paramref name="waitingHint"/>.
+        /// The gate's owner calls <see cref="RefreshRepairPrecondition"/> whenever its state changes.
+        /// </summary>
+        public void SetRepairPrecondition(System.Func<bool> isOpen, string waitingHint)
+        {
+            _repairPrecondition = isOpen;
+            _preconditionHint = waitingHint;
+            RefreshRepairPrecondition();
+        }
+
+        public void RefreshRepairPrecondition()
+        {
+            bool open = RepairOpen;
+            if (_panelGrab != null && _stage == RepairStage.Panel) _panelGrab.enabled = open;
+            if (open != _lastRepairOpen && _def != null)
+                Debug.Log("ZIPTIDE: REPAIR_GATE id=" + _def.machineId + " open=" + (open ? "true" : "false"));
+            _lastRepairOpen = open;
+            UpdateLabel();
         }
 
         /// <summary>Apply a checkpoint only to a freshly built machine. No interaction signals,
@@ -163,6 +193,7 @@ namespace Ziptide.Gameplay
             panelRb.useGravity = false;
             panelRb.constraints = RigidbodyConstraints.FreezeAll;
             var panelGrab = panel.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+            _panelGrab = panelGrab;
             panelGrab.throwOnDetach = false;
             WireManager(panelGrab);
             panelGrab.selectEntered.AddListener(args =>
@@ -272,6 +303,7 @@ namespace Ziptide.Gameplay
         private void OnPanelPulled(GameObject panel, Rigidbody rb, UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInputInteractor hand)
         {
             if (_stage != RepairStage.Panel) return;
+            if (!RepairOpen) return; // a gate (the strut brace) isn't finished; the grab is disabled too
             StopSurfacePulseAndRestore();
             _stage = RepairStage.Part;
             rb.constraints = RigidbodyConstraints.None;
@@ -455,7 +487,9 @@ namespace Ziptide.Gameplay
             switch (_stage)
             {
                 case RepairStage.Panel:
-                    _label.text = name + "\n< pull the access panel >";
+                    _label.text = RepairOpen
+                        ? name + "\n< pull the access panel >"
+                        : name + "\n< " + (_preconditionHint ?? "not ready yet") + " >";
                     break;
                 case RepairStage.Part:
                     _label.text = name + "\n< seat the " + (_def.partItemId ?? "part").Replace('_', ' ') + " >";

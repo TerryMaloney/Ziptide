@@ -202,6 +202,16 @@ namespace Ziptide.Editor.Patching
             Cue("SPINE_RELAY_DONE",     "Good. That's one more piece of it working.");
             Cue("SPINE_HALVES_JOINED",  "Two pieces. Somebody went to trouble to make sure it took two.");
 
+            // THE STRUT BRACE (portal slice; StrutBraceRuntime). Same law as the teaching lines: the
+            // intro waits until the player has stood at the cracked mount without placing a strut, and
+            // the length hint waits for a second strut that wouldn't seat. Ids live in StrutBraceRules.
+            Cue(StrutBraceRules.MountIntroLineId,
+                "That mount is cracked. Brace it before you open the coupler: struts on the rack, one length for each gap.");
+            Cue(StrutBraceRules.WrongGapLineId,
+                "Not that one. Hold a bar up to a glowing gap. The one that spans it is the one that fits.");
+            Flag("react_strut_braced", StrutBraceRules.BracedFlag(StrutFrameLibrary.W000CouplerFrameId),
+                 "Braced. The mount stopped shaking, so the panel can come off without taking the hull with it.");
+
             Cue("ARM_YOURSELF",         "Rack by the hatch. Take something before the ramp opens — out there is not a place you go empty-handed.");
             Cue("BELT_IT",              "In your fist does you no good on a ladder. Put it on your hip, then the ramp is yours.");
             Cue("TUT_PUNCH_IT",         "Coupler is green. When you are ready — punch it.");

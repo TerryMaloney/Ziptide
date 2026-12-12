@@ -125,7 +125,8 @@ short clips and your verdict here; the APK itself is unnecessary for initial dia
 For video/casting, Meta Quest Developer Hub is also suitable.
 
 First test boot/New Game, hands and movement, grab/holster, ship launch/travel, city arrival,
-return/escape, quit and Continue. Only then attempt the full
+return/escape, quit and Continue. For the portal slice (strut brace → coupler → Toxic City) use the
+[portal slice test card](production/PORTAL_SLICE_TEST_CARD.md). Only then attempt the full
 [Level 1 test card](production/TONIGHT_TEST_CARD.md). Record stalled steps and current objective.
 This card is a functional test, not permission to call unfinished art or empty interiors done.
 

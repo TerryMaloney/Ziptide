@@ -240,6 +240,9 @@ namespace Ziptide.Gameplay
                 var machine = go.AddComponent<RepairableMachine>();
                 machine.Init(m, this);
                 BindMissionMachine(machine);
+                // PORTAL SLICE: a machine with an authored strut brace waits for it (after the stage
+                // restore above, so a machine already opened comes back braced).
+                StrutBraceRuntime.AttachTo(machine);
             }
         }
 
