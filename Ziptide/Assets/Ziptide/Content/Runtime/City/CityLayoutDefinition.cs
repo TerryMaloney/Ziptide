@@ -244,6 +244,11 @@ namespace Ziptide.Content
         public bool buildHarbour = true;
         public bool buildOutskirts = true;
         public bool buildGatePillars = true;
+        [Tooltip("Fill the band between the tower island and the canal ring with packed stacks that rise "
+                 + "toward the tower (K1), leaving every district, street, sightline, creature zone and "
+                 + "causeway open (CityInfillPlanner). Off by default: a world adopts it once its districts "
+                 + "are laid out on the rings.")]
+        public bool buildInnerInfill = false;
 
         [Header("1. The Tower island (centre)")]
         [Tooltip("Radius of the island the hero tower rises from.")]
