@@ -169,6 +169,15 @@ namespace Ziptide.Editor.Patching
                 if (blade != null) blade.transform.SetParent(root, true);
             }
 
+            // Showcase: the Arc Caster waits on the Dry Cistern spawn rack, where its lightning lights
+            // up the dark cave and the Gallery B drone patrol gives it something to chain through.
+            // W002 only for now; it joins other worlds once it has an armoury/belt slot.
+            if (kit.spawnStarterWeapons && kit.sceneName == "W002_DryCistern")
+            {
+                var arc = ItemFactory.Create("arc_caster", spawnPos + new Vector3(1.2f, 1.0f, 1.1f));
+                if (arc != null) arc.transform.SetParent(root, true);
+            }
+
             EnsureWorldZipline(kit, root);
             EnsureCaveMouth(kit, root);
         }
