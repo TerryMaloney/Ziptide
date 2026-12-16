@@ -7,6 +7,7 @@ This directory is the art/audio/presentation plan of record. Read the active spr
 1. `../SPRINT_ART.md` — Picasso’s live Forge/Art board and file ownership.
 2. `FORGE_III_PLAN.md` — current Cohesion Leap implementation; finish its open envelopes and device evidence first.
 3. `CREATURE_QUALITY_V2_LIFE_LEAP.md` — creature-specific life/presentation follow-on.
+   - `CREATURE_PIPELINE_HANDOFF.md` — 2026-12-16 review of the concept art → Tripo → Blender → Unity creature path (why the droid moves like a toy), the proposed 9-stage process, the finished-creature checklist, and read-only asks for the PC session and GPT.
 4. `FORGE_IV_CINEMATIC_PRESENCE.md` — Terry-approved canonical next-generation program for cinematic realism, depth, awe and soundtrack.
 5. `CINEMATIC_PRESENCE_CONSTITUTION.md` — CP-0 decision contract; **complete** and binding before FORGE IV implementation.
 5b. `FORGE_V_AND_BEYOND.md` — the horizon program (Forge V Living Stage · VI World Compiler · VII Director's Chair); planning only, hard-gated behind recovery exit → Forge III close → FORGE IV two-world proof.

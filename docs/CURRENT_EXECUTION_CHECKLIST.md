@@ -26,6 +26,8 @@ claim names its evidence on the same line.
    `ShipHullBuilder.cs` (editor capture 2026-12-11); the Tier-C hero mesh in
    `project_art_plan/SHIP_SCAVENGER_VISUAL_SPEC.md` is not started.
 4. Duet's work awaiting review: PR #106 (Arc Caster) and branch `claude/portal-slice`.
+5. Creature pipeline (2026-12-16): the droid has no rig or animation path; review, proposed process and
+   six read-only asks for the PC session in `project_art_plan/CREATURE_PIPELINE_HANDOFF.md`.
 
 **Blocked or open**
 - Every headset/device gate (Terry + USB).
