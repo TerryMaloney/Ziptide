@@ -41,6 +41,11 @@ POLICY = REPO_ROOT / "docs/project_art_plan/hero_evidence_policy.json"
 MORPHOLOGY = REPO_ROOT / "docs/project_art_plan/hero_morphology.json"
 SPIKE_V03 = REPO_ROOT / "docs/project_art_plan/hero_assets/spike_stalker.hero.json"
 SPIKE_V02 = TOOLS_DIR / "tests/fixtures/hero_evidence/spike_stalker_v02.hero.json"
+# v03 as it stood before Terry approved the four clip aliases (2026-12-17):
+# the alias tests need every alias still proposed.
+SPIKE_V03_PROPOSED = TOOLS_DIR / "tests/fixtures/hero_evidence/spike_stalker_v03_proposed.hero.json"
+TERRY_APPROVED_CLIPS = {"attack_windup": "AimAnticipation", "attack_strike": "Discharge",
+                        "attack_recover": "Settle", "hit_react": "Hit"}
 PILOT13 = TOOLS_DIR / "tests/fixtures/hero_evidence/spike_stalker_v01_pilot13.hero.json"
 # The Pilot 13 file as it stood when this branch was cut; it must never change.
 PILOT13_SHA256 = "09ad420e502b0e52a230d35c16d69cf022a3ccd7bca2e0c2a4858e9cc5476155"
@@ -57,9 +62,10 @@ def policy() -> he.Policy:
 
 
 class V03Harness(unittest.TestCase):
-    """A temp checkout plus a temp PC folder, holding the live v03 manifest."""
+    """A temp checkout plus a temp PC folder, holding v03 with every alias
+    still proposed (LiveV03Tests uses the live manifest)."""
 
-    manifest_source = SPIKE_V03
+    manifest_source = SPIKE_V03_PROPOSED
 
     def setUp(self) -> None:
         self.temp_dir = tempfile.TemporaryDirectory()
@@ -520,12 +526,56 @@ class HistoryIsPreservedTests(unittest.TestCase):
         self.assertEqual({"metric": "tris.lod0", "max": 14500}, budget[0])
         self.assertTrue(all(c.get("provisional") for c in budget if c["metric"] in ("tris.lod1", "tris.lod2", "materials")))
 
-    def test_proposed_aliases_are_not_approved_in_the_repo(self) -> None:
+    def test_only_terrys_four_clip_aliases_are_approved_in_the_repo(self) -> None:
         sem = json.loads(SPIKE_V03.read_text(encoding="utf-8"))["semanticMap"]
+        for role, entry in sem["clips"].items():
+            self.assertIn(role, TERRY_APPROVED_CLIPS)
+            self.assertEqual([TERRY_APPROVED_CLIPS[role]], entry["names"], role)
+            self.assertEqual("approved", entry["status"], role)
+            self.assertEqual("terry", entry["approvedBy"], role)
+            self.assertEqual("2026-12-17", entry["approvedAt"], role)
+            self.assertEqual("claude-cloud", entry["proposedBy"], role)
+        self.assertEqual(set(TERRY_APPROVED_CLIPS), set(sem["clips"]))
+        self.assertEqual("proposed", sem["sockets"]["vfx_windup"]["status"])
+        self.assertNotIn("approvedBy", sem["sockets"]["vfx_windup"])
+
+    def test_the_pre_approval_fixture_still_shows_every_alias_proposed(self) -> None:
+        sem = json.loads(SPIKE_V03_PROPOSED.read_text(encoding="utf-8"))["semanticMap"]
         for what in ("sockets", "clips"):
             for role, entry in sem[what].items():
                 self.assertEqual("proposed", entry["status"], role)
                 self.assertNotIn("approvedBy", entry)
+
+    def test_live_v03_differs_from_the_fixture_only_by_the_approvals(self) -> None:
+        live = json.loads(SPIKE_V03.read_text(encoding="utf-8"))
+        frozen = json.loads(SPIKE_V03_PROPOSED.read_text(encoding="utf-8"))
+        for role in TERRY_APPROVED_CLIPS:
+            entry = live["semanticMap"]["clips"][role]
+            for key in ("status", "approvedBy", "approvedAt", "approvalNote"):
+                entry.pop(key, None)
+            frozen["semanticMap"]["clips"][role].pop("status")
+        self.assertEqual(frozen, live)
+
+
+class LiveV03Tests(V03Harness):
+    """The live v03 manifest, with Terry's four approved clip aliases,
+    against the run Terry reported."""
+
+    manifest_source = SPIKE_V03
+
+    def test_approved_aliases_match_and_only_absent_actions_remain(self) -> None:
+        self.report()
+        code, out = self.run_local()
+        self.assertEqual(hero_evidence_gate.EXIT_VALIDATION_FAILED, code, out)
+        clips = self.outcome("animation.clip_set")
+        self.assertEqual(he.FAILED, clips.outcome)
+        detail = " ".join(clips.detail)
+        for role in ("alert", "run", "stun", "defeat"):
+            self.assertIn(f"absent: {role}", detail)
+        for role in TERRY_APPROVED_CLIPS:
+            self.assertNotIn(role, detail)
+        self.assertNotIn("naming mismatch", detail)
+        self.assertIn("absent: audio_voice", " ".join(self.outcome("rig.sockets").detail))
 
 
 if __name__ == "__main__":

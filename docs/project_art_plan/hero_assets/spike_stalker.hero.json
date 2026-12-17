@@ -535,37 +535,49 @@
         "names": [
           "AimAnticipation"
         ],
-        "status": "proposed",
+        "status": "approved",
         "proposedBy": "claude-cloud",
         "proposedAt": "2026-12-17",
-        "reason": "The aim before a shot is the wind-up."
+        "reason": "The aim before a shot is the wind-up.",
+        "approvedBy": "terry",
+        "approvedAt": "2026-12-17",
+        "approvalNote": "Terry approved in the Ziptide channel on 2026-12-17, after GPT's run at 296be1cf recommended this mapping as matching the runtime combat controller."
       },
       "attack_strike": {
         "names": [
           "Discharge"
         ],
-        "status": "proposed",
+        "status": "approved",
         "proposedBy": "claude-cloud",
         "proposedAt": "2026-12-17",
-        "reason": "The shot itself."
+        "reason": "The shot itself.",
+        "approvedBy": "terry",
+        "approvedAt": "2026-12-17",
+        "approvalNote": "Terry approved in the Ziptide channel on 2026-12-17, after GPT's run at 296be1cf recommended this mapping as matching the runtime combat controller."
       },
       "attack_recover": {
         "names": [
           "Settle"
         ],
-        "status": "proposed",
+        "status": "approved",
         "proposedBy": "claude-cloud",
         "proposedAt": "2026-12-17",
-        "reason": "Settling after the shot."
+        "reason": "Settling after the shot.",
+        "approvedBy": "terry",
+        "approvedAt": "2026-12-17",
+        "approvalNote": "Terry approved in the Ziptide channel on 2026-12-17, after GPT's run at 296be1cf recommended this mapping as matching the runtime combat controller."
       },
       "hit_react": {
         "names": [
           "Hit"
         ],
-        "status": "proposed",
+        "status": "approved",
         "proposedBy": "claude-cloud",
         "proposedAt": "2026-12-17",
-        "reason": "Reaction to being hit."
+        "reason": "Reaction to being hit.",
+        "approvedBy": "terry",
+        "approvedAt": "2026-12-17",
+        "approvalNote": "Terry approved in the Ziptide channel on 2026-12-17, after GPT's run at 296be1cf recommended this mapping as matching the runtime combat controller."
       }
     }
   },

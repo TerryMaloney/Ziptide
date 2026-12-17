@@ -327,10 +327,13 @@ see open decisions.
 ### SpikeStalker v03 — `spike_stalker.hero.json`, expected **incomplete**
 
 v03 is a mechanical biped (`morphology: ["biped", "mechanical"]`, `dependencyModel: 2`). Its marker
-and action contract comes from the body plan plus SpikeStalker's own extras; the names GPT's export
-uses (`AimAnticipation`, `Discharge`, `Settle`, `Hit`, `ANCHOR_MuzzleRightHand`) are **proposed**
-aliases waiting for Terry. Actions with no clip at all (alert, run, stun, defeat) and the missing
-`audio_voice` marker are real failures until Terry either gets them made or changes the contract.
+and action contract comes from the body plan plus SpikeStalker's own extras. Terry approved four of
+the clip names GPT's export uses on 2026-12-17 (`AimAnticipation` = attack_windup, `Discharge` =
+attack_strike, `Settle` = attack_recover, `Hit` = hit_react; recorded with `approvedBy: terry`).
+`ANCHOR_MuzzleRightHand` for vfx_windup is still a **proposed** alias. Actions with no clip at all
+(alert, run, stun, defeat), the missing `audio_voice` marker and the missing LODs are real failures;
+Terry decided on 2026-12-17 to keep them required. The manifest as it stood before the approvals is
+frozen at `tools/tests/fixtures/hero_evidence/spike_stalker_v03_proposed.hero.json`.
 The v01 headset rejections and the v02 reported records stay in the ledger unchanged. See
 `HERO_SEMANTIC_ROLES.md`. The v02 manifest is frozen at
 `tools/tests/fixtures/hero_evidence/spike_stalker_v02.hero.json`.
