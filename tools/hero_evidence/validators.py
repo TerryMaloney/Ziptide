@@ -209,4 +209,3 @@ def validate_human_acceptance(req: dict[str, Any], ev: dict[str, Any], ctx: Cont
     if reviewer not in ctx.policy.human_reviewers:
         problems.append("reviewer is not a named human reviewer")
     return problems
-
