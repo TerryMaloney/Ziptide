@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "assetId": "ship_mk2_architect_hero",
+  "displayName": "MK2 Architect hero ship (exterior + interior)",
+  "assetClass": "spacecraft",
+  "tier": "C",
+  "motion": "vehicle",
+  "version": 1,
+  "example": true,
+  "expectVerdict": "incomplete",
+  "about": "Spacecraft example. Concept sources are the real keeper PNGs in concepts/ship_mk2_architect/. Sockets, rooms, scale and reach are pulled live from mk2_room_socket_manifest.json, so a change there makes evidence stale. Cockpit reach 0.55-0.95 m and ray reach up to 1.15 m are Terry's 2026-12-17 decisions; budget numbers and the moving-part clip list are provisional. Acceptance list follows DEVICE_GATE_PRODUCTION_PACK.md MK2 Build acceptance.",
+  "docs": [
+    "docs/project_art_plan/SHIP_MK2_ARCHITECT_UPGRADE.md",
+    "docs/project_art_plan/DEVICE_GATE_PRODUCTION_PACK.md",
+    "docs/project_art_plan/mk2_room_socket_manifest.json"
+  ],
+  "sources": [
+    {
+      "id": "concept_hero",
+      "stage": "concept",
+      "location": "repo",
+      "path": "concepts/ship_mk2_architect/mk2_hero_v1.png",
+      "sha256": "0a29bd5a287b2c4f20247498dc60ceb2f564f3d79f5db0edd2bcbc4bb56ab011"
+    },
+    {
+      "id": "concept_cockpit",
+      "stage": "concept",
+      "location": "repo",
+      "path": "concepts/ship_mk2_architect/mk2_cockpit_v1.png",
+      "sha256": "4adbdaba50fbdd35be3456b9108754494c47178f82a4c568cbe83a022c49ed93"
+    },
+    {
+      "id": "concept_interior_blueprint",
+      "stage": "concept",
+      "location": "repo",
+      "path": "concepts/ship_mk2_architect/mk2_interior_blueprint_v1.png",
+      "sha256": "8f28cb20988aff06ffeb230669b9c2f9f1fa947ec7a0c5d0b2eb9f6acf02f397"
+    },
+    {
+      "id": "concept_turnaround_scale",
+      "stage": "concept",
+      "location": "repo",
+      "path": "concepts/ship_mk2_architect/mk2_turnaround_scale_v1.png",
+      "sha256": "990f4a9ff72d1d34897035593cbd3fef224dfa80236319cc10b855c8af8e7b1e"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "concept.views",
+      "stage": "concept",
+      "kind": "artifact_set",
+      "owner": "asset_production",
+      "title": "Exterior hero, cockpit, interior blueprint and scale turnaround keepers",
+      "accepts": [
+        "concept_sheet"
+      ],
+      "params": {
+        "roles": [
+          "hero_exterior",
+          "cockpit",
+          "interior_blueprint",
+          "turnaround_scale"
+        ],
+        "minShortSidePx": 768
+      }
+    },
+    {
+      "id": "concept.keeper",
+      "stage": "concept",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry confirms these keepers for the hero build",
+      "params": {
+        "aspect": "concept_keeper"
+      }
+    },
+    {
+      "id": "geometry.budget",
+      "stage": "geometry",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "Hero sub-budget (provisional) and the 25-30 m envelope",
+      "params": {
+        "checks": [
+          {
+            "metric": "tris.lod0",
+            "max": 45000,
+            "provisional": true
+          },
+          {
+            "metric": "tris.lod1",
+            "max": 15000,
+            "provisional": true
+          },
+          {
+            "metric": "tris.lod2",
+            "max": 2000,
+            "provisional": true
+          },
+          {
+            "metric": "renderers",
+            "max": 120,
+            "provisional": true
+          },
+          {
+            "metric": "materials",
+            "max": 12,
+            "provisional": true
+          },
+          {
+            "metric": "transparentSurfaces",
+            "max": 2,
+            "provisional": true
+          },
+          {
+            "metric": "lengthMeters",
+            "range": [
+              {
+                "from": {
+                  "path": "docs/project_art_plan/mk2_room_socket_manifest.json",
+                  "pointer": "/scaleMeters/lengthMin"
+                }
+              },
+              {
+                "from": {
+                  "path": "docs/project_art_plan/mk2_room_socket_manifest.json",
+                  "pointer": "/scaleMeters/lengthMax"
+                }
+              }
+            ]
+          },
+          {
+            "metric": "forwardAxis",
+            "eq": "+Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geometry.reference_plate",
+      "stage": "geometry",
+      "kind": "reference_plate",
+      "owner": "verification",
+      "title": "Hero concept beside a render of the current hull",
+      "params": {
+        "conceptSource": "concept_hero"
+      },
+      "ingest": {
+        "from": "reference_plate"
+      }
+    },
+    {
+      "id": "rig.helm",
+      "stage": "rig",
+      "kind": "sockets",
+      "owner": "asset_production",
+      "title": "Helm: cockpit sockets present, controls in the 0.55-0.95 m reach band, displays within 1.15 m by ray",
+      "params": {
+        "sockets": {
+          "from": {
+            "path": "docs/project_art_plan/mk2_room_socket_manifest.json",
+            "pointer": "/rooms",
+            "where": {
+              "id": "cockpit"
+            },
+            "pluck": "requiredSockets"
+          }
+        },
+        "reachMeters": {
+          "from": {
+            "path": "docs/project_art_plan/mk2_room_socket_manifest.json",
+            "pointer": "/rooms/0/essentialControlReachMeters"
+          }
+        },
+        "reachSockets": [
+          "control_throttle_primary",
+          "control_snap_yaw_left",
+          "control_snap_yaw_right",
+          "control_boost",
+          "control_dock_autopilot"
+        ],
+        "rayReachMeters": {
+          "max": 1.15
+        },
+        "raySockets": [
+          "display_navigation",
+          "display_ship_status"
+        ],
+        "provisional": [
+          "raySockets"
+        ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "ShipMk2.Helm"
+        ]
+      }
+    },
+    {
+      "id": "rig.room_sockets",
+      "stage": "rig",
+      "kind": "sockets",
+      "owner": "asset_production",
+      "title": "Every room's gameplay sockets present with stable ids",
+      "params": {
+        "sockets": {
+          "from": {
+            "path": "docs/project_art_plan/mk2_room_socket_manifest.json",
+            "pointer": "/rooms",
+            "pluck": "requiredSockets"
+          }
+        }
+      }
+    },
+    {
+      "id": "appearance.booth_set",
+      "stage": "appearance",
+      "kind": "artifact_set",
+      "owner": "verification",
+      "title": "Booth set: silhouettes, turnaround, scale cutaway, cockpit, each room, distance captures",
+      "accepts": [
+        "unity_capture"
+      ],
+      "params": {
+        "roles": [
+          "silhouette_front",
+          "silhouette_side",
+          "silhouette_top",
+          "silhouette_rear",
+          "turnaround",
+          "scale_cutaway",
+          "cockpit",
+          "room_lounge_galley",
+          "room_sleeping_quarters",
+          "room_greenhouse",
+          "room_drive_core",
+          "room_workshop",
+          "room_airlock",
+          "distance_150m",
+          "distance_2m"
+        ]
+      },
+      "ingest": {
+        "from": "unity_captures"
+      }
+    },
+    {
+      "id": "animation.moving_parts",
+      "stage": "animation",
+      "kind": "clip_set",
+      "owner": "asset_production",
+      "title": "Moving parts animate: reconfigure, privacy shutters, grabber arm",
+      "params": {
+        "clips": [
+          "reconfigure",
+          "privacy_shutters_open",
+          "privacy_shutters_close",
+          "grabber_arm_deploy",
+          "grabber_arm_stow"
+        ],
+        "provisional": [
+          "clips"
+        ]
+      }
+    },
+    {
+      "id": "gameplay.interior_traversal",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Walk every room front to back without blocks, at full clear height and corridor width",
+      "accepts": [
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "roomsReached",
+            "includes": {
+              "from": {
+                "path": "docs/project_art_plan/mk2_room_socket_manifest.json",
+                "pointer": "/rooms",
+                "pluck": "id"
+              }
+            }
+          },
+          {
+            "metric": "minClearHeightMeters",
+            "min": {
+              "from": {
+                "path": "docs/project_art_plan/mk2_room_socket_manifest.json",
+                "pointer": "/scaleMeters/interiorClearHeightMin"
+              }
+            }
+          },
+          {
+            "metric": "minCorridorWidthMeters",
+            "min": {
+              "from": {
+                "path": "docs/project_art_plan/mk2_room_socket_manifest.json",
+                "pointer": "/scaleMeters/primaryCorridorWidthMin"
+              }
+            }
+          },
+          {
+            "metric": "blockedSegments",
+            "eq": 0
+          }
+        ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "ShipMk2.Traversal"
+        ]
+      }
+    },
+    {
+      "id": "gameplay.collision",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Primitive colliders only, nothing to clip through, no gaps in the walkable set",
+      "accepts": [
+        "unity_import_audit",
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "primitiveColliders",
+            "max": 20,
+            "provisional": true
+          },
+          {
+            "metric": "hullMeshColliders",
+            "eq": 0
+          },
+          {
+            "metric": "clipThroughPoints",
+            "eq": 0
+          },
+          {
+            "metric": "walkableGaps",
+            "eq": 0
+          }
+        ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "ShipMk2.Collision"
+        ]
+      }
+    },
+    {
+      "id": "gameplay.helm_flow",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Board, sit at the helm, pick a destination; travel only through TravelCoordinator",
+      "accepts": [
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "boardedByTeleport",
+            "eq": true
+          },
+          {
+            "metric": "helmSeatReached",
+            "eq": true
+          },
+          {
+            "metric": "destinationsListed",
+            "min": 1
+          },
+          {
+            "metric": "travelOwner",
+            "eq": "TravelCoordinator"
+          },
+          {
+            "metric": "rigParentedToShip",
+            "eq": false
+          }
+        ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "ShipMk2.Helm"
+        ]
+      }
+    },
+    {
+      "id": "performance.frame_timing_72",
+      "stage": "performance",
+      "kind": "frame_timing",
+      "owner": "verification",
+      "title": "Quest 3S holds 72 FPS: per-frame times and dropped frames from a headset capture",
+      "params": {
+        "device": "quest3s",
+        "targetHz": 72,
+        "minDurationSeconds": 60,
+        "maxDroppedFramePercent": 1.0,
+        "maxDropRunFrames": 3,
+        "provisional": [
+          "minDurationSeconds",
+          "maxP95FrameMs",
+          "maxP99FrameMs",
+          "maxDroppedFramePercent",
+          "maxDropRunFrames"
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "baseline_72"
+      }
+    },
+    {
+      "id": "performance.frame_timing_90",
+      "stage": "performance",
+      "kind": "frame_timing",
+      "owner": "verification",
+      "required": false,
+      "title": "Enhanced target: Quest 3S at 90 FPS (reported, does not block acceptance)",
+      "params": {
+        "device": "quest3s",
+        "targetHz": 90,
+        "minDurationSeconds": 60,
+        "maxDroppedFramePercent": 1.0,
+        "maxDropRunFrames": 3,
+        "provisional": [
+          "minDurationSeconds",
+          "maxP95FrameMs",
+          "maxP99FrameMs",
+          "maxDroppedFramePercent",
+          "maxDropRunFrames"
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "enhanced_90"
+      }
+    },
+    {
+      "id": "performance.load",
+      "stage": "performance",
+      "kind": "metrics",
+      "owner": "verification",
+      "title": "Ship sub-budget during the 72 FPS capture",
+      "accepts": [
+        "device_perf_capture"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "drawCallsShip",
+            "max": 40,
+            "provisional": true
+          },
+          {
+            "metric": "trisVisibleShip",
+            "max": 45000,
+            "provisional": true
+          },
+          {
+            "metric": "realtimeLightsShip",
+            "eq": 0,
+            "provisional": true
+          }
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "baseline_72"
+      }
+    },
+    {
+      "id": "acceptance.berth_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry at the berth: it reads as the keeper ship",
+      "params": {
+        "aspect": "berth",
+        "device": true
+      }
+    },
+    {
+      "id": "acceptance.cockpit_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry in the cockpit: helm readable and reachable",
+      "params": {
+        "aspect": "cockpit",
+        "device": true
+      }
+    },
+    {
+      "id": "acceptance.interior_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry walks the interior: nothing blocks, rooms read",
+      "params": {
+        "aspect": "interior",
+        "device": true
+      }
+    },
+    {
+      "id": "acceptance.inflight_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry in flight: the ship feels right",
+      "params": {
+        "aspect": "in_flight",
+        "device": true
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "concept.views.2026-12-17",
+      "requirement": "concept.views",
+      "kind": "concept_sheet",
+      "status": "pass",
+      "recordedAt": "2026-12-17",
+      "recordedBy": "claude-cloud",
+      "sourceFingerprint": "c50f5f729a1576f27c0e1da2b1e958c208d5d7736d09f085bcf929701f610a70",
+      "requirementHash": "08c80084b6adcb3891b0618675cf4ba7e593d790279021e12b3076d2541ebdd4",
+      "artifacts": [
+        {
+          "role": "hero_exterior",
+          "path": "concepts/ship_mk2_architect/mk2_hero_v1.png",
+          "location": "repo",
+          "sha256": "0a29bd5a287b2c4f20247498dc60ceb2f564f3d79f5db0edd2bcbc4bb56ab011"
+        },
+        {
+          "role": "cockpit",
+          "path": "concepts/ship_mk2_architect/mk2_cockpit_v1.png",
+          "location": "repo",
+          "sha256": "4adbdaba50fbdd35be3456b9108754494c47178f82a4c568cbe83a022c49ed93"
+        },
+        {
+          "role": "interior_blueprint",
+          "path": "concepts/ship_mk2_architect/mk2_interior_blueprint_v1.png",
+          "location": "repo",
+          "sha256": "8f28cb20988aff06ffeb230669b9c2f9f1fa947ec7a0c5d0b2eb9f6acf02f397"
+        },
+        {
+          "role": "turnaround_scale",
+          "path": "concepts/ship_mk2_architect/mk2_turnaround_scale_v1.png",
+          "location": "repo",
+          "sha256": "990f4a9ff72d1d34897035593cbd3fef224dfa80236319cc10b855c8af8e7b1e"
+        }
+      ],
+      "notes": "Keeper PNGs already in the repo (concept_intake_manifest.json lists them for ship_mk2_architect)."
+    }
+  ]
+}
