@@ -1,6 +1,11 @@
 {
   "schemaVersion": 1,
   "description": "Policy for tools/hero_evidence_gate.py. Stages, evidence kinds, who may record what, and what a tier must prove. Edit numbers here, not in code.",
+  "morphology": "hero_morphology.json",
+  "engineeringExcludesStages": [
+    "concept"
+  ],
+  "_tracks": "Every requirement kind is on a track. engineering: measured or tested on the exported files. visual: concept, captures, plates and human verdicts. Each track gets its own verdict; the asset is accepted only when both are established. Under a manifest's dependencyModel 2, engineering requirements do not depend on the stages in engineeringExcludesStages.",
   "stages": [
     "contract",
     "concept",
@@ -118,7 +123,8 @@
         "concept_sheet",
         "unity_capture",
         "device_capture"
-      ]
+      ],
+      "track": "visual"
     },
     "metrics": {
       "defaultAccepts": [
@@ -126,41 +132,64 @@
         "blender_export_report",
         "unity_import_audit",
         "unity_playmode_tests"
-      ]
+      ],
+      "track": "engineering"
     },
     "sockets": {
       "defaultAccepts": [
         "unity_import_audit",
         "blender_export_report",
         "dcc_measurement"
-      ]
+      ],
+      "track": "engineering"
     },
     "reference_plate": {
       "defaultAccepts": [
         "reference_plate"
-      ]
+      ],
+      "track": "visual"
     },
     "test_suite": {
       "defaultAccepts": [
         "unity_editmode_tests",
         "unity_playmode_tests"
-      ]
+      ],
+      "track": "engineering"
     },
     "human_acceptance": {
       "defaultAccepts": [
         "human_verdict"
-      ]
+      ],
+      "track": "visual"
     },
     "clip_set": {
       "defaultAccepts": [
         "blender_export_report",
         "unity_import_audit",
         "dcc_measurement"
-      ]
+      ],
+      "track": "engineering"
     },
     "frame_timing": {
       "defaultAccepts": [
         "device_perf_capture"
+      ],
+      "track": "engineering"
+    },
+    "socket_roles": {
+      "track": "engineering",
+      "defaultAccepts": [
+        "blender_export_report",
+        "unity_import_audit",
+        "dcc_measurement"
+      ]
+    },
+    "clip_roles": {
+      "track": "engineering",
+      "defaultAccepts": [
+        "blender_export_report",
+        "unity_import_audit",
+        "dcc_measurement"
       ]
     }
   },
@@ -202,7 +231,8 @@
     "animated": {
       "requireAnimation": true,
       "animationKinds": [
-        "clip_set"
+        "clip_set",
+        "clip_roles"
       ],
       "movementAspects": [
         "movement"
@@ -211,7 +241,8 @@
     "vehicle": {
       "requireAnimation": true,
       "animationKinds": [
-        "clip_set"
+        "clip_set",
+        "clip_roles"
       ],
       "movementAspects": [
         "movement",

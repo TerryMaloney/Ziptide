@@ -42,7 +42,8 @@ blender -b --factory-startup -P tools/art_pipeline/blender_export_report.py -- \
 | `--texture`, `--source` | Extra files to hash into the report (textures not linked in the file, concept sheets). |
 | `--socket-prefix` | Prefix of socket empties, stripped from their names (default `socket_`). |
 | `--bone-sockets` | Also count bones named with the prefix as sockets. |
-| `--forward-socket` | Socket that marks the front (default `head`, then `gaze`). |
+| `--forward-socket` | Socket that marks the front (default `head`, then `gaze`). For `ANCHOR_` naming pass the full name, e.g. `ANCHOR_HeadLook`. |
+| `--collider-prefix` | Prefix of collision meshes (default `COL_` and `UCX_`; repeat to replace). They are listed as markers under their full names and left out of all render counts. |
 | `--moving-part` | A part that must be its own object or bone (repeat). Without it, `movingPartsSeparate` stays incomplete. |
 | `--clip-step` | Sample every Nth frame (default 1: every frame). |
 | `--no-self-intersection` | Skip the triangle overlap test (slow on dense meshes); those fields become incomplete. |

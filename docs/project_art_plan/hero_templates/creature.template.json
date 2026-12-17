@@ -8,13 +8,17 @@
       "assetId",
       "displayName"
     ],
-    "howTo": "python3 tools/hero_evidence_gate.py new --template creature --asset-id <id> --display-name \"<name>\". Measure the exports with tools/art_pipeline/blender_export_report.py (BLENDER_EXPORT_REPORT.md). Every number marked provisional is a starting point to confirm with Terry; the 72 FPS Quest 3S baseline and 90 FPS enhanced target are his 2026-12-17 decisions. Socket and clip lists are provisional: edit them to the asset's own contract before the first export."
+    "howTo": "python3 tools/hero_evidence_gate.py new --template creature --asset-id <id> --display-name \"<name>\". Measure the exports with tools/art_pipeline/blender_export_report.py (BLENDER_EXPORT_REPORT.md). Every number marked provisional is a starting point to confirm with Terry; the 72 FPS Quest 3S baseline and 90 FPS enhanced target are his 2026-12-17 decisions. Socket and clip lists are provisional: edit them to the asset's own contract before the first export.",
+    "needsMorphology": true,
+    "morphologyNote": "Pick the body plan with --morphology (one body: biped, quadruped, multi_legged, flying or aquatic; add mechanical for a machine). The profile brings its own markers and clips."
   },
   "assetId": "{{assetId}}",
   "displayName": "{{displayName}}",
   "assetClass": "creature",
   "tier": "C",
   "motion": "animated",
+  "morphology": "{{morphology}}",
+  "dependencyModel": 2,
   "version": 1,
   "docs": [
     "docs/project_art_plan/HERO_ACCEPTANCE_TEMPLATES.md",
@@ -182,24 +186,17 @@
     {
       "id": "rig.sockets",
       "stage": "rig",
-      "kind": "sockets",
+      "kind": "socket_roles",
       "owner": "asset_production",
-      "title": "Creature sockets: head and gaze for look-at, weak point, feet for planting, effect and voice anchors",
+      "title": "Markers for this body plan, plus the asset's own extras",
       "params": {
-        "sockets": [
-          "head",
-          "gaze",
-          "mouth",
+        "required": [
           "weak_point",
-          "foot_fl",
-          "foot_fr",
-          "foot_bl",
-          "foot_br",
           "vfx_windup",
           "audio_voice"
         ],
         "provisional": [
-          "sockets"
+          "required"
         ]
       },
       "ingest": {
@@ -231,32 +228,23 @@
     {
       "id": "animation.clip_set",
       "stage": "animation",
-      "kind": "clip_set",
+      "kind": "clip_roles",
       "owner": "asset_production",
-      "title": "Every clip in the creature contract exists and the cycles loop",
+      "title": "Every action in the contract exists under its role, loops where it must, and is a real motion",
       "params": {
-        "clips": [
-          "idle",
+        "required": [
           "alert",
-          "walk",
           "run",
-          "turn_in_place",
           "attack_windup",
           "attack_strike",
           "attack_recover",
-          "hit_light",
+          "hit_react",
           "stun",
-          "disabled"
-        ],
-        "looping": [
-          "idle",
-          "walk",
-          "run"
+          "defeat"
         ],
         "minFrames": 8,
         "provisional": [
-          "clips",
-          "looping",
+          "required",
           "minFrames"
         ]
       },

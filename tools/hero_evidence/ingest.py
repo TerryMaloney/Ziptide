@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
@@ -68,6 +69,7 @@ TAKEN_BEFORE_CHANGE = hashlib.sha256(b"hero-evidence:input-older-than-sources").
 ADAPTERS = (
     "unity_editmode",
     "unity_playmode",
+    "unity_tests",
     "blender_export",
     "reference_plate",
     "unity_captures",
@@ -290,8 +292,10 @@ class _Run:
             handler(req, hint)
 
     def _unity(self, req: dict[str, Any], hint: dict[str, Any], mode: str) -> None:
-        kind = f"unity_{mode}_tests"
-        candidates = [p for p in self.files("unity", "*.xml") if _test_mode(p) == mode]
+        """mode: editmode, playmode, or any (the newest run of either that holds
+        matching tests; the record's kind says which mode it was)."""
+        modes = ("editmode", "playmode") if mode == "any" else (mode,)
+        candidates = [p for p in self.files("unity", "*.xml") if _test_mode(p) in modes]
         if not candidates:
             return
         # Newest run that holds matching tests: movement and combat may be
@@ -310,8 +314,10 @@ class _Run:
                 path, run, cases = candidate, parsed, matching
                 break
         if path is None or run is None:
-            self.note(f"{req.get('id')}: no {mode} tests match {_describe(hint)}")
+            self.note(f"{req.get('id')}: no {'EditMode or PlayMode' if mode == 'any' else mode} tests match {_describe(hint)}")
             return
+        found_mode = mode if mode != "any" else (_test_mode(path) or "editmode")
+        kind = f"unity_{found_mode}_tests"
         failed = sum(1 for c in cases if c["result"] == "Failed")
         passed = sum(1 for c in cases if c["result"] == "Passed")
         measurements: dict[str, Any] = {
@@ -328,14 +334,14 @@ class _Run:
         status = "pass" if failed == 0 and passed > 0 else "fail"
         self.record(
             req,
-            adapter=f"unity_{mode}",
+            adapter=f"unity_{mode}" if mode != "any" else "unity_tests",
             kind=kind,
             status=status,
             taken_at=run["started"],
             inputs=[path],
             measurements=measurements,
             artifacts=[self.artifact("results_xml", path)],
-            extra={"tool": f"Unity Test Runner ({run['testmode'] or mode})", "unityVersion": run["unityVersion"]},
+            extra={"tool": f"Unity Test Runner ({run['testmode'] or found_mode})", "unityVersion": run["unityVersion"]},
         )
 
     def _ingest_unity_editmode(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
@@ -343,6 +349,9 @@ class _Run:
 
     def _ingest_unity_playmode(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
         self._unity(req, hint, "playmode")
+
+    def _ingest_unity_tests(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
+        self._unity(req, hint, "any")
 
     def _ingest_blender_export(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
         source_id = str(hint.get("source") or "")
@@ -540,6 +549,7 @@ def ingest(
     inbox: Path | None = None,
     pin: bool = False,
     recorded_by: str = "local-ingest",
+    source_paths: dict[str, str] | None = None,
 ) -> tuple[Manifest, IngestResult, bool]:
     """Read the inbox for one manifest. Returns the manifest (with any pinned
     hashes applied in memory), the ingestion result, and whether pinning
@@ -548,6 +558,7 @@ def ingest(
         raise HeroEvidenceError("local ingestion needs --asset-root (the folder that holds the asset files).")
     manifest, _ = load_manifest(manifest_path, ctx)
     assert manifest is not None
+    overridden = apply_source_paths(manifest, source_paths or {}, ctx.asset_root)
     folder = (inbox or (ctx.asset_root / DEFAULT_INBOX / manifest.asset_id)).resolve()
     try:
         folder.relative_to(ctx.asset_root.resolve())
@@ -562,12 +573,47 @@ def ingest(
     if not folder.is_dir():
         raise HeroEvidenceError(f"inbox {folder} does not exist.")
     run = _Run(manifest, ctx, folder, recorded_by)
+    for sid in overridden:
+        run.note(f"source {sid} path set for this run: {manifest.sources[sid].get('path')}")
     changed = run.hash_sources(pin)
     if changed:
         # Fingerprints must be computed against the pinned hashes.
         manifest.sources = {str(s.get("id")): s for s in manifest.data.get("sources", []) if isinstance(s, dict)}
     run.run()
     return manifest, run.result, changed
+
+
+def apply_source_paths(manifest: Manifest, source_paths: dict[str, str], asset_root: Path | None = None) -> list[str]:
+    """Point sources at the files on this PC for one run (--source-path ID=PATH).
+    Paths are relative to the asset root, forward or back slashes; a full path
+    is accepted only when it lies inside the asset root, and is stored relative.
+    The new path is written to the manifest only together with --pin, as a
+    pinned hash."""
+    changed: list[str] = []
+    for sid, raw in source_paths.items():
+        src = manifest.sources.get(sid)
+        if src is None:
+            raise HeroEvidenceError(f"--source-path {sid}: the manifest has no source {sid} "
+                                    f"(sources: {', '.join(sorted(manifest.sources))}).")
+        text = str(raw).replace("\\", "/").strip()
+        if text and (text.startswith("/") or re.match(r"^[A-Za-z]:", text)):
+            inside = None
+            if asset_root is not None:
+                try:
+                    inside = Path(str(raw)).resolve().relative_to(asset_root.resolve()).as_posix()
+                except (ValueError, OSError):
+                    inside = None
+            if not inside:
+                raise HeroEvidenceError(
+                    f"--source-path {sid}: {raw!r} is outside the asset root {asset_root}; copy the file "
+                    "under the asset root (for example art_intake/<asset>/) and give that path.")
+            text = inside
+        if not text or ".." in text.split("/"):
+            raise HeroEvidenceError(f"--source-path {sid}: give a path relative to the asset root, not {raw!r}.")
+        if src.get("path") != text:
+            src["path"] = text
+            changed.append(sid)
+    return changed
 
 
 def write_manifest(path: Path, data: dict[str, Any]) -> None:
@@ -698,8 +744,10 @@ def _needed_measurements(req: dict[str, Any]) -> list[str]:
         return [str(c.get("metric")) for c in params.get("checks") or [] if isinstance(c, dict) and c.get("metric")]
     if kind == "sockets":
         return ["sockets", "reachMeters", "rayReachMeters"]
-    if kind == "clip_set":
+    if kind in ("clip_set", "clip_roles"):
         return ["clips"]
+    if kind == "socket_roles":
+        return ["sockets", "boneNames"]
     return []
 
 

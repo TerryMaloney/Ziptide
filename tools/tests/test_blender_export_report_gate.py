@@ -37,7 +37,8 @@ from hero_evidence import blender_report as br  # noqa: E402
 from hero_evidence import ingest  # noqa: E402
 
 POLICY = REPO_ROOT / "docs/project_art_plan/hero_evidence_policy.json"
-SPIKE = REPO_ROOT / "docs/project_art_plan/hero_assets/spike_stalker.hero.json"
+# v02 frozen: these tests feed the v02 contract (mesh_glb, anim_fbx, sockets, clip_set).
+SPIKE = TOOLS_DIR / "tests/fixtures/hero_evidence/spike_stalker_v02.hero.json"
 PRODUCER = TOOLS_DIR / "art_pipeline/blender_export_report.py"
 FIXTURE_BUILDER = TOOLS_DIR / "tests/fixtures/blender_export_report/build_fixture_creature.py"
 
@@ -457,7 +458,8 @@ class BlenderProducerTests(unittest.TestCase):
         self.assertIn("forwardAxis", self.report["derived"])
         self.assertEqual(3, m["bones"])
         self.assertEqual(1, m["maxInfluences"])
-        self.assertEqual(["gaze", "head", "weak_point"], sorted(m["sockets"]))
+        self.assertEqual(["COL_BodyCapsule", "gaze", "head", "weak_point"], sorted(m["sockets"]))
+        self.assertEqual(["COL_BodyCapsule"], self.report["detail"]["colliderMeshes"])
         self.assertEqual("+Y", m["fileAxes"]["up"])
         self.assertTrue(m["movingPartsSeparate"])
 
@@ -482,9 +484,10 @@ class BlenderProducerTests(unittest.TestCase):
             repo, pc = Path(temp) / "repo", Path(temp) / "pc"
             (repo / "docs/project_art_plan").mkdir(parents=True)
             shutil.copy(POLICY, repo / "docs/project_art_plan/hero_evidence_policy.json")
+            shutil.copy(REPO_ROOT / "docs/project_art_plan/hero_morphology.json", repo / "docs/project_art_plan/hero_morphology.json")
             shutil.copytree(REPO_ROOT / "docs/project_art_plan/hero_templates", repo / "docs/project_art_plan/hero_templates")
             code, out = run_gate("new", "--root", str(repo), "--template", "creature", "--asset-id", "fixture_creature",
-                                 "--display-name", "Fixture creature")
+                                 "--display-name", "Fixture creature", "--morphology", "biped")
             self.assertEqual(0, code, out)
             manifest = repo / "docs/project_art_plan/hero_assets/fixture_creature.hero.json"
             sources = {s["id"]: s["path"] for s in json.loads(manifest.read_text(encoding="utf-8"))["sources"]}
@@ -512,6 +515,10 @@ class BlenderProducerTests(unittest.TestCase):
             self.assertEqual(he.FAILED, outcomes["animation.ground_contact"])  # dip_through_floor sinks 0.1 m
             self.assertEqual(he.FAILED, outcomes["animation.in_place"])  # walk_forward carries root motion
             self.assertIn("export report leaves textureMaxPx incomplete", out)
+            # The fixture has no feet, so the biped markers are genuinely absent; its clips use
+            # other names (walk_in_place, dip_through_floor), so most actions are absent too.
+            self.assertEqual(he.FAILED, outcomes["rig.sockets"])
+            self.assertEqual(he.FAILED, outcomes["animation.clip_set"])
 
     def test_manifest_mismatch_exits_2(self) -> None:
         proc = subprocess.run(

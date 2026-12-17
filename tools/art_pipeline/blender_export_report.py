@@ -80,6 +80,8 @@ FBX_IMPORT_SETTINGS = {
 }
 LOD_PATTERN = re.compile(r"_LOD(\d+)$", re.IGNORECASE)
 FORWARD_SOCKETS = ("head", "gaze")
+# Collision meshes (Unreal/Unity convention) are markers, not render geometry.
+COLLIDER_PREFIXES: list[str] = ["COL_", "UCX_"]
 
 
 def log(text: str) -> None:
@@ -101,6 +103,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--socket-prefix", default="socket_", help="Prefix stripped from empty names to give socket names (default socket_).")
     p.add_argument("--bone-sockets", action="store_true", help="Also count bones named with the socket prefix as sockets (off: only empties).")
     p.add_argument("--forward-socket", action="append", default=[], help="Socket that marks the front (default head, then gaze).")
+    p.add_argument("--collider-prefix", action="append", default=[],
+                   help="Name prefix of collision meshes (default COL_ and UCX_). They are listed as markers with their "
+                        "full names and left out of triangle, vertex, material and skinning counts.")
     p.add_argument("--moving-part", action="append", default=[], help="Object or bone that must be separate (repeatable).")
     p.add_argument("--clip-step", type=int, default=1, help="Measure every Nth frame for clipping (default 1: every frame).")
     p.add_argument("--no-self-intersection", action="store_true", help="Skip the self-intersection test (ground clipping is still measured).")
@@ -211,8 +216,13 @@ def disconnect_bones() -> int:
 # scene helpers
 
 
+def is_collider(obj) -> bool:
+    return obj.type == "MESH" and any(obj.name.upper().startswith(p.upper()) for p in COLLIDER_PREFIXES)
+
+
 def meshes() -> list:
-    return [o for o in bpy.context.scene.objects if o.type == "MESH"]
+    """Render meshes only: collider meshes (COL_, UCX_) are left out of every count."""
+    return [o for o in bpy.context.scene.objects if o.type == "MESH" and not is_collider(o)]
 
 
 def armatures() -> list:
@@ -554,10 +564,13 @@ def measure_rig(b: br.ReportBuilder, args, file_format: str, fbx_axes: dict | No
 
 def measure_sockets(b: br.ReportBuilder, args, rig: dict, state: dict, file_format: str) -> None:
     sockets, parents, worlds = [], {}, {}
+    colliders = []
     for obj in bpy.context.scene.objects:
-        if obj.type != "EMPTY":
+        if is_collider(obj):
+            colliders.append(obj.name)
+        elif obj.type != "EMPTY":
             continue
-        name = strip_prefix(obj.name, args.socket_prefix)
+        name = obj.name if is_collider(obj) else strip_prefix(obj.name, args.socket_prefix)
         sockets.append(name)
         if obj.parent is None:
             parents[name] = "scene_root"
@@ -576,6 +589,7 @@ def measure_sockets(b: br.ReportBuilder, args, rig: dict, state: dict, file_form
                 sockets.append(name)
                 parents[name] = f"bone:{bone.name}"
                 worlds[name] = tuple(arm.matrix_world @ bone.head_local)
+    b.detail["colliderMeshes"] = sorted(colliders)
     dupes = sorted({s for s in sockets if sockets.count(s) > 1})
     if dupes:
         b.warn(f"duplicate socket names: {', '.join(dupes)}")
@@ -727,6 +741,8 @@ def manifest_check(args, rel_path: str) -> tuple[bool, str]:
 
 def main() -> int:
     args = parse_args(script_argv())
+    if args.collider_prefix:
+        COLLIDER_PREFIXES[:] = list(args.collider_prefix)
     asset_root = args.asset_root.resolve()
     if not asset_root.is_dir():
         log(f"ERROR asset root {asset_root} is not a folder")

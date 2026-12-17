@@ -23,7 +23,12 @@ v01's headset rejection): passing tests never stand in for a headset verdict on 
 
 ### Creature and companion
 
-Both are tier C, `animated`, and measure their exports with the Blender export report
+Both declare a body plan and use `dependencyModel: 2` (`HERO_SEMANTIC_ROLES.md`). The creature
+template refuses to start without one: `new --template creature --asset-id <id> --morphology
+biped,mechanical` (one body: biped, quadruped, multi_legged, flying or aquatic, plus traits). The
+companion defaults to `biped,companion`. Markers and actions are role-based (`socket_roles`,
+`clip_roles`): the body plan brings its own (a biped needs two feet, a quadruped four), and
+`params.required` adds the asset's own. Both are tier C, `animated`, and measure their exports with the Blender export report
 (`BLENDER_EXPORT_REPORT.md`). On top of the usual stages they add three animation checks read from the
 animation export:
 
@@ -118,6 +123,9 @@ Then, on the PC that holds the files:
 - **Clips:** `params.clips` lists the required clip names, `params.looping` the ones that must loop,
   and `params.minFrames` the shortest allowed clip. Add clips the asset needs; never remove one
   without saying why in the manifest's `notes`.
+- **Roles (creatures, companions):** `params.required` adds roles to the body plan's. The file's own
+  names are mapped in `semanticMap` as proposed aliases; only Terry's approval makes them count, and
+  only an approved waiver removes a role the body plan needs.
 - **Tests:** each gameplay requirement's `ingest.categories` names the Unity test categories that
   prove it, for example `MK3Courier.Helm`. Gameplay integration adds those categories to the tests.
 - **Headset verdicts:** add one `human_acceptance` per thing Terry must judge in the headset. Each

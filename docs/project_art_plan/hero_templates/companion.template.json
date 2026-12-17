@@ -8,13 +8,19 @@
       "assetId",
       "displayName"
     ],
-    "howTo": "python3 tools/hero_evidence_gate.py new --template companion --asset-id <id> --display-name \"<name>\". Measure the exports with tools/art_pipeline/blender_export_report.py (BLENDER_EXPORT_REPORT.md). Every number marked provisional is a starting point to confirm with Terry; the 72 FPS Quest 3S baseline and 90 FPS enhanced target are his 2026-12-17 decisions. Socket and clip lists are provisional: edit them to the asset's own contract before the first export."
+    "howTo": "python3 tools/hero_evidence_gate.py new --template companion --asset-id <id> --display-name \"<name>\". Measure the exports with tools/art_pipeline/blender_export_report.py (BLENDER_EXPORT_REPORT.md). Every number marked provisional is a starting point to confirm with Terry; the 72 FPS Quest 3S baseline and 90 FPS enhanced target are his 2026-12-17 decisions. Socket and clip lists are provisional: edit them to the asset's own contract before the first export.",
+    "morphologyNote": "Defaults to biped + companion; pass --morphology flying,companion (or another body) for a different body."
   },
   "assetId": "{{assetId}}",
   "displayName": "{{displayName}}",
   "assetClass": "companion",
   "tier": "C",
   "motion": "animated",
+  "morphology": [
+    "biped",
+    "companion"
+  ],
+  "dependencyModel": 2,
   "version": 1,
   "docs": [
     "docs/project_art_plan/HERO_ACCEPTANCE_TEMPLATES.md",
@@ -183,21 +189,18 @@
     {
       "id": "rig.sockets",
       "stage": "rig",
-      "kind": "sockets",
+      "kind": "socket_roles",
       "owner": "asset_production",
-      "title": "Companion sockets: head and gaze for look-at, carry point, status effect, voice and a UI anchor for prompts",
+      "title": "Markers for this body plan, plus the asset's own extras",
       "params": {
-        "sockets": [
-          "head",
-          "gaze",
+        "required": [
           "mouth",
-          "carry_point",
-          "vfx_status",
           "audio_voice",
-          "ui_anchor"
+          "ui_anchor",
+          "vfx_status"
         ],
         "provisional": [
-          "sockets"
+          "required"
         ]
       },
       "ingest": {
@@ -230,33 +233,20 @@
     {
       "id": "animation.clip_set",
       "stage": "animation",
-      "kind": "clip_set",
+      "kind": "clip_roles",
       "owner": "asset_production",
-      "title": "Every clip the companion needs exists and the cycles loop",
+      "title": "Every action in the contract exists under its role, loops where it must, and is a real motion",
       "params": {
-        "clips": [
-          "idle",
+        "required": [
           "idle_fidget",
-          "walk",
           "run",
-          "turn_in_place",
-          "look_at",
-          "greet",
           "point",
           "react_happy",
-          "react_alert",
-          "wait"
-        ],
-        "looping": [
-          "idle",
-          "walk",
-          "run",
-          "wait"
+          "react_alert"
         ],
         "minFrames": 8,
         "provisional": [
-          "clips",
-          "looping",
+          "required",
           "minFrames"
         ]
       },

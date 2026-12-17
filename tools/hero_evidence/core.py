@@ -16,6 +16,15 @@ Vocabulary
   when the sources change: rewording a requirement never clears a rejection.
 - A *placeholder* source (flagged, or a hash that is obviously not a real
   file's) can never let a requirement count as satisfied.
+- Every requirement is on a *track*: ``engineering`` (measurements and tests
+  that run on the exported files) or ``visual`` (concept, captures and human
+  verdicts). The asset verdict needs both; each track also gets a verdict of
+  its own so established engineering evidence is visible while visual
+  acceptance is still open.
+- *dependencyModel 2* (opt-in per manifest): an engineering requirement no
+  longer depends on concept-stage sources, because concept art never feeds a
+  measurement or a test. Manifests without it keep the original rule, so
+  historical records keep their fingerprints.
 """
 
 from __future__ import annotations
@@ -34,6 +43,9 @@ SOURCE_LOCATIONS = ("repo", "external")
 ARTIFACT_LOCATIONS = ("repo", "external")
 ASSET_TIERS = ("A", "B", "B+", "C")
 MOTIONS = ("static", "animated", "vehicle")
+DEPENDENCY_MODELS = (1, 2)
+TRACKS = ("engineering", "visual")
+TRACK_ESTABLISHED = "established"
 EMPTY_FILE_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 # Requirement outcomes, best to worst for reporting order.
@@ -107,6 +119,7 @@ class AssetResult:
     expected_verdict: str | None
     requirements: list[RequirementResult]
     findings: list[Finding]
+    tracks: dict[str, str] = field(default_factory=dict)
 
     @property
     def errors(self) -> list[Finding]:
@@ -120,6 +133,7 @@ class AssetResult:
             "manifestVersion": self.version,
             "tier": self.tier,
             "verdict": self.verdict,
+            "tracks": dict(self.tracks),
             "expectedVerdict": self.expected_verdict,
             "requirements": [r.to_dict() for r in self.requirements],
             "findings": [asdict(f) for f in self.findings],
@@ -230,12 +244,22 @@ class Policy:
     requirement_kinds: dict[str, dict[str, Any]]
     tier_rules: dict[str, dict[str, Any]]
     motion_rules: dict[str, dict[str, Any]] = field(default_factory=dict)
+    morphology: dict[str, Any] = field(default_factory=dict)
+    engineering_excludes_stages: tuple[str, ...] = ()
 
     def stage_index(self, stage: str) -> int:
         return self.stages.index(stage)
 
     def authority(self, evidence_kind: str) -> str:
         return str(self.evidence_kinds.get(evidence_kind, {}).get("authority", ""))
+
+    def track(self, req: dict[str, Any]) -> str:
+        """engineering or visual: the requirement's own track, else its kind's."""
+        explicit = req.get("track")
+        if explicit in TRACKS:
+            return str(explicit)
+        kind_track = self.requirement_kinds.get(str(req.get("kind")), {}).get("track")
+        return str(kind_track) if kind_track in TRACKS else "visual"
 
 
 def load_policy(path: Path) -> Policy:
@@ -253,6 +277,17 @@ def load_policy(path: Path) -> Policy:
         str(name): tuple(str(a) for a in agents)
         for name, agents in (data.get("lanes") or {}).items()
     }
+    morphology: dict[str, Any] = {}
+    morphology_ref = data.get("morphology")
+    if nonempty(morphology_ref):
+        morphology_path = path.parent / str(morphology_ref)
+        if morphology_path.is_file():
+            morphology = load_json(morphology_path)
+            if not isinstance(morphology, dict):
+                raise HeroEvidenceError(f"{morphology_path}: root must be an object.")
+        else:
+            # Only manifests that use morphology need the file; they report it missing.
+            morphology = {"_missing": str(morphology_ref)}
     return Policy(
         stages=tuple(stages),
         lanes=lanes,
@@ -262,6 +297,8 @@ def load_policy(path: Path) -> Policy:
         requirement_kinds=requirement_kinds,
         tier_rules=dict(data.get("tierRules") or {}),
         motion_rules=dict(data.get("motionRules") or {}),
+        morphology=morphology,
+        engineering_excludes_stages=tuple(str(s) for s in data.get("engineeringExcludesStages") or []),
     )
 
 
@@ -288,6 +325,14 @@ class Context:
 # Validators: kind -> fn(requirement, evidence, context, manifest) -> problems.
 Validator = Callable[[dict[str, Any], dict[str, Any], Context, "Manifest"], list[str]]
 VALIDATORS: dict[str, Validator] = {}
+# Extra content folded into a requirement's hash, by requirement kind: lets a
+# kind whose meaning depends on manifest-level data (morphology, approved
+# aliases) go stale when that data changes. Kinds without a hook hash as before.
+HashExtra = Callable[[dict[str, Any], "Manifest", Policy], Any]
+HASH_EXTRAS: dict[str, HashExtra] = {}
+# Structure checks on a whole manifest, run after the built-in ones.
+ManifestCheck = Callable[["Manifest", Context], list[Finding]]
+MANIFEST_CHECKS: list[ManifestCheck] = []
 
 
 def register_validator(kind: str) -> Callable[[Validator], Validator]:
@@ -432,6 +477,8 @@ def load_manifest(
         VERDICT_REJECTED,
     ):
         err("EXPECT_VERDICT_INVALID", "expectVerdict must be accepted, incomplete or rejected.")
+    if data.get("dependencyModel", 1) not in DEPENDENCY_MODELS:
+        err("DEPENDENCY_MODEL_INVALID", f"dependencyModel must be one of {list(DEPENDENCY_MODELS)}.")
 
     # Sources -------------------------------------------------------------
     sources: dict[str, dict[str, Any]] = {}
@@ -527,6 +574,16 @@ def load_manifest(
         kind = req.get("kind")
         if kind not in ctx.policy.requirement_kinds or kind not in VALIDATORS:
             err("REQUIREMENT_KIND_UNKNOWN", f"requirement {rid} kind {kind!r} is not registered.", rid)
+        if "track" in req:
+            # A requirement may move itself to the stricter visual track, never
+            # the other way: a likeness or keeper check relabelled engineering
+            # would let engineering read as established without Terry's eyes.
+            kind_track = ctx.policy.requirement_kinds.get(str(kind), {}).get("track", "visual")
+            if req.get("track") not in TRACKS:
+                err("TRACK_INVALID", f"requirement {rid} track must be one of {list(TRACKS)}.", rid)
+            elif req.get("track") == "engineering" and kind_track != "engineering":
+                err("TRACK_OVERRIDE_INVALID",
+                    f"requirement {rid} is a {kind} check, which belongs to the visual track; it cannot be moved to engineering.", rid)
         if not nonempty(req.get("title")):
             err("REQUIREMENT_TITLE_REQUIRED", f"requirement {rid} needs a title.", rid)
         owner = req.get("owner")
@@ -624,6 +681,8 @@ def load_manifest(
         manifest.requirement_refs[rid] = refs
 
     findings.extend(_tier_findings(manifest, ctx))
+    for check in MANIFEST_CHECKS:
+        findings.extend(check(manifest, ctx))
     return manifest, findings
 
 
@@ -736,10 +795,17 @@ def _motion_findings(
 # Fingerprints
 
 
+def dependency_model(manifest: Manifest) -> int:
+    model = manifest.data.get("dependencyModel", 1)
+    return model if model in DEPENDENCY_MODELS else 1
+
+
 def requirement_sources(manifest: Manifest, req: dict[str, Any], policy: Policy) -> list[str]:
     """Sources a requirement depends on: explicit dependsOn, else every source
     from the same or an earlier stage (a concept change stales everything after
-    it; an animation change does not stale geometry)."""
+    it; an animation change does not stale geometry). Under dependencyModel 2
+    an engineering requirement skips the stages in engineeringExcludesStages
+    (concept): a measurement or test of the exported files never reads them."""
     explicit = req.get("dependsOn")
     if explicit:
         return sorted(str(s) for s in explicit)
@@ -747,10 +813,15 @@ def requirement_sources(manifest: Manifest, req: dict[str, Any], policy: Policy)
     if stage not in policy.stages:
         return sorted(manifest.sources)
     limit = policy.stage_index(stage)
+    skip: tuple[str, ...] = ()
+    if dependency_model(manifest) == 2 and policy.track(req) == "engineering":
+        skip = policy.engineering_excludes_stages
     return sorted(
         sid
         for sid, src in manifest.sources.items()
-        if src.get("stage") in policy.stages and policy.stage_index(src["stage"]) <= limit
+        if src.get("stage") in policy.stages
+        and policy.stage_index(src["stage"]) <= limit
+        and src.get("stage") not in skip
     )
 
 
@@ -772,6 +843,9 @@ def requirement_hash(manifest: Manifest, req: dict[str, Any], policy: Policy) ->
         "accepts": accepted_kinds(req, policy),
         "refs": manifest.requirement_refs.get(rid, []),
     }
+    extra = HASH_EXTRAS.get(str(req.get("kind")))
+    if extra is not None:
+        payload["semantic"] = extra(req, manifest, policy)
     return sha256_text("hero-evidence-requirement-v1\n" + canonical_json(payload))
 
 
@@ -977,6 +1051,7 @@ def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context)
     placeholder_sources = sorted(
         sid for sid, src in manifest.sources.items() if is_placeholder_source(src)
     )
+    tracks = track_verdicts(manifest, results, ctx.policy)
     extra: list[Finding] = []
     if verdict == VERDICT_ACCEPTED and placeholder_sources:
         verdict = VERDICT_INCOMPLETE
@@ -992,7 +1067,16 @@ def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context)
 
     # Order law: a green later stage over an open earlier stage is the exact
     # pattern that let SpikeStalker reach the headset. Warn loudly.
+    # Under dependencyModel 2 an engineering pass is judged against open
+    # engineering work only; open visual work is reported once, below, as
+    # ENGINEERING_ESTABLISHED_VISUAL_OPEN, so it is never hidden.
     stage_order = {s: i for i, s in enumerate(ctx.policy.stages)}
+    req_by_id = {str(req.get("id")): req for req in manifest.requirements}
+    split = dependency_model(manifest) == 2
+
+    def track_of(rid: str) -> str:
+        return ctx.policy.track(req_by_id.get(rid, {}))
+
     open_upstream: dict[int, list[str]] = {}
     for r in required:
         if r.outcome != SATISFIED and r.stage in stage_order:
@@ -1005,6 +1089,7 @@ def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context)
             for idx, ids in open_upstream.items()
             if idx < stage_order[r.stage]
             for rid in ids
+            if not (split and track_of(r.id) == "engineering" and track_of(rid) == "visual")
         ]
         if blockers:
             extra.append(
@@ -1017,6 +1102,19 @@ def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context)
                     r.id,
                 )
             )
+
+    if split and tracks.get("engineering") == TRACK_ESTABLISHED and tracks.get("visual") != TRACK_ESTABLISHED:
+        open_visual = sorted(r.id for r in required if track_of(r.id) == "visual" and r.outcome != SATISFIED)
+        extra.append(
+            Finding(
+                "warning",
+                "ENGINEERING_ESTABLISHED_VISUAL_OPEN",
+                "engineering evidence is established on its own, but visual acceptance is "
+                f"{tracks.get('visual')}: {', '.join(open_visual) or 'none open'}. "
+                "The asset is not accepted until both are.",
+                manifest.asset_id,
+            )
+        )
 
     expected = manifest.data.get("expectVerdict")
     if expected is not None and expected != verdict:
@@ -1039,7 +1137,29 @@ def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context)
         expected_verdict=expected,
         requirements=results,
         findings=list(findings) + extra,
+        tracks=tracks,
     )
+
+
+def track_verdicts(
+    manifest: Manifest, results: list[RequirementResult], policy: Policy
+) -> dict[str, str]:
+    """Per-track verdict over required requirements: rejected when any failed or
+    was rejected, established when all are satisfied, else incomplete. A track
+    with no required requirements is reported as none."""
+    req_by_id = {str(req.get("id")): req for req in manifest.requirements}
+    verdicts: dict[str, str] = {}
+    for track in TRACKS:
+        mine = [r for r in results if r.required and policy.track(req_by_id.get(r.id, {})) == track]
+        if not mine:
+            verdicts[track] = "none"
+        elif any(r.outcome in (REJECTED, FAILED) for r in mine):
+            verdicts[track] = VERDICT_REJECTED
+        elif all(r.outcome == SATISFIED for r in mine):
+            verdicts[track] = TRACK_ESTABLISHED
+        else:
+            verdicts[track] = VERDICT_INCOMPLETE
+    return verdicts
 
 
 def check_manifests(

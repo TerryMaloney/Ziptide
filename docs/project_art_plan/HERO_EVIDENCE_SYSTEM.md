@@ -291,6 +291,12 @@ An input that declares `sourceSha256` is compared with the current source hashes
 older than the newest source file it depends on is recorded as stale. Ingested records carry full
 UTC times, so a newer input always wins over an older one.
 
+## Body plans, roles and the engineering track
+
+Creatures and companions declare a body plan and use `socket_roles` / `clip_roles`; aliases need a
+named reviewer's approval, and engineering evidence can stand while visual acceptance is open
+(`dependencyModel: 2`). Full rules: `HERO_SEMANTIC_ROLES.md`.
+
 ## Acceptance templates
 
 `hero_evidence_gate.py new --template <class> --asset-id <id> --display-name "<name>"` starts a new
@@ -314,13 +320,16 @@ see open decisions.
 
 ## Examples
 
-### SpikeStalker v02 — `spike_stalker.hero.json`, expected **incomplete**
+### SpikeStalker v03 — `spike_stalker.hero.json`, expected **incomplete**
 
-v02 imported and passed its movement and combat tests, but has no headset or visual acceptance, so
-it is `INCOMPLETE`. The reported passes carry no test counts and rest on placeholder sources, so they
-show as `INSUFFICIENT` until `local --pin` ingests the real Unity XML. The v01 headset rejections stay
-in the ledger as history and show as `STALE`, because v02 changed the sources. The triangle budget is
-14,500 (ratified); other numbers are provisional.
+v03 is a mechanical biped (`morphology: ["biped", "mechanical"]`, `dependencyModel: 2`). Its marker
+and action contract comes from the body plan plus SpikeStalker's own extras; the names GPT's export
+uses (`AimAnticipation`, `Discharge`, `Settle`, `Hit`, `ANCHOR_MuzzleRightHand`) are **proposed**
+aliases waiting for Terry. Actions with no clip at all (alert, run, stun, defeat) and the missing
+`audio_voice` marker are real failures until Terry either gets them made or changes the contract.
+The v01 headset rejections and the v02 reported records stay in the ledger unchanged. See
+`HERO_SEMANTIC_ROLES.md`. The v02 manifest is frozen at
+`tools/tests/fixtures/hero_evidence/spike_stalker_v02.hero.json`.
 
 ### Pilot 13 regression — `tools/tests/fixtures/hero_evidence/spike_stalker_v01_pilot13.hero.json`, expected **rejected**
 

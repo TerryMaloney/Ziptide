@@ -1,0 +1,642 @@
+{
+  "schema": "ziptide.hero_morphology/1",
+  "description": "Creature morphology profiles and the semantic role vocabulary used by the socket_roles and clip_roles requirement kinds (tools/hero_evidence/semantics.py). A manifest names one body plan and any number of traits in its morphology list. Profiles say which socket and clip roles a body needs; the manifest adds the roles its gameplay needs (an enemy's attacks) on its own requirement. Every list here is provisional until Terry ratifies it.",
+  "provisional": true,
+  "naming": {
+    "_note": "How a name on the export is read. Namespaces before ':' or '|' are dropped, then a marker-class prefix, then the name is split at capitals, digits and separators. 'L'/'Left' and 'R'/'Right' are read as the side. A role matches its canonical name exactly after this, or, for roles with matchPrefix, any name that starts with the role's stem ('WeakpointDorsal' is a weak_point). Synonyms never match on their own: they only explain a naming mismatch, which needs an approved alias in the manifest's semanticMap.",
+    "markerClasses": {
+      "anchor": {
+        "prefixes": [
+          "ANCHOR_",
+          "SOCKET_",
+          "MKR_",
+          "MARKER_"
+        ],
+        "description": "Attachment and aim points (empties or bones)."
+      },
+      "collider": {
+        "prefixes": [
+          "COL_",
+          "UCX_",
+          "HITBOX_"
+        ],
+        "description": "Collision and hit volumes."
+      }
+    },
+    "sideTokens": {
+      "l": "l",
+      "left": "l",
+      "r": "r",
+      "right": "r"
+    }
+  },
+  "socketRoles": {
+    "head_look": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "head",
+        "look",
+        "gaze",
+        "eye",
+        "eyes",
+        "lookat",
+        "aim"
+      ],
+      "description": "Where the creature looks from; drives head aim and the player's read of attention."
+    },
+    "mouth": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "jaw",
+        "maw",
+        "mouth"
+      ],
+      "description": "Organic mouth for bite and voice effects."
+    },
+    "weak_point": {
+      "class": "anchor",
+      "allowBone": true,
+      "matchPrefix": true,
+      "synonyms": [
+        "weak",
+        "core",
+        "crit",
+        "critical"
+      ],
+      "description": "Where a hit counts as a weak-point hit.",
+      "stem": "weakpoint"
+    },
+    "vfx_windup": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "windup",
+        "charge",
+        "muzzle",
+        "emitter",
+        "barrel",
+        "vfx"
+      ],
+      "description": "Where the attack wind-up effect plays."
+    },
+    "audio_voice": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "voice",
+        "audio",
+        "vocal",
+        "speaker",
+        "sound"
+      ],
+      "description": "Where voice and idle sounds come from."
+    },
+    "body_center": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "center",
+        "centre",
+        "core",
+        "pelvis",
+        "hips",
+        "spine"
+      ],
+      "description": "Centre of mass for flying and swimming bodies."
+    },
+    "foot_l": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "foot",
+        "ankle",
+        "toe",
+        "heel",
+        "paw",
+        "hoof"
+      ],
+      "description": "Left foot contact (biped)."
+    },
+    "foot_r": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "foot",
+        "ankle",
+        "toe",
+        "heel",
+        "paw",
+        "hoof"
+      ],
+      "description": "Right foot contact (biped)."
+    },
+    "foot_fl": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "frontleft",
+        "foreleft",
+        "foot",
+        "paw",
+        "hoof"
+      ],
+      "description": "Front left foot contact (quadruped)."
+    },
+    "foot_fr": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "frontright",
+        "foreright",
+        "foot",
+        "paw",
+        "hoof"
+      ],
+      "description": "Front right foot contact (quadruped)."
+    },
+    "foot_bl": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "backleft",
+        "rearleft",
+        "hindleft",
+        "foot",
+        "paw",
+        "hoof"
+      ],
+      "description": "Back left foot contact (quadruped)."
+    },
+    "foot_br": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "backright",
+        "rearright",
+        "hindright",
+        "foot",
+        "paw",
+        "hoof"
+      ],
+      "description": "Back right foot contact (quadruped)."
+    },
+    "leg_tip": {
+      "class": "anchor",
+      "allowBone": true,
+      "matchPrefix": true,
+      "multiple": true,
+      "synonyms": [
+        "foot",
+        "claw",
+        "tip",
+        "leg"
+      ],
+      "description": "One contact point per leg (multi-legged); count with minCount.",
+      "stem": "leg"
+    },
+    "hand_l": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "hand",
+        "wrist",
+        "grip",
+        "claw"
+      ],
+      "description": "Left hand."
+    },
+    "hand_r": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "hand",
+        "wrist",
+        "grip",
+        "claw"
+      ],
+      "description": "Right hand."
+    },
+    "carry_point": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "carry",
+        "hold",
+        "grab",
+        "item"
+      ],
+      "description": "Where a companion holds an item."
+    },
+    "ui_anchor": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "ui",
+        "label",
+        "nameplate",
+        "hud"
+      ],
+      "description": "Where floating UI attaches."
+    },
+    "body_collider": {
+      "class": "collider",
+      "allowBone": false,
+      "matchPrefix": true,
+      "synonyms": [
+        "body",
+        "capsule",
+        "hull",
+        "torso"
+      ],
+      "description": "Main body collision volume (COL_Body...).",
+      "stem": "body"
+    },
+    "hitbox": {
+      "class": "collider",
+      "allowBone": false,
+      "matchPrefix": true,
+      "multiple": true,
+      "synonyms": [
+        "hit",
+        "hurt",
+        "damage"
+      ],
+      "description": "Damage-receiving volumes (COL_Hitbox_...); count with minCount.",
+      "stem": "hitbox"
+    },
+    "vfx_status": {
+      "class": "anchor",
+      "allowBone": true,
+      "synonyms": [
+        "status",
+        "mood",
+        "glow"
+      ],
+      "description": "Where a companion shows its state (glow, icon)."
+    }
+  },
+  "clipRoles": {
+    "idle": {
+      "loop": true,
+      "synonyms": [
+        "rest",
+        "stand",
+        "breathe",
+        "hold"
+      ]
+    },
+    "alert": {
+      "synonyms": [
+        "notice",
+        "spot",
+        "aware",
+        "detect",
+        "react"
+      ]
+    },
+    "walk": {
+      "loop": true,
+      "synonyms": [
+        "stride",
+        "step",
+        "move",
+        "patrol"
+      ]
+    },
+    "run": {
+      "loop": true,
+      "synonyms": [
+        "sprint",
+        "charge",
+        "dash",
+        "gallop"
+      ]
+    },
+    "turn": {
+      "synonyms": [
+        "turninplace",
+        "rotate",
+        "pivot",
+        "spin"
+      ]
+    },
+    "attack_windup": {
+      "synonyms": [
+        "windup",
+        "anticipation",
+        "aim",
+        "telegraph",
+        "charge",
+        "tell"
+      ]
+    },
+    "attack_strike": {
+      "synonyms": [
+        "strike",
+        "attack",
+        "fire",
+        "shoot",
+        "discharge",
+        "bite",
+        "slash",
+        "swipe",
+        "lunge"
+      ]
+    },
+    "attack_recover": {
+      "synonyms": [
+        "recover",
+        "recovery",
+        "settle",
+        "cooldown",
+        "reset"
+      ]
+    },
+    "hit_react": {
+      "synonyms": [
+        "hit",
+        "hurt",
+        "flinch",
+        "damage",
+        "impact",
+        "stagger"
+      ]
+    },
+    "stun": {
+      "synonyms": [
+        "stunned",
+        "daze",
+        "dazed",
+        "shock"
+      ]
+    },
+    "defeat": {
+      "synonyms": [
+        "death",
+        "die",
+        "dead",
+        "disabled",
+        "destroyed",
+        "collapse",
+        "shutdown"
+      ]
+    },
+    "idle_hover": {
+      "loop": true,
+      "synonyms": [
+        "hover",
+        "flyidle",
+        "float"
+      ]
+    },
+    "fly_forward": {
+      "loop": true,
+      "synonyms": [
+        "fly",
+        "glide",
+        "flap",
+        "cruise"
+      ]
+    },
+    "swim_idle": {
+      "loop": true,
+      "synonyms": [
+        "tread",
+        "float",
+        "drift"
+      ]
+    },
+    "swim_forward": {
+      "loop": true,
+      "synonyms": [
+        "swim",
+        "paddle"
+      ]
+    },
+    "greet": {
+      "synonyms": [
+        "hello",
+        "wave",
+        "welcome"
+      ]
+    },
+    "look_at": {
+      "synonyms": [
+        "look",
+        "glance",
+        "lookat",
+        "watch"
+      ]
+    },
+    "wait": {
+      "loop": true,
+      "synonyms": [
+        "waiting",
+        "standby"
+      ]
+    },
+    "point": {
+      "synonyms": [
+        "gesture",
+        "indicate"
+      ]
+    },
+    "react_happy": {
+      "synonyms": [
+        "happy",
+        "cheer",
+        "celebrate"
+      ]
+    },
+    "react_alert": {
+      "synonyms": [
+        "warn",
+        "alarm",
+        "worried"
+      ]
+    },
+    "idle_fidget": {
+      "synonyms": [
+        "fidget",
+        "idle_variant",
+        "idle_break"
+      ]
+    }
+  },
+  "profiles": {
+    "biped": {
+      "kind": "body",
+      "description": "Two legs. Ground contact through two feet.",
+      "groundContact": true,
+      "sockets": {
+        "required": [
+          "head_look",
+          "foot_l",
+          "foot_r"
+        ],
+        "recommended": [
+          "hand_l",
+          "hand_r"
+        ]
+      },
+      "clips": {
+        "required": [
+          "idle",
+          "walk",
+          "turn"
+        ],
+        "recommended": [
+          "run",
+          "alert"
+        ]
+      }
+    },
+    "quadruped": {
+      "kind": "body",
+      "description": "Four legs. Ground contact through front and back feet.",
+      "groundContact": true,
+      "sockets": {
+        "required": [
+          "head_look",
+          "foot_fl",
+          "foot_fr",
+          "foot_bl",
+          "foot_br"
+        ],
+        "recommended": []
+      },
+      "clips": {
+        "required": [
+          "idle",
+          "walk",
+          "turn"
+        ],
+        "recommended": [
+          "run",
+          "alert"
+        ]
+      }
+    },
+    "multi_legged": {
+      "kind": "body",
+      "description": "Six or more legs. One contact point per leg.",
+      "groundContact": true,
+      "sockets": {
+        "required": [
+          "head_look",
+          "leg_tip"
+        ],
+        "recommended": []
+      },
+      "minCount": {
+        "leg_tip": 6
+      },
+      "clips": {
+        "required": [
+          "idle",
+          "walk",
+          "turn"
+        ],
+        "recommended": [
+          "run",
+          "alert"
+        ]
+      }
+    },
+    "flying": {
+      "kind": "body",
+      "description": "Moves through the air. No ground contact; ground-penetration checks do not apply in flight clips.",
+      "groundContact": false,
+      "sockets": {
+        "required": [
+          "head_look",
+          "body_center"
+        ],
+        "recommended": []
+      },
+      "clips": {
+        "required": [
+          "idle_hover",
+          "fly_forward",
+          "turn"
+        ],
+        "recommended": [
+          "alert"
+        ]
+      }
+    },
+    "aquatic": {
+      "kind": "body",
+      "description": "Moves through water. No ground contact.",
+      "groundContact": false,
+      "sockets": {
+        "required": [
+          "head_look",
+          "body_center"
+        ],
+        "recommended": []
+      },
+      "clips": {
+        "required": [
+          "swim_idle",
+          "swim_forward",
+          "turn"
+        ],
+        "recommended": [
+          "alert"
+        ]
+      }
+    },
+    "mechanical": {
+      "kind": "trait",
+      "description": "Built, not grown: rigid parts and explicit collision volumes. Organic-only roles do not apply.",
+      "sockets": {
+        "required": [
+          "body_collider",
+          "hitbox"
+        ],
+        "recommended": [
+          "weak_point"
+        ]
+      },
+      "minCount": {
+        "hitbox": 1
+      },
+      "notApplicable": [
+        "mouth"
+      ],
+      "clips": {
+        "required": [],
+        "recommended": []
+      }
+    },
+    "companion": {
+      "kind": "trait",
+      "description": "Friendly follower: reads attention and holds items; never moves the player's camera.",
+      "sockets": {
+        "required": [
+          "head_look",
+          "carry_point"
+        ],
+        "recommended": [
+          "audio_voice",
+          "ui_anchor"
+        ]
+      },
+      "clips": {
+        "required": [
+          "greet",
+          "look_at",
+          "wait"
+        ],
+        "recommended": [
+          "point",
+          "react_happy",
+          "react_alert"
+        ]
+      }
+    }
+  }
+}

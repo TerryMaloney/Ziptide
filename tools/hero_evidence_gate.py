@@ -13,6 +13,9 @@ Commands
                reads Unity XML, Blender export reports, plates, captures, Quest
                frame timing and human decisions from the asset's evidence inbox,
                writes a local ledger and prints the verdict. Nothing is uploaded.
+  roles        show how a creature's markers and clips match their semantic roles
+               on one Blender export report (canonical, approved alias, naming
+               mismatch or absent); reads only
   new          start a manifest from an acceptance template (ship, vehicle, ...)
   fingerprint  print the sourceFingerprint and requirementHash for one requirement
   stub         print a ready-to-fill evidence record for one requirement
@@ -73,6 +76,8 @@ def format_asset(result: he.AssetResult) -> list[str]:
         f"HERO_EVIDENCE {result.verdict.upper()} asset={result.asset_id} "
         f"version={result.version} tier={result.tier} name={result.display_name!r}"
     ]
+    if result.tracks:
+        lines.append("  tracks: " + " ".join(f"{k}={v}" for k, v in result.tracks.items()))
     counts: dict[str, int] = {}
     for req in result.requirements:
         if req.required:
@@ -175,8 +180,16 @@ def cmd_local(args: argparse.Namespace) -> int:
         return EXIT_OPERATIONAL_ERROR
     manifest_path = find_manifest(ctx.root, args.asset)
     inbox = args.inbox.resolve() if args.inbox else None
+    source_paths: dict[str, str] = {}
+    for item in args.source_path:
+        sid, sep, value = item.partition("=")
+        if not sep or not sid.strip() or not value.strip():
+            print(f"HERO_EVIDENCE_ERROR --source-path takes ID=PATH, not {item!r}")
+            return EXIT_OPERATIONAL_ERROR
+        source_paths[sid.strip()] = value.strip()
     manifest, result, changed = he_ingest.ingest(
-        manifest_path, ctx, inbox=inbox, pin=args.pin, recorded_by=args.recorded_by
+        manifest_path, ctx, inbox=inbox, pin=args.pin, recorded_by=args.recorded_by,
+        source_paths=source_paths,
     )
     if changed:
         he_ingest.write_manifest(manifest_path, manifest.data)
@@ -215,8 +228,48 @@ def cmd_local(args: argparse.Namespace) -> int:
         code = EXIT_INCOMPLETE
     else:
         code = EXIT_OK
-    print(f"HERO_EVIDENCE_LOCAL_VERDICT {asset.asset_id}={asset.verdict.upper()} exit={code}")
+    tracks = " ".join(f"{k}={v}" for k, v in asset.tracks.items())
+    print(f"HERO_EVIDENCE_LOCAL_VERDICT {asset.asset_id}={asset.verdict.upper()} {tracks} exit={code}")
     return code
+
+
+def cmd_roles(args: argparse.Namespace) -> int:
+    """Show how each semantic role is matched on one export report, so a
+    naming mismatch can be told from a missing marker or clip before approving
+    an alias. Reads only; records nothing."""
+    from hero_evidence import blender_report, semantics
+
+    ctx = make_context(args)
+    manifest_path = find_manifest(ctx.root, args.asset)
+    manifest, findings = he.load_manifest(manifest_path, ctx)
+    assert manifest is not None
+    for finding in findings:
+        if finding.code.startswith(("MORPHOLOGY", "ROLE", "ALIAS", "SEMANTIC")):
+            print(f"  {finding.severity.upper()} {finding.code}: {finding.message}")
+    report = he.core.load_json(args.report)
+    if not isinstance(report, dict) or report.get("schema") != blender_report.SCHEMA:
+        print(f"HERO_EVIDENCE_ERROR {args.report} is not a {blender_report.SCHEMA} report")
+        return EXIT_OPERATIONAL_ERROR
+    measured = json.loads(json.dumps(report.get("measurements") or {}))
+    blender_report.strip_incomplete(measured, report.get("incomplete") or {})
+    reqs = [r for r in manifest.requirements if r.get("kind") in semantics.SEMANTIC_KINDS]
+    if args.requirement:
+        reqs = [r for r in reqs if r.get("id") in args.requirement]
+    if not reqs:
+        print("HERO_EVIDENCE_ERROR no socket_roles or clip_roles requirement to explain")
+        return EXIT_OPERATIONAL_ERROR
+    print(f"HERO_EVIDENCE_ROLES asset={manifest.asset_id} morphology={'+'.join(semantics.morphology_of(manifest)) or '-'}")
+    for req in reqs:
+        problems = semantics.role_problems(req, manifest, measured, ctx.policy)
+        outcome = "ok" if not problems else (
+            "cannot prove yet" if all(isinstance(p, he.core.Insufficient) for p in problems) else "fails")
+        print(f"  {req.get('id')} ({req.get('kind')}): {outcome}")
+        for row in semantics.explain(req, manifest, measured, ctx.policy):
+            need = "required" if row.required else "recommended"
+            names = ", ".join(row.names) or "-"
+            note = f"  {row.note}" if row.note else ""
+            print(f"    {row.status:<9} {need:<11} {row.role:<16} {names}{note}")
+    return EXIT_OK
 
 
 def cmd_new(args: argparse.Namespace) -> int:
@@ -229,7 +282,8 @@ def cmd_new(args: argparse.Namespace) -> int:
         print("HERO_EVIDENCE_ERROR new needs --template and --asset-id (or --list)")
         return EXIT_OPERATIONAL_ERROR
     data = he_templates.instantiate(
-        he_templates.load_template(root, args.template), args.asset_id, args.display_name or args.asset_id
+        he_templates.load_template(root, args.template), args.asset_id, args.display_name or args.asset_id,
+        [m.strip() for m in args.morphology.split(",") if m.strip()] if args.morphology else None,
     )
     out = args.out or (DEFAULT_MANIFEST_DIR / f"{args.asset_id}.hero.json")
     out = out if out.is_absolute() else root / out
@@ -323,14 +377,26 @@ def build_parser() -> argparse.ArgumentParser:
                        help="Record the real sha256 of sources found on this PC in the manifest.")
     local.add_argument("--recorded-by", default="local-ingest", help="Who ran it (e.g. gpt).")
     local.add_argument("--json-report", type=Path)
+    local.add_argument("--source-path", action="append", default=[], metavar="ID=PATH",
+                       help="Use this file (relative to --asset-root) for source ID in this run; "
+                            "written to the manifest only with --pin. Repeatable.")
     local.set_defaults(func=cmd_local)
+
+    roles = sub.add_parser("roles", parents=[common],
+                           help="Show how sockets and clips match their roles on one export report.")
+    roles.add_argument("asset", help="assetId or a manifest path.")
+    roles.add_argument("--report", type=Path, required=True, help="A ziptide.blender_export_report/1 JSON file.")
+    roles.add_argument("--requirement", action="append", default=[], help="Only this requirement id (repeatable).")
+    roles.set_defaults(func=cmd_roles)
 
     new = sub.add_parser("new", help="Start a manifest from an acceptance template.")
     new.add_argument("--root", type=Path, default=TOOLS_DIR.parent, help="Repository root.")
-    new.add_argument("--template", help="Template class: ship, vehicle, weapon, suit, machinery.")
+    new.add_argument("--template", help="Template class (see --list).")
     new.add_argument("--asset-id")
     new.add_argument("--display-name")
     new.add_argument("--out", type=Path)
+    new.add_argument("--morphology", help="Body plan for creatures and companions, e.g. biped,mechanical "
+                     "(profiles are in docs/project_art_plan/hero_morphology.json).")
     new.add_argument("--list", action="store_true", help="List the templates.")
     new.set_defaults(func=cmd_new)
 

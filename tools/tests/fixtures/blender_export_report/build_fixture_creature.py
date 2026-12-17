@@ -73,6 +73,15 @@ socket("head", (0, -0.5, 0.8), "head")
 socket("gaze", (0, -0.55, 0.85), "head")
 socket("weak_point", (0, 0.3, 0.5), "hips")
 
+# A collision mesh (COL_ prefix): a marker, never part of the render counts.
+bpy.ops.mesh.primitive_cube_add(size=0.3, location=(0, 0, 0.4))
+collider = bpy.context.object
+collider.name = "COL_BodyCapsule"
+collider.parent = arm
+collider.parent_type = "BONE"
+collider.parent_bone = "hips"
+collider.matrix_world.translation = (0, 0, 0.4)
+
 bpy.context.view_layer.objects.active = arm
 bpy.ops.object.mode_set(mode="POSE")
 pb = arm.pose.bones
