@@ -227,8 +227,9 @@ Exit codes: 0 accepted, 3 incomplete, 2 rejected or invalid, 1 could not run.
 Options: `--inbox` (default `<asset-root>/Builds/HeroEvidence/<assetId>/`), `--ledger` (default
 `ledger.hero-evidence.json` in the inbox), `--pin` (write the real source hashes into the manifest
 and drop placeholder flags; the manifest is the only repo file it changes), `--json-report`,
-`--today`. The inbox must be outside the repository, so evidence inputs cannot be committed by
-accident.
+`--today`. The inbox must be outside the repository or in a folder git ignores (the default
+`Builds/HeroEvidence/` is ignored), so evidence inputs cannot be committed by accident. That lets a
+checkout that also holds the art, such as `C:\Ziptide-gpt`, be its own asset root.
 
 ### Inbox layout and inputs
 

@@ -380,6 +380,32 @@ class BlenderReportIngestTests(unittest.TestCase):
         self.assertIn("ignored: textureMaxPx is both measured and incomplete", out)
 
 
+@unittest.skipUnless(shutil.which("git"), "needs git")
+class InboxInsideCheckoutTests(unittest.TestCase):
+    """GPT's folder is both the checkout and the asset root, so its inbox is under Builds/."""
+
+    def test_inbox_in_a_git_ignored_folder_of_the_checkout_is_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp) / "Ziptide-gpt"
+            (repo / "docs/project_art_plan/hero_assets").mkdir(parents=True)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            (repo / ".gitignore").write_text("[Bb]uilds/\n", encoding="utf-8")
+            shutil.copy(POLICY, repo / "docs/project_art_plan/hero_evidence_policy.json")
+            shutil.copy(SPIKE, repo / "docs/project_art_plan/hero_assets/spike_stalker.hero.json")
+            inbox = repo / "Builds/HeroEvidence/spike_stalker"
+            inbox.mkdir(parents=True)
+            code, out = run_gate("local", "spike_stalker", "--root", str(repo), "--asset-root", str(repo),
+                                 "--today", "2026-12-17")
+            self.assertEqual(hero_evidence_gate.EXIT_INCOMPLETE, code, out)
+            self.assertTrue((inbox / "ledger.hero-evidence.json").is_file())
+            tracked = repo / "evidence"
+            tracked.mkdir()
+            code, out = run_gate("local", "spike_stalker", "--root", str(repo), "--asset-root", str(repo),
+                                 "--inbox", str(tracked))
+            self.assertEqual(hero_evidence_gate.EXIT_OPERATIONAL_ERROR, code)
+            self.assertIn("git does not ignore it", out)
+
+
 @unittest.skipUnless(HAVE_BPY, "needs Blender's Python (import bpy); CI has none, the PC and `pip install bpy` do")
 class BlenderProducerTests(unittest.TestCase):
     """Runs the real producer on a synthetic creature: export, reimport, measure."""

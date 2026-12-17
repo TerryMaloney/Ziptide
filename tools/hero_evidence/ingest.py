@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
@@ -552,10 +553,11 @@ def ingest(
         folder.relative_to(ctx.asset_root.resolve())
     except ValueError as exc:
         raise HeroEvidenceError(f"inbox {folder} must be inside the asset root {ctx.asset_root}.") from exc
-    if _inside(folder, ctx.root):
+    if _inside(folder, ctx.root) and not _git_ignored(folder, ctx.root):
         raise HeroEvidenceError(
-            f"inbox {folder} is inside the repository; keep evidence inputs outside it so "
-            "proprietary files are never committed."
+            f"inbox {folder} is inside the repository and git does not ignore it; keep evidence inputs "
+            "outside the repository, or in an ignored folder such as Builds/, so proprietary files are "
+            "never committed."
         )
     if not folder.is_dir():
         raise HeroEvidenceError(f"inbox {folder} does not exist.")
@@ -742,6 +744,17 @@ def _sibling(metadata: Path, output: str) -> Path | None:
         if candidate.is_file():
             return candidate
     return None
+
+
+def _git_ignored(path: Path, root: Path) -> bool:
+    """True when git, run in the repository, says the path is ignored (Builds/ is)."""
+    try:
+        rel = path.resolve().relative_to(root.resolve()).as_posix()
+        done = subprocess.run(["git", "-C", str(root), "check-ignore", "-q", "--", rel + "/"],
+                              capture_output=True, timeout=30)
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return False
+    return done.returncode == 0
 
 
 def _inside(path: Path, root: Path) -> bool:
