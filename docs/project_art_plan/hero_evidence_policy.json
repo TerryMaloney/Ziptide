@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "description": "Policy for tools/hero_evidence_gate.py. Stages, evidence kinds, who may record what, and what a tier must prove. Edit numbers here, not in code.",
+  "stages": [
+    "contract",
+    "concept",
+    "geometry",
+    "rig",
+    "appearance",
+    "animation",
+    "gameplay",
+    "performance",
+    "acceptance"
+  ],
+  "lanes": {
+    "asset_production": ["claude-pc", "antigravity"],
+    "gameplay_integration": ["gpt"],
+    "verification": ["claude-cloud"],
+    "acceptance": ["terry"]
+  },
+  "humanReviewers": ["terry"],
+  "devices": ["quest3", "quest3s"],
+  "evidenceKinds": {
+    "concept_sheet": {
+      "authority": "artifact",
+      "description": "Approved concept images (2D law: silhouettes are settled in 2D).",
+      "requiredFields": []
+    },
+    "reference_plate": {
+      "authority": "automated",
+      "description": "tools/reference_plate.py output: keeper concept beside a render, with metadata JSON.",
+      "requiredFields": []
+    },
+    "dcc_measurement": {
+      "authority": "automated",
+      "description": "Numbers measured by a Blender/DCC script on the exported asset.",
+      "requiredFields": ["tool"]
+    },
+    "unity_import_audit": {
+      "authority": "automated",
+      "description": "Numbers read from the imported asset in the Unity editor (rig, sockets, materials, colliders).",
+      "requiredFields": ["tool"]
+    },
+    "unity_capture": {
+      "authority": "automated",
+      "description": "Editor or booth captures of the asset in Unity lighting.",
+      "requiredFields": []
+    },
+    "unity_editmode_tests": {
+      "authority": "automated",
+      "description": "Unity EditMode test run. Proves code contracts, never looks or movement.",
+      "requiredFields": ["tool"]
+    },
+    "unity_playmode_tests": {
+      "authority": "automated",
+      "description": "Unity PlayMode run with recorded measurements.",
+      "requiredFields": ["tool"]
+    },
+    "device_capture": {
+      "authority": "device",
+      "description": "Video or screenshots captured on a Quest headset build.",
+      "requiredFields": ["device", "build"]
+    },
+    "device_perf_capture": {
+      "authority": "device",
+      "description": "Frame timing and counts captured on a Quest headset build.",
+      "requiredFields": ["device", "build"],
+      "maxAgeDays": 30
+    },
+    "human_verdict": {
+      "authority": "human",
+      "description": "A named human reviewer's verdict, in their own words.",
+      "requiredFields": ["reviewer", "aspect", "statement"]
+    }
+  },
+  "requirementKinds": {
+    "artifact_set": { "defaultAccepts": ["concept_sheet", "unity_capture", "device_capture"] },
+    "metrics": { "defaultAccepts": ["dcc_measurement", "unity_import_audit", "unity_playmode_tests"] },
+    "sockets": { "defaultAccepts": ["unity_import_audit", "dcc_measurement"] },
+    "reference_plate": { "defaultAccepts": ["reference_plate"] },
+    "test_suite": { "defaultAccepts": ["unity_editmode_tests", "unity_playmode_tests"] },
+    "human_acceptance": { "defaultAccepts": ["human_verdict"] }
+  },
+  "tierRules": {
+    "C": {
+      "requiredStages": ["concept", "geometry", "rig", "appearance", "gameplay", "performance", "acceptance"],
+      "requireHumanDeviceAcceptance": true
+    },
+    "B+": {
+      "requiredStages": ["concept", "geometry", "appearance", "acceptance"],
+      "requireHumanDeviceAcceptance": true
+    },
+    "B": {
+      "requiredStages": ["concept", "acceptance"],
+      "requireHumanDeviceAcceptance": false
+    }
+  }
+}

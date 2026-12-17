@@ -21,6 +21,12 @@ This directory is the art/audio/presentation plan of record. Read the active spr
   THROW. Design authority is `../design/THE_CATCH.md` — read it before generating, because these six
   are one machine and the prompts only work if the generator knows what the machine does.
 
+### Hero asset verification
+
+- `HERO_EVIDENCE_SYSTEM.md` — versioned hero-asset manifests, source fingerprints and the evidence
+  checker (`tools/hero_evidence_gate.py`). A hero asset is accepted only when every stage, through
+  Terry's headset verdict, has current proof. SpikeStalker is the worked negative example.
+
 ## Canonical program sequence
 
 ### Forge I — generation

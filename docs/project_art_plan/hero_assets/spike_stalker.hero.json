@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "assetId": "spike_stalker",
+  "displayName": "SpikeStalker",
+  "assetClass": "creature",
+  "tier": "C",
+  "version": 1,
+  "example": true,
+  "expectVerdict": "rejected",
+  "about": "Negative example. Terry's report (2026-12-17): SpikeStalker passed 1,720 Unity tests but failed visual likeness and movement on the actual headset. The SpikeStalker files are not on GitHub, so source paths and sha256 values here are PLACEHOLDERS (sha256 of 'example-placeholder:<name>'), and requirement numbers come from CREATURE_PIPELINE_HANDOFF.md section 4 (proposed). The PC session replaces them with the real files and hashes.",
+  "docs": [
+    "docs/project_art_plan/CREATURE_QUALITY_V2_LIFE_LEAP.md",
+    "docs/project_art_plan/HERO_ASSET_STRATEGY.md"
+  ],
+  "sources": [
+    {
+      "id": "concept_hero",
+      "stage": "concept",
+      "location": "external",
+      "path": "art_intake/spike_stalker/concept_hero.png",
+      "sha256": "0e2eb279f4479e30fec3223eeaa254b09fd797cb1a216505f6a2431aeb973f6e"
+    },
+    {
+      "id": "concept_views",
+      "stage": "concept",
+      "location": "external",
+      "path": "art_intake/spike_stalker/concept_front_side_back.png",
+      "sha256": "ce74bc70e775e59a0d47762b01489d92dd5f41a9bd90389b06ffb38de67efe92"
+    },
+    {
+      "id": "mesh_glb",
+      "stage": "geometry",
+      "location": "external",
+      "path": "art_intake/spike_stalker/spike_stalker_tripo.glb",
+      "sha256": "0e872ecdac50e31eb0ba93b0429103289a365f6490cc5b5493b2a2b0e12f23dd"
+    },
+    {
+      "id": "unity_prefab",
+      "stage": "appearance",
+      "location": "external",
+      "path": "Ziptide/Assets/Ziptide/Creatures/SpikeStalker/SpikeStalker.prefab",
+      "sha256": "3430e5bc638d0a005e13f2a4bdb19d35d2e50ff9f3d7b3b86693a20361cd9ca2"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "concept.views",
+      "stage": "concept",
+      "kind": "artifact_set",
+      "owner": "asset_production",
+      "title": "Hero, front, side and back concept views in a neutral stance",
+      "accepts": [
+        "concept_sheet"
+      ],
+      "params": {
+        "roles": [
+          "hero",
+          "front",
+          "side",
+          "back"
+        ],
+        "minShortSidePx": 768
+      }
+    },
+    {
+      "id": "concept.keeper",
+      "stage": "concept",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry picks the keeper concept",
+      "params": {
+        "aspect": "concept_keeper"
+      }
+    },
+    {
+      "id": "geometry.budget",
+      "stage": "geometry",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "Signature creature mesh inside budget, real scale, clean pivots",
+      "params": {
+        "checks": [
+          {
+            "metric": "tris.lod0",
+            "max": 20000
+          },
+          {
+            "metric": "tris.lod1",
+            "max": 10000
+          },
+          {
+            "metric": "tris.lod2",
+            "max": 5000
+          },
+          {
+            "metric": "materials",
+            "max": 2
+          },
+          {
+            "metric": "textureMaxPx",
+            "max": 2048
+          },
+          {
+            "metric": "originAtFeet",
+            "eq": true
+          },
+          {
+            "metric": "forwardAxis",
+            "eq": "+Z"
+          },
+          {
+            "metric": "movingPartsSeparate",
+            "eq": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "geometry.reference_plate",
+      "stage": "geometry",
+      "kind": "reference_plate",
+      "owner": "verification",
+      "title": "Keeper concept beside a render of the current mesh (tools/reference_plate.py)",
+      "params": {
+        "conceptSource": "concept_hero"
+      }
+    },
+    {
+      "id": "rig.skeleton",
+      "stage": "rig",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "One skinned mesh, at most 4 influences, bones in budget",
+      "params": {
+        "checks": [
+          {
+            "metric": "skinnedMeshRenderers",
+            "eq": 1
+          },
+          {
+            "metric": "maxInfluences",
+            "max": 4
+          },
+          {
+            "metric": "bones",
+            "range": [
+              8,
+              30
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rig.sockets",
+      "stage": "rig",
+      "kind": "sockets",
+      "owner": "asset_production",
+      "title": "Creature sockets from the V2.2 passport socket map",
+      "params": {
+        "sockets": [
+          "head",
+          "gaze",
+          "mouth",
+          "weak_point",
+          "foot_fl",
+          "foot_fr",
+          "foot_bl",
+          "foot_br",
+          "vfx_windup",
+          "audio_voice"
+        ]
+      }
+    },
+    {
+      "id": "appearance.unity_captures",
+      "stage": "appearance",
+      "kind": "artifact_set",
+      "owner": "verification",
+      "title": "Unity turnaround in game lighting, matching the concept views",
+      "accepts": [
+        "unity_capture"
+      ],
+      "params": {
+        "roles": [
+          "front",
+          "side",
+          "back",
+          "three_quarter"
+        ]
+      }
+    },
+    {
+      "id": "animation.clip_set",
+      "stage": "animation",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "Clip set from the creature contract, looping where it must",
+      "accepts": [
+        "unity_import_audit"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "clips",
+            "includes": [
+              "idle",
+              "alert",
+              "walk",
+              "run",
+              "turn_in_place",
+              "attack_windup",
+              "attack_strike",
+              "attack_recover",
+              "hit_light",
+              "stun",
+              "disabled"
+            ]
+          },
+          {
+            "metric": "loopingClips",
+            "includes": [
+              "idle",
+              "walk",
+              "run"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gameplay.editmode_suite",
+      "stage": "gameplay",
+      "kind": "test_suite",
+      "owner": "gameplay_integration",
+      "title": "Unity EditMode suite green",
+      "params": {
+        "minTotal": 1
+      }
+    },
+    {
+      "id": "gameplay.locomotion",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Walks instead of sliding: clip speed matches velocity, feet stay planted",
+      "accepts": [
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "footSlideMetersPerSecond",
+            "max": 0.05
+          },
+          {
+            "metric": "clipSpeedRatio",
+            "range": [
+              0.9,
+              1.1
+            ]
+          },
+          {
+            "metric": "turnInPlace",
+            "eq": true
+          },
+          {
+            "metric": "movementDriver",
+            "excludes": [
+              "transform_position"
+            ]
+          },
+          {
+            "metric": "telegraphBeforeHitSeconds",
+            "min": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "performance.quest",
+      "stage": "performance",
+      "kind": "metrics",
+      "owner": "verification",
+      "title": "Holds frame rate on a Quest with the planned count on screen",
+      "accepts": [
+        "device_perf_capture"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "fpsP5",
+            "min": 72
+          },
+          {
+            "metric": "simultaneousCount",
+            "min": 3
+          },
+          {
+            "metric": "skinnedRenderersVisible",
+            "max": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "acceptance.likeness_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry: it looks like the keeper concept, in the headset",
+      "params": {
+        "aspect": "likeness",
+        "device": true
+      }
+    },
+    {
+      "id": "acceptance.movement_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry: it moves like a living creature, in the headset",
+      "params": {
+        "aspect": "movement",
+        "device": true
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "gameplay.editmode_suite.2026-12-17",
+      "requirement": "gameplay.editmode_suite",
+      "kind": "unity_editmode_tests",
+      "status": "pass",
+      "recordedAt": "2026-12-17",
+      "recordedBy": "claude-cloud",
+      "tool": "Unity Test Runner (EditMode)",
+      "sourceFingerprint": "d808790ce841629a2de88ecbd1f0846ffe642c02168cb989a068f27a1f365840",
+      "requirementHash": "50f2a2ca39b00da88205d4d60fa4f38659a4ec4be7bd1910ab957772fe011aa4",
+      "artifacts": [],
+      "measurements": {
+        "total": 1720,
+        "passed": 1720,
+        "failed": 0
+      },
+      "notes": "Count from Terry's 2026-12-17 message; date is when it was reported, not the run date."
+    },
+    {
+      "id": "acceptance.likeness_headset.tests-as-proof",
+      "requirement": "acceptance.likeness_headset",
+      "kind": "unity_editmode_tests",
+      "status": "pass",
+      "recordedAt": "2026-12-17",
+      "recordedBy": "claude-cloud",
+      "tool": "Unity Test Runner (EditMode)",
+      "sourceFingerprint": "d808790ce841629a2de88ecbd1f0846ffe642c02168cb989a068f27a1f365840",
+      "requirementHash": "c5b19ffe423249614fc4f582be5e87f8c169c9752316bc72e3fcd6f63e9563bb",
+      "artifacts": [],
+      "measurements": {
+        "total": 1720,
+        "passed": 1720,
+        "failed": 0
+      },
+      "notes": "Demonstration record: the green test run offered as proof of likeness. The checker refuses it."
+    },
+    {
+      "id": "acceptance.likeness_headset.terry-2026-12-17",
+      "requirement": "acceptance.likeness_headset",
+      "kind": "human_verdict",
+      "status": "rejected",
+      "recordedAt": "2026-12-17",
+      "recordedBy": "claude-cloud",
+      "reviewer": "terry",
+      "aspect": "likeness",
+      "statement": "failed visual likeness and movement on the actual headset",
+      "sourceFingerprint": "d808790ce841629a2de88ecbd1f0846ffe642c02168cb989a068f27a1f365840",
+      "requirementHash": "c5b19ffe423249614fc4f582be5e87f8c169c9752316bc72e3fcd6f63e9563bb",
+      "artifacts": [],
+      "notes": "Transcribed from Terry's 2026-12-17 message. Headset model not recorded."
+    },
+    {
+      "id": "acceptance.movement_headset.terry-2026-12-17",
+      "requirement": "acceptance.movement_headset",
+      "kind": "human_verdict",
+      "status": "rejected",
+      "recordedAt": "2026-12-17",
+      "recordedBy": "claude-cloud",
+      "reviewer": "terry",
+      "aspect": "movement",
+      "statement": "failed visual likeness and movement on the actual headset",
+      "sourceFingerprint": "d808790ce841629a2de88ecbd1f0846ffe642c02168cb989a068f27a1f365840",
+      "requirementHash": "838aea5cd25dfe7e1c6204c25b250031cad0f6032dbd672aa55d5fa198ae048a",
+      "artifacts": [],
+      "notes": "Transcribed from Terry's 2026-12-17 message. Headset model not recorded."
+    }
+  ]
+}
