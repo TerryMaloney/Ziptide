@@ -28,7 +28,12 @@ This directory is the art/audio/presentation plan of record. Read the active spr
   Terry's headset verdict, has current proof. SpikeStalker is the worked negative example.
   `hero_evidence_gate.py local` checks one asset on the PC that holds its files, without uploading them.
 - `HERO_ACCEPTANCE_TEMPLATES.md` — ready-to-fill acceptance templates for ships, vehicles, weapons,
-  suits and machinery.
+  suits, machinery, creatures, companions and levels.
+- `BLENDER_EXPORT_REPORT.md` — the Blender script that reimports an exported FBX/GLB, measures it
+  (meshes, materials, skeleton, sockets, clips, root motion, frame-by-frame clipping) and writes the
+  report the checker reads; anything it cannot measure is listed as incomplete.
+- `LEVEL_QUALITY_CHECKLIST.md` — reusable level checklist: onboarding, navigation, encounter variety,
+  recovery, replayability, accessibility and performance.
 
 ## Canonical program sequence
 

@@ -99,7 +99,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--texture", type=Path, action="append", default=[], help="Texture file to measure and hash (repeatable).")
     p.add_argument("--source", type=Path, action="append", default=[], help="Other source file to hash (repeatable).")
     p.add_argument("--socket-prefix", default="socket_", help="Prefix stripped from empty names to give socket names (default socket_).")
-    p.add_argument("--bone-sockets", action="store_true", help="Also count bones as sockets (off: only empties).")
+    p.add_argument("--bone-sockets", action="store_true", help="Also count bones named with the socket prefix as sockets (off: only empties).")
     p.add_argument("--forward-socket", action="append", default=[], help="Socket that marks the front (default head, then gaze).")
     p.add_argument("--moving-part", action="append", default=[], help="Object or bone that must be separate (repeatable).")
     p.add_argument("--clip-step", type=int, default=1, help="Measure every Nth frame for clipping (default 1: every frame).")
@@ -569,6 +569,8 @@ def measure_sockets(b: br.ReportBuilder, args, rig: dict, state: dict, file_form
     if args.bone_sockets and rig["arm"] is not None:
         arm = rig["arm"]
         for bone in arm.data.bones:
+            if not bone.name.lower().startswith(args.socket_prefix.lower()):
+                continue
             name = strip_prefix(bone.name, args.socket_prefix)
             if name not in parents:
                 sockets.append(name)

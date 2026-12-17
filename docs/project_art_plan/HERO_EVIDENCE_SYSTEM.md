@@ -25,10 +25,14 @@ stale, of the wrong kind, or rejected by a person in the headset.
 | `tools/hero_evidence/frametiming.py` | Per-frame timing statistics from a raw headset capture. |
 | `tools/hero_evidence/ingest.py` | Local ingestion: reports on the PC become evidence records in a local ledger. |
 | `tools/hero_evidence/templates.py` | Makes a new manifest from an acceptance template. |
+| `tools/hero_evidence/blender_report.py` | Blender export report contract: builds, checks and writes `ziptide.blender_export_report/1`. |
+| `tools/art_pipeline/blender_export_report.py` | Runs in Blender: reimports an exported FBX/GLB, measures it and writes the report (`BLENDER_EXPORT_REPORT.md`). |
 | `docs/project_art_plan/hero_evidence_policy.json` | Stages, lanes, reviewers, devices, evidence kinds, tier and motion rules, Terry's decisions. |
 | `docs/project_art_plan/hero_assets/*.hero.json` | One manifest per hero asset. |
-| `docs/project_art_plan/hero_templates/*.template.json` | Ship, vehicle, weapon, suit and machinery templates (`HERO_ACCEPTANCE_TEMPLATES.md`). |
+| `docs/project_art_plan/hero_templates/*.template.json` | Ship, vehicle, weapon, suit, machinery, creature and companion templates (`HERO_ACCEPTANCE_TEMPLATES.md`). |
+| `docs/project_art_plan/LEVEL_QUALITY_CHECKLIST.md` | Reusable level-quality checklist (`hero_templates/level.template.json`). |
 | `tools/tests/test_hero_evidence_gate.py` | Unit tests, run by CI with the other `test_*_gate.py` suites. |
+| `tools/tests/test_blender_export_report_gate.py` | Export report contract and ingestion tests; the producer tests run only where `bpy` imports. |
 | `tools/tests/fixtures/hero_evidence/spike_stalker_v01_pilot13.hero.json` | Frozen SpikeStalker v01 rejection, kept as a regression test. |
 
 The gate is not wired into fast preflight for now; CI runs its unit tests.
@@ -257,7 +261,10 @@ Blender export report:
 ```
 
 The report must name the exact source file and its hash; a report of another export is recorded as
-stale. No exporter script that writes this report exists yet (see open decisions).
+stale. `tools/art_pipeline/blender_export_report.py` writes it (`BLENDER_EXPORT_REPORT.md`). A report
+that breaks the contract (placeholder values, absolute paths, a property both measured and
+incomplete) is ignored with a note. Properties a report lists under `incomplete` are noted against
+each requirement that reads them and stay unmeasured, so that requirement is `INSUFFICIENT`.
 
 Quest capture metadata, beside `quest/<name>.csv` (a `frame_time_ms` column, or a timestamp column
 the reader differences; FPS-only files are refused):
@@ -286,7 +293,8 @@ UTC times, so a newer input always wins over an older one.
 ## Acceptance templates
 
 `hero_evidence_gate.py new --template <class> --asset-id <id> --display-name "<name>"` starts a new
-manifest for a ship, vehicle, weapon, suit or machinery. See `HERO_ACCEPTANCE_TEMPLATES.md`.
+manifest for a ship, vehicle, weapon, suit, machinery, creature, companion or level. See
+`HERO_ACCEPTANCE_TEMPLATES.md`.
 
 Each asset's output ends with `next for <lane>` lines naming what each lane owes.
 
@@ -360,14 +368,15 @@ def silhouette_iou(req, evidence, ctx, manifest):
 
 ## Open decisions
 
-1. **Pilot 13.** Read as SpikeStalker v01's headset rejection; the fixture is named for it. Say if it
-   means something else.
+1. **Pilot 13.** Terry confirmed on 2026-12-17: SpikeStalker v01's headset rejection. The fixture
+   keeps it as history.
 2. **Frame-timing thresholds.** 72 and 90 Hz are Terry's; the p95, p99, dropped-frame and 60 s
    duration limits are provisional.
 3. **Budgets.** Only SpikeStalker's 14,500 triangles is ratified. Ship, vehicle, weapon, suit and
    machinery budgets, socket lists and clip lists are provisional.
-4. **Blender export report producer.** The schema is defined; a Blender script that writes it is
-   asset production's to build.
+4. **Blender export report producer.** Built (`BLENDER_EXPORT_REPORT.md`). Its summary thresholds are
+   provisional. It has run on a synthetic creature only; the first real run is SpikeStalker v03 on
+   the PC.
 5. **Unity test categories.** Gameplay tests need the categories the manifests name
    (`SpikeStalker.Import`, `.Movement`, `.Combat`; `ShipMk2.Helm`, `.Traversal`, `.Collision`) and
    `hero.*` properties for the numbers.

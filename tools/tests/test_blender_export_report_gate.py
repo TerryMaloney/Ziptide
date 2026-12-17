@@ -450,6 +450,43 @@ class BlenderProducerTests(unittest.TestCase):
         frames = self.report["detail"]["clippingFrames"]["dip_through_floor"]
         self.assertEqual(self.clip("dip_through_floor")["frames"], len(frames))  # every frame, not a sample
 
+    def test_creature_template_reads_the_producer_reports_end_to_end(self) -> None:
+        """New creature manifest, real exports measured by the producer, then `local`."""
+        with tempfile.TemporaryDirectory() as temp:
+            repo, pc = Path(temp) / "repo", Path(temp) / "pc"
+            (repo / "docs/project_art_plan").mkdir(parents=True)
+            shutil.copy(POLICY, repo / "docs/project_art_plan/hero_evidence_policy.json")
+            shutil.copytree(REPO_ROOT / "docs/project_art_plan/hero_templates", repo / "docs/project_art_plan/hero_templates")
+            code, out = run_gate("new", "--root", str(repo), "--template", "creature", "--asset-id", "fixture_creature",
+                                 "--display-name", "Fixture creature")
+            self.assertEqual(0, code, out)
+            manifest = repo / "docs/project_art_plan/hero_assets/fixture_creature.hero.json"
+            sources = {s["id"]: s["path"] for s in json.loads(manifest.read_text(encoding="utf-8"))["sources"]}
+            for sid in ("mesh", "anim"):
+                target = pc / sources[sid]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(self.fbx, target)
+                proc = subprocess.run(
+                    [sys.executable, str(PRODUCER), "--", "--file", str(target), "--asset-root", str(pc),
+                     "--asset-id", "fixture_creature", "--manifest", str(manifest), "--source-id", sid],
+                    capture_output=True, text=True, timeout=600)
+                self.assertEqual(0, proc.returncode, proc.stdout + proc.stderr)
+            code, out = run_gate("local", "fixture_creature", "--root", str(repo), "--asset-root", str(pc),
+                                 "--today", "2026-12-17", "--recorded-by", "test", "--pin")
+            self.assertEqual(hero_evidence_gate.EXIT_VALIDATION_FAILED, code, out)
+            records = json.loads((pc / "Builds/HeroEvidence/fixture_creature/ledger.hero-evidence.json")
+                                 .read_text(encoding="utf-8"))["evidence"]
+            ctx = he.Context(root=repo, policy=he.load_policy(repo / "docs/project_art_plan/hero_evidence_policy.json"),
+                             asset_root=pc, today=date(2026, 12, 17))
+            loaded, findings = he.load_manifest(manifest, ctx, records)
+            assert loaded is not None
+            outcomes = {r.id: r.outcome for r in he.evaluate_manifest(loaded, findings, ctx).requirements}
+            self.assertEqual(he.FAILED, outcomes["geometry.budget"])  # three materials; textures and LOD1/2 unmeasured
+            self.assertEqual(he.FAILED, outcomes["rig.skeleton"])  # three skinned meshes, too few bones
+            self.assertEqual(he.FAILED, outcomes["animation.ground_contact"])  # dip_through_floor sinks 0.1 m
+            self.assertEqual(he.FAILED, outcomes["animation.in_place"])  # walk_forward carries root motion
+            self.assertIn("export report leaves textureMaxPx incomplete", out)
+
     def test_manifest_mismatch_exits_2(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(PRODUCER), "--", "--file", str(self.fbx), "--asset-root", str(self.root),

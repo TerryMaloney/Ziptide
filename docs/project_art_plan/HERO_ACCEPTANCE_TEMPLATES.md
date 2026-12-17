@@ -14,13 +14,44 @@ verdicts that close the asset. The checker treats a filled template exactly like
 | `weapon.template.json` | animated | Handheld weapon or tool | likeness, movement (fire and reload feel) |
 | `suit.template.json` | animated | Wearable suit or armour | likeness, movement |
 | `machinery.template.json` | animated | Machines the player stands near or uses | likeness, movement |
+| `creature.template.json` | animated | Enemy or wildlife creature that walks, attacks and reacts | likeness, movement, combat read |
+| `companion.template.json` | animated | Friendly creature or drone that stays with the player | likeness, movement, presence |
+| `level.template.json` | static | A playable level or map, checked against `LEVEL_QUALITY_CHECKLIST.md` | layout, comfort, replay |
 
-Creatures follow the SpikeStalker manifest (`hero_assets/spike_stalker.hero.json`) until a creature
-template is ratified.
+The creature template is built from SpikeStalker's manifest and keeps the Pilot 13 lesson (SpikeStalker
+v01's headset rejection): passing tests never stand in for a headset verdict on likeness or movement.
+
+### Creature and companion
+
+Both are tier C, `animated`, and measure their exports with the Blender export report
+(`BLENDER_EXPORT_REPORT.md`). On top of the usual stages they add three animation checks read from the
+animation export:
+
+| Requirement | Reads | Provisional limit |
+| --- | --- | --- |
+| `animation.ground_contact` | `clipping.maxGroundPenetrationMeters`, every frame of every clip | 0.02 m |
+| `animation.self_intersection` (reported, does not block) | `clipping.maxNewSelfIntersectingPairs` beyond the rest pose | 0 |
+| `animation.in_place` | `rootMotion.maxNetHorizontalMeters` | 0.02 m; drop it if the asset uses root motion |
+
+`rig.skeleton` also requires every vertex weighted (`unweightedVertices` 0) and at most four
+influences. The creature's gameplay tests are `<assetId>.Import`, `.Movement` and `.Combat`, with
+the locomotion numbers (foot slide, clip speed, turn in place, attack telegraph) as `hero.*`
+properties on the movement tests. The companion's are `.Import`, `.Follow` and `.Interact`, and
+`gameplay.follow` reads follow distance, distance kept from the player's head, time spent blocking
+the path, catch-up time, foot slide, that travel is not driven by setting the transform, and that
+the companion never moves the player's camera. Every budget, socket and clip list is provisional.
+
+### Level
+
+Tier B+, `static`: no rig or clip set. It turns `LEVEL_QUALITY_CHECKLIST.md` into requirements, one
+per area (navigation, onboarding, encounters, recovery, replay, accessibility, performance), each
+read from a Unity PlayMode category `<assetId>.<Area>` with `hero.*` properties, plus 72 FPS frame
+timing and Terry's verdicts on layout, comfort and replay in the headset.
 
 ## What every template carries
 
-Every class is tier C and covers all nine stages:
+Every class except `level` is tier C and covers all nine stages (the level template skips rig and
+animation):
 
 | Stage | Requirement | Proof |
 | --- | --- | --- |

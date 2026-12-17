@@ -1009,7 +1009,7 @@ class HeroEvidenceLocalIngestTests(unittest.TestCase):
 
 
 class HeroAcceptanceTemplateTests(unittest.TestCase):
-    CLASSES = ("ship", "vehicle", "weapon", "suit", "machinery")
+    CLASSES = ("ship", "vehicle", "weapon", "suit", "machinery", "creature", "companion", "level")
 
     def test_every_class_has_a_template(self) -> None:
         self.assertEqual(sorted(self.CLASSES), he.templates.list_templates(REPO_ROOT))
@@ -1034,7 +1034,8 @@ class HeroAcceptanceTemplateTests(unittest.TestCase):
                 kinds = {r["kind"] for r in data["requirements"] if r.get("required", True)}
                 self.assertIn("frame_timing", kinds)
                 self.assertIn("human_acceptance", kinds)
-                self.assertIn("clip_set", kinds)
+                if data.get("motion") != "static":
+                    self.assertIn("clip_set", kinds)
             code, out = run_gate("new", "--root", str(root), "--template", "ship", "--asset-id", "test_ship")
             self.assertEqual(1, code)
             self.assertIn("already exists", out)
