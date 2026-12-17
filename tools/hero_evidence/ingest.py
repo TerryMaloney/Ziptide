@@ -55,6 +55,7 @@ from .core import (
     source_fingerprint,
 )
 from . import blender_report
+from . import forge_report
 from .frametiming import FrameTimingError, frame_stats, read_frame_times
 
 LEDGER_SCHEMA = "ziptide.hero_evidence_ledger/1"
@@ -75,6 +76,7 @@ ADAPTERS = (
     "unity_captures",
     "quest_perf",
     "decision",
+    "forge_route",
 )
 
 
@@ -279,17 +281,20 @@ class _Run:
     # -- adapters -----------------------------------------------------------
     def run(self) -> None:
         for req in self.manifest.requirements:
-            hint = req.get("ingest")
-            if req.get("kind") == "human_acceptance" and not hint:
-                hint = {"from": "decision"}
-            if not isinstance(hint, dict):
-                continue
-            adapter = hint.get("from")
-            handler = getattr(self, f"_ingest_{adapter}", None)
-            if adapter not in ADAPTERS or handler is None:
-                self.note(f"{req.get('id')}: unknown ingest adapter {adapter!r}")
-                continue
-            handler(req, hint)
+            hints = req.get("ingest")
+            if req.get("kind") == "human_acceptance" and not hints:
+                hints = {"from": "decision"}
+            # One hint, or a list when a requirement accepts more than one
+            # producer (a Game Forge route report or a PlayMode run).
+            for hint in hints if isinstance(hints, list) else [hints]:
+                if not isinstance(hint, dict):
+                    continue
+                adapter = hint.get("from")
+                handler = getattr(self, f"_ingest_{adapter}", None)
+                if adapter not in ADAPTERS or handler is None:
+                    self.note(f"{req.get('id')}: unknown ingest adapter {adapter!r}")
+                    continue
+                handler(req, hint)
 
     def _unity(self, req: dict[str, Any], hint: dict[str, Any], mode: str) -> None:
         """mode: editmode, playmode, or any (the newest run of either that holds
@@ -408,6 +413,82 @@ class _Run:
             artifacts=[self.artifact("export_report", path)],
             extra={"tool": str(data.get("tool") or "blender"), **({"incomplete": relevant} if relevant else {})},
             source_hashes={source_id: str(file_sha)},
+        )
+
+    def _ingest_forge_route(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
+        """A Game Forge V2 route report (forge/*.json): one area's numbers,
+        tied to the route card and scene it measured."""
+        rid = str(req.get("id"))
+        area = str(hint.get("area") or "")
+        card_sid = str(hint.get("routeCardSource") or "route_card")
+        scene_sid = str(hint.get("sceneSource") or "scene")
+        missing = [sid for sid in (card_sid, scene_sid) if sid not in self.manifest.sources]
+        if missing:
+            self.note(f"{rid}: forge_route needs declared sources {', '.join(missing)}")
+            return
+        library_path = self.ctx.root / forge_report.LIBRARY_PATH
+        if not library_path.is_file():
+            self.note(f"{rid}: {forge_report.LIBRARY_PATH.as_posix()} is missing; Game Forge reports cannot be read")
+            return
+        library = load_json(library_path)
+        if area not in forge_report.library_areas(library):
+            self.note(f"{rid}: ingest area {area!r} is not in {forge_report.LIBRARY_PATH.as_posix()}")
+            return
+
+        def same(path: Any, sid: str) -> bool:
+            return str(path or "").replace("\\", "/") == str(self.manifest.sources[sid].get("path", "")).replace("\\", "/")
+
+        usable = []
+        for path in self.files("forge", "*.json"):
+            data = load_json(path)
+            if not isinstance(data, dict) or data.get("schema") != forge_report.SCHEMA:
+                continue
+            if data.get("assetId") != self.manifest.asset_id:
+                continue
+            problems = forge_report.validate_report(data, library)
+            if problems:
+                self.note(f"{rid}: {self.rel(path)} ignored: {'; '.join(problems)}")
+                continue
+            card, scene = data["routeCard"], data["scene"]
+            if not same(card.get("path"), card_sid) or not same(scene.get("path"), scene_sid):
+                self.note(f"{rid}: {self.rel(path)} measured {card.get('path')} in {scene.get('path')}, not this level's route card and scene; ignored")
+                continue
+            usable.append((path, data))
+        if not usable:
+            return
+        # The newest run speaks for the area, even when it measured less: an
+        # older run never covers for a newer one that could not measure.
+        path, data = max(usable, key=lambda item: (forge_report.parse_time(item[1]["run"]["endedAt"]), item[0].name))
+        measured, gaps, notes = forge_report.read_area(data, area, library)
+        for text in notes:
+            self.note(f"{rid}: {self.rel(path)}: {text}")
+        if measured is None:
+            return
+        for key, reason in sorted(gaps.items()):
+            self.note(f"{rid}: Game Forge left {key} incomplete: {reason}")
+        block = data["areas"][area]
+        producer, run = data["producer"], data["run"]
+        extra: dict[str, Any] = {
+            "tool": f"{producer['name']} {producer['version']}",
+            "frameworkSha256": producer["sha256"],
+            "routeCardId": str(data["routeCard"]["id"]),
+            "method": str(block["method"]),
+            "device": str(run["device"]),
+            "forgeCategories": [str(c) for c in block["categories"]],
+        }
+        if gaps:
+            extra["incomplete"] = gaps
+        self.record(
+            req,
+            adapter="forge_route",
+            kind="forge_route_report",
+            status="pass",
+            taken_at=forge_report.parse_time(run["endedAt"]),
+            inputs=[path],
+            measurements=measured,
+            artifacts=[self.artifact("forge_route_report", path)],
+            extra=extra,
+            source_hashes={card_sid: str(data["routeCard"]["sha256"]), scene_sid: str(data["scene"]["sha256"])},
         )
 
     def _ingest_reference_plate(self, req: dict[str, Any], hint: dict[str, Any]) -> None:

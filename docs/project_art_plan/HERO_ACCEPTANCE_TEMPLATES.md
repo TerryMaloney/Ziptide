@@ -48,10 +48,14 @@ the companion never moves the player's camera. Every budget, socket and clip lis
 
 ### Level
 
-Tier B+, `static`: no rig or clip set. It turns `LEVEL_QUALITY_CHECKLIST.md` into requirements, one
-per area (navigation, onboarding, encounters, recovery, replay, accessibility, performance), each
-read from a Unity PlayMode category `<assetId>.<Area>` with `hero.*` properties, plus 72 FPS frame
-timing and Terry's verdicts on layout, comfort and replay in the headset.
+Tier B+, `static`, dependency model 2: no rig or clip set. It turns `LEVEL_QUALITY_CHECKLIST.md`
+into requirements, one per area. Eight of them (navigation, interaction recovery, encounter variety,
+material production, crafting, optional branches, campaign continuity, replayability) take their
+checks from `forge_level_evidence.json` and accept either a Game Forge V2 route report
+(`FORGE_V2_EVIDENCE_CONTRACT.md`) or a Unity PlayMode category `<assetId>.<Area>` with `hero.*`
+properties. Onboarding and accessibility come from PlayMode only. Plus 72 FPS frame timing and
+Terry's verdicts on layout, comfort and replay in the headset. Set the `route_card` source to the
+level's Game Forge route card after `new`.
 
 ## What every template carries
 

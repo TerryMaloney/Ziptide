@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "template": {
     "class": "level",
-    "templateVersion": 1,
-    "about": "A playable level or map, checked against the reusable level-quality checklist: onboarding, navigation, encounter variety, recovery, replayability, accessibility and performance.",
+    "templateVersion": 2,
+    "about": "A playable level or map. Its gameplay areas (navigation, interaction recovery, encounter variety, material production, crafting, optional branches, campaign continuity, replayability) take their checks from forge_level_evidence.json, so Game Forge V2 route reports and PlayMode runs are judged by the same numbers. Onboarding, accessibility, performance and the headset acceptances stay here.",
     "fill": [
       "assetId",
       "displayName"
     ],
-    "howTo": "python3 tools/hero_evidence_gate.py new --template level --asset-id <id> --display-name \"<name>\". LEVEL_QUALITY_CHECKLIST.md says what each check means and which hero.* NUnit property reports it. Every number marked provisional is a starting point to confirm with Terry; the 72 FPS Quest 3S baseline, 90 FPS enhanced target and 1.15 m ray reach are his 2026-12-17 decisions."
+    "howTo": "python3 tools/hero_evidence_gate.py new --template level --asset-id <id> --display-name \"<name>\". Then set the route_card source path to the Game Forge V2 route card for this level. LEVEL_QUALITY_CHECKLIST.md says what each check means; FORGE_V2_EVIDENCE_CONTRACT.md says how Game Forge reports become evidence. Every number marked provisional is a starting point to confirm with Terry; the 72 FPS Quest 3S baseline, 90 FPS enhanced target and 1.15 m ray reach are his 2026-12-17 decisions."
   },
   "assetId": "{{assetId}}",
   "displayName": "{{displayName}}",
@@ -16,8 +16,10 @@
   "tier": "B+",
   "motion": "static",
   "version": 1,
+  "dependencyModel": 2,
   "docs": [
     "docs/project_art_plan/LEVEL_QUALITY_CHECKLIST.md",
+    "docs/project_art_plan/FORGE_V2_EVIDENCE_CONTRACT.md",
     "docs/project_art_plan/HERO_ACCEPTANCE_TEMPLATES.md"
   ],
   "sources": [
@@ -32,6 +34,12 @@
       "stage": "concept",
       "location": "external",
       "path": "art_intake/levels/{{assetId}}/key_art.png"
+    },
+    {
+      "id": "route_card",
+      "stage": "geometry",
+      "location": "external",
+      "path": "GameForge/route_cards/{{assetId}}.json"
     },
     {
       "id": "scene",
@@ -75,50 +83,29 @@
       "owner": "gameplay_integration",
       "title": "Navigation: every goal reachable, nothing narrower or wider than the movement allows, no dead end without a reason",
       "accepts": [
+        "forge_route_report",
         "unity_playmode_tests"
       ],
       "params": {
-        "checks": [
-          {
-            "metric": "unreachableGoals",
-            "eq": 0
-          },
-          {
-            "metric": "minCorridorWidthMeters",
-            "min": 1.2,
-            "provisional": true
-          },
-          {
-            "metric": "maxGapMeters",
-            "max": 3.0,
-            "provisional": true
-          },
-          {
-            "metric": "deadEndsWithoutReward",
-            "max": 0,
-            "provisional": true
-          },
-          {
-            "metric": "criticalPathMinutes",
-            "range": [
-              5,
-              15
-            ],
-            "provisional": true
-          },
-          {
-            "metric": "secondsWithoutLandmarkInView",
-            "max": 10,
-            "provisional": true
+        "checks": {
+          "from": {
+            "path": "docs/project_art_plan/forge_level_evidence.json",
+            "pointer": "/areas/navigation/checks"
           }
-        ]
+        }
       },
-      "ingest": {
-        "from": "unity_playmode",
-        "categories": [
-          "{{assetId}}.Navigation"
-        ]
-      }
+      "ingest": [
+        {
+          "from": "forge_route",
+          "area": "navigation"
+        },
+        {
+          "from": "unity_playmode",
+          "categories": [
+            "{{assetId}}.Navigation"
+          ]
+        }
+      ]
     },
     {
       "id": "appearance.unity_captures",
@@ -182,38 +169,29 @@
       "owner": "gameplay_integration",
       "title": "Encounter variety: different kinds of challenge, not the same fight repeated",
       "accepts": [
+        "forge_route_report",
         "unity_playmode_tests"
       ],
       "params": {
-        "checks": [
-          {
-            "metric": "encounterTypes",
-            "min": 3,
-            "provisional": true
-          },
-          {
-            "metric": "enemyArchetypes",
-            "min": 2,
-            "provisional": true
-          },
-          {
-            "metric": "maxSameEncounterInARow",
-            "max": 2,
-            "provisional": true
-          },
-          {
-            "metric": "quietBeatsBetweenFights",
-            "min": 1,
-            "provisional": true
+        "checks": {
+          "from": {
+            "path": "docs/project_art_plan/forge_level_evidence.json",
+            "pointer": "/areas/encounter_variety/checks"
           }
-        ]
+        }
       },
-      "ingest": {
-        "from": "unity_playmode",
-        "categories": [
-          "{{assetId}}.Encounters"
-        ]
-      }
+      "ingest": [
+        {
+          "from": "forge_route",
+          "area": "encounter_variety"
+        },
+        {
+          "from": "unity_playmode",
+          "categories": [
+            "{{assetId}}.Encounters"
+          ]
+        }
+      ]
     },
     {
       "id": "gameplay.recovery",
@@ -222,36 +200,153 @@
       "owner": "gameplay_integration",
       "title": "Recovery: falling, dying or getting stuck costs little time and never traps the player",
       "accepts": [
+        "forge_route_report",
         "unity_playmode_tests"
       ],
       "params": {
-        "checks": [
-          {
-            "metric": "softlockStates",
-            "eq": 0
-          },
-          {
-            "metric": "fallsRecovered",
-            "eq": true
-          },
-          {
-            "metric": "maxSecondsLostOnFailure",
-            "max": 90,
-            "provisional": true
-          },
-          {
-            "metric": "respawnSeconds",
-            "max": 5,
-            "provisional": true
+        "checks": {
+          "from": {
+            "path": "docs/project_art_plan/forge_level_evidence.json",
+            "pointer": "/areas/interaction_recovery/checks"
           }
-        ]
+        }
       },
-      "ingest": {
-        "from": "unity_playmode",
-        "categories": [
-          "{{assetId}}.Recovery"
-        ]
-      }
+      "ingest": [
+        {
+          "from": "forge_route",
+          "area": "interaction_recovery"
+        },
+        {
+          "from": "unity_playmode",
+          "categories": [
+            "{{assetId}}.Recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gameplay.material_production",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Material production: the materials the level's required crafts need can be found and gathered, with feedback",
+      "accepts": [
+        "forge_route_report",
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": {
+          "from": {
+            "path": "docs/project_art_plan/forge_level_evidence.json",
+            "pointer": "/areas/material_production/checks"
+          }
+        }
+      },
+      "ingest": [
+        {
+          "from": "forge_route",
+          "area": "material_production"
+        },
+        {
+          "from": "unity_playmode",
+          "categories": [
+            "{{assetId}}.MaterialProduction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gameplay.crafting",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Crafting: every required recipe can be made here, is taught before it is needed and gives something useful",
+      "accepts": [
+        "forge_route_report",
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": {
+          "from": {
+            "path": "docs/project_art_plan/forge_level_evidence.json",
+            "pointer": "/areas/crafting/checks"
+          }
+        }
+      },
+      "ingest": [
+        {
+          "from": "forge_route",
+          "area": "crafting"
+        },
+        {
+          "from": "unity_playmode",
+          "categories": [
+            "{{assetId}}.Crafting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gameplay.optional_branches",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Optional branches: side routes and secrets exist, reward the detour and never block or trap the critical path",
+      "accepts": [
+        "forge_route_report",
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": {
+          "from": {
+            "path": "docs/project_art_plan/forge_level_evidence.json",
+            "pointer": "/areas/optional_branches/checks"
+          }
+        }
+      },
+      "ingest": [
+        {
+          "from": "forge_route",
+          "area": "optional_branches"
+        },
+        {
+          "from": "unity_playmode",
+          "categories": [
+            "{{assetId}}.OptionalBranches"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gameplay.campaign_continuity",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Campaign continuity: what the player carries in arrives intact, progress survives a reload, every exit leads somewhere real",
+      "accepts": [
+        "forge_route_report",
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": {
+          "from": {
+            "path": "docs/project_art_plan/forge_level_evidence.json",
+            "pointer": "/areas/campaign_continuity/checks"
+          }
+        }
+      },
+      "ingest": [
+        {
+          "from": "forge_route",
+          "area": "campaign_continuity"
+        },
+        {
+          "from": "unity_playmode",
+          "categories": [
+            "{{assetId}}.CampaignContinuity"
+          ]
+        }
+      ]
     },
     {
       "id": "gameplay.replay",
@@ -260,33 +355,29 @@
       "owner": "gameplay_integration",
       "title": "Replayability: optional routes, secrets and something to beat on a second run",
       "accepts": [
+        "forge_route_report",
         "unity_playmode_tests"
       ],
       "params": {
-        "checks": [
-          {
-            "metric": "optionalRoutes",
-            "min": 2,
-            "provisional": true
-          },
-          {
-            "metric": "secrets",
-            "min": 1,
-            "provisional": true
-          },
-          {
-            "metric": "scoredObjectives",
-            "min": 1,
-            "provisional": true
+        "checks": {
+          "from": {
+            "path": "docs/project_art_plan/forge_level_evidence.json",
+            "pointer": "/areas/replayability/checks"
           }
-        ]
+        }
       },
-      "ingest": {
-        "from": "unity_playmode",
-        "categories": [
-          "{{assetId}}.Replay"
-        ]
-      }
+      "ingest": [
+        {
+          "from": "forge_route",
+          "area": "replayability"
+        },
+        {
+          "from": "unity_playmode",
+          "categories": [
+            "{{assetId}}.Replay"
+          ]
+        }
+      ]
     },
     {
       "id": "gameplay.accessibility",

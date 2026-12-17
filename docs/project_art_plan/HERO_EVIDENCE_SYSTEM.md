@@ -120,6 +120,7 @@ Evidence kinds and what each must carry (from the policy):
 | `concept_sheet`, `reference_plate`, `unity_capture` | artifact | artifacts with sha256 |
 | `dcc_measurement`, `unity_import_audit`, `blender_export_report` | measurement | `tool` |
 | `unity_editmode_tests`, `unity_playmode_tests` | automated | `tool`, counts |
+| `forge_route_report` | automated | `tool`, `method`, `routeCardId`; the method must be one `forge_level_evidence.json` allows for that area |
 | `device_capture` | device | `device`, `build` |
 | `device_perf_capture` | device | `device`, `build`; expires after 30 days |
 | `human_verdict` | human | `reviewer`, `aspect`, `statement` |
@@ -237,6 +238,7 @@ checkout that also holds the art, such as `C:\Ziptide-gpt`, be its own asset roo
 | --- | --- | --- |
 | `unity/*.xml` | Unity Test Runner NUnit 3 XML, EditMode or PlayMode (from the `testmode` attribute or the file name) | test-suite records |
 | `blender/*.json` | Blender export report, schema `ziptide.blender_export_report/1` | measurement records |
+| `forge/*.json` | Game Forge V2 route report, schema `ziptide.forge_route_report/1` (`FORGE_V2_EVIDENCE_CONTRACT.md`) | one measurement record per counted level area |
 | `visual/*.json` | `tools/reference_plate.py` metadata, with the SVG beside it | reference plate records |
 | `visual/captures/*.png` | Unity captures; the file name is the role (`front.png`) | capture-set records |
 | `quest/*.csv` + same-name `.json` | Per-frame timing from the headset, plus capture metadata | device perf records |
@@ -244,7 +246,9 @@ checkout that also holds the art, such as `C:\Ziptide-gpt`, be its own asset roo
 | `asset_hashes.json` | Optional `{"files": {"<path under asset root>": "<sha256>"}}` for sources this PC cannot read | source hashes |
 
 Each requirement says which input proves it with an `ingest` hint, for example
-`{"from": "unity_playmode", "categories": ["SpikeStalker.Movement"]}`. Unity hints pick test cases
+`{"from": "unity_playmode", "categories": ["SpikeStalker.Movement"]}`. A requirement that more than one
+producer can answer takes a list of hints (the level template's eight areas take a Game Forge
+route report or a PlayMode run). Unity hints pick test cases
 by `categories` or `fullnamePrefix`; the newest run with matching cases counts. A test case can report
 numbers with NUnit properties named `hero.<metric>` (for example `hero.roomsReached`); JSON values
 are parsed. Human-acceptance requirements need no hint: a decision matches by `requirement` id or by

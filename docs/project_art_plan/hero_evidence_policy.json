@@ -90,6 +90,15 @@
         "tool"
       ]
     },
+    "forge_route_report": {
+      "authority": "automated",
+      "description": "One area of a Game Forge V2 route report (GPT's local level framework), read by hero_evidence_gate.py local: numbers a scripted playtest, scene analysis or human playtest measured on one route card in one scene, tied to both files' sha256. FORGE_V2_EVIDENCE_CONTRACT.md is the contract.",
+      "requiredFields": [
+        "tool",
+        "method",
+        "routeCardId"
+      ]
+    },
     "device_capture": {
       "authority": "device",
       "description": "Video or screenshots captured on a Quest headset build.",

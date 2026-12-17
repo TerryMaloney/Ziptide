@@ -1023,6 +1023,8 @@ class HeroAcceptanceTemplateTests(unittest.TestCase):
             (root / "docs/project_art_plan").mkdir(parents=True)
             shutil.copy(POLICY, root / "docs/project_art_plan/hero_evidence_policy.json")
             shutil.copy(MORPHOLOGY, root / "docs/project_art_plan/hero_morphology.json")
+            shutil.copy(REPO_ROOT / "docs/project_art_plan/forge_level_evidence.json",
+                        root / "docs/project_art_plan/forge_level_evidence.json")
             shutil.copytree(REPO_ROOT / "docs/project_art_plan/hero_templates", root / "docs/project_art_plan/hero_templates")
             code, out = run_gate("new", "--root", str(root), "--template", "creature", "--asset-id", "no_body")
             self.assertEqual(1, code, out)

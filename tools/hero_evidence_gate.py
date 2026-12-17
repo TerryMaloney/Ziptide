@@ -272,6 +272,63 @@ def cmd_roles(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_forge_check(args: argparse.Namespace) -> int:
+    """Read Game Forge V2 route reports the way `local` will, and say what
+    would count: report problems, category coverage of the eight areas, and
+    each area's checks. Reads only; records nothing."""
+    from hero_evidence import forge_report
+    from hero_evidence.validators import check_metric
+
+    root = args.root.resolve()
+    library_path = root / forge_report.LIBRARY_PATH
+    if not library_path.is_file():
+        print(f"HERO_EVIDENCE_ERROR {forge_report.LIBRARY_PATH.as_posix()} not found under {root}")
+        return EXIT_OPERATIONAL_ERROR
+    library = he.core.load_json(library_path)
+    areas = forge_report.library_areas(library)
+    worst = EXIT_OK
+    for path in args.report:
+        try:
+            data = he.core.load_json(path)
+        except Exception as exc:  # noqa: BLE001 - report the file, keep going
+            print(f"FORGE_REPORT {path} unreadable: {exc}")
+            worst = max(worst, EXIT_OPERATIONAL_ERROR)
+            continue
+        problems = forge_report.validate_report(data, library)
+        card = (data.get("routeCard") or {}).get("id") if isinstance(data, dict) and isinstance(data.get("routeCard"), dict) else None
+        if problems:
+            print(f"FORGE_REPORT {path} route={card or '-'} usable=no")
+            for problem in problems:
+                print(f"  PROBLEM {problem}")
+            worst = max(worst, EXIT_VALIDATION_FAILED)
+            continue
+        cover = forge_report.coverage(data.get("categoryMap"), library)
+        counted = 0
+        lines = []
+        for area, spec in areas.items():
+            measured, gaps, notes = forge_report.read_area(data, area, library)
+            cats = ", ".join(cover.get(area) or []) or "no category"
+            if measured is None:
+                lines.append(f"  {area:<21} not counted ({cats})")
+            else:
+                counted += 1
+                results = []
+                for check in spec.get("checks") or []:
+                    if not isinstance(check, dict):
+                        continue
+                    problem = check_metric(check, measured)
+                    state = "ok" if problem is None else ("not measured" if isinstance(problem, he.core.Insufficient) else "FAILS")
+                    results.append(f"{check.get('metric')}={state}")
+                lines.append(f"  {area:<21} counted ({cats}) by {spec.get('requirementId')}: {'; '.join(results)}")
+                for key, reason in sorted(gaps.items()):
+                    lines.append(f"      incomplete {key}: {reason}")
+            for note in notes:
+                lines.append(f"      note: {note}")
+        print(f"FORGE_REPORT {path} route={card} usable=yes areas_counted={counted}/{len(areas)}")
+        print("\n".join(lines))
+    return worst
+
+
 def cmd_new(args: argparse.Namespace) -> int:
     root = args.root.resolve()
     if args.list:
@@ -388,6 +445,12 @@ def build_parser() -> argparse.ArgumentParser:
     roles.add_argument("--report", type=Path, required=True, help="A ziptide.blender_export_report/1 JSON file.")
     roles.add_argument("--requirement", action="append", default=[], help="Only this requirement id (repeatable).")
     roles.set_defaults(func=cmd_roles)
+
+    forge = sub.add_parser("forge-check",
+                           help="Show what a Game Forge V2 route report would count as level evidence (reads only).")
+    forge.add_argument("report", type=Path, nargs="+", help="ziptide.forge_route_report/1 JSON files.")
+    forge.add_argument("--root", type=Path, default=TOOLS_DIR.parent, help="Repository root.")
+    forge.set_defaults(func=cmd_forge_check)
 
     new = sub.add_parser("new", help="Start a manifest from an acceptance template.")
     new.add_argument("--root", type=Path, default=TOOLS_DIR.parent, help="Repository root.")

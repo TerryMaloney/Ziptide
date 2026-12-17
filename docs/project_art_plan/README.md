@@ -35,8 +35,11 @@ This directory is the art/audio/presentation plan of record. Read the active spr
 - `BLENDER_EXPORT_REPORT.md` — the Blender script that reimports an exported FBX/GLB, measures it
   (meshes, materials, skeleton, sockets, clips, root motion, frame-by-frame clipping) and writes the
   report the checker reads; anything it cannot measure is listed as incomplete.
-- `LEVEL_QUALITY_CHECKLIST.md` — reusable level checklist: onboarding, navigation, encounter variety,
-  recovery, replayability, accessibility and performance.
+- `LEVEL_QUALITY_CHECKLIST.md` — reusable level checklist: onboarding, navigation, interaction
+  recovery, encounter variety, material production, crafting, optional branches, campaign
+  continuity, replayability, accessibility and performance.
+- `FORGE_V2_EVIDENCE_CONTRACT.md` — how GPT's Game Forge V2 route reports become level evidence:
+  the report format, the category map, and the eight reusable areas in `forge_level_evidence.json`.
 
 ## Canonical program sequence
 
