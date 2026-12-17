@@ -1,0 +1,322 @@
+{
+  "schema": "ziptide.gameplay_verification/1",
+  "evidenceSchema": "ziptide.gameplay_evidence/1",
+  "linePrefix": "ZIPTIDE_GV ",
+  "description": "Measurement contracts for automated gameplay verification of the first two worlds. A scenario passes only on measured evidence of an accepted kind, printed by a listed fixture whose NUnit test case passed. Static analysis and design intent are shown but never pass. See GAMEPLAY_VERIFICATION_CONTRACT.md.",
+  "kinds": {
+    "design_intent": {"rank": 0, "measured": false, "meaning": "What a route card, spec or doc says the level will do."},
+    "static_analysis": {"rank": 1, "measured": false, "meaning": "A tool read data, code or a scene file without playing it."},
+    "measured_editmode": {"rank": 2, "measured": true, "meaning": "An EditMode NUnit test drove the real runtime logic, with no scene."},
+    "measured_playmode": {"rank": 3, "measured": true, "meaning": "A PlayMode NUnit test drove the built world scene."},
+    "measured_headset": {"rank": 4, "measured": true, "meaning": "Measured on a Quest headset or a live multiplayer session, with its log. No intake for this kind exists yet, so it is refused until one is built."}
+  },
+  "worlds": {
+    "W001": {"name": "Toxic City", "scene": "ToxicCity", "pack": "Assets/Ziptide/Content/Worlds/Packs/ToxicCity_WorldPack.asset", "jobId": "toxiccity_contract"},
+    "W002": {"name": "Dry Cistern", "scene": "W002_DryCistern", "pack": "Assets/Ziptide/Content/Worlds/Packs/W002_DryCistern_WorldPack.asset", "jobId": "w002_pumps"}
+  },
+  "areas": [
+    {"id": "mandatory_route", "title": "Mandatory route completion and unintended softlocks"},
+    {"id": "optional_branch_return", "title": "Optional branch return paths"},
+    {"id": "save_load_midway", "title": "Save and load halfway through activities"},
+    {"id": "early_pickup_and_repeat", "title": "Early item pickup and repeated mission completion"},
+    {"id": "abilities", "title": "Ability expiration, switching, travel and stacking"},
+    {"id": "vehicle_recovery", "title": "Vehicle abandonment and recovery"},
+    {"id": "traversal_interruption", "title": "Climbing and zipline interruption"},
+    {"id": "crafting_conservation", "title": "Crafting ingredient conservation and duplicate payout"},
+    {"id": "multiplayer_ownership", "title": "Multiplayer ownership and reconnect edge cases"},
+    {"id": "repair_changes_level", "title": "Evidence that a level physically changes after repair"}
+  ],
+  "scenarios": [
+    {
+      "id": "GV-ROUTE-01", "area": "mandatory_route", "scope": "logic",
+      "question": "Does the route search find every planted dead end, one-way trap, key shortage and branch with no way back, without false alarms on clean routes?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.RouteSearch_FindsEveryPlantedTrap"],
+      "requirements": [
+        {"metric": "plantedTraps", "op": ">=", "value": 5},
+        {"metric": "plantedTrapsMissed", "op": "==", "value": 0},
+        {"metric": "falseAlarmsOnCleanRoutes", "op": "==", "value": 0},
+        {"metric": "searchTruncated", "op": "==", "value": false}
+      ],
+      "notes": "Proves the reusable tool, not any level. A level is only checked once a PlayMode probe feeds it that level's real route (GV-ROUTE-03, GV-BRANCH-01)."
+    },
+    {
+      "id": "GV-ROUTE-02", "area": "mandatory_route", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "Does the world's real mission asset complete when every step's objective is reported, in seeded orders?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationWorldTests.MissionLogic_CompletesInSeededOrders"],
+      "requirements": [
+        {"metric": "seededOrders", "op": ">=", "value": 16},
+        {"metric": "ordersCompleted", "op": "==", "ref": "seededOrders"},
+        {"metric": "completionEventsPerOrderMax", "op": "==", "value": 1},
+        {"metric": "unsupportedStepKinds", "op": "==", "value": 0}
+      ],
+      "notes": "Logic only: the mission runtime with the real job asset, no scene. It cannot show the player can physically reach anything."
+    },
+    {
+      "id": "GV-ROUTE-03", "area": "mandatory_route", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "In the built scene, can the player physically reach every mandatory objective, and is there no reachable state from which the mission can no longer be finished?",
+      "acceptedKinds": ["measured_playmode", "measured_headset"],
+      "fixtures": [],
+      "requirements": [
+        {"metric": "goalReachable", "op": "==", "value": true},
+        {"metric": "softlockStates", "op": "==", "value": 0},
+        {"metric": "unreachableObjectives", "op": "==", "value": 0}
+      ],
+      "staticFixtures": ["Ziptide.Tests.EditMode.GameplayVerificationWorldTests.PackSatisfiers_StaticRead"],
+      "forge": [
+        {"area": "interaction_recovery", "metric": "softlockStates", "from": "softlockStates"},
+        {"area": "navigation", "metric": "unreachableGoals", "from": "unreachableObjectives"}
+      ],
+      "notCoveredBecause": "Needs a PlayMode probe that loads the scene, samples walkable space and traversal links into a RouteGraph, then runs RouteSoftlockAnalyzer. Not built yet. The W002 scene is not on GitHub."
+    },
+    {
+      "id": "GV-BRANCH-01", "area": "optional_branch_return", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "From every reachable state inside an optional branch, can the player still get back to the branch's hub?",
+      "acceptedKinds": ["measured_playmode", "measured_headset"],
+      "fixtures": [],
+      "requirements": [
+        {"metric": "optionalBranches", "op": ">=", "value": 1},
+        {"metric": "branchStatesWithoutReturn", "op": "==", "value": 0}
+      ],
+      "forge": [
+        {"area": "optional_branches", "metric": "optionalBranchesThatSoftlock", "from": "branchesThatSoftlock"},
+        {"area": "optional_branches", "metric": "optionalRoutes", "from": "optionalBranches"}
+      ],
+      "notCoveredBecause": "Same PlayMode route probe as GV-ROUTE-03, with each optional branch declared on the graph. The search logic is proven by GV-ROUTE-01."
+    },
+    {
+      "id": "GV-SAVE-01", "area": "save_load_midway", "scope": "logic",
+      "question": "If a mission is saved and reloaded at a random point, including before it is accepted and mid repair, does it resume where it was, finish, and pay exactly once?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.SaveHalfway_SeededCutPoints_ResumeAndPayOnce"],
+      "requirements": [
+        {"metric": "runs", "op": ">=", "value": 32},
+        {"metric": "reopenFailures", "op": "==", "value": 0},
+        {"metric": "progressLostOnReload", "op": "==", "value": 0},
+        {"metric": "unfinishedRuns", "op": "==", "value": 0},
+        {"metric": "payoutMismatches", "op": "==", "value": 0}
+      ],
+      "notes": "Uses the real MissionCheckpointSession and profile serializer with a synthetic one-time mission."
+    },
+    {
+      "id": "GV-SAVE-02", "area": "save_load_midway", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "Can this world's real mission be saved halfway at all (does a checkpoint session open on its real pack)?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationWorldTests.SaveHalfway_RealPackOpensCheckpointSession"],
+      "requirements": [
+        {"metric": "checkpointSessionOpens", "op": "==", "value": true}
+      ]
+    },
+    {
+      "id": "GV-SAVE-03", "area": "save_load_midway", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "Quit and reload in the scene mid activity: are pickups, repairs and mission progress where the player left them?",
+      "acceptedKinds": ["measured_playmode", "measured_headset"],
+      "fixtures": [],
+      "requirements": [
+        {"metric": "progressFlagsLostOnReload", "op": "==", "value": 0},
+        {"metric": "physicalStateMismatches", "op": "==", "value": 0}
+      ],
+      "forge": [
+        {"area": "campaign_continuity", "metric": "progressFlagsLostOnReload", "from": "progressFlagsLostOnReload"}
+      ],
+      "notCoveredBecause": "Needs a PlayMode fixture that plays to a seeded cut point, writes the save, reloads the scene and compares. Blocked first by GV-SAVE-02."
+    },
+    {
+      "id": "GV-PICKUP-01", "area": "early_pickup_and_repeat", "scope": "logic",
+      "question": "Are items collected and machines repaired before their step (or before the job is accepted) still credited, in seeded orders?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.EarlyPickup_SeededOrders_StillCredited"],
+      "requirements": [
+        {"metric": "orders", "op": ">=", "value": 32},
+        {"metric": "earlyCollectsLost", "op": "==", "value": 0},
+        {"metric": "earlyRepairsLost", "op": "==", "value": 0},
+        {"metric": "unfinishedOrders", "op": "==", "value": 0}
+      ],
+      "informational": ["earlyDroneKillsCredited"]
+    },
+    {
+      "id": "GV-PICKUP-02", "area": "early_pickup_and_repeat", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "With this world's real mission, are early pickups and repairs credited?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationWorldTests.MissionLogic_EarlyPickupsCredited"],
+      "requirements": [
+        {"metric": "earlyProgressLost", "op": "==", "value": 0},
+        {"metric": "missionCompleted", "op": "==", "value": true}
+      ]
+    },
+    {
+      "id": "GV-REPEAT-01", "area": "early_pickup_and_repeat", "scope": "logic",
+      "question": "Does completing a one-time mission a second time pay nothing extra?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.RepeatCompletion_OneTimeMission_PaysOnce"],
+      "requirements": [
+        {"metric": "repeatCompletionSurplus", "op": "==", "value": 0},
+        {"metric": "receipts", "op": "==", "value": 1}
+      ]
+    },
+    {
+      "id": "GV-REPEAT-02", "area": "early_pickup_and_repeat", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "Through the payout path the game uses for this world's real mission, does a second completion pay nothing extra?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationWorldTests.RepeatCompletion_RealMissionPayoutPath"],
+      "requirements": [
+        {"metric": "repeatCompletionSurplus", "op": "==", "value": 0}
+      ],
+      "notes": "Which payout path runs is chosen the way JobDirector chooses it (mission receipts only when checkpointRevision > 0); that choice is mirrored in the fixture and stated in its notes."
+    },
+    {
+      "id": "GV-ABIL-01", "area": "abilities", "scope": "logic",
+      "question": "Under seeded activation attempts, does an ability effect end on time, refuse early reuse and never double-fire?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.AbilityExpiry_SeededClock"],
+      "requirements": [
+        {"metric": "attempts", "op": ">=", "value": 500},
+        {"metric": "activeBeyondDuration", "op": "==", "value": 0},
+        {"metric": "readyBeforeCooldown", "op": "==", "value": 0},
+        {"metric": "activationsWhileActive", "op": "==", "value": 0}
+      ]
+    },
+    {
+      "id": "GV-ABIL-02", "area": "abilities", "scope": "logic",
+      "question": "When the player swaps active abilities (A to B and back to A), is the swapped-out ability's cooldown kept rather than reset?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.AbilitySwitching_SwapBackKeepsCooldown"],
+      "requirements": [
+        {"metric": "displacedReported", "op": "==", "value": true},
+        {"metric": "cooldownResetBySwap", "op": "==", "value": false}
+      ]
+    },
+    {
+      "id": "GV-ABIL-03", "area": "abilities", "scope": "logic",
+      "question": "When passives are swapped in seeded orders, is only the equipped passive's effect live (no stale or stacked effects)?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.AbilityStacking_OnlyEquippedPassiveIsLive"],
+      "requirements": [
+        {"metric": "swaps", "op": ">=", "value": 32},
+        {"metric": "staleEffects", "op": "==", "value": 0}
+      ]
+    },
+    {
+      "id": "GV-ABIL-04", "area": "abilities", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "When the player travels between scenes, are equipped abilities and their cooldowns kept (not lost, not refreshed)?",
+      "acceptedKinds": ["measured_playmode", "measured_headset"],
+      "fixtures": [],
+      "requirements": [
+        {"metric": "abilitiesLostOnTravel", "op": "==", "value": 0},
+        {"metric": "cooldownsRefreshedByTravel", "op": "==", "value": 0}
+      ],
+      "notCoveredBecause": "Needs a PlayMode travel fixture. GPT's abilities and inscriptions are not on GitHub yet, so only the augment system on main is covered."
+    },
+    {
+      "id": "GV-VEH-01", "area": "vehicle_recovery", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "If the player leaves a vehicle somewhere awkward (deep water, a ledge, another district), can they get it back?",
+      "acceptedKinds": ["measured_playmode", "measured_headset"],
+      "fixtures": [],
+      "requirements": [
+        {"metric": "abandonedVehiclesUnrecoverable", "op": "==", "value": 0}
+      ],
+      "notCoveredBecause": "No recall or recovery path for an abandoned vehicle was found in the code on main (static read), so there is nothing to drive yet. A PlayMode fixture should follow once a recovery rule exists."
+    },
+    {
+      "id": "GV-ZIP-01", "area": "traversal_interruption", "scope": "logic",
+      "question": "If a zipline ride is interrupted by a paused frame (zero time step) or a long hitch, does the rider stay on the line instead of jumping?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.ZiplineInterruption_SeededFrames"],
+      "requirements": [
+        {"metric": "rides", "op": ">=", "value": 32},
+        {"metric": "zeroStepTeleports", "op": "==", "value": 0},
+        {"metric": "nonFinitePositions", "op": "==", "value": 0},
+        {"metric": "progressReversals", "op": "==", "value": 0}
+      ]
+    },
+    {
+      "id": "GV-CLIMB-01", "area": "traversal_interruption", "scope": "logic",
+      "question": "Under seeded grip, regrip and release sequences, does the climber never jump further than the hand moved and never fling faster than the cap?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.ClimbInterruption_SeededGrips"],
+      "requirements": [
+        {"metric": "events", "op": ">=", "value": 1000},
+        {"metric": "rigJumpsBeyondHandMove", "op": "==", "value": 0},
+        {"metric": "handoffJumps", "op": "==", "value": 0},
+        {"metric": "flingsOverCap", "op": "==", "value": 0}
+      ]
+    },
+    {
+      "id": "GV-TRAV-02", "area": "traversal_interruption", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "In the scene, when a climb or zipline is interrupted (damage, menu, vehicle call, disconnect), is the player left somewhere safe?",
+      "acceptedKinds": ["measured_playmode", "measured_headset"],
+      "fixtures": [],
+      "requirements": [
+        {"metric": "interruptionsLeavingPlayerStranded", "op": "==", "value": 0}
+      ],
+      "forge": [
+        {"area": "interaction_recovery", "metric": "fallsRecovered", "from": "fallsRecovered"}
+      ],
+      "notCoveredBecause": "Needs a PlayMode fixture on the real zipline and climb runtimes in each scene."
+    },
+    {
+      "id": "GV-CRAFT-01", "area": "crafting_conservation", "scope": "logic",
+      "question": "For seeded recipes and balances, does crafting take exactly the listed ingredients, nothing more or less, and log every change?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.CraftingConservation_SeededRecipes"],
+      "requirements": [
+        {"metric": "crafts", "op": ">=", "value": 64},
+        {"metric": "conservationViolations", "op": "==", "value": 0},
+        {"metric": "unledgeredChanges", "op": "==", "value": 0}
+      ]
+    },
+    {
+      "id": "GV-CRAFT-02", "area": "crafting_conservation", "scope": "logic",
+      "question": "Does a production machine pay out exactly one batch per paid set of inputs, over seeded tick runs?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.ProductionPayout_OneBatchPerPaidInput"],
+      "requirements": [
+        {"metric": "tickRuns", "op": ">=", "value": 16},
+        {"metric": "batchesWithoutPayment", "op": "==", "value": 0},
+        {"metric": "conservationViolations", "op": "==", "value": 0}
+      ]
+    },
+    {
+      "id": "GV-MP-01", "area": "multiplayer_ownership", "scope": "logic",
+      "question": "Granting the same weapon twice, and again after a save round trip, gives one owned copy and keeps rack order?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.Ownership_RepeatedGrants_StayIdempotent"],
+      "requirements": [
+        {"metric": "duplicateGrantsAccepted", "op": "==", "value": 0},
+        {"metric": "ownershipLostOnRoundTrip", "op": "==", "value": 0},
+        {"metric": "rackOrderChanges", "op": "==", "value": 0}
+      ]
+    },
+    {
+      "id": "GV-MP-02", "area": "multiplayer_ownership", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "When a player drops and reconnects mid session, do owned items, vehicles and pickups keep exactly one owner?",
+      "acceptedKinds": ["measured_headset"],
+      "fixtures": [],
+      "requirements": [
+        {"metric": "ownershipLostOnReconnect", "op": "==", "value": 0},
+        {"metric": "itemsWithTwoOwners", "op": "==", "value": 0}
+      ],
+      "notCoveredBecause": "Needs a live two-client network session. No reconnect handling was found in the code on main (static read)."
+    },
+    {
+      "id": "GV-REPAIR-01", "area": "repair_changes_level", "scope": "logic",
+      "question": "Does a repaired machine look physically different from a broken one (parts, panels, switch, lights)?",
+      "acceptedKinds": ["measured_editmode", "measured_playmode", "measured_headset"],
+      "fixtures": ["Ziptide.Tests.EditMode.GameplayVerificationLogicTests.RepairedMachine_LooksDifferentFromBroken"],
+      "requirements": [
+        {"metric": "visualDifferences", "op": ">=", "value": 2}
+      ]
+    },
+    {
+      "id": "GV-REPAIR-02", "area": "repair_changes_level", "scope": "world", "worlds": ["W001", "W002"],
+      "question": "After the world's machine is repaired, does something in the level outside the machine change (water, lights, doors, a new route)?",
+      "acceptedKinds": ["measured_playmode", "measured_headset"],
+      "fixtures": [],
+      "requirements": [
+        {"metric": "levelChangesOutsideMachine", "op": ">=", "value": 1}
+      ],
+      "notCoveredBecause": "A static read found no code that changes the level when a machine is repaired; only the machine itself changes. Once that exists, a PlayMode fixture should snapshot the scene before and after the repair."
+    }
+  ]
+}
