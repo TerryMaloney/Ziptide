@@ -13,13 +13,27 @@
     "acceptance"
   ],
   "lanes": {
-    "asset_production": ["claude-pc", "antigravity"],
-    "gameplay_integration": ["gpt"],
-    "verification": ["claude-cloud"],
-    "acceptance": ["terry"]
+    "asset_production": [
+      "claude-pc",
+      "antigravity"
+    ],
+    "gameplay_integration": [
+      "gpt"
+    ],
+    "verification": [
+      "claude-cloud"
+    ],
+    "acceptance": [
+      "terry"
+    ]
   },
-  "humanReviewers": ["terry"],
-  "devices": ["quest3", "quest3s"],
+  "humanReviewers": [
+    "terry"
+  ],
+  "devices": [
+    "quest3",
+    "quest3s"
+  ],
   "evidenceKinds": {
     "concept_sheet": {
       "authority": "artifact",
@@ -34,12 +48,23 @@
     "dcc_measurement": {
       "authority": "automated",
       "description": "Numbers measured by a Blender/DCC script on the exported asset.",
-      "requiredFields": ["tool"]
+      "requiredFields": [
+        "tool"
+      ]
+    },
+    "blender_export_report": {
+      "authority": "automated",
+      "description": "Report written by the Blender export step and read by hero_evidence_gate.py local: counts, scale, rig, sockets and clips of one exported file, tied to that file's sha256.",
+      "requiredFields": [
+        "tool"
+      ]
     },
     "unity_import_audit": {
       "authority": "automated",
       "description": "Numbers read from the imported asset in the Unity editor (rig, sockets, materials, colliders).",
-      "requiredFields": ["tool"]
+      "requiredFields": [
+        "tool"
+      ]
     },
     "unity_capture": {
       "authority": "automated",
@@ -49,50 +74,162 @@
     "unity_editmode_tests": {
       "authority": "automated",
       "description": "Unity EditMode test run. Proves code contracts, never looks or movement.",
-      "requiredFields": ["tool"]
+      "requiredFields": [
+        "tool"
+      ]
     },
     "unity_playmode_tests": {
       "authority": "automated",
       "description": "Unity PlayMode run with recorded measurements.",
-      "requiredFields": ["tool"]
+      "requiredFields": [
+        "tool"
+      ]
     },
     "device_capture": {
       "authority": "device",
       "description": "Video or screenshots captured on a Quest headset build.",
-      "requiredFields": ["device", "build"]
+      "requiredFields": [
+        "device",
+        "build"
+      ]
     },
     "device_perf_capture": {
       "authority": "device",
-      "description": "Frame timing and counts captured on a Quest headset build.",
-      "requiredFields": ["device", "build"],
+      "description": "Per-frame timing captured on a Quest headset build, with the raw per-frame file hashed as an artifact.",
+      "requiredFields": [
+        "device",
+        "build"
+      ],
       "maxAgeDays": 30
     },
     "human_verdict": {
       "authority": "human",
       "description": "A named human reviewer's verdict, in their own words.",
-      "requiredFields": ["reviewer", "aspect", "statement"]
+      "requiredFields": [
+        "reviewer",
+        "aspect",
+        "statement"
+      ]
     }
   },
   "requirementKinds": {
-    "artifact_set": { "defaultAccepts": ["concept_sheet", "unity_capture", "device_capture"] },
-    "metrics": { "defaultAccepts": ["dcc_measurement", "unity_import_audit", "unity_playmode_tests"] },
-    "sockets": { "defaultAccepts": ["unity_import_audit", "dcc_measurement"] },
-    "reference_plate": { "defaultAccepts": ["reference_plate"] },
-    "test_suite": { "defaultAccepts": ["unity_editmode_tests", "unity_playmode_tests"] },
-    "human_acceptance": { "defaultAccepts": ["human_verdict"] }
+    "artifact_set": {
+      "defaultAccepts": [
+        "concept_sheet",
+        "unity_capture",
+        "device_capture"
+      ]
+    },
+    "metrics": {
+      "defaultAccepts": [
+        "dcc_measurement",
+        "blender_export_report",
+        "unity_import_audit",
+        "unity_playmode_tests"
+      ]
+    },
+    "sockets": {
+      "defaultAccepts": [
+        "unity_import_audit",
+        "blender_export_report",
+        "dcc_measurement"
+      ]
+    },
+    "reference_plate": {
+      "defaultAccepts": [
+        "reference_plate"
+      ]
+    },
+    "test_suite": {
+      "defaultAccepts": [
+        "unity_editmode_tests",
+        "unity_playmode_tests"
+      ]
+    },
+    "human_acceptance": {
+      "defaultAccepts": [
+        "human_verdict"
+      ]
+    },
+    "clip_set": {
+      "defaultAccepts": [
+        "blender_export_report",
+        "unity_import_audit",
+        "dcc_measurement"
+      ]
+    },
+    "frame_timing": {
+      "defaultAccepts": [
+        "device_perf_capture"
+      ]
+    }
   },
   "tierRules": {
     "C": {
-      "requiredStages": ["concept", "geometry", "rig", "appearance", "gameplay", "performance", "acceptance"],
-      "requireHumanDeviceAcceptance": true
+      "requiredStages": [
+        "concept",
+        "geometry",
+        "rig",
+        "appearance",
+        "gameplay",
+        "performance",
+        "acceptance"
+      ],
+      "requireHumanDeviceAcceptance": true,
+      "requireMotion": true,
+      "requireFrameTiming": true
     },
     "B+": {
-      "requiredStages": ["concept", "geometry", "appearance", "acceptance"],
-      "requireHumanDeviceAcceptance": true
+      "requiredStages": [
+        "concept",
+        "geometry",
+        "appearance",
+        "acceptance"
+      ],
+      "requireHumanDeviceAcceptance": true,
+      "requireMotion": true
     },
     "B": {
-      "requiredStages": ["concept", "acceptance"],
+      "requiredStages": [
+        "concept",
+        "acceptance"
+      ],
       "requireHumanDeviceAcceptance": false
     }
+  },
+  "motionRules": {
+    "static": {},
+    "animated": {
+      "requireAnimation": true,
+      "animationKinds": [
+        "clip_set"
+      ],
+      "movementAspects": [
+        "movement"
+      ]
+    },
+    "vehicle": {
+      "requireAnimation": true,
+      "animationKinds": [
+        "clip_set"
+      ],
+      "movementAspects": [
+        "movement",
+        "in_flight",
+        "handling"
+      ]
+    }
+  },
+  "decisions": {
+    "_note": "Terry's decisions, 2026-12-17. Requirements copy these numbers; the checker does not read this block.",
+    "questBaseline": "Quest 3S, 72 FPS sustained",
+    "enhancedTarget": "90 FPS (target, not required)",
+    "cockpitPrimaryReachMeters": [
+      0.55,
+      0.95
+    ],
+    "secondaryRayReachMaxMeters": 1.15,
+    "spikeStalkerMaxTriangles": 14500,
+    "otherBudgets": "provisional"
   }
 }

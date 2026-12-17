@@ -26,6 +26,9 @@ This directory is the art/audio/presentation plan of record. Read the active spr
 - `HERO_EVIDENCE_SYSTEM.md` — versioned hero-asset manifests, source fingerprints and the evidence
   checker (`tools/hero_evidence_gate.py`). A hero asset is accepted only when every stage, through
   Terry's headset verdict, has current proof. SpikeStalker is the worked negative example.
+  `hero_evidence_gate.py local` checks one asset on the PC that holds its files, without uploading them.
+- `HERO_ACCEPTANCE_TEMPLATES.md` — ready-to-fill acceptance templates for ships, vehicles, weapons,
+  suits and machinery.
 
 ## Canonical program sequence
 

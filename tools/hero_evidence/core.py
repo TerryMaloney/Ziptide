@@ -12,7 +12,10 @@ Vocabulary
   judged, taken against a specific source fingerprint and requirement hash.
 - An evidence record is *stale* when the sources or the requirement it was
   taken against have changed since, when one of its artifacts changed, or when
-  it is older than its kind allows.
+  it is older than its kind allows. A human or device rejection goes stale only
+  when the sources change: rewording a requirement never clears a rejection.
+- A *placeholder* source (flagged, or a hash that is obviously not a real
+  file's) can never let a requirement count as satisfied.
 """
 
 from __future__ import annotations
@@ -30,6 +33,8 @@ EVIDENCE_STATUSES = ("pass", "fail", "rejected", "pending")
 SOURCE_LOCATIONS = ("repo", "external")
 ARTIFACT_LOCATIONS = ("repo", "external")
 ASSET_TIERS = ("A", "B", "B+", "C")
+MOTIONS = ("static", "animated", "vehicle")
+EMPTY_FILE_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 # Requirement outcomes, best to worst for reporting order.
 SATISFIED = "SATISFIED"
@@ -43,6 +48,13 @@ REJECTED = "REJECTED"
 VERDICT_ACCEPTED = "accepted"
 VERDICT_INCOMPLETE = "incomplete"
 VERDICT_REJECTED = "rejected"
+
+
+class Insufficient(str):
+    """A validator problem meaning "this record cannot prove it" rather than
+    "the asset fails it" (for example, a number that was never measured). A
+    record whose only problems are Insufficient makes the requirement
+    INSUFFICIENT instead of FAILED, so missing proof never reads as a failed asset."""
 
 
 class HeroEvidenceError(RuntimeError):
@@ -68,6 +80,7 @@ class RequirementResult:
     outcome: str
     detail: list[str] = field(default_factory=list)
     evidence_id: str = ""
+    provisional: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -79,6 +92,7 @@ class RequirementResult:
             "outcome": self.outcome,
             "evidenceId": self.evidence_id,
             "detail": list(self.detail),
+            "provisional": list(self.provisional),
         }
 
 
@@ -153,6 +167,20 @@ def is_sha256(value: Any) -> bool:
     )
 
 
+def looks_like_placeholder_hash(value: Any) -> bool:
+    """Hashes no real asset file has: the empty file, one repeated digit, or a
+    short repeating pattern such as 0123...ef0123...ef or abab...ab."""
+    if not is_sha256(value):
+        return False
+    if value == EMPTY_FILE_SHA256 or len(set(value)) <= 2:
+        return True
+    return any(value == value[:size] * (64 // size) for size in (1, 2, 4, 8, 16, 32))
+
+
+def is_placeholder_source(source: dict[str, Any]) -> bool:
+    return bool(source.get("placeholder")) or looks_like_placeholder_hash(source.get("sha256"))
+
+
 def nonempty(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
@@ -201,6 +229,7 @@ class Policy:
     evidence_kinds: dict[str, dict[str, Any]]
     requirement_kinds: dict[str, dict[str, Any]]
     tier_rules: dict[str, dict[str, Any]]
+    motion_rules: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def stage_index(self, stage: str) -> int:
         return self.stages.index(stage)
@@ -232,6 +261,7 @@ def load_policy(path: Path) -> Policy:
         evidence_kinds=evidence_kinds,
         requirement_kinds=requirement_kinds,
         tier_rules=dict(data.get("tierRules") or {}),
+        motion_rules=dict(data.get("motionRules") or {}),
     )
 
 
@@ -364,8 +394,15 @@ class Manifest:
         return None
 
 
-def load_manifest(path: Path, ctx: Context) -> tuple[Manifest | None, list[Finding]]:
-    """Load a manifest plus its optional evidence ledger, with structure checks."""
+def load_manifest(
+    path: Path,
+    ctx: Context,
+    extra_evidence: Iterable[dict[str, Any]] = (),
+) -> tuple[Manifest | None, list[Finding]]:
+    """Load a manifest plus its optional evidence ledger, with structure checks.
+
+    extra_evidence: records from a local ledger (hero_evidence_gate.py local),
+    checked exactly like evidence in the repository."""
     findings: list[Finding] = []
     data = load_json(path)
     if not isinstance(data, dict):
@@ -383,6 +420,9 @@ def load_manifest(path: Path, ctx: Context) -> tuple[Manifest | None, list[Findi
         err("DISPLAY_NAME_REQUIRED", "displayName is required.")
     if data.get("tier") not in ASSET_TIERS:
         err("TIER_INVALID", f"tier must be one of {list(ASSET_TIERS)}.")
+    motion = data.get("motion")
+    if motion is not None and motion not in MOTIONS:
+        err("MOTION_INVALID", f"motion must be one of {list(MOTIONS)}.")
     if not isinstance(data.get("version"), int) or data.get("version", 0) < 1:
         err("VERSION_INVALID", "version must be an integer >= 1; bump it when sources change.")
     expected = data.get("expectVerdict")
@@ -418,13 +458,24 @@ def load_manifest(path: Path, ctx: Context) -> tuple[Manifest | None, list[Findi
         if not nonempty(src.get("path")):
             err("SOURCE_PATH_REQUIRED", f"source {sid} needs a path.", sid)
         declared = src.get("sha256")
+        if is_sha256(declared) and is_placeholder_source(src):
+            findings.append(
+                Finding(
+                    "warning",
+                    "SOURCE_PLACEHOLDER",
+                    f"source {sid} has a placeholder hash, so nothing resting on it can pass. "
+                    "Pin the real file (hero_evidence_gate.py local --pin).",
+                    asset_id,
+                    sid,
+                )
+            )
         if not is_sha256(declared):
             err(
                 "SOURCE_UNPINNED",
                 f"source {sid} needs a lowercase sha256 so evidence can be tied to this exact file.",
                 sid,
             )
-        elif nonempty(src.get("path")):
+        elif nonempty(src.get("path")) and not src.get("placeholder"):
             located = ctx.locate(str(src["path"]), str(location))
             if location == "repo" and located is None:
                 err("SOURCE_PATH_INVALID", f"source {sid} path must stay inside the repository.", sid)
@@ -515,6 +566,7 @@ def load_manifest(path: Path, ctx: Context) -> tuple[Manifest | None, list[Findi
                 if ledger_data.get("assetId") != asset_id:
                     err("LEDGER_ASSET_MISMATCH", f"evidenceLedger {ledger} belongs to another asset.")
                 evidence.extend(entries)
+    evidence.extend(extra_evidence)
 
     evidence_ids: set[str] = set()
     for index, ev in enumerate(evidence):
@@ -609,6 +661,74 @@ def _tier_findings(manifest: Manifest, ctx: Context) -> list[Finding]:
                     manifest.asset_id,
                 )
             )
+    required_reqs = [req for req in manifest.requirements if req.get("required", True)]
+    if rules.get("requireFrameTiming") and not any(
+        req.get("kind") == "frame_timing" for req in required_reqs
+    ):
+        findings.append(
+            Finding(
+                "error",
+                "FRAME_TIMING_REQUIRED",
+                "this tier needs a required frame_timing requirement: per-frame times and dropped "
+                "frames from a headset capture, not an FPS average.",
+                manifest.asset_id,
+            )
+        )
+    motion = manifest.data.get("motion")
+    if rules.get("requireMotion") and motion is None:
+        findings.append(
+            Finding(
+                "error",
+                "MOTION_REQUIRED",
+                f"tier {manifest.data.get('tier')} must say whether the asset moves: "
+                f"motion is one of {list(MOTIONS)}.",
+                manifest.asset_id,
+            )
+        )
+    findings.extend(_motion_findings(manifest, ctx, required_reqs))
+    return findings
+
+
+def _motion_findings(
+    manifest: Manifest, ctx: Context, required_reqs: list[dict[str, Any]]
+) -> list[Finding]:
+    """A moving hero asset must prove its motion: animation evidence and a
+    person's verdict on the movement in the headset (the SpikeStalker lesson)."""
+    rules = ctx.policy.motion_rules.get(str(manifest.data.get("motion")))
+    if not rules:
+        return []
+    findings: list[Finding] = []
+    kinds = rules.get("animationKinds") or []
+    animation = [
+        req for req in required_reqs
+        if req.get("stage") == "animation" and (not kinds or req.get("kind") in kinds)
+    ]
+    if rules.get("requireAnimation") and not animation:
+        findings.append(
+            Finding(
+                "error",
+                "MOTION_ANIMATION_REQUIRED",
+                f"a {manifest.data.get('motion')} hero asset needs a required animation-stage "
+                f"requirement of kind {' or '.join(kinds) or 'any'}.",
+                manifest.asset_id,
+            )
+        )
+    aspects = rules.get("movementAspects") or []
+    if aspects and not any(
+        req.get("kind") == "human_acceptance"
+        and (req.get("params") or {}).get("device")
+        and (req.get("params") or {}).get("aspect") in aspects
+        for req in required_reqs
+    ):
+        findings.append(
+            Finding(
+                "error",
+                "MOTION_ACCEPTANCE_REQUIRED",
+                f"a {manifest.data.get('motion')} hero asset needs a person's headset verdict on how "
+                f"it moves (human_acceptance aspect {' or '.join(aspects)}, params.device).",
+                manifest.asset_id,
+            )
+        )
     return findings
 
 
@@ -680,8 +800,11 @@ def _staleness(
             f"taken against sources {short(str(ev.get('sourceFingerprint')))}, "
             f"now {short(current_sources)} (an input file changed)"
         )
+    sticky_rejection = ev.get("status") in ("rejected", "fail") and ctx.policy.authority(
+        str(ev.get("kind"))
+    ) in ("human", "device")
     current_req = requirement_hash(manifest, req, ctx.policy)
-    if ev.get("requirementHash") != current_req:
+    if ev.get("requirementHash") != current_req and not sticky_rejection:
         reasons.append("the requirement changed after this evidence was taken")
     for artifact in ev.get("artifacts") or []:
         if not isinstance(artifact, dict) or not nonempty(artifact.get("path")):
@@ -697,7 +820,7 @@ def _staleness(
             reasons.append(f"artifact {artifact['path']} changed after it was recorded")
     max_age = ctx.policy.evidence_kinds.get(str(ev.get("kind")), {}).get("maxAgeDays")
     recorded = parse_day(ev.get("recordedAt"))
-    if isinstance(max_age, int) and recorded and ctx.today:
+    if isinstance(max_age, int) and recorded and ctx.today and not sticky_rejection:
         age = (ctx.today - recorded).days
         if age > max_age:
             reasons.append(f"{age} days old; {ev.get('kind')} expires after {max_age}")
@@ -742,6 +865,7 @@ def evaluate_requirement(
         owner=str(req.get("owner", "")),
         required=bool(req.get("required", True)),
         outcome=MISSING,
+        provisional=provisional_items(req, manifest),
     )
     records = [ev for ev in manifest.evidence if ev.get("requirement") == rid]
     if not records:
@@ -801,12 +925,43 @@ def evaluate_requirement(
 
     validator = VALIDATORS.get(str(req.get("kind")))
     problems = validator(req, latest, ctx, manifest) if validator else ["no validator"]
+    if problems and all(isinstance(p, Insufficient) for p in problems):
+        result.outcome = INSUFFICIENT
+        result.detail.append(f"{latest.get('id')} cannot prove this yet: {'; '.join(problems)}")
+        return result
     if problems:
         result.outcome = FAILED
         result.detail.append(f"{latest.get('id')} claims pass but: {'; '.join(problems)}")
         return result
+    placeholders = [
+        sid
+        for sid in requirement_sources(manifest, req, ctx.policy)
+        if is_placeholder_source(manifest.sources.get(sid, {}))
+    ]
+    if placeholders:
+        result.outcome = INSUFFICIENT
+        result.detail.append(
+            f"{latest.get('id')} passes, but rests on placeholder sources "
+            f"{', '.join(placeholders)}; pin the real files before it can count"
+        )
+        return result
     result.outcome = SATISFIED
     return result
+
+
+def provisional_items(req: dict[str, Any], manifest: Manifest) -> list[str]:
+    """Names of numbers in this requirement that are not ratified yet."""
+    if req.get("provisional") is True:
+        return ["all numbers"]
+    params = manifest.resolved_params.get(str(req.get("id")), req.get("params") or {})
+    items: list[str] = []
+    if isinstance(params, dict):
+        for check in params.get("checks") or []:
+            if isinstance(check, dict) and check.get("provisional"):
+                items.append(str(check.get("metric")))
+        for key in params.get("provisional") or []:
+            items.append(str(key))
+    return items
 
 
 def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context) -> AssetResult:
@@ -819,6 +974,22 @@ def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context)
     else:
         verdict = VERDICT_INCOMPLETE
 
+    placeholder_sources = sorted(
+        sid for sid, src in manifest.sources.items() if is_placeholder_source(src)
+    )
+    extra: list[Finding] = []
+    if verdict == VERDICT_ACCEPTED and placeholder_sources:
+        verdict = VERDICT_INCOMPLETE
+        extra.append(
+            Finding(
+                "warning",
+                "PLACEHOLDER_BLOCKS_ACCEPTANCE",
+                f"every requirement passes, but sources {', '.join(placeholder_sources)} are "
+                "placeholders; an asset with placeholder sources is never accepted.",
+                manifest.asset_id,
+            )
+        )
+
     # Order law: a green later stage over an open earlier stage is the exact
     # pattern that let SpikeStalker reach the headset. Warn loudly.
     stage_order = {s: i for i, s in enumerate(ctx.policy.stages)}
@@ -826,7 +997,6 @@ def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context)
     for r in required:
         if r.outcome != SATISFIED and r.stage in stage_order:
             open_upstream.setdefault(stage_order[r.stage], []).append(r.id)
-    extra: list[Finding] = []
     for r in results:
         if r.outcome != SATISFIED or r.stage not in stage_order:
             continue
@@ -872,10 +1042,21 @@ def evaluate_manifest(manifest: Manifest, findings: list[Finding], ctx: Context)
     )
 
 
-def check_manifests(paths: Iterable[Path], ctx: Context) -> list[AssetResult]:
+def check_manifests(
+    paths: Iterable[Path],
+    ctx: Context,
+    extra_evidence: dict[str, list[dict[str, Any]]] | None = None,
+) -> list[AssetResult]:
+    """extra_evidence maps assetId to records from local ledgers."""
     results: list[AssetResult] = []
     for path in paths:
-        manifest, findings = load_manifest(path, ctx)
+        asset_id = ""
+        try:
+            raw = load_json(path)
+            asset_id = str(raw.get("assetId", "")) if isinstance(raw, dict) else ""
+        except HeroEvidenceError:
+            pass
+        manifest, findings = load_manifest(path, ctx, (extra_evidence or {}).get(asset_id, []))
         assert manifest is not None
         results.append(evaluate_manifest(manifest, findings, ctx))
     return results

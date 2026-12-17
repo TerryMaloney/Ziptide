@@ -4,10 +4,11 @@
   "displayName": "SpikeStalker",
   "assetClass": "creature",
   "tier": "C",
-  "version": 1,
+  "motion": "animated",
+  "version": 2,
   "example": true,
-  "expectVerdict": "rejected",
-  "about": "Negative example. Terry's report (2026-12-17): SpikeStalker passed 1,720 Unity tests but failed visual likeness and movement on the actual headset. The SpikeStalker files are not on GitHub, so source paths and sha256 values here are PLACEHOLDERS (sha256 of 'example-placeholder:<name>'), and requirement numbers come from CREATURE_PIPELINE_HANDOFF.md section 4 (proposed). The PC session replaces them with the real files and hashes.",
+  "expectVerdict": "incomplete",
+  "about": "SpikeStalker v02, the current real-world case (Terry, 2026-12-17): imported successfully and passed movement and combat tests, but has no headset or visual acceptance, so it is INCOMPLETE. v01 (1,720 tests green, rejected in the headset) is frozen as the Pilot 13 regression fixture in tools/tests/fixtures/hero_evidence/. The v02 files are not on GitHub: sources are placeholders until the PC runs 'hero_evidence_gate.py local spike_stalker --asset-root <Ziptide folder> --pin'. Budgets other than the 14,500 triangle cap are provisional.",
   "docs": [
     "docs/project_art_plan/CREATURE_QUALITY_V2_LIFE_LEAP.md",
     "docs/project_art_plan/HERO_ASSET_STRATEGY.md"
@@ -18,28 +19,40 @@
       "stage": "concept",
       "location": "external",
       "path": "art_intake/spike_stalker/concept_hero.png",
-      "sha256": "0e2eb279f4479e30fec3223eeaa254b09fd797cb1a216505f6a2431aeb973f6e"
+      "sha256": "0e2eb279f4479e30fec3223eeaa254b09fd797cb1a216505f6a2431aeb973f6e",
+      "placeholder": true
     },
     {
       "id": "concept_views",
       "stage": "concept",
       "location": "external",
       "path": "art_intake/spike_stalker/concept_front_side_back.png",
-      "sha256": "ce74bc70e775e59a0d47762b01489d92dd5f41a9bd90389b06ffb38de67efe92"
+      "sha256": "ce74bc70e775e59a0d47762b01489d92dd5f41a9bd90389b06ffb38de67efe92",
+      "placeholder": true
     },
     {
       "id": "mesh_glb",
       "stage": "geometry",
       "location": "external",
-      "path": "art_intake/spike_stalker/spike_stalker_tripo.glb",
-      "sha256": "0e872ecdac50e31eb0ba93b0429103289a365f6490cc5b5493b2a2b0e12f23dd"
+      "path": "art_intake/spike_stalker/v02/spike_stalker_v02.glb",
+      "sha256": "a3d019022e928f106d547dbf4693665c4a4d2f2fc71317faa6550ec0c54ff147",
+      "placeholder": true
+    },
+    {
+      "id": "anim_fbx",
+      "stage": "animation",
+      "location": "external",
+      "path": "art_intake/spike_stalker/v02/spike_stalker_v02_anim.fbx",
+      "sha256": "3d9f4847cfdf846e7d64a2561e325e1077fabd662e988a3229625394cdc6e5da",
+      "placeholder": true
     },
     {
       "id": "unity_prefab",
       "stage": "appearance",
       "location": "external",
       "path": "Ziptide/Assets/Ziptide/Creatures/SpikeStalker/SpikeStalker.prefab",
-      "sha256": "3430e5bc638d0a005e13f2a4bdb19d35d2e50ff9f3d7b3b86693a20361cd9ca2"
+      "sha256": "5f7390f0b612ad2980878d95c56bc1f3443f7a6953096717709507ee02efa590",
+      "placeholder": true
     }
   ],
   "requirements": [
@@ -77,28 +90,32 @@
       "stage": "geometry",
       "kind": "metrics",
       "owner": "asset_production",
-      "title": "Signature creature mesh inside budget, real scale, clean pivots",
+      "title": "At most 14,500 triangles (Terry, 2026-12-17); other numbers provisional",
       "params": {
         "checks": [
           {
             "metric": "tris.lod0",
-            "max": 20000
+            "max": 14500
           },
           {
             "metric": "tris.lod1",
-            "max": 10000
+            "max": 7000,
+            "provisional": true
           },
           {
             "metric": "tris.lod2",
-            "max": 5000
+            "max": 3500,
+            "provisional": true
           },
           {
             "metric": "materials",
-            "max": 2
+            "max": 2,
+            "provisional": true
           },
           {
             "metric": "textureMaxPx",
-            "max": 2048
+            "max": 2048,
+            "provisional": true
           },
           {
             "metric": "originAtFeet",
@@ -113,6 +130,10 @@
             "eq": true
           }
         ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "mesh_glb"
       }
     },
     {
@@ -123,6 +144,9 @@
       "title": "Keeper concept beside a render of the current mesh (tools/reference_plate.py)",
       "params": {
         "conceptSource": "concept_hero"
+      },
+      "ingest": {
+        "from": "reference_plate"
       }
     },
     {
@@ -139,16 +163,22 @@
           },
           {
             "metric": "maxInfluences",
-            "max": 4
+            "max": 4,
+            "provisional": true
           },
           {
             "metric": "bones",
             "range": [
               8,
               30
-            ]
+            ],
+            "provisional": true
           }
         ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "mesh_glb"
       }
     },
     {
@@ -170,6 +200,10 @@
           "vfx_windup",
           "audio_voice"
         ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "mesh_glb"
       }
     },
     {
@@ -188,43 +222,63 @@
           "back",
           "three_quarter"
         ]
+      },
+      "ingest": {
+        "from": "unity_captures"
       }
     },
     {
       "id": "animation.clip_set",
       "stage": "animation",
-      "kind": "metrics",
+      "kind": "clip_set",
       "owner": "asset_production",
-      "title": "Clip set from the creature contract, looping where it must",
+      "title": "Every clip in the creature contract exists and loops where it must",
+      "params": {
+        "clips": [
+          "idle",
+          "alert",
+          "walk",
+          "run",
+          "turn_in_place",
+          "attack_windup",
+          "attack_strike",
+          "attack_recover",
+          "hit_light",
+          "stun",
+          "disabled"
+        ],
+        "looping": [
+          "idle",
+          "walk",
+          "run"
+        ],
+        "minFrames": 8,
+        "provisional": [
+          "clips",
+          "minFrames"
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "anim_fbx"
+      }
+    },
+    {
+      "id": "gameplay.import",
+      "stage": "gameplay",
+      "kind": "test_suite",
+      "owner": "gameplay_integration",
+      "title": "Imports into Unity cleanly (import tests)",
       "accepts": [
-        "unity_import_audit"
+        "unity_editmode_tests"
       ],
       "params": {
-        "checks": [
-          {
-            "metric": "clips",
-            "includes": [
-              "idle",
-              "alert",
-              "walk",
-              "run",
-              "turn_in_place",
-              "attack_windup",
-              "attack_strike",
-              "attack_recover",
-              "hit_light",
-              "stun",
-              "disabled"
-            ]
-          },
-          {
-            "metric": "loopingClips",
-            "includes": [
-              "idle",
-              "walk",
-              "run"
-            ]
-          }
+        "minTotal": 1
+      },
+      "ingest": {
+        "from": "unity_editmode",
+        "categories": [
+          "SpikeStalker.Import"
         ]
       }
     },
@@ -234,8 +288,52 @@
       "kind": "test_suite",
       "owner": "gameplay_integration",
       "title": "Unity EditMode suite green",
+      "accepts": [
+        "unity_editmode_tests"
+      ],
       "params": {
         "minTotal": 1
+      },
+      "ingest": {
+        "from": "unity_editmode"
+      }
+    },
+    {
+      "id": "gameplay.movement_tests",
+      "stage": "gameplay",
+      "kind": "test_suite",
+      "owner": "gameplay_integration",
+      "title": "PlayMode movement tests green",
+      "accepts": [
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "minTotal": 1
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "SpikeStalker.Movement"
+        ]
+      }
+    },
+    {
+      "id": "gameplay.combat_tests",
+      "stage": "gameplay",
+      "kind": "test_suite",
+      "owner": "gameplay_integration",
+      "title": "PlayMode combat tests green",
+      "accepts": [
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "minTotal": 1
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "SpikeStalker.Combat"
+        ]
       }
     },
     {
@@ -251,14 +349,16 @@
         "checks": [
           {
             "metric": "footSlideMetersPerSecond",
-            "max": 0.05
+            "max": 0.05,
+            "provisional": true
           },
           {
             "metric": "clipSpeedRatio",
             "range": [
               0.9,
               1.1
-            ]
+            ],
+            "provisional": true
           },
           {
             "metric": "turnInPlace",
@@ -272,35 +372,95 @@
           },
           {
             "metric": "telegraphBeforeHitSeconds",
-            "min": 0.3
+            "min": 0.3,
+            "provisional": true
           }
+        ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "SpikeStalker.Movement"
         ]
       }
     },
     {
-      "id": "performance.quest",
+      "id": "performance.frame_timing_72",
+      "stage": "performance",
+      "kind": "frame_timing",
+      "owner": "verification",
+      "title": "Quest 3S holds 72 FPS: per-frame times and dropped frames from a headset capture",
+      "params": {
+        "device": "quest3s",
+        "targetHz": 72,
+        "minDurationSeconds": 60,
+        "maxDroppedFramePercent": 1.0,
+        "maxDropRunFrames": 3,
+        "provisional": [
+          "minDurationSeconds",
+          "maxP95FrameMs",
+          "maxP99FrameMs",
+          "maxDroppedFramePercent",
+          "maxDropRunFrames"
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "baseline_72"
+      }
+    },
+    {
+      "id": "performance.frame_timing_90",
+      "stage": "performance",
+      "kind": "frame_timing",
+      "owner": "verification",
+      "required": false,
+      "title": "Enhanced target: Quest 3S at 90 FPS (reported, does not block acceptance)",
+      "params": {
+        "device": "quest3s",
+        "targetHz": 90,
+        "minDurationSeconds": 60,
+        "maxDroppedFramePercent": 1.0,
+        "maxDropRunFrames": 3,
+        "provisional": [
+          "minDurationSeconds",
+          "maxP95FrameMs",
+          "maxP99FrameMs",
+          "maxDroppedFramePercent",
+          "maxDropRunFrames"
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "enhanced_90"
+      }
+    },
+    {
+      "id": "performance.load",
       "stage": "performance",
       "kind": "metrics",
       "owner": "verification",
-      "title": "Holds frame rate on a Quest with the planned count on screen",
+      "title": "Planned number on screen during the 72 FPS capture",
       "accepts": [
         "device_perf_capture"
       ],
       "params": {
         "checks": [
           {
-            "metric": "fpsP5",
-            "min": 72
-          },
-          {
             "metric": "simultaneousCount",
-            "min": 3
+            "min": 3,
+            "provisional": true
           },
           {
             "metric": "skinnedRenderersVisible",
-            "max": 6
+            "max": 6,
+            "provisional": true
           }
         ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "baseline_72"
       }
     },
     {
@@ -328,43 +488,49 @@
   ],
   "evidence": [
     {
-      "id": "gameplay.editmode_suite.2026-12-17",
-      "requirement": "gameplay.editmode_suite",
+      "id": "gameplay.import.reported-2026-12-17",
+      "requirement": "gameplay.import",
       "kind": "unity_editmode_tests",
       "status": "pass",
       "recordedAt": "2026-12-17",
       "recordedBy": "claude-cloud",
       "tool": "Unity Test Runner (EditMode)",
-      "sourceFingerprint": "d808790ce841629a2de88ecbd1f0846ffe642c02168cb989a068f27a1f365840",
-      "requirementHash": "50f2a2ca39b00da88205d4d60fa4f38659a4ec4be7bd1910ab957772fe011aa4",
+      "sourceFingerprint": "1863b340d9fa183da29a3ededd850738b641b4164f085196de72e6b7c8b5d572",
+      "requirementHash": "4922f16ae72c25aa7298c3f64f244db83ea841e7e3ce23b21cdf0caeef5e4ce9",
       "artifacts": [],
-      "measurements": {
-        "total": 1720,
-        "passed": 1720,
-        "failed": 0
-      },
-      "notes": "Count from Terry's 2026-12-17 message; date is when it was reported, not the run date."
+      "measurements": {},
+      "notes": "Terry's 2026-12-17 report: v02 imported successfully and passed movement and combat tests. No result file or counts yet; run hero_evidence_gate.py local on the PC to replace this."
     },
     {
-      "id": "acceptance.likeness_headset.tests-as-proof",
-      "requirement": "acceptance.likeness_headset",
-      "kind": "unity_editmode_tests",
+      "id": "gameplay.movement_tests.reported-2026-12-17",
+      "requirement": "gameplay.movement_tests",
+      "kind": "unity_playmode_tests",
       "status": "pass",
       "recordedAt": "2026-12-17",
       "recordedBy": "claude-cloud",
-      "tool": "Unity Test Runner (EditMode)",
-      "sourceFingerprint": "d808790ce841629a2de88ecbd1f0846ffe642c02168cb989a068f27a1f365840",
-      "requirementHash": "c5b19ffe423249614fc4f582be5e87f8c169c9752316bc72e3fcd6f63e9563bb",
+      "tool": "Unity Test Runner (PlayMode)",
+      "sourceFingerprint": "1863b340d9fa183da29a3ededd850738b641b4164f085196de72e6b7c8b5d572",
+      "requirementHash": "b76a0431b7ac4fadb2891d2857b868c50358e8d2b53cbc03423df29941a94341",
       "artifacts": [],
-      "measurements": {
-        "total": 1720,
-        "passed": 1720,
-        "failed": 0
-      },
-      "notes": "Demonstration record: the green test run offered as proof of likeness. The checker refuses it."
+      "measurements": {},
+      "notes": "Terry's 2026-12-17 report: v02 imported successfully and passed movement and combat tests. No result file or counts yet; run hero_evidence_gate.py local on the PC to replace this."
     },
     {
-      "id": "acceptance.likeness_headset.terry-2026-12-17",
+      "id": "gameplay.combat_tests.reported-2026-12-17",
+      "requirement": "gameplay.combat_tests",
+      "kind": "unity_playmode_tests",
+      "status": "pass",
+      "recordedAt": "2026-12-17",
+      "recordedBy": "claude-cloud",
+      "tool": "Unity Test Runner (PlayMode)",
+      "sourceFingerprint": "1863b340d9fa183da29a3ededd850738b641b4164f085196de72e6b7c8b5d572",
+      "requirementHash": "9ef19dd6dc6ba7b0c4700ca0816e8972d65bce896ad7759fb69c679bf012cafc",
+      "artifacts": [],
+      "measurements": {},
+      "notes": "Terry's 2026-12-17 report: v02 imported successfully and passed movement and combat tests. No result file or counts yet; run hero_evidence_gate.py local on the PC to replace this."
+    },
+    {
+      "id": "acceptance.likeness_headset.v01-terry-2026-12-17",
       "requirement": "acceptance.likeness_headset",
       "kind": "human_verdict",
       "status": "rejected",
@@ -376,10 +542,10 @@
       "sourceFingerprint": "d808790ce841629a2de88ecbd1f0846ffe642c02168cb989a068f27a1f365840",
       "requirementHash": "c5b19ffe423249614fc4f582be5e87f8c169c9752316bc72e3fcd6f63e9563bb",
       "artifacts": [],
-      "notes": "Transcribed from Terry's 2026-12-17 message. Headset model not recorded."
+      "notes": "SpikeStalker v01 verdict, kept as history. It was taken against v01 sources, so it shows as stale for v02."
     },
     {
-      "id": "acceptance.movement_headset.terry-2026-12-17",
+      "id": "acceptance.movement_headset.v01-terry-2026-12-17",
       "requirement": "acceptance.movement_headset",
       "kind": "human_verdict",
       "status": "rejected",
@@ -391,7 +557,7 @@
       "sourceFingerprint": "d808790ce841629a2de88ecbd1f0846ffe642c02168cb989a068f27a1f365840",
       "requirementHash": "838aea5cd25dfe7e1c6204c25b250031cad0f6032dbd672aa55d5fa198ae048a",
       "artifacts": [],
-      "notes": "Transcribed from Terry's 2026-12-17 message. Headset model not recorded."
+      "notes": "SpikeStalker v01 verdict, kept as history. It was taken against v01 sources, so it shows as stale for v02."
     }
   ]
 }

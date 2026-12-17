@@ -8,7 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from .core import Context, Manifest, is_sha256, load_json, nonempty, register_validator
+from .core import Context, Insufficient, Manifest, is_sha256, load_json, nonempty, register_validator
+from .frametiming import FrameTimingError, frame_stats, read_frame_times
 
 try:  # Reuse the existing reference plate tooling (tools/reference_plate.py).
     import reference_plate  # type: ignore
@@ -43,7 +44,7 @@ def check_metric(check: dict[str, Any], measurements: Any) -> str | None:
     metric = str(check.get("metric", ""))
     found, value = _measurement(measurements, metric)
     if not found:
-        return f"{metric} was not measured"
+        return Insufficient(f"{metric} was not measured")
     if "max" in check:
         if not _is_number(value) or value > check["max"]:
             return f"{metric} = {value}, limit {check['max']}"
@@ -121,7 +122,7 @@ def validate_sockets(req: dict[str, Any], ev: dict[str, Any], ctx: Context, mani
     have = measurements.get("sockets")
     problems: list[str] = []
     if not isinstance(have, list):
-        return ["measurements.sockets (the socket names found on the asset) is missing"]
+        return [Insufficient("measurements.sockets (the socket names found on the asset) is missing")]
     missing = [s for s in wanted if s not in have]
     if missing:
         problems.append(f"missing sockets: {', '.join(missing)}")
@@ -132,9 +133,19 @@ def validate_sockets(req: dict[str, Any], ev: dict[str, Any], ctx: Context, mani
         for socket in [str(s) for s in params.get("reachSockets") or []]:
             value = measured.get(socket) if isinstance(measured, dict) else None
             if not isinstance(value, (int, float)):
-                problems.append(f"reach to {socket} was not measured")
+                problems.append(Insufficient(f"reach to {socket} was not measured"))
             elif (low is not None and value < low) or (high is not None and value > high):
                 problems.append(f"{socket} reach {value} m, expected {low} to {high} m")
+    ray = params.get("rayReachMeters")
+    if isinstance(ray, dict):
+        # Secondary interactions used by pointing a ray, not by touch.
+        measured = measurements.get("rayReachMeters")
+        for socket in [str(s) for s in params.get("raySockets") or []]:
+            value = measured.get(socket) if isinstance(measured, dict) else None
+            if not isinstance(value, (int, float)):
+                problems.append(Insufficient(f"ray reach to {socket} was not measured"))
+            elif ray.get("max") is not None and value > ray["max"]:
+                problems.append(f"{socket} ray reach {value} m, limit {ray['max']} m")
     if not wanted:
         problems.append("requirement lists no sockets")
     return problems
@@ -151,7 +162,7 @@ def validate_reference_plate(req: dict[str, Any], ev: dict[str, Any], ctx: Conte
     roles = {str(a.get("role")): a for a in artifacts}
     problems: list[str] = []
     if "plate" not in roles:
-        problems.append("no artifact with role plate (the SVG from tools/reference_plate.py)")
+        problems.append(Insufficient("no artifact with role plate (the SVG from tools/reference_plate.py)"))
     reference_sha = (ev.get("measurements") or {}).get("referenceSha256")
     meta_artifact = roles.get("plate_metadata")
     if meta_artifact is not None:
@@ -165,7 +176,7 @@ def validate_reference_plate(req: dict[str, Any], ev: dict[str, Any], ctx: Conte
                 problems.append("plate metadata schemaVersion is not 1")
             reference_sha = (meta.get("reference") or {}).get("sha256")
     if not is_sha256(reference_sha):
-        problems.append("cannot tell which concept the plate used (no plate_metadata or referenceSha256)")
+        problems.append(Insufficient("cannot tell which concept the plate used (no plate_metadata or referenceSha256)"))
     elif reference_sha != source.get("sha256"):
         problems.append(f"plate compares an older or different concept than {concept_id}")
     return problems
@@ -177,7 +188,7 @@ def validate_test_suite(req: dict[str, Any], ev: dict[str, Any], ctx: Context, m
     m = ev.get("measurements") or {}
     total, passed, failed = m.get("total"), m.get("passed"), m.get("failed")
     if not all(isinstance(v, int) for v in (total, passed, failed)):
-        return ["measurements need integer total, passed and failed"]
+        return [Insufficient("test counts (total, passed, failed) were not recorded")]
     problems: list[str] = []
     if failed:
         problems.append(f"{failed} tests failed")
@@ -188,7 +199,7 @@ def validate_test_suite(req: dict[str, Any], ev: dict[str, Any], ctx: Context, m
         problems.append(f"{total} tests ran, needs at least {min_total}")
     suite = params.get("suite")
     if nonempty(suite) and m.get("suite") != suite:
-        problems.append(f"suite {m.get('suite')!r} is not {suite!r}")
+        problems.append(Insufficient(f"suite {m.get('suite')!r} is not {suite!r}"))
     return problems
 
 
@@ -202,10 +213,135 @@ def validate_human_acceptance(req: dict[str, Any], ev: dict[str, Any], ctx: Cont
     if params.get("device"):
         device = str(ev.get("device") or "").lower()
         if device not in ctx.policy.devices:
-            problems.append("verdict must be given on a headset (device quest3 or quest3s)")
+            problems.append(
+                f"verdict must be given on a headset (device {' or '.join(sorted(ctx.policy.devices))})"
+            )
+        elif isinstance(params["device"], str) and device != params["device"].lower():
+            problems.append(Insufficient(f"verdict was given on {device}; this needs {params['device']}"))
     if params.get("requiresArtifacts") and not ev.get("artifacts"):
         problems.append("verdict must cite what was looked at (a capture or plate)")
     reviewer = str(ev.get("reviewer") or "").lower()
     if reviewer not in ctx.policy.human_reviewers:
         problems.append("reviewer is not a named human reviewer")
+    return problems
+
+
+def _clip_table(value: Any) -> dict[str, dict[str, Any]]:
+    """Clips as {name: {loop, frames, ...}} from a list of names or of objects."""
+    table: dict[str, dict[str, Any]] = {}
+    if isinstance(value, dict):
+        value = [dict(info, name=name) for name, info in value.items() if isinstance(info, dict)]
+    for item in value if isinstance(value, list) else []:
+        if isinstance(item, str):
+            table[item] = {"name": item}
+        elif isinstance(item, dict) and nonempty(item.get("name")):
+            table[str(item["name"])] = item
+    return table
+
+
+@register_validator("clip_set")
+def validate_clip_set(req: dict[str, Any], ev: dict[str, Any], ctx: Context, manifest: Manifest) -> list[str]:
+    """Animation evidence: every clip the contract names exists, loops where it
+    must, and is long enough to be a real motion rather than a pose."""
+    params = _params(req, manifest)
+    measured = (ev.get("measurements") or {}).get("clips")
+    if measured is None:
+        return [Insufficient("measurements.clips (the clips found on the asset) is missing")]
+    clips = _clip_table(measured)
+    problems: list[str] = []
+    wanted = [str(c) for c in params.get("clips") or []]
+    missing = [c for c in wanted if c not in clips]
+    if missing:
+        problems.append(f"missing clips: {', '.join(missing)}")
+    for name in [str(c) for c in params.get("looping") or []]:
+        info = clips.get(name)
+        if info is not None and "loop" in info and info.get("loop") is not True:
+            problems.append(f"{name} must loop")
+        elif info is not None and "loop" not in info:
+            problems.append(Insufficient(f"whether {name} loops was not recorded"))
+    min_frames = params.get("minFrames")
+    if isinstance(min_frames, int):
+        for name in wanted:
+            frames = (clips.get(name) or {}).get("frames")
+            if isinstance(frames, int) and frames < min_frames:
+                problems.append(f"{name} is {frames} frames, needs at least {min_frames}")
+    if not wanted:
+        problems.append("requirement lists no clips")
+    return problems
+
+
+def _artifact(ev: dict[str, Any], role: str) -> dict[str, Any] | None:
+    for artifact in ev.get("artifacts") or []:
+        if isinstance(artifact, dict) and artifact.get("role") == role:
+            return artifact
+    return None
+
+
+@register_validator("frame_timing")
+def validate_frame_timing(req: dict[str, Any], ev: dict[str, Any], ctx: Context, manifest: Manifest) -> list[str]:
+    """Real frame timing from a headset: percentiles and dropped frames against
+    the frame budget, backed by the raw per-frame file. FPS averages never count."""
+    params = _params(req, manifest)
+    m = ev.get("measurements") or {}
+    timing = m.get("frameTiming")
+    if not isinstance(timing, dict):
+        if any(key.lower().startswith("fps") for key in m):
+            return [Insufficient("only frame-rate averages were recorded; frame timing needs per-frame times and dropped frames")]
+        return [Insufficient("measurements.frameTiming is missing")]
+    problems: list[str] = []
+    device = params.get("device")
+    if nonempty(device) and str(ev.get("device") or "").lower() != str(device).lower():
+        problems.append(Insufficient(f"captured on {ev.get('device')}; this needs {device}"))
+    target = float(params.get("targetHz", 72))
+    interval = 1000.0 / target
+    refresh = timing.get("refreshHz")
+    if not isinstance(refresh, (int, float)) or refresh < target:
+        problems.append(Insufficient(f"captured at {refresh} Hz; a {target:g} Hz target needs a capture at {target:g} Hz or more"))
+    raw = _artifact(ev, "frame_times")
+    if raw is None or not is_sha256(raw.get("sha256")):
+        problems.append(Insufficient("no hashed raw per-frame file (artifact role frame_times)"))
+    else:
+        path = ctx.locate(str(raw.get("path", "")), str(raw.get("location", "repo")))
+        if path is not None and path.is_file() and isinstance(refresh, (int, float)):
+            try:
+                recomputed = frame_stats(read_frame_times(path), float(refresh))
+            except (FrameTimingError, ValueError) as exc:
+                problems.append(f"raw frame file unreadable: {exc}")
+            else:
+                for key in ("frames", "droppedFrames"):
+                    if recomputed[key] != timing.get(key):
+                        problems.append(f"{key} {timing.get(key)} does not match the raw file ({recomputed[key]})")
+                if abs(recomputed["frameTimeMs"]["p95"] - float((timing.get("frameTimeMs") or {}).get("p95", -1))) > 0.01:
+                    problems.append("frameTimeMs.p95 does not match the raw file")
+    frames = timing.get("frames")
+    duration = timing.get("durationSeconds")
+    times = timing.get("frameTimeMs") or {}
+    dropped_pct = timing.get("droppedFramePercent")
+    if not isinstance(frames, int) or not isinstance(duration, (int, float)) or not isinstance(times, dict):
+        return problems + [Insufficient("frameTiming needs frames, durationSeconds and frameTimeMs")]
+    min_duration = params.get("minDurationSeconds", 60)
+    if duration < min_duration:
+        problems.append(Insufficient(f"capture is {duration:g} s; needs at least {min_duration} s"))
+    limits = (
+        ("p95", params.get("maxP95FrameMs", round(interval * 1.05, 2))),
+        ("p99", params.get("maxP99FrameMs", round(interval * 1.5, 2))),
+        ("max", params.get("maxFrameMs")),
+    )
+    for name, limit in limits:
+        value = times.get(name)
+        if limit is None:
+            continue
+        if not isinstance(value, (int, float)):
+            problems.append(Insufficient(f"frameTimeMs.{name} was not recorded"))
+        elif value > limit:
+            problems.append(f"frame time {name} {value} ms, budget {limit} ms at {target:g} Hz")
+    max_dropped = params.get("maxDroppedFramePercent", 1.0)
+    if not isinstance(dropped_pct, (int, float)):
+        problems.append(Insufficient("droppedFramePercent was not recorded"))
+    elif dropped_pct > max_dropped:
+        problems.append(f"{dropped_pct}% frames dropped, limit {max_dropped}%")
+    max_run = params.get("maxDropRunFrames")
+    run = timing.get("longestDropRunFrames")
+    if isinstance(max_run, int) and isinstance(run, int) and run > max_run:
+        problems.append(f"{run} frames dropped in a row, limit {max_run}")
     return problems

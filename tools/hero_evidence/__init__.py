@@ -30,3 +30,4 @@ from .core import (  # noqa: F401
     source_fingerprint,
 )
 from . import validators  # noqa: F401  (registers the built-in requirement kinds)
+from . import frametiming, ingest, templates  # noqa: F401,E402

@@ -4,10 +4,11 @@
   "displayName": "MK2 Architect hero ship (exterior + interior)",
   "assetClass": "spacecraft",
   "tier": "C",
+  "motion": "vehicle",
   "version": 1,
   "example": true,
   "expectVerdict": "incomplete",
-  "about": "Spacecraft example. Concept sources are the real keeper PNGs in concepts/ship_mk2_architect/. Sockets, rooms, scale and reach are pulled live from mk2_room_socket_manifest.json, so a change there makes evidence stale. Budget numbers are the PROPOSED hero-ship sub-budget from docs/post_recovery/HERO_SHIP_PRODUCTION_PACKET.md section 5 (branch fable/hero-ship-production-packet). Acceptance list follows DEVICE_GATE_PRODUCTION_PACK.md MK2 Build acceptance.",
+  "about": "Spacecraft example. Concept sources are the real keeper PNGs in concepts/ship_mk2_architect/. Sockets, rooms, scale and reach are pulled live from mk2_room_socket_manifest.json, so a change there makes evidence stale. Cockpit reach 0.55-0.95 m and ray reach up to 1.15 m are Terry's 2026-12-17 decisions; budget numbers and the moving-part clip list are provisional. Acceptance list follows DEVICE_GATE_PRODUCTION_PACK.md MK2 Build acceptance.",
   "docs": [
     "docs/project_art_plan/SHIP_MK2_ARCHITECT_UPGRADE.md",
     "docs/project_art_plan/DEVICE_GATE_PRODUCTION_PACK.md",
@@ -78,32 +79,38 @@
       "stage": "geometry",
       "kind": "metrics",
       "owner": "asset_production",
-      "title": "Hero sub-budget (proposed) and the 25-30 m envelope",
+      "title": "Hero sub-budget (provisional) and the 25-30 m envelope",
       "params": {
         "checks": [
           {
             "metric": "tris.lod0",
-            "max": 45000
+            "max": 45000,
+            "provisional": true
           },
           {
             "metric": "tris.lod1",
-            "max": 15000
+            "max": 15000,
+            "provisional": true
           },
           {
             "metric": "tris.lod2",
-            "max": 2000
+            "max": 2000,
+            "provisional": true
           },
           {
             "metric": "renderers",
-            "max": 120
+            "max": 120,
+            "provisional": true
           },
           {
             "metric": "materials",
-            "max": 12
+            "max": 12,
+            "provisional": true
           },
           {
             "metric": "transparentSurfaces",
-            "max": 2
+            "max": 2,
+            "provisional": true
           },
           {
             "metric": "lengthMeters",
@@ -137,6 +144,9 @@
       "title": "Hero concept beside a render of the current hull",
       "params": {
         "conceptSource": "concept_hero"
+      },
+      "ingest": {
+        "from": "reference_plate"
       }
     },
     {
@@ -144,7 +154,7 @@
       "stage": "rig",
       "kind": "sockets",
       "owner": "asset_production",
-      "title": "Helm: every cockpit socket present, essential controls inside the reach band",
+      "title": "Helm: cockpit sockets present, controls in the 0.55-0.95 m reach band, displays within 1.15 m by ray",
       "params": {
         "sockets": {
           "from": {
@@ -168,6 +178,22 @@
           "control_snap_yaw_right",
           "control_boost",
           "control_dock_autopilot"
+        ],
+        "rayReachMeters": {
+          "max": 1.15
+        },
+        "raySockets": [
+          "display_navigation",
+          "display_ship_status"
+        ],
+        "provisional": [
+          "raySockets"
+        ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "ShipMk2.Helm"
         ]
       }
     },
@@ -213,6 +239,28 @@
           "room_airlock",
           "distance_150m",
           "distance_2m"
+        ]
+      },
+      "ingest": {
+        "from": "unity_captures"
+      }
+    },
+    {
+      "id": "animation.moving_parts",
+      "stage": "animation",
+      "kind": "clip_set",
+      "owner": "asset_production",
+      "title": "Moving parts animate: reconfigure, privacy shutters, grabber arm",
+      "params": {
+        "clips": [
+          "reconfigure",
+          "privacy_shutters_open",
+          "privacy_shutters_close",
+          "grabber_arm_deploy",
+          "grabber_arm_stow"
+        ],
+        "provisional": [
+          "clips"
         ]
       }
     },
@@ -260,6 +308,12 @@
             "eq": 0
           }
         ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "ShipMk2.Traversal"
+        ]
       }
     },
     {
@@ -276,7 +330,8 @@
         "checks": [
           {
             "metric": "primitiveColliders",
-            "max": 20
+            "max": 20,
+            "provisional": true
           },
           {
             "metric": "hullMeshColliders",
@@ -290,6 +345,12 @@
             "metric": "walkableGaps",
             "eq": 0
           }
+        ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "ShipMk2.Collision"
         ]
       }
     },
@@ -325,36 +386,96 @@
             "eq": false
           }
         ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "ShipMk2.Helm"
+        ]
       }
     },
     {
-      "id": "performance.quest",
+      "id": "performance.frame_timing_72",
+      "stage": "performance",
+      "kind": "frame_timing",
+      "owner": "verification",
+      "title": "Quest 3S holds 72 FPS: per-frame times and dropped frames from a headset capture",
+      "params": {
+        "device": "quest3s",
+        "targetHz": 72,
+        "minDurationSeconds": 60,
+        "maxDroppedFramePercent": 1.0,
+        "maxDropRunFrames": 3,
+        "provisional": [
+          "minDurationSeconds",
+          "maxP95FrameMs",
+          "maxP99FrameMs",
+          "maxDroppedFramePercent",
+          "maxDropRunFrames"
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "baseline_72"
+      }
+    },
+    {
+      "id": "performance.frame_timing_90",
+      "stage": "performance",
+      "kind": "frame_timing",
+      "owner": "verification",
+      "required": false,
+      "title": "Enhanced target: Quest 3S at 90 FPS (reported, does not block acceptance)",
+      "params": {
+        "device": "quest3s",
+        "targetHz": 90,
+        "minDurationSeconds": 60,
+        "maxDroppedFramePercent": 1.0,
+        "maxDropRunFrames": 3,
+        "provisional": [
+          "minDurationSeconds",
+          "maxP95FrameMs",
+          "maxP99FrameMs",
+          "maxDroppedFramePercent",
+          "maxDropRunFrames"
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "enhanced_90"
+      }
+    },
+    {
+      "id": "performance.load",
       "stage": "performance",
       "kind": "metrics",
       "owner": "verification",
-      "title": "Ship sub-budget measured on a Quest",
+      "title": "Ship sub-budget during the 72 FPS capture",
       "accepts": [
         "device_perf_capture"
       ],
       "params": {
         "checks": [
           {
-            "metric": "fpsP5",
-            "min": 72
-          },
-          {
             "metric": "drawCallsShip",
-            "max": 40
+            "max": 40,
+            "provisional": true
           },
           {
             "metric": "trisVisibleShip",
-            "max": 45000
+            "max": 45000,
+            "provisional": true
           },
           {
             "metric": "realtimeLightsShip",
-            "eq": 0
+            "eq": 0,
+            "provisional": true
           }
         ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "baseline_72"
       }
     },
     {
