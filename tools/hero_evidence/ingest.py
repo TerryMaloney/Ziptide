@@ -52,10 +52,11 @@ from .core import (
     sha256_file,
     source_fingerprint,
 )
+from . import blender_report
 from .frametiming import FrameTimingError, frame_stats, read_frame_times
 
 LEDGER_SCHEMA = "ziptide.hero_evidence_ledger/1"
-BLENDER_SCHEMA = "ziptide.blender_export_report/1"
+BLENDER_SCHEMA = blender_report.SCHEMA  # ziptide.blender_export_report/1
 DECISION_SCHEMA = "ziptide.hero_decision/1"
 DEFAULT_INBOX = Path("Builds/HeroEvidence")
 LEDGER_NAME = "ledger.hero-evidence.json"
@@ -356,6 +357,11 @@ class _Run:
             exported = (data.get("file") or {}).get("path", "")
             if str(exported).replace("\\", "/") != str(source.get("path", "")).replace("\\", "/"):
                 continue
+            problems = [p for p in blender_report.validate_report(data) if not p.startswith("file.sha256")]
+            if problems:
+                # A report that breaks the contract is not evidence; say why and move on.
+                self.note(f"{req.get('id')}: {self.rel(path)} ignored: {'; '.join(problems)}")
+                continue
             reports.append((path, data))
         if not reports:
             return
@@ -365,6 +371,14 @@ class _Run:
             self.note(f"{req.get('id')}: {self.rel(path)} has no file.sha256; ignored")
             return
         measured = data.get("measurements") if isinstance(data.get("measurements"), dict) else {}
+        measured = json.loads(json.dumps(measured))  # private copy
+        gaps = data.get("incomplete") if isinstance(data.get("incomplete"), dict) else {}
+        for key in blender_report.strip_incomplete(measured, gaps):
+            self.note(f"{req.get('id')}: {key} is both measured and incomplete in {self.rel(path)}; treated as not measured")
+        needed = _needed_measurements(req)
+        relevant = {k: str(v) for k, v in gaps.items() if not needed or any(k == n or k.startswith(n + ".") or n.startswith(k + ".") for n in needed)}
+        for key, reason in sorted(relevant.items()):
+            self.note(f"{req.get('id')}: export report leaves {key} incomplete: {reason}")
         wanted = hint.get("measurements")
         if isinstance(wanted, list):
             picked: dict[str, Any] = {}
@@ -382,7 +396,7 @@ class _Run:
             inputs=[path],
             measurements=measured,
             artifacts=[self.artifact("export_report", path)],
-            extra={"tool": str(data.get("tool") or "blender")},
+            extra={"tool": str(data.get("tool") or "blender"), **({"incomplete": relevant} if relevant else {})},
             source_hashes={source_id: str(file_sha)},
         )
 
@@ -672,6 +686,19 @@ def _number(text: str) -> Any:
         return float(text)
     except ValueError:
         return text
+
+
+def _needed_measurements(req: dict[str, Any]) -> list[str]:
+    """Measurement names a requirement reads, for reporting what an export left incomplete."""
+    params = req.get("params") if isinstance(req.get("params"), dict) else {}
+    kind = req.get("kind")
+    if kind == "metrics":
+        return [str(c.get("metric")) for c in params.get("checks") or [] if isinstance(c, dict) and c.get("metric")]
+    if kind == "sockets":
+        return ["sockets", "reachMeters", "rayReachMeters"]
+    if kind == "clip_set":
+        return ["clips"]
+    return []
 
 
 def _lookup(tree: Any, dotted: str) -> tuple[bool, Any]:
