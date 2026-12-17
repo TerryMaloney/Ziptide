@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "template": {
+    "class": "companion",
+    "templateVersion": 1,
+    "about": "Friendly creature or drone that stays with the player: follows without crowding or blocking, finds its way back when lost, reacts and responds to the player, and never moves the player's view.",
+    "fill": [
+      "assetId",
+      "displayName"
+    ],
+    "howTo": "python3 tools/hero_evidence_gate.py new --template companion --asset-id <id> --display-name \"<name>\". Measure the exports with tools/art_pipeline/blender_export_report.py (BLENDER_EXPORT_REPORT.md). Every number marked provisional is a starting point to confirm with Terry; the 72 FPS Quest 3S baseline and 90 FPS enhanced target are his 2026-12-17 decisions. Socket and clip lists are provisional: edit them to the asset's own contract before the first export.",
+    "morphologyNote": "Defaults to biped + companion; pass --morphology flying,companion (or another body) for a different body."
+  },
+  "assetId": "{{assetId}}",
+  "displayName": "{{displayName}}",
+  "assetClass": "companion",
+  "tier": "C",
+  "motion": "animated",
+  "morphology": [
+    "biped",
+    "companion"
+  ],
+  "dependencyModel": 2,
+  "version": 1,
+  "docs": [
+    "docs/project_art_plan/HERO_ACCEPTANCE_TEMPLATES.md",
+    "docs/project_art_plan/BLENDER_EXPORT_REPORT.md"
+  ],
+  "sources": [
+    {
+      "id": "concept_hero",
+      "stage": "concept",
+      "location": "external",
+      "path": "art_intake/{{assetId}}/concept_hero.png"
+    },
+    {
+      "id": "concept_views",
+      "stage": "concept",
+      "location": "external",
+      "path": "art_intake/{{assetId}}/concept_views.png"
+    },
+    {
+      "id": "mesh",
+      "stage": "geometry",
+      "location": "external",
+      "path": "art_intake/{{assetId}}/{{assetId}}.fbx"
+    },
+    {
+      "id": "anim",
+      "stage": "animation",
+      "location": "external",
+      "path": "art_intake/{{assetId}}/{{assetId}}_anim.fbx"
+    },
+    {
+      "id": "unity_prefab",
+      "stage": "appearance",
+      "location": "external",
+      "path": "Ziptide/Assets/Ziptide/HeroAssets/{{assetId}}/{{assetId}}.prefab"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "concept.views",
+      "stage": "concept",
+      "kind": "artifact_set",
+      "owner": "asset_production",
+      "title": "Hero, front, side and back concept views in a neutral stance",
+      "accepts": [
+        "concept_sheet"
+      ],
+      "params": {
+        "roles": [
+          "hero",
+          "front",
+          "side",
+          "back",
+          "beside_player"
+        ],
+        "minShortSidePx": 768
+      }
+    },
+    {
+      "id": "concept.keeper",
+      "stage": "concept",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry picks the keeper concept",
+      "params": {
+        "aspect": "concept_keeper"
+      }
+    },
+    {
+      "id": "geometry.budget",
+      "stage": "geometry",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "Companion budget, real scale, origin at the feet, facing +Z (provisional)",
+      "params": {
+        "checks": [
+          {
+            "metric": "tris.lod0",
+            "max": 12000,
+            "provisional": true
+          },
+          {
+            "metric": "tris.lod1",
+            "max": 6000,
+            "provisional": true
+          },
+          {
+            "metric": "tris.lod2",
+            "max": 3000,
+            "provisional": true
+          },
+          {
+            "metric": "materials",
+            "max": 2,
+            "provisional": true
+          },
+          {
+            "metric": "textureMaxPx",
+            "max": 2048,
+            "provisional": true
+          },
+          {
+            "metric": "originAtFeet",
+            "eq": true
+          },
+          {
+            "metric": "forwardAxis",
+            "eq": "+Z"
+          }
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "mesh"
+      }
+    },
+    {
+      "id": "geometry.reference_plate",
+      "stage": "geometry",
+      "kind": "reference_plate",
+      "owner": "verification",
+      "title": "Keeper concept beside a render of the current mesh (tools/reference_plate.py)",
+      "params": {
+        "conceptSource": "concept_hero"
+      },
+      "ingest": {
+        "from": "reference_plate"
+      }
+    },
+    {
+      "id": "rig.skeleton",
+      "stage": "rig",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "One skinned mesh, at most 4 influences per vertex, every vertex weighted, bones in budget",
+      "params": {
+        "checks": [
+          {
+            "metric": "skinnedMeshRenderers",
+            "eq": 1,
+            "provisional": true
+          },
+          {
+            "metric": "maxInfluences",
+            "max": 4
+          },
+          {
+            "metric": "unweightedVertices",
+            "eq": 0
+          },
+          {
+            "metric": "bones",
+            "range": [
+              8,
+              40
+            ],
+            "provisional": true
+          }
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "mesh"
+      }
+    },
+    {
+      "id": "rig.sockets",
+      "stage": "rig",
+      "kind": "socket_roles",
+      "owner": "asset_production",
+      "title": "Markers for this body plan, plus the asset's own extras",
+      "params": {
+        "required": [
+          "mouth",
+          "audio_voice",
+          "ui_anchor",
+          "vfx_status"
+        ],
+        "provisional": [
+          "required"
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "mesh"
+      }
+    },
+    {
+      "id": "appearance.unity_captures",
+      "stage": "appearance",
+      "kind": "artifact_set",
+      "owner": "verification",
+      "title": "Unity turnaround in game lighting, plus the companion beside the player at follow distance",
+      "accepts": [
+        "unity_capture"
+      ],
+      "params": {
+        "roles": [
+          "front",
+          "side",
+          "back",
+          "three_quarter",
+          "beside_player"
+        ]
+      },
+      "ingest": {
+        "from": "unity_captures"
+      }
+    },
+    {
+      "id": "animation.clip_set",
+      "stage": "animation",
+      "kind": "clip_roles",
+      "owner": "asset_production",
+      "title": "Every action in the contract exists under its role, loops where it must, and is a real motion",
+      "params": {
+        "required": [
+          "idle_fidget",
+          "run",
+          "point",
+          "react_happy",
+          "react_alert"
+        ],
+        "minFrames": 8,
+        "provisional": [
+          "required",
+          "minFrames"
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "anim"
+      }
+    },
+    {
+      "id": "animation.ground_contact",
+      "stage": "animation",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "No clip sinks through the floor, checked on every frame of the exported clips",
+      "params": {
+        "checks": [
+          {
+            "metric": "clipping.maxGroundPenetrationMeters",
+            "max": 0.02,
+            "provisional": true
+          }
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "anim"
+      }
+    },
+    {
+      "id": "animation.self_intersection",
+      "stage": "animation",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "required": false,
+      "title": "Body parts passing through each other beyond the rest pose (reported, does not block acceptance)",
+      "params": {
+        "checks": [
+          {
+            "metric": "clipping.maxNewSelfIntersectingPairs",
+            "max": 0,
+            "provisional": true
+          }
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "anim"
+      }
+    },
+    {
+      "id": "animation.in_place",
+      "stage": "animation",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "Clips exported in place, so the game drives travel (provisional: drop this if the asset uses root motion)",
+      "params": {
+        "checks": [
+          {
+            "metric": "rootMotion.maxNetHorizontalMeters",
+            "max": 0.02,
+            "provisional": true
+          }
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "anim"
+      }
+    },
+    {
+      "id": "gameplay.import",
+      "stage": "gameplay",
+      "kind": "test_suite",
+      "owner": "gameplay_integration",
+      "title": "Imports into Unity cleanly: rig, avatar, clips, loop flags, sockets (import tests)",
+      "accepts": [
+        "unity_editmode_tests"
+      ],
+      "params": {
+        "minTotal": 1
+      },
+      "ingest": {
+        "from": "unity_editmode",
+        "categories": [
+          "{{assetId}}.Import"
+        ]
+      }
+    },
+    {
+      "id": "gameplay.follow_tests",
+      "stage": "gameplay",
+      "kind": "test_suite",
+      "owner": "gameplay_integration",
+      "title": "PlayMode follow tests green: keeps up, keeps its distance, gets out of the way",
+      "accepts": [
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "minTotal": 1
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "{{assetId}}.Follow"
+        ]
+      }
+    },
+    {
+      "id": "gameplay.interaction_tests",
+      "stage": "gameplay",
+      "kind": "test_suite",
+      "owner": "gameplay_integration",
+      "title": "PlayMode interaction tests green: responds to the player's call, point and pickup",
+      "accepts": [
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "minTotal": 1
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "{{assetId}}.Interact"
+        ]
+      }
+    },
+    {
+      "id": "gameplay.follow",
+      "stage": "gameplay",
+      "kind": "metrics",
+      "owner": "gameplay_integration",
+      "title": "Stays close without crowding: follow distance, personal space, never blocking the path, finds the player again",
+      "accepts": [
+        "unity_playmode_tests"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "followDistanceMeters",
+            "range": [
+              1.0,
+              3.5
+            ],
+            "provisional": true
+          },
+          {
+            "metric": "minDistanceToHeadMeters",
+            "min": 0.6,
+            "provisional": true
+          },
+          {
+            "metric": "blockingPathSeconds",
+            "max": 0.5,
+            "provisional": true
+          },
+          {
+            "metric": "catchUpSeconds",
+            "max": 5.0,
+            "provisional": true
+          },
+          {
+            "metric": "footSlideMetersPerSecond",
+            "max": 0.05,
+            "provisional": true
+          },
+          {
+            "metric": "movementDriver",
+            "excludes": [
+              "transform_position"
+            ]
+          },
+          {
+            "metric": "movesPlayerCamera",
+            "eq": false
+          }
+        ]
+      },
+      "ingest": {
+        "from": "unity_playmode",
+        "categories": [
+          "{{assetId}}.Follow"
+        ]
+      }
+    },
+    {
+      "id": "performance.frame_timing_72",
+      "stage": "performance",
+      "kind": "frame_timing",
+      "owner": "verification",
+      "title": "Quest 3S holds 72 FPS: per-frame times and dropped frames from a headset capture",
+      "params": {
+        "device": "quest3s",
+        "targetHz": 72,
+        "minDurationSeconds": 60,
+        "maxDroppedFramePercent": 1.0,
+        "maxDropRunFrames": 3,
+        "provisional": [
+          "minDurationSeconds",
+          "maxP95FrameMs",
+          "maxP99FrameMs",
+          "maxDroppedFramePercent",
+          "maxDropRunFrames"
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "baseline_72"
+      }
+    },
+    {
+      "id": "performance.frame_timing_90",
+      "stage": "performance",
+      "kind": "frame_timing",
+      "owner": "verification",
+      "required": false,
+      "title": "Enhanced target: Quest 3S at 90 FPS (reported, does not block acceptance)",
+      "params": {
+        "device": "quest3s",
+        "targetHz": 90,
+        "minDurationSeconds": 60,
+        "maxDroppedFramePercent": 1.0,
+        "maxDropRunFrames": 3,
+        "provisional": [
+          "minDurationSeconds",
+          "maxP95FrameMs",
+          "maxP99FrameMs",
+          "maxDroppedFramePercent",
+          "maxDropRunFrames"
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "enhanced_90"
+      }
+    },
+    {
+      "id": "performance.load",
+      "stage": "performance",
+      "kind": "metrics",
+      "owner": "verification",
+      "title": "Companion in view during the 72 FPS capture",
+      "accepts": [
+        "device_perf_capture"
+      ],
+      "params": {
+        "checks": [
+          {
+            "metric": "skinnedRenderersVisible",
+            "max": 6,
+            "provisional": true
+          }
+        ]
+      },
+      "ingest": {
+        "from": "quest_perf",
+        "capture": "baseline_72"
+      }
+    },
+    {
+      "id": "acceptance.likeness_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry: it looks like the keeper concept, in the headset",
+      "params": {
+        "aspect": "likeness",
+        "device": true
+      }
+    },
+    {
+      "id": "acceptance.movement_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry: it moves like a living thing, in the headset",
+      "params": {
+        "aspect": "movement",
+        "device": true
+      }
+    },
+    {
+      "id": "acceptance.presence_headset",
+      "stage": "acceptance",
+      "kind": "human_acceptance",
+      "owner": "acceptance",
+      "title": "Terry: it feels like it is with you and never in your way, in the headset",
+      "params": {
+        "aspect": "presence",
+        "device": true
+      }
+    }
+  ],
+  "evidence": []
+}

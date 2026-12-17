@@ -25,10 +25,14 @@ stale, of the wrong kind, or rejected by a person in the headset.
 | `tools/hero_evidence/frametiming.py` | Per-frame timing statistics from a raw headset capture. |
 | `tools/hero_evidence/ingest.py` | Local ingestion: reports on the PC become evidence records in a local ledger. |
 | `tools/hero_evidence/templates.py` | Makes a new manifest from an acceptance template. |
+| `tools/hero_evidence/blender_report.py` | Blender export report contract: builds, checks and writes `ziptide.blender_export_report/1`. |
+| `tools/art_pipeline/blender_export_report.py` | Runs in Blender: reimports an exported FBX/GLB, measures it and writes the report (`BLENDER_EXPORT_REPORT.md`). |
 | `docs/project_art_plan/hero_evidence_policy.json` | Stages, lanes, reviewers, devices, evidence kinds, tier and motion rules, Terry's decisions. |
 | `docs/project_art_plan/hero_assets/*.hero.json` | One manifest per hero asset. |
-| `docs/project_art_plan/hero_templates/*.template.json` | Ship, vehicle, weapon, suit and machinery templates (`HERO_ACCEPTANCE_TEMPLATES.md`). |
+| `docs/project_art_plan/hero_templates/*.template.json` | Ship, vehicle, weapon, suit, machinery, creature and companion templates (`HERO_ACCEPTANCE_TEMPLATES.md`). |
+| `docs/project_art_plan/LEVEL_QUALITY_CHECKLIST.md` | Reusable level-quality checklist (`hero_templates/level.template.json`). |
 | `tools/tests/test_hero_evidence_gate.py` | Unit tests, run by CI with the other `test_*_gate.py` suites. |
+| `tools/tests/test_blender_export_report_gate.py` | Export report contract and ingestion tests; the producer tests run only where `bpy` imports. |
 | `tools/tests/fixtures/hero_evidence/spike_stalker_v01_pilot13.hero.json` | Frozen SpikeStalker v01 rejection, kept as a regression test. |
 
 The gate is not wired into fast preflight for now; CI runs its unit tests.
@@ -116,6 +120,7 @@ Evidence kinds and what each must carry (from the policy):
 | `concept_sheet`, `reference_plate`, `unity_capture` | artifact | artifacts with sha256 |
 | `dcc_measurement`, `unity_import_audit`, `blender_export_report` | measurement | `tool` |
 | `unity_editmode_tests`, `unity_playmode_tests` | automated | `tool`, counts |
+| `forge_route_report` | automated | `tool`, `method`, `routeCardId`; the method must be one `forge_level_evidence.json` allows for that area |
 | `device_capture` | device | `device`, `build` |
 | `device_perf_capture` | device | `device`, `build`; expires after 30 days |
 | `human_verdict` | human | `reviewer`, `aspect`, `statement` |
@@ -223,8 +228,9 @@ Exit codes: 0 accepted, 3 incomplete, 2 rejected or invalid, 1 could not run.
 Options: `--inbox` (default `<asset-root>/Builds/HeroEvidence/<assetId>/`), `--ledger` (default
 `ledger.hero-evidence.json` in the inbox), `--pin` (write the real source hashes into the manifest
 and drop placeholder flags; the manifest is the only repo file it changes), `--json-report`,
-`--today`. The inbox must be outside the repository, so evidence inputs cannot be committed by
-accident.
+`--today`. The inbox must be outside the repository or in a folder git ignores (the default
+`Builds/HeroEvidence/` is ignored), so evidence inputs cannot be committed by accident. That lets a
+checkout that also holds the art, such as `C:\Ziptide-gpt`, be its own asset root.
 
 ### Inbox layout and inputs
 
@@ -232,6 +238,7 @@ accident.
 | --- | --- | --- |
 | `unity/*.xml` | Unity Test Runner NUnit 3 XML, EditMode or PlayMode (from the `testmode` attribute or the file name) | test-suite records |
 | `blender/*.json` | Blender export report, schema `ziptide.blender_export_report/1` | measurement records |
+| `forge/*.json` | Game Forge V2 route report, schema `ziptide.forge_route_report/1` (`FORGE_V2_EVIDENCE_CONTRACT.md`) | one measurement record per counted level area |
 | `visual/*.json` | `tools/reference_plate.py` metadata, with the SVG beside it | reference plate records |
 | `visual/captures/*.png` | Unity captures; the file name is the role (`front.png`) | capture-set records |
 | `quest/*.csv` + same-name `.json` | Per-frame timing from the headset, plus capture metadata | device perf records |
@@ -239,7 +246,9 @@ accident.
 | `asset_hashes.json` | Optional `{"files": {"<path under asset root>": "<sha256>"}}` for sources this PC cannot read | source hashes |
 
 Each requirement says which input proves it with an `ingest` hint, for example
-`{"from": "unity_playmode", "categories": ["SpikeStalker.Movement"]}`. Unity hints pick test cases
+`{"from": "unity_playmode", "categories": ["SpikeStalker.Movement"]}`. A requirement that more than one
+producer can answer takes a list of hints (the level template's eight areas take a Game Forge
+route report or a PlayMode run). Unity hints pick test cases
 by `categories` or `fullnamePrefix`; the newest run with matching cases counts. A test case can report
 numbers with NUnit properties named `hero.<metric>` (for example `hero.roomsReached`); JSON values
 are parsed. Human-acceptance requirements need no hint: a decision matches by `requirement` id or by
@@ -257,7 +266,10 @@ Blender export report:
 ```
 
 The report must name the exact source file and its hash; a report of another export is recorded as
-stale. No exporter script that writes this report exists yet (see open decisions).
+stale. `tools/art_pipeline/blender_export_report.py` writes it (`BLENDER_EXPORT_REPORT.md`). A report
+that breaks the contract (placeholder values, absolute paths, a property both measured and
+incomplete) is ignored with a note. Properties a report lists under `incomplete` are noted against
+each requirement that reads them and stay unmeasured, so that requirement is `INSUFFICIENT`.
 
 Quest capture metadata, beside `quest/<name>.csv` (a `frame_time_ms` column, or a timestamp column
 the reader differences; FPS-only files are refused):
@@ -283,10 +295,17 @@ An input that declares `sourceSha256` is compared with the current source hashes
 older than the newest source file it depends on is recorded as stale. Ingested records carry full
 UTC times, so a newer input always wins over an older one.
 
+## Body plans, roles and the engineering track
+
+Creatures and companions declare a body plan and use `socket_roles` / `clip_roles`; aliases need a
+named reviewer's approval, and engineering evidence can stand while visual acceptance is open
+(`dependencyModel: 2`). Full rules: `HERO_SEMANTIC_ROLES.md`.
+
 ## Acceptance templates
 
 `hero_evidence_gate.py new --template <class> --asset-id <id> --display-name "<name>"` starts a new
-manifest for a ship, vehicle, weapon, suit or machinery. See `HERO_ACCEPTANCE_TEMPLATES.md`.
+manifest for a ship, vehicle, weapon, suit, machinery, creature, companion or level. See
+`HERO_ACCEPTANCE_TEMPLATES.md`.
 
 Each asset's output ends with `next for <lane>` lines naming what each lane owes.
 
@@ -305,13 +324,19 @@ see open decisions.
 
 ## Examples
 
-### SpikeStalker v02 — `spike_stalker.hero.json`, expected **incomplete**
+### SpikeStalker v03 — `spike_stalker.hero.json`, expected **incomplete**
 
-v02 imported and passed its movement and combat tests, but has no headset or visual acceptance, so
-it is `INCOMPLETE`. The reported passes carry no test counts and rest on placeholder sources, so they
-show as `INSUFFICIENT` until `local --pin` ingests the real Unity XML. The v01 headset rejections stay
-in the ledger as history and show as `STALE`, because v02 changed the sources. The triangle budget is
-14,500 (ratified); other numbers are provisional.
+v03 is a mechanical biped (`morphology: ["biped", "mechanical"]`, `dependencyModel: 2`). Its marker
+and action contract comes from the body plan plus SpikeStalker's own extras. Terry approved four of
+the clip names GPT's export uses on 2026-12-17 (`AimAnticipation` = attack_windup, `Discharge` =
+attack_strike, `Settle` = attack_recover, `Hit` = hit_react; recorded with `approvedBy: terry`).
+`ANCHOR_MuzzleRightHand` for vfx_windup is still a **proposed** alias. Actions with no clip at all
+(alert, run, stun, defeat), the missing `audio_voice` marker and the missing LODs are real failures;
+Terry decided on 2026-12-17 to keep them required. The manifest as it stood before the approvals is
+frozen at `tools/tests/fixtures/hero_evidence/spike_stalker_v03_proposed.hero.json`.
+The v01 headset rejections and the v02 reported records stay in the ledger unchanged. See
+`HERO_SEMANTIC_ROLES.md`. The v02 manifest is frozen at
+`tools/tests/fixtures/hero_evidence/spike_stalker_v02.hero.json`.
 
 ### Pilot 13 regression — `tools/tests/fixtures/hero_evidence/spike_stalker_v01_pilot13.hero.json`, expected **rejected**
 
@@ -360,14 +385,15 @@ def silhouette_iou(req, evidence, ctx, manifest):
 
 ## Open decisions
 
-1. **Pilot 13.** Read as SpikeStalker v01's headset rejection; the fixture is named for it. Say if it
-   means something else.
+1. **Pilot 13.** Terry confirmed on 2026-12-17: SpikeStalker v01's headset rejection. The fixture
+   keeps it as history.
 2. **Frame-timing thresholds.** 72 and 90 Hz are Terry's; the p95, p99, dropped-frame and 60 s
    duration limits are provisional.
 3. **Budgets.** Only SpikeStalker's 14,500 triangles is ratified. Ship, vehicle, weapon, suit and
    machinery budgets, socket lists and clip lists are provisional.
-4. **Blender export report producer.** The schema is defined; a Blender script that writes it is
-   asset production's to build.
+4. **Blender export report producer.** Built (`BLENDER_EXPORT_REPORT.md`). Its summary thresholds are
+   provisional. It has run on a synthetic creature only; the first real run is SpikeStalker v03 on
+   the PC.
 5. **Unity test categories.** Gameplay tests need the categories the manifests name
    (`SpikeStalker.Import`, `.Movement`, `.Combat`; `ShipMk2.Helm`, `.Traversal`, `.Collision`) and
    `hero.*` properties for the numbers.

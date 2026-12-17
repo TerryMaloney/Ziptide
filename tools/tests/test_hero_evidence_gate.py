@@ -25,7 +25,10 @@ import reference_plate  # noqa: E402
 
 POLICY = REPO_ROOT / "docs/project_art_plan/hero_evidence_policy.json"
 PILOT13 = TOOLS_DIR / "tests/fixtures/hero_evidence/spike_stalker_v01_pilot13.hero.json"
-SPIKE = REPO_ROOT / "docs/project_art_plan/hero_assets/spike_stalker.hero.json"
+# v02 frozen: the older tests check the v02 contract (mesh_glb, anim_fbx, sockets, clip_set).
+SPIKE = TOOLS_DIR / "tests/fixtures/hero_evidence/spike_stalker_v02.hero.json"
+MORPHOLOGY = REPO_ROOT / "docs/project_art_plan/hero_morphology.json"
+SPIKE_LIVE = REPO_ROOT / "docs/project_art_plan/hero_assets/spike_stalker.hero.json"
 
 
 def fake_sha(text: str) -> str:
@@ -1009,7 +1012,7 @@ class HeroEvidenceLocalIngestTests(unittest.TestCase):
 
 
 class HeroAcceptanceTemplateTests(unittest.TestCase):
-    CLASSES = ("ship", "vehicle", "weapon", "suit", "machinery")
+    CLASSES = ("ship", "vehicle", "weapon", "suit", "machinery", "creature", "companion", "level")
 
     def test_every_class_has_a_template(self) -> None:
         self.assertEqual(sorted(self.CLASSES), he.templates.list_templates(REPO_ROOT))
@@ -1019,10 +1022,17 @@ class HeroAcceptanceTemplateTests(unittest.TestCase):
             root = Path(temp)
             (root / "docs/project_art_plan").mkdir(parents=True)
             shutil.copy(POLICY, root / "docs/project_art_plan/hero_evidence_policy.json")
+            shutil.copy(MORPHOLOGY, root / "docs/project_art_plan/hero_morphology.json")
+            shutil.copy(REPO_ROOT / "docs/project_art_plan/forge_level_evidence.json",
+                        root / "docs/project_art_plan/forge_level_evidence.json")
             shutil.copytree(REPO_ROOT / "docs/project_art_plan/hero_templates", root / "docs/project_art_plan/hero_templates")
+            code, out = run_gate("new", "--root", str(root), "--template", "creature", "--asset-id", "no_body")
+            self.assertEqual(1, code, out)
+            self.assertIn("needs --morphology", out)
             for cls in self.CLASSES:
+                body = ["--morphology", "quadruped"] if cls == "creature" else []
                 code, out = run_gate("new", "--root", str(root), "--template", cls, "--asset-id", f"test_{cls}",
-                                     "--display-name", f"Test {cls}")
+                                     "--display-name", f"Test {cls}", *body)
                 self.assertEqual(0, code, out)
             code, out = run_gate("check", "--root", str(root), "--today", "2026-12-17")
             self.assertEqual(0, code, out)
@@ -1034,7 +1044,11 @@ class HeroAcceptanceTemplateTests(unittest.TestCase):
                 kinds = {r["kind"] for r in data["requirements"] if r.get("required", True)}
                 self.assertIn("frame_timing", kinds)
                 self.assertIn("human_acceptance", kinds)
-                self.assertIn("clip_set", kinds)
+                if data.get("motion") != "static":
+                    self.assertTrue(kinds & {"clip_set", "clip_roles"}, cls)
+                if cls in ("creature", "companion"):
+                    self.assertEqual(2, data["dependencyModel"])
+                    self.assertIn("socket_roles", kinds)
             code, out = run_gate("new", "--root", str(root), "--template", "ship", "--asset-id", "test_ship")
             self.assertEqual(1, code)
             self.assertIn("already exists", out)

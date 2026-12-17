@@ -2,7 +2,9 @@
 
 Templates live in docs/project_art_plan/hero_templates/<class>.template.json.
 They are ordinary manifests with {{assetId}} and {{displayName}} to fill and a
-"template" block describing them. A new manifest gets placeholder source
+"template" block describing them. Creature-like templates also carry a
+morphology (body plan); a template whose block says needsMorphology refuses to
+start without one, so nobody gets a body plan by default. A new manifest gets placeholder source
 hashes, so it can never pass until the real files are pinned on the PC
 (hero_evidence_gate.py local --pin).
 """
@@ -49,13 +51,21 @@ def _fill(value: Any, values: dict[str, str]) -> Any:
     return value
 
 
-def instantiate(template: dict[str, Any], asset_id: str, display_name: str) -> dict[str, Any]:
+def instantiate(template: dict[str, Any], asset_id: str, display_name: str,
+                morphology: list[str] | None = None) -> dict[str, Any]:
     if not ASSET_ID_PATTERN.match(asset_id):
         raise HeroEvidenceError("asset id must be lower_snake_case, starting with a letter.")
     if not isinstance(template.get("template"), dict):
         raise HeroEvidenceError("not a template: it has no template block.")
     data = _fill(copy.deepcopy(template), {"assetId": asset_id, "displayName": display_name})
     info = data.pop("template")
+    if morphology:
+        if "morphology" not in data:
+            raise HeroEvidenceError(f"template {info.get('class')!r} has no body plan; --morphology does not apply.")
+        data["morphology"] = list(morphology)
+    elif data.get("morphology") == "{{morphology}}" or info.get("needsMorphology") and not isinstance(data.get("morphology"), list):
+        raise HeroEvidenceError(
+            f"template {info.get('class')!r} needs --morphology. {info.get('morphologyNote', '')}".strip())
     data = {
         "schemaVersion": data.get("schemaVersion", 1),
         "assetId": asset_id,

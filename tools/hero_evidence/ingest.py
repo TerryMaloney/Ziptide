@@ -32,6 +32,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import subprocess
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
@@ -52,10 +54,12 @@ from .core import (
     sha256_file,
     source_fingerprint,
 )
+from . import blender_report
+from . import forge_report
 from .frametiming import FrameTimingError, frame_stats, read_frame_times
 
 LEDGER_SCHEMA = "ziptide.hero_evidence_ledger/1"
-BLENDER_SCHEMA = "ziptide.blender_export_report/1"
+BLENDER_SCHEMA = blender_report.SCHEMA  # ziptide.blender_export_report/1
 DECISION_SCHEMA = "ziptide.hero_decision/1"
 DEFAULT_INBOX = Path("Builds/HeroEvidence")
 LEDGER_NAME = "ledger.hero-evidence.json"
@@ -66,11 +70,13 @@ TAKEN_BEFORE_CHANGE = hashlib.sha256(b"hero-evidence:input-older-than-sources").
 ADAPTERS = (
     "unity_editmode",
     "unity_playmode",
+    "unity_tests",
     "blender_export",
     "reference_plate",
     "unity_captures",
     "quest_perf",
     "decision",
+    "forge_route",
 )
 
 
@@ -275,21 +281,26 @@ class _Run:
     # -- adapters -----------------------------------------------------------
     def run(self) -> None:
         for req in self.manifest.requirements:
-            hint = req.get("ingest")
-            if req.get("kind") == "human_acceptance" and not hint:
-                hint = {"from": "decision"}
-            if not isinstance(hint, dict):
-                continue
-            adapter = hint.get("from")
-            handler = getattr(self, f"_ingest_{adapter}", None)
-            if adapter not in ADAPTERS or handler is None:
-                self.note(f"{req.get('id')}: unknown ingest adapter {adapter!r}")
-                continue
-            handler(req, hint)
+            hints = req.get("ingest")
+            if req.get("kind") == "human_acceptance" and not hints:
+                hints = {"from": "decision"}
+            # One hint, or a list when a requirement accepts more than one
+            # producer (a Game Forge route report or a PlayMode run).
+            for hint in hints if isinstance(hints, list) else [hints]:
+                if not isinstance(hint, dict):
+                    continue
+                adapter = hint.get("from")
+                handler = getattr(self, f"_ingest_{adapter}", None)
+                if adapter not in ADAPTERS or handler is None:
+                    self.note(f"{req.get('id')}: unknown ingest adapter {adapter!r}")
+                    continue
+                handler(req, hint)
 
     def _unity(self, req: dict[str, Any], hint: dict[str, Any], mode: str) -> None:
-        kind = f"unity_{mode}_tests"
-        candidates = [p for p in self.files("unity", "*.xml") if _test_mode(p) == mode]
+        """mode: editmode, playmode, or any (the newest run of either that holds
+        matching tests; the record's kind says which mode it was)."""
+        modes = ("editmode", "playmode") if mode == "any" else (mode,)
+        candidates = [p for p in self.files("unity", "*.xml") if _test_mode(p) in modes]
         if not candidates:
             return
         # Newest run that holds matching tests: movement and combat may be
@@ -308,8 +319,10 @@ class _Run:
                 path, run, cases = candidate, parsed, matching
                 break
         if path is None or run is None:
-            self.note(f"{req.get('id')}: no {mode} tests match {_describe(hint)}")
+            self.note(f"{req.get('id')}: no {'EditMode or PlayMode' if mode == 'any' else mode} tests match {_describe(hint)}")
             return
+        found_mode = mode if mode != "any" else (_test_mode(path) or "editmode")
+        kind = f"unity_{found_mode}_tests"
         failed = sum(1 for c in cases if c["result"] == "Failed")
         passed = sum(1 for c in cases if c["result"] == "Passed")
         measurements: dict[str, Any] = {
@@ -326,14 +339,14 @@ class _Run:
         status = "pass" if failed == 0 and passed > 0 else "fail"
         self.record(
             req,
-            adapter=f"unity_{mode}",
+            adapter=f"unity_{mode}" if mode != "any" else "unity_tests",
             kind=kind,
             status=status,
             taken_at=run["started"],
             inputs=[path],
             measurements=measurements,
             artifacts=[self.artifact("results_xml", path)],
-            extra={"tool": f"Unity Test Runner ({run['testmode'] or mode})", "unityVersion": run["unityVersion"]},
+            extra={"tool": f"Unity Test Runner ({run['testmode'] or found_mode})", "unityVersion": run["unityVersion"]},
         )
 
     def _ingest_unity_editmode(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
@@ -341,6 +354,9 @@ class _Run:
 
     def _ingest_unity_playmode(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
         self._unity(req, hint, "playmode")
+
+    def _ingest_unity_tests(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
+        self._unity(req, hint, "any")
 
     def _ingest_blender_export(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
         source_id = str(hint.get("source") or "")
@@ -356,6 +372,11 @@ class _Run:
             exported = (data.get("file") or {}).get("path", "")
             if str(exported).replace("\\", "/") != str(source.get("path", "")).replace("\\", "/"):
                 continue
+            problems = [p for p in blender_report.validate_report(data) if not p.startswith("file.sha256")]
+            if problems:
+                # A report that breaks the contract is not evidence; say why and move on.
+                self.note(f"{req.get('id')}: {self.rel(path)} ignored: {'; '.join(problems)}")
+                continue
             reports.append((path, data))
         if not reports:
             return
@@ -365,6 +386,14 @@ class _Run:
             self.note(f"{req.get('id')}: {self.rel(path)} has no file.sha256; ignored")
             return
         measured = data.get("measurements") if isinstance(data.get("measurements"), dict) else {}
+        measured = json.loads(json.dumps(measured))  # private copy
+        gaps = data.get("incomplete") if isinstance(data.get("incomplete"), dict) else {}
+        for key in blender_report.strip_incomplete(measured, gaps):
+            self.note(f"{req.get('id')}: {key} is both measured and incomplete in {self.rel(path)}; treated as not measured")
+        needed = _needed_measurements(req)
+        relevant = {k: str(v) for k, v in gaps.items() if not needed or any(k == n or k.startswith(n + ".") or n.startswith(k + ".") for n in needed)}
+        for key, reason in sorted(relevant.items()):
+            self.note(f"{req.get('id')}: export report leaves {key} incomplete: {reason}")
         wanted = hint.get("measurements")
         if isinstance(wanted, list):
             picked: dict[str, Any] = {}
@@ -382,8 +411,84 @@ class _Run:
             inputs=[path],
             measurements=measured,
             artifacts=[self.artifact("export_report", path)],
-            extra={"tool": str(data.get("tool") or "blender")},
+            extra={"tool": str(data.get("tool") or "blender"), **({"incomplete": relevant} if relevant else {})},
             source_hashes={source_id: str(file_sha)},
+        )
+
+    def _ingest_forge_route(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
+        """A Game Forge V2 route report (forge/*.json): one area's numbers,
+        tied to the route card and scene it measured."""
+        rid = str(req.get("id"))
+        area = str(hint.get("area") or "")
+        card_sid = str(hint.get("routeCardSource") or "route_card")
+        scene_sid = str(hint.get("sceneSource") or "scene")
+        missing = [sid for sid in (card_sid, scene_sid) if sid not in self.manifest.sources]
+        if missing:
+            self.note(f"{rid}: forge_route needs declared sources {', '.join(missing)}")
+            return
+        library_path = self.ctx.root / forge_report.LIBRARY_PATH
+        if not library_path.is_file():
+            self.note(f"{rid}: {forge_report.LIBRARY_PATH.as_posix()} is missing; Game Forge reports cannot be read")
+            return
+        library = load_json(library_path)
+        if area not in forge_report.library_areas(library):
+            self.note(f"{rid}: ingest area {area!r} is not in {forge_report.LIBRARY_PATH.as_posix()}")
+            return
+
+        def same(path: Any, sid: str) -> bool:
+            return str(path or "").replace("\\", "/") == str(self.manifest.sources[sid].get("path", "")).replace("\\", "/")
+
+        usable = []
+        for path in self.files("forge", "*.json"):
+            data = load_json(path)
+            if not isinstance(data, dict) or data.get("schema") != forge_report.SCHEMA:
+                continue
+            if data.get("assetId") != self.manifest.asset_id:
+                continue
+            problems = forge_report.validate_report(data, library)
+            if problems:
+                self.note(f"{rid}: {self.rel(path)} ignored: {'; '.join(problems)}")
+                continue
+            card, scene = data["routeCard"], data["scene"]
+            if not same(card.get("path"), card_sid) or not same(scene.get("path"), scene_sid):
+                self.note(f"{rid}: {self.rel(path)} measured {card.get('path')} in {scene.get('path')}, not this level's route card and scene; ignored")
+                continue
+            usable.append((path, data))
+        if not usable:
+            return
+        # The newest run speaks for the area, even when it measured less: an
+        # older run never covers for a newer one that could not measure.
+        path, data = max(usable, key=lambda item: (forge_report.parse_time(item[1]["run"]["endedAt"]), item[0].name))
+        measured, gaps, notes = forge_report.read_area(data, area, library)
+        for text in notes:
+            self.note(f"{rid}: {self.rel(path)}: {text}")
+        if measured is None:
+            return
+        for key, reason in sorted(gaps.items()):
+            self.note(f"{rid}: Game Forge left {key} incomplete: {reason}")
+        block = data["areas"][area]
+        producer, run = data["producer"], data["run"]
+        extra: dict[str, Any] = {
+            "tool": f"{producer['name']} {producer['version']}",
+            "frameworkSha256": producer["sha256"],
+            "routeCardId": str(data["routeCard"]["id"]),
+            "method": str(block["method"]),
+            "device": str(run["device"]),
+            "forgeCategories": [str(c) for c in block["categories"]],
+        }
+        if gaps:
+            extra["incomplete"] = gaps
+        self.record(
+            req,
+            adapter="forge_route",
+            kind="forge_route_report",
+            status="pass",
+            taken_at=forge_report.parse_time(run["endedAt"]),
+            inputs=[path],
+            measurements=measured,
+            artifacts=[self.artifact("forge_route_report", path)],
+            extra=extra,
+            source_hashes={card_sid: str(data["routeCard"]["sha256"]), scene_sid: str(data["scene"]["sha256"])},
         )
 
     def _ingest_reference_plate(self, req: dict[str, Any], hint: dict[str, Any]) -> None:
@@ -525,6 +630,7 @@ def ingest(
     inbox: Path | None = None,
     pin: bool = False,
     recorded_by: str = "local-ingest",
+    source_paths: dict[str, str] | None = None,
 ) -> tuple[Manifest, IngestResult, bool]:
     """Read the inbox for one manifest. Returns the manifest (with any pinned
     hashes applied in memory), the ingestion result, and whether pinning
@@ -533,25 +639,62 @@ def ingest(
         raise HeroEvidenceError("local ingestion needs --asset-root (the folder that holds the asset files).")
     manifest, _ = load_manifest(manifest_path, ctx)
     assert manifest is not None
+    overridden = apply_source_paths(manifest, source_paths or {}, ctx.asset_root)
     folder = (inbox or (ctx.asset_root / DEFAULT_INBOX / manifest.asset_id)).resolve()
     try:
         folder.relative_to(ctx.asset_root.resolve())
     except ValueError as exc:
         raise HeroEvidenceError(f"inbox {folder} must be inside the asset root {ctx.asset_root}.") from exc
-    if _inside(folder, ctx.root):
+    if _inside(folder, ctx.root) and not _git_ignored(folder, ctx.root):
         raise HeroEvidenceError(
-            f"inbox {folder} is inside the repository; keep evidence inputs outside it so "
-            "proprietary files are never committed."
+            f"inbox {folder} is inside the repository and git does not ignore it; keep evidence inputs "
+            "outside the repository, or in an ignored folder such as Builds/, so proprietary files are "
+            "never committed."
         )
     if not folder.is_dir():
         raise HeroEvidenceError(f"inbox {folder} does not exist.")
     run = _Run(manifest, ctx, folder, recorded_by)
+    for sid in overridden:
+        run.note(f"source {sid} path set for this run: {manifest.sources[sid].get('path')}")
     changed = run.hash_sources(pin)
     if changed:
         # Fingerprints must be computed against the pinned hashes.
         manifest.sources = {str(s.get("id")): s for s in manifest.data.get("sources", []) if isinstance(s, dict)}
     run.run()
     return manifest, run.result, changed
+
+
+def apply_source_paths(manifest: Manifest, source_paths: dict[str, str], asset_root: Path | None = None) -> list[str]:
+    """Point sources at the files on this PC for one run (--source-path ID=PATH).
+    Paths are relative to the asset root, forward or back slashes; a full path
+    is accepted only when it lies inside the asset root, and is stored relative.
+    The new path is written to the manifest only together with --pin, as a
+    pinned hash."""
+    changed: list[str] = []
+    for sid, raw in source_paths.items():
+        src = manifest.sources.get(sid)
+        if src is None:
+            raise HeroEvidenceError(f"--source-path {sid}: the manifest has no source {sid} "
+                                    f"(sources: {', '.join(sorted(manifest.sources))}).")
+        text = str(raw).replace("\\", "/").strip()
+        if text and (text.startswith("/") or re.match(r"^[A-Za-z]:", text)):
+            inside = None
+            if asset_root is not None:
+                try:
+                    inside = Path(str(raw)).resolve().relative_to(asset_root.resolve()).as_posix()
+                except (ValueError, OSError):
+                    inside = None
+            if not inside:
+                raise HeroEvidenceError(
+                    f"--source-path {sid}: {raw!r} is outside the asset root {asset_root}; copy the file "
+                    "under the asset root (for example art_intake/<asset>/) and give that path.")
+            text = inside
+        if not text or ".." in text.split("/"):
+            raise HeroEvidenceError(f"--source-path {sid}: give a path relative to the asset root, not {raw!r}.")
+        if src.get("path") != text:
+            src["path"] = text
+            changed.append(sid)
+    return changed
 
 
 def write_manifest(path: Path, data: dict[str, Any]) -> None:
@@ -674,6 +817,21 @@ def _number(text: str) -> Any:
         return text
 
 
+def _needed_measurements(req: dict[str, Any]) -> list[str]:
+    """Measurement names a requirement reads, for reporting what an export left incomplete."""
+    params = req.get("params") if isinstance(req.get("params"), dict) else {}
+    kind = req.get("kind")
+    if kind == "metrics":
+        return [str(c.get("metric")) for c in params.get("checks") or [] if isinstance(c, dict) and c.get("metric")]
+    if kind == "sockets":
+        return ["sockets", "reachMeters", "rayReachMeters"]
+    if kind in ("clip_set", "clip_roles"):
+        return ["clips"]
+    if kind == "socket_roles":
+        return ["sockets", "boneNames"]
+    return []
+
+
 def _lookup(tree: Any, dotted: str) -> tuple[bool, Any]:
     if isinstance(tree, dict) and dotted in tree:
         return True, tree[dotted]
@@ -715,6 +873,17 @@ def _sibling(metadata: Path, output: str) -> Path | None:
         if candidate.is_file():
             return candidate
     return None
+
+
+def _git_ignored(path: Path, root: Path) -> bool:
+    """True when git, run in the repository, says the path is ignored (Builds/ is)."""
+    try:
+        rel = path.resolve().relative_to(root.resolve()).as_posix()
+        done = subprocess.run(["git", "-C", str(root), "check-ignore", "-q", "--", rel + "/"],
+                              capture_output=True, timeout=30)
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return False
+    return done.returncode == 0
 
 
 def _inside(path: Path, root: Path) -> bool:

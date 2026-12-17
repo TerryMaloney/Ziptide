@@ -5,13 +5,19 @@
   "assetClass": "creature",
   "tier": "C",
   "motion": "animated",
-  "version": 2,
+  "morphology": [
+    "biped",
+    "mechanical"
+  ],
+  "dependencyModel": 2,
+  "version": 3,
   "example": true,
   "expectVerdict": "incomplete",
-  "about": "SpikeStalker v02, the current real-world case (Terry, 2026-12-17): imported successfully and passed movement and combat tests, but has no headset or visual acceptance, so it is INCOMPLETE. v01 (1,720 tests green, rejected in the headset) is frozen as the Pilot 13 regression fixture in tools/tests/fixtures/hero_evidence/. The v02 files are not on GitHub: sources are placeholders until the PC runs 'hero_evidence_gate.py local spike_stalker --asset-root <Ziptide folder> --pin'. Budgets other than the 14,500 triangle cap are provisional.",
+  "about": "SpikeStalker v03, a mechanical biped. Terry reported on 2026-12-17 that GPT imported the corrected v03 into Unity (NUnit categories SpikeStalker.Import, Movement and Combat verified in test XML) and ran the Blender export report on the real v03 export (reported: 13,448 triangles, 7,088 vertices, 24 bones, one material, one skinned mesh, at most two influences, zero unweighted vertices, seven in-place clips, 192 sampled frames). Those are reports, not evidence: the evidence comes from running 'hero_evidence_gate.py local spike_stalker' on the PC. v02's manifest is frozen in tools/tests/fixtures/hero_evidence/spike_stalker_v02.hero.json and v01 (1,720 tests green, rejected in the headset) is the Pilot 13 fixture beside it; v01's headset rejections stay below as history. Sources are placeholders until the PC pins them. Budgets other than the 14,500 triangle cap, and the role lists, are provisional.",
   "docs": [
     "docs/project_art_plan/CREATURE_QUALITY_V2_LIFE_LEAP.md",
-    "docs/project_art_plan/HERO_ASSET_STRATEGY.md"
+    "docs/project_art_plan/HERO_ASSET_STRATEGY.md",
+    "docs/project_art_plan/HERO_SEMANTIC_ROLES.md"
   ],
   "sources": [
     {
@@ -31,20 +37,13 @@
       "placeholder": true
     },
     {
-      "id": "mesh_glb",
+      "id": "export_fbx",
       "stage": "geometry",
       "location": "external",
-      "path": "art_intake/spike_stalker/v02/spike_stalker_v02.glb",
-      "sha256": "a3d019022e928f106d547dbf4693665c4a4d2f2fc71317faa6550ec0c54ff147",
-      "placeholder": true
-    },
-    {
-      "id": "anim_fbx",
-      "stage": "animation",
-      "location": "external",
-      "path": "art_intake/spike_stalker/v02/spike_stalker_v02_anim.fbx",
-      "sha256": "3d9f4847cfdf846e7d64a2561e325e1077fabd662e988a3229625394cdc6e5da",
-      "placeholder": true
+      "path": "art_intake/spike_stalker/v03/spike_stalker_v03.fbx",
+      "sha256": "ec6cb4d1cbc997282927adc983a0a58a2f7d71daa7c4f73df74338ec64347e59",
+      "placeholder": true,
+      "about": "The exported v03 FBX (mesh, rig and the seven clips). The path is a guess; on the PC pass --source-path export_fbx=<real path> with --pin."
     },
     {
       "id": "unity_prefab",
@@ -133,7 +132,7 @@
       },
       "ingest": {
         "from": "blender_export",
-        "source": "mesh_glb"
+        "source": "export_fbx"
       }
     },
     {
@@ -178,32 +177,29 @@
       },
       "ingest": {
         "from": "blender_export",
-        "source": "mesh_glb"
+        "source": "export_fbx"
       }
     },
     {
       "id": "rig.sockets",
       "stage": "rig",
-      "kind": "sockets",
+      "kind": "socket_roles",
       "owner": "asset_production",
-      "title": "Creature sockets from the V2.2 passport socket map",
+      "title": "Markers for a mechanical biped: head look, two feet, body and hit colliders, plus SpikeStalker's weak point, wind-up and voice",
       "params": {
-        "sockets": [
-          "head",
-          "gaze",
-          "mouth",
+        "required": [
           "weak_point",
-          "foot_fl",
-          "foot_fr",
-          "foot_bl",
-          "foot_br",
           "vfx_windup",
           "audio_voice"
-        ]
+        ],
+        "provisional": [
+          "required"
+        ],
+        "_note": "Roles from the morphology (biped: head_look, foot_l, foot_r; mechanical: body_collider, hitbox) plus these. Feet may be bones. The mouth from the V2.2 passport map does not apply to a mechanical body; the front and back feet were a quadruped's."
       },
       "ingest": {
         "from": "blender_export",
-        "source": "mesh_glb"
+        "source": "export_fbx"
       }
     },
     {
@@ -230,37 +226,70 @@
     {
       "id": "animation.clip_set",
       "stage": "animation",
-      "kind": "clip_set",
+      "kind": "clip_roles",
       "owner": "asset_production",
-      "title": "Every clip in the creature contract exists and loops where it must",
+      "title": "Every action in SpikeStalker's contract exists under its role, loops where it must, and is a real motion",
       "params": {
-        "clips": [
-          "idle",
+        "required": [
           "alert",
-          "walk",
           "run",
-          "turn_in_place",
           "attack_windup",
           "attack_strike",
           "attack_recover",
-          "hit_light",
+          "hit_react",
           "stun",
-          "disabled"
-        ],
-        "looping": [
-          "idle",
-          "walk",
-          "run"
+          "defeat"
         ],
         "minFrames": 8,
         "provisional": [
-          "clips",
+          "required",
           "minFrames"
+        ],
+        "_note": "Roles from the biped profile (idle, walk, turn) plus the v02 contract's actions: turn_in_place is now turn, hit_light is hit_react, disabled is defeat. Nothing was dropped."
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "export_fbx"
+      }
+    },
+    {
+      "id": "animation.ground_contact",
+      "stage": "animation",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "No clip sinks into the ground: frame-by-frame check on the export",
+      "params": {
+        "checks": [
+          {
+            "metric": "clipping.maxGroundPenetrationMeters",
+            "max": 0.02,
+            "provisional": true
+          }
         ]
       },
       "ingest": {
         "from": "blender_export",
-        "source": "anim_fbx"
+        "source": "export_fbx"
+      }
+    },
+    {
+      "id": "animation.in_place",
+      "stage": "animation",
+      "kind": "metrics",
+      "owner": "asset_production",
+      "title": "Clips are authored in place; the game moves the creature",
+      "params": {
+        "checks": [
+          {
+            "metric": "rootMotion.maxNetHorizontalMeters",
+            "max": 0.02,
+            "provisional": true
+          }
+        ]
+      },
+      "ingest": {
+        "from": "blender_export",
+        "source": "export_fbx"
       }
     },
     {
@@ -270,13 +299,14 @@
       "owner": "gameplay_integration",
       "title": "Imports into Unity cleanly (import tests)",
       "accepts": [
-        "unity_editmode_tests"
+        "unity_editmode_tests",
+        "unity_playmode_tests"
       ],
       "params": {
         "minTotal": 1
       },
       "ingest": {
-        "from": "unity_editmode",
+        "from": "unity_tests",
         "categories": [
           "SpikeStalker.Import"
         ]
@@ -303,15 +333,16 @@
       "stage": "gameplay",
       "kind": "test_suite",
       "owner": "gameplay_integration",
-      "title": "PlayMode movement tests green",
+      "title": "SpikeStalker.Movement tests green (EditMode or PlayMode; the record says which)",
       "accepts": [
+        "unity_editmode_tests",
         "unity_playmode_tests"
       ],
       "params": {
         "minTotal": 1
       },
       "ingest": {
-        "from": "unity_playmode",
+        "from": "unity_tests",
         "categories": [
           "SpikeStalker.Movement"
         ]
@@ -322,15 +353,16 @@
       "stage": "gameplay",
       "kind": "test_suite",
       "owner": "gameplay_integration",
-      "title": "PlayMode combat tests green",
+      "title": "SpikeStalker.Combat tests green (EditMode or PlayMode; the record says which)",
       "accepts": [
+        "unity_editmode_tests",
         "unity_playmode_tests"
       ],
       "params": {
         "minTotal": 1
       },
       "ingest": {
-        "from": "unity_playmode",
+        "from": "unity_tests",
         "categories": [
           "SpikeStalker.Combat"
         ]
@@ -486,6 +518,69 @@
       }
     }
   ],
+  "semanticMap": {
+    "sockets": {
+      "vfx_windup": {
+        "names": [
+          "ANCHOR_MuzzleRightHand"
+        ],
+        "status": "proposed",
+        "proposedBy": "claude-cloud",
+        "proposedAt": "2026-12-17",
+        "reason": "SpikeStalker fires from its right hand; the wind-up effect would play at the muzzle. Needs Terry's approval."
+      }
+    },
+    "clips": {
+      "attack_windup": {
+        "names": [
+          "AimAnticipation"
+        ],
+        "status": "approved",
+        "proposedBy": "claude-cloud",
+        "proposedAt": "2026-12-17",
+        "reason": "The aim before a shot is the wind-up.",
+        "approvedBy": "terry",
+        "approvedAt": "2026-12-17",
+        "approvalNote": "Terry approved in the Ziptide channel on 2026-12-17, after GPT's run at 296be1cf recommended this mapping as matching the runtime combat controller."
+      },
+      "attack_strike": {
+        "names": [
+          "Discharge"
+        ],
+        "status": "approved",
+        "proposedBy": "claude-cloud",
+        "proposedAt": "2026-12-17",
+        "reason": "The shot itself.",
+        "approvedBy": "terry",
+        "approvedAt": "2026-12-17",
+        "approvalNote": "Terry approved in the Ziptide channel on 2026-12-17, after GPT's run at 296be1cf recommended this mapping as matching the runtime combat controller."
+      },
+      "attack_recover": {
+        "names": [
+          "Settle"
+        ],
+        "status": "approved",
+        "proposedBy": "claude-cloud",
+        "proposedAt": "2026-12-17",
+        "reason": "Settling after the shot.",
+        "approvedBy": "terry",
+        "approvedAt": "2026-12-17",
+        "approvalNote": "Terry approved in the Ziptide channel on 2026-12-17, after GPT's run at 296be1cf recommended this mapping as matching the runtime combat controller."
+      },
+      "hit_react": {
+        "names": [
+          "Hit"
+        ],
+        "status": "approved",
+        "proposedBy": "claude-cloud",
+        "proposedAt": "2026-12-17",
+        "reason": "Reaction to being hit.",
+        "approvedBy": "terry",
+        "approvedAt": "2026-12-17",
+        "approvalNote": "Terry approved in the Ziptide channel on 2026-12-17, after GPT's run at 296be1cf recommended this mapping as matching the runtime combat controller."
+      }
+    }
+  },
   "evidence": [
     {
       "id": "gameplay.import.reported-2026-12-17",

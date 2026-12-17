@@ -57,6 +57,9 @@ def check_metric(check: dict[str, Any], measurements: Any) -> str | None:
     if "gt" in check:
         if not _is_number(value) or not value > check["gt"]:
             return f"{metric} = {value}, must be over {check['gt']}"
+    if "eq" in check and isinstance(check["eq"], bool) != isinstance(value, bool):
+        # true/false must be measured as true/false: 1 is not "recovered".
+        return f"{metric} = {value!r}, expected {check['eq']!r}"
     if "eq" in check and value != check["eq"]:
         return f"{metric} = {value!r}, expected {check['eq']!r}"
     if "range" in check:
@@ -85,7 +88,31 @@ def validate_metrics(req: dict[str, Any], ev: dict[str, Any], ctx: Context, mani
     problems = [p for p in (check_metric(c, measurements) for c in checks if isinstance(c, dict)) if p]
     if not checks:
         problems.append("requirement has no checks")
+    if ev.get("kind") == "forge_route_report":
+        problems += _forge_method_problems(req, ev, ctx)
     return problems
+
+
+def _forge_method_problems(req: dict[str, Any], ev: dict[str, Any], ctx: Context) -> list[str]:
+    """A Game Forge record counts only when made by a method the level
+    evidence library allows for that requirement's area (never design intent)."""
+    from .forge_report import LIBRARY_PATH, library_areas
+
+    path = ctx.root / LIBRARY_PATH
+    if not path.is_file():
+        return [Insufficient(f"{LIBRARY_PATH.as_posix()} is missing, so the Game Forge method cannot be checked")]
+    areas = library_areas(load_json(path))
+    allowed = sorted({
+        str(m)
+        for spec in areas.values()
+        if isinstance(spec, dict) and spec.get("requirementId") == req.get("id")
+        for m in spec.get("methods") or []
+    })
+    if not allowed:
+        return [f"{req.get('id')} is not an area in {LIBRARY_PATH.as_posix()}, so a Game Forge record cannot answer it"]
+    if ev.get("method") not in allowed:
+        return [f"Game Forge method {ev.get('method')!r} cannot count here; allowed: {', '.join(allowed)}"]
+    return []
 
 
 @register_validator("artifact_set")

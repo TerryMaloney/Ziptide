@@ -1,0 +1,308 @@
+{
+  "schema": "ziptide.forge_level_evidence/1",
+  "description": "Reusable evidence requirements for a playable level, in eight areas. The level template reads its checks from here, so a change here makes earlier level evidence stale. GPT's Game Forge V2 measures these through a ziptide.forge_route_report/1 file (FORGE_V2_EVIDENCE_CONTRACT.md); Unity PlayMode tests may measure the same metrics. Every number is provisional until Terry confirms it; the 1.15 m ray reach and the Quest 3S 72 FPS baseline are his 2026-12-17 decisions and live in the level template.",
+  "provisional": true,
+  "methods": {
+    "scripted_playtest": "A bot or replay plays the built scene and logs what happened.",
+    "scene_analysis": "A tool inspects the built scene (navmesh, colliders, placed objects) without playing it.",
+    "human_playtest": "A person plays the built scene and the log is recorded with timestamps; numbers come from the log, not from memory."
+  },
+  "notEvidence": [
+    "What a route card says the level will contain (design intent).",
+    "A category marked done in the framework without the measured numbers.",
+    "A pass, score or verdict field written by the framework: the checker decides."
+  ],
+  "areas": {
+    "navigation": {
+      "title": "The map makes sense: you can always tell where to go, and every goal can be reached.",
+      "requirementId": "geometry.navigation",
+      "stage": "geometry",
+      "methods": [
+        "scene_analysis",
+        "scripted_playtest",
+        "human_playtest"
+      ],
+      "checks": [
+        {
+          "metric": "unreachableGoals",
+          "eq": 0
+        },
+        {
+          "metric": "minCorridorWidthMeters",
+          "min": 1.2,
+          "provisional": true
+        },
+        {
+          "metric": "maxGapMeters",
+          "max": 3.0,
+          "provisional": true
+        },
+        {
+          "metric": "deadEndsWithoutReward",
+          "eq": 0,
+          "provisional": true
+        },
+        {
+          "metric": "criticalPathMinutes",
+          "range": [
+            5,
+            15
+          ],
+          "provisional": true
+        },
+        {
+          "metric": "secondsWithoutLandmarkInView",
+          "max": 10,
+          "provisional": true
+        },
+        {
+          "metric": "maxSecondsWithoutObjectiveCue",
+          "max": 30,
+          "provisional": true
+        }
+      ]
+    },
+    "interaction_recovery": {
+      "title": "Falling, dying, dropping a key item or fumbling an interaction never traps the player.",
+      "requirementId": "gameplay.recovery",
+      "stage": "gameplay",
+      "methods": [
+        "scripted_playtest",
+        "scene_analysis",
+        "human_playtest"
+      ],
+      "checks": [
+        {
+          "metric": "softlockStates",
+          "eq": 0
+        },
+        {
+          "metric": "fallsRecovered",
+          "eq": true
+        },
+        {
+          "metric": "criticalItemsUnrecoverable",
+          "eq": 0
+        },
+        {
+          "metric": "interactionsWithoutFeedback",
+          "eq": 0,
+          "provisional": true
+        },
+        {
+          "metric": "maxSecondsLostOnFailure",
+          "max": 90,
+          "provisional": true
+        },
+        {
+          "metric": "respawnSeconds",
+          "max": 5,
+          "provisional": true
+        }
+      ]
+    },
+    "encounter_variety": {
+      "title": "Different kinds of challenge, every attack readable, with room to breathe.",
+      "requirementId": "gameplay.encounters",
+      "stage": "gameplay",
+      "methods": [
+        "scene_analysis",
+        "scripted_playtest",
+        "human_playtest"
+      ],
+      "checks": [
+        {
+          "metric": "encounterTypes",
+          "min": 3,
+          "provisional": true
+        },
+        {
+          "metric": "enemyArchetypes",
+          "min": 2,
+          "provisional": true
+        },
+        {
+          "metric": "maxSameEncounterInARow",
+          "max": 2,
+          "provisional": true
+        },
+        {
+          "metric": "quietBeatsBetweenFights",
+          "min": 1,
+          "provisional": true
+        },
+        {
+          "metric": "untelegraphedAttacks",
+          "eq": 0,
+          "provisional": true
+        }
+      ]
+    },
+    "material_production": {
+      "title": "The route provides the materials its crafting and building need, and the player sees them being made.",
+      "requirementId": "gameplay.material_production",
+      "stage": "gameplay",
+      "methods": [
+        "scripted_playtest",
+        "scene_analysis",
+        "human_playtest"
+      ],
+      "checks": [
+        {
+          "metric": "materialTypesAvailable",
+          "min": 2,
+          "provisional": true
+        },
+        {
+          "metric": "unreachableMaterialSources",
+          "eq": 0
+        },
+        {
+          "metric": "materialShortfallForRequiredCrafts",
+          "eq": 0
+        },
+        {
+          "metric": "secondsToFirstMaterial",
+          "max": 120,
+          "provisional": true
+        },
+        {
+          "metric": "productionStepsWithoutFeedback",
+          "eq": 0,
+          "provisional": true
+        }
+      ]
+    },
+    "crafting": {
+      "title": "Every craft the route requires can be made, is taught before it is needed, and is used.",
+      "requirementId": "gameplay.crafting",
+      "stage": "gameplay",
+      "methods": [
+        "scripted_playtest",
+        "scene_analysis",
+        "human_playtest"
+      ],
+      "checks": [
+        {
+          "metric": "uncraftableRequiredRecipes",
+          "eq": 0
+        },
+        {
+          "metric": "recipesRequiredBeforeTaught",
+          "eq": 0
+        },
+        {
+          "metric": "craftedItemsWithNoUse",
+          "eq": 0,
+          "provisional": true
+        },
+        {
+          "metric": "maxCraftSeconds",
+          "max": 20,
+          "provisional": true
+        },
+        {
+          "metric": "craftingStepsWithoutFeedback",
+          "eq": 0,
+          "provisional": true
+        }
+      ]
+    },
+    "optional_branches": {
+      "title": "Side routes exist, reward the player, and never trap them or block the main route.",
+      "requirementId": "gameplay.optional_branches",
+      "stage": "gameplay",
+      "methods": [
+        "scene_analysis",
+        "scripted_playtest",
+        "human_playtest"
+      ],
+      "checks": [
+        {
+          "metric": "optionalRoutes",
+          "min": 2,
+          "provisional": true
+        },
+        {
+          "metric": "secrets",
+          "min": 1,
+          "provisional": true
+        },
+        {
+          "metric": "optionalBranchesWithoutReward",
+          "eq": 0,
+          "provisional": true
+        },
+        {
+          "metric": "optionalBranchesThatSoftlock",
+          "eq": 0
+        },
+        {
+          "metric": "branchesBlockingCriticalPath",
+          "eq": 0
+        }
+      ]
+    },
+    "campaign_continuity": {
+      "title": "What the player carries in and earns here survives travel, saving and the next world.",
+      "requirementId": "gameplay.campaign_continuity",
+      "stage": "gameplay",
+      "methods": [
+        "scripted_playtest"
+      ],
+      "checks": [
+        {
+          "metric": "carriedStateRestored",
+          "eq": true
+        },
+        {
+          "metric": "holsteredItemsLostOnTravel",
+          "eq": 0
+        },
+        {
+          "metric": "progressFlagsLostOnReload",
+          "eq": 0
+        },
+        {
+          "metric": "entryAssumptionsUnmet",
+          "eq": 0
+        },
+        {
+          "metric": "storyBeatsOutOfOrder",
+          "eq": 0
+        },
+        {
+          "metric": "exitsToUndefinedWorld",
+          "eq": 0
+        }
+      ]
+    },
+    "replayability": {
+      "title": "A second run has something to beat or something different.",
+      "requirementId": "gameplay.replay",
+      "stage": "gameplay",
+      "methods": [
+        "scene_analysis",
+        "scripted_playtest",
+        "human_playtest"
+      ],
+      "checks": [
+        {
+          "metric": "scoredObjectives",
+          "min": 1,
+          "provisional": true
+        },
+        {
+          "metric": "variationSources",
+          "min": 2,
+          "provisional": true
+        },
+        {
+          "metric": "bestResultRecorded",
+          "eq": true,
+          "provisional": true
+        }
+      ]
+    }
+  }
+}
