@@ -77,5 +77,74 @@ class GateCliTests(unittest.TestCase):
             suites.run_all({"schema": "something.else"})
 
 
+def _by_subject(reports):
+    return {r.subject: r for r in reports}
+
+
+class TraversalTests(unittest.TestCase):
+    def setUp(self):
+        self.r = _by_subject(suites.run_all(fixtures.toxic_city_zipline()))
+
+    def test_sagging_cable_hits_midspan_shack_for_tall_rider(self):
+        hits = [f for f in self.r["zip_bad"].findings if f.check == "traversal.rider_clearance"]
+        self.assertTrue(any(f.details["blocker"] == "Shack_Midspan" and f.severity == "critical" for f in hits))
+        self.assertTrue(any(f.check == "traversal.fallback_route" for f in self.r["zip_bad"].findings))
+
+    def test_control_line_and_wall_pass(self):
+        self.assertEqual(self.r["zip_ok"].status, "pass")
+        self.assertEqual(self.r["wall_ok"].status, "pass")
+
+    def test_shallow_topout_is_critical(self):
+        f = [f for f in self.r["wall_bad"].findings if f.check == "traversal.crest_stability"]
+        self.assertEqual(f[0].severity, "critical")
+
+
+class InteriorTests(unittest.TestCase):
+    def test_cockpit_fixture_reports_each_pilot25_symptom(self):
+        rep = suites.run_all(fixtures.ship_interior())[0]
+        checks = {f.check for f in rep.blocking}
+        for c in ("interior.scale_vs_design", "interior.self_overlap", "interior.ramp_floor_intersection",
+                  "interior.ramp_connectivity", "interior.corridor_width", "interior.seated_headroom",
+                  "interior.door_clearance", "interior.collision_vs_visual"):
+            self.assertIn(c, checks)
+
+    def test_clean_room_passes(self):
+        doc = {"schema": suites.SCHEMA, "interiors": [{
+            "id": "clean", "design_dimensions": {"length": 6, "width": 4, "height": 2.6},
+            "imported_dimensions": {"length": 6.1, "width": 4, "height": 2.6},
+            "floors": [{"name": "Deck", "x0": 0, "x1": 6, "z0": 0, "z1": 4, "y": 0}],
+            "ceilings": [{"name": "Ceil", "x0": 0, "x1": 6, "z0": 0, "z1": 4, "y": 2.6}],
+            "furnishings": [{"name": "Table", "x0": 2.5, "x1": 3.5, "z0": 1.5, "z1": 2.5, "h": 0.8, "floor": "Deck"}],
+            "stations": [{"name": "A", "floor": "Deck", "at": [0.5, 0, 0.5]},
+                         {"name": "B", "floor": "Deck", "at": [5.5, 0, 3.5]}],
+            "doors": [{"name": "Door", "width": 0.9, "height": 2.1}]}]}
+        self.assertEqual(suites.run_all(doc)[0].status, "pass")
+
+
+class InteractionTests(unittest.TestCase):
+    def setUp(self):
+        self.r = _by_subject(suites.run_all(fixtures.interactions()))
+
+    def test_control_disappearing_after_use_is_caught(self):
+        checks = {f.check for f in self.r["persistence"].findings}
+        self.assertTrue({"interaction.control_disappears", "interaction.manager_lost",
+                         "interaction.lost_reference", "interaction.detached"} <= checks)
+
+    def test_backward_text_occlusion_grip_and_hud(self):
+        self.assertEqual(self.r["WorldButton_Launch"].status, "pass")
+        self.assertIn("interaction.ui_backward", {f.check for f in self.r["WorldButton_Back"].findings})
+        self.assertEqual({f.check for f in self.r["Sign_Behind_Crate"].findings}, {"interaction.ui_occluded"})
+        self.assertAlmostEqual(self.r["sword_blade"].measurements["grip_error_deg"], 180.0, places=0)
+        self.assertEqual(self.r["arc_caster"].status, "pass")
+        self.assertEqual(self.r["WristHUD"].status, "fail")
+
+
+class CommittedFixturesTests(unittest.TestCase):
+    def test_committed_json_matches_generator(self):
+        d = ROOT / "docs" / "pilot26" / "fixtures"
+        for name, fn in fixtures.ALL.items():
+            self.assertEqual(json.loads((d / (name + ".json")).read_text()), json.loads(json.dumps(fn())), name)
+
+
 if __name__ == "__main__":
     unittest.main()

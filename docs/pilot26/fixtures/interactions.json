@@ -136,7 +136,7 @@
         1.4,
         2.0
       ],
-      "forward": [
+      "face_normal": [
         0,
         0,
         -1
@@ -156,7 +156,7 @@
         1.4,
         2.0
       ],
-      "forward": [
+      "face_normal": [
         0,
         0,
         1
@@ -176,10 +176,10 @@
         1.4,
         2.0
       ],
-      "forward": [
+      "face_normal": [
         0,
         0,
-        1
+        -1
       ],
       "approach_from": [
         4.0,

@@ -92,7 +92,7 @@ def toxic_city_zipline() -> Dict[str, Any]:
             _box("Roof_Landing", 36, 42, 0, 5.0, -3, 3, kind="walkable"),
             _box("Shack_Midspan", 16, 22, 0, 7.4, -2.5, 0.6),
             _box("Tank_Overhang", 27.0, 28.4, 5.6, 6.6, -0.4, 0.9),
-            _box("Roof_CtrlLaunch", -2, 2, 0, 9.0, 20, 24, kind="walkable"),
+            _box("Roof_CtrlLaunch", -2, 2, 0, 8.8, 20, 24, kind="walkable"),
             _box("Roof_CtrlLanding", 36, 42, 0, 5.0, 19, 25, kind="walkable"),
         ],
         "ziplines": [
@@ -186,11 +186,11 @@ def interactions() -> Dict[str, Any]:
             ]},
         ],
         "ui_panels": [
-            {"id": "WorldButton_Launch", "position": [0.0, 1.4, 2.0], "forward": [0, 0, -1],
+            {"id": "WorldButton_Launch", "position": [0.0, 1.4, 2.0], "face_normal": [0, 0, -1],
              "approach_from": [0.0, 1.55, 0.0], "text": True, "occluders": []},
-            {"id": "WorldButton_Back", "position": [2.0, 1.4, 2.0], "forward": [0, 0, 1],
+            {"id": "WorldButton_Back", "position": [2.0, 1.4, 2.0], "face_normal": [0, 0, 1],
              "approach_from": [2.0, 1.55, 0.0], "text": True, "occluders": []},
-            {"id": "Sign_Behind_Crate", "position": [4.0, 1.4, 2.0], "forward": [0, 0, 1],
+            {"id": "Sign_Behind_Crate", "position": [4.0, 1.4, 2.0], "face_normal": [0, 0, -1],
              "approach_from": [4.0, 1.55, 0.0], "text": True, "occluders": [
                  {"name": "Crate", "center": [4.0, 1.4, 1.0], "size": [1.0, 1.0, 0.6], "yaw": 0}]},
         ],
