@@ -32,7 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from forge_quality import evidence, fixtures, runner  # noqa: E402
+from forge_quality import evidence, fixtures, fixtures_evidence, runner  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -73,6 +73,15 @@ def selftest(verbose=True) -> int:
             print("%-4s %-34s expected=%-3d detected=%-3d%s%s" % (
                 "OK" if ok else "FAIL", name, len(exp), len(got & exp),
                 ("  MISSED " + ",".join(missed)) if missed else "", ("  UNEXPECTED " + ",".join(extra)) if extra else ""))
+    # Evidence envelopes: each broken one must be rejected for its reason, each valid one accepted.
+    for name in fixtures_evidence.ALL:
+        problems = fixtures_evidence.check(name)
+        bad += 1 if problems else 0
+        if verbose:
+            want = fixtures_evidence.EXPECTED[name]
+            print("%-4s %-34s %s%s" % ("FAIL" if problems else "OK", name,
+                                        "rejected" if want else "accepted",
+                                        ("  " + "; ".join(problems)) if problems else ""))
     return 1 if bad else 0
 
 
@@ -239,7 +248,12 @@ def main(argv=None) -> int:
             # Tick-by-tick runs are long; write them one tick per line so diffs stay readable.
             text = json.dumps(doc, indent=2) if not _has_ticks(doc) else _ticks_per_line(doc)
             (d / (name + ".json")).write_text(text + "\n", encoding="utf-8")
-        print("wrote %d fixtures to %s" % (len(fixtures.ALL), d))
+        ed = d / "evidence"
+        ed.mkdir(exist_ok=True)
+        for name, fn in fixtures_evidence.ALL.items():
+            (ed / (name + ".json")).write_text(json.dumps(fn(), indent=2) + "\n", encoding="utf-8")
+        (ed / "EXPECTED.json").write_text(json.dumps(fixtures_evidence.EXPECTED, indent=2) + "\n", encoding="utf-8")
+        print("wrote %d fixtures and %d evidence envelopes to %s" % (len(fixtures.ALL), len(fixtures_evidence.ALL), d))
         return 0
     if a.cmd == "profiles":
         from forge_quality.humanscale import DEFAULT_PROFILES, profile_table

@@ -25,7 +25,7 @@ uncertainty and the list of stronger methods it does **not** cover.
 |---|---|---|
 | static_source_analysis | static | read files in git, no Unity |
 | synthetic_fixture | simulated | hand-built data that proves a check fires |
-| exported_scene_analysis | simulated | geometry exported from a real scene by Unity |
+| exported_scene_analysis | editor_execution | geometry exported from a real scene by Unity |
 | unity_execution | editor_execution | ran in the Unity editor or batch mode |
 | packaged_apk | packaged_apk | checked against a built APK (hash required) |
 | headset_telemetry | real_headset | logs from a Quest run |
@@ -41,7 +41,7 @@ uncertainty and the list of stronger methods it does **not** cover.
 | 4 | Interface and arm-HUD audit | done, fixtures only (no right-arm HUD on GitHub) | `INTERFACE.md` |
 | 5 | Toxic City performance attribution | done, fixtures + committed-scene parse (reported totals not on GitHub) | `PERFORMANCE.md` |
 | 6 | Five preflight findings | done: reconstructed from patcher source (GPT's output not on GitHub); gate scene-root fix tested | `PREFLIGHT_FINDINGS.md` |
-| 7 | Evidence classes, ranked defects, lessons | next | |
+| 7 | Evidence classes, ranked defects, lessons | done: envelope rules + broken envelopes, coverage map, ranked defects | `EVIDENCE.md` |
 
 ## Commands
 

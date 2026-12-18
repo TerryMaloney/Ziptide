@@ -1,0 +1,35 @@
+{
+  "evidence_valid_export": [],
+  "evidence_valid_acceptance": [],
+  "evidence_fixture_claims_headset": [
+    "overstates its input: fixture input"
+  ],
+  "evidence_telemetry_on_fixture_geometry": [
+    "on fixture geometry"
+  ],
+  "evidence_packaged_without_apk": [
+    "without an APK sha256"
+  ],
+  "evidence_export_without_scene_hashes": [
+    "without scene_hashes",
+    "hashes no input"
+  ],
+  "evidence_dirty_without_fingerprint": [
+    "dirty worktree"
+  ],
+  "evidence_uncertainty_removed": [
+    "remaining_uncertainty is empty"
+  ],
+  "evidence_claims_trimmed": [
+    "claims_not_covered must list"
+  ],
+  "evidence_tier_mislabelled": [
+    "evidence_tier 'real_headset' does not match"
+  ],
+  "evidence_acceptance_without_person": [
+    "acceptance.accepted_by"
+  ],
+  "evidence_acceptance_wrong_build": [
+    "acceptance names build FIXTURE-BUILD-0"
+  ]
+}

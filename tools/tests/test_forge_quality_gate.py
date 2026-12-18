@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from forge_quality import evidence, fixtures, runner  # noqa: E402
+from forge_quality import evidence, fixtures, fixtures_evidence, runner  # noqa: E402
 from forge_quality import humanscale as hs  # noqa: E402
 
 GATE = ROOT / "tools" / "forge_quality_gate.py"
@@ -83,11 +83,120 @@ class EvidenceEnvelopeTests(unittest.TestCase):
         self.assertTrue(any("remaining_uncertainty" in e for e in errs))
 
     def test_only_human_acceptance_closes_a_headset_complaint(self):
+        prov = {"build": {"apk_sha256": "b" * 64, "build_id": "1"},
+                "scene_hashes": {"Assets/Ziptide/Scenes/ToxicCity.unity": "c" * 64},
+                "acceptance": {"accepted_by": "Terry", "accepted_at": "2026-12-19T18:00:00Z",
+                               "complaints": ["skiff-wall-clip"], "build_id": "1"}}
         for m in evidence.METHODS:
-            env = evidence.envelope("x", m, remaining_uncertainty=["u"],
-                                    doc={"provenance": {"build": {"apk_sha256": "b" * 64, "build_id": "1"}}},
+            env = evidence.envelope("x", m, remaining_uncertainty=["u"], doc={"provenance": prov},
+                                    input_kind=evidence.KIND_FOR_METHOD[m],
                                     fingerprint={"content_fingerprint": "f" * 64, "base_commit": "a" * 40})
+            self.assertEqual(evidence.validate_envelope(env), [], m)
             self.assertEqual(evidence.can_close_headset_complaint(env), m == "human_acceptance", m)
+            self.assertEqual(evidence.can_close_headset_complaint(env, "skiff-wall-clip"),
+                             m == "human_acceptance", m)
+            self.assertFalse(evidence.can_close_headset_complaint(env, "hud-false-open"), m)
+
+
+class EvidenceFixtureTests(unittest.TestCase):
+    """Forge V2 evidence: every broken envelope is rejected for its own reason."""
+
+    def test_each_broken_envelope_is_rejected_and_each_valid_one_accepted(self):
+        for name in fixtures_evidence.ALL:
+            self.assertEqual(fixtures_evidence.check(name), [], name)
+        broken = [n for n, want in fixtures_evidence.EXPECTED.items() if want]
+        self.assertGreaterEqual(len(broken), 10)
+
+    def test_committed_evidence_fixtures_match_the_generator(self):
+        d = ROOT / "docs" / "pilot27" / "fixtures" / "evidence"
+        for name, fn in fixtures_evidence.ALL.items():
+            self.assertEqual(json.loads((d / (name + ".json")).read_text()), fn(), name)
+        self.assertEqual(json.loads((d / "EXPECTED.json").read_text()), fixtures_evidence.EXPECTED)
+
+    def test_acceptance_closes_only_the_complaints_it_names(self):
+        env = fixtures_evidence.valid_acceptance()
+        self.assertTrue(evidence.can_close_headset_complaint(env, "FIXTURE-COMPLAINT"))
+        self.assertFalse(evidence.can_close_headset_complaint(env, "another-complaint"))
+        for name in fixtures_evidence.ALL:
+            if name != "evidence_valid_acceptance":
+                self.assertFalse(evidence.can_close_headset_complaint(fixtures_evidence.ALL[name]()), name)
+
+    def test_every_fixture_report_envelope_is_valid_and_capped_at_its_kind(self):
+        for name, fn in fixtures.ALL.items():
+            doc = fn()
+            kind = doc["provenance"]["input_kind"]
+            # The GitHub-copy journey model is static source analysis: it must name a commit, which
+            # the CLI takes from the repository it runs in.
+            for res in runner.run_document(doc, repo=ROOT):
+                env = res["envelope"]
+                self.assertEqual(evidence.validate_envelope(env), [], name)
+                self.assertEqual(env["input_kind"], kind, name)
+                self.assertEqual(env["verification_method"], evidence.INPUT_KIND_CEILING[kind], name)
+            if kind == "source":
+                env = runner.run_document(doc)[0]["envelope"]
+                self.assertTrue(any("source commit" in e for e in evidence.validate_envelope(env)), name)
+
+    def test_envelope_check_cli_rejects_a_relabelled_fixture(self):
+        d = ROOT / "docs" / "pilot27" / "fixtures" / "evidence"
+        bad = subprocess.run([sys.executable, str(ROOT / "tools" / "forge_quality_gate.py"), "envelope-check",
+                              str(d / "evidence_fixture_claims_headset.json")], capture_output=True, text=True)
+        self.assertEqual(bad.returncode, 1)
+        self.assertIn("overstates its input", bad.stdout)
+        ok = subprocess.run([sys.executable, str(ROOT / "tools" / "forge_quality_gate.py"), "envelope-check",
+                             str(d / "evidence_valid_export.json")], capture_output=True, text=True)
+        self.assertEqual(ok.returncode, 0, ok.stdout)
+
+
+class CoverageMapTests(unittest.TestCase):
+    """docs/pilot27/coverage_map.json: Pilot 25 complaints against Pilot 27 detection."""
+
+    def setUp(self):
+        self.cov = json.loads((ROOT / "docs" / "pilot27" / "coverage_map.json").read_text())
+        self.matrix = json.loads((ROOT / "docs" / "pilot26" / "acceptance_matrix.json").read_text())
+
+    def test_every_matrix_complaint_is_mapped_once(self):
+        ids = [r["defect_id"] for r in self.cov["rows"]]
+        self.assertEqual(sorted(ids), sorted(r["defect_id"] for r in self.matrix["rows"]))
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_every_mapped_signature_is_caught_by_a_failing_fixture(self):
+        caught = {s for sigs in fixtures.EXPECTED.values() for s in sigs}
+        for r in self.cov["rows"]:
+            for sig in r["pilot27_signatures"]:
+                self.assertIn(sig, caught, r["defect_id"])
+
+    def test_nothing_is_closed_or_overstated(self):
+        for r in self.cov["rows"]:
+            self.assertFalse(r["closes_complaint"], r["defect_id"])
+            self.assertIn(r["highest_evidence_reached"], ("none", "synthetic_fixture", "static_source_analysis"),
+                          r["defect_id"])
+        for row in self.matrix["rows"]:
+            self.assertNotIn(row["status"], ("passed_local", "passed", "accepted"), row["defect_id"])
+
+
+class Pilot27LessonsTests(unittest.TestCase):
+    """The Pilot 27 lesson inbox batch: well formed, no repeats of Pilot 26, checks that exist."""
+
+    INBOX = ROOT / "docs" / "production" / "game_forge" / "lessons_inbox"
+
+    def test_lessons_are_new_and_point_at_real_checks(self):
+        batch = json.loads((self.INBOX / "claude_20261218_pilot27_lessons.json").read_text())
+        earlier = json.loads((self.INBOX / "claude_20261218_pilot26_lessons.json").read_text())
+        self.assertEqual(batch["schema"], earlier["schema"])
+        lessons = batch["lessons"]
+        self.assertTrue(1 <= len(lessons) <= 5)
+        old_sigs = {l["defectSignature"] for l in earlier["lessons"]}
+        old_ids = {l["id"] for l in earlier["lessons"]}
+        for l in lessons:
+            self.assertNotIn(l["defectSignature"], old_sigs)
+            self.assertNotIn(l["id"], old_ids)
+            self.assertEqual(l["status"], "proposed")
+            path, _, name = l["automatedCheck"]["ref"].partition("::")
+            cls, _, meth = name.partition(".")
+            src = (ROOT / path).read_text()
+            self.assertIn("class %s(" % cls, src, l["id"])
+            self.assertIn("def %s(" % meth, src, l["id"])
+        self.assertEqual(sorted(batch["attempts"][0]["defects"]), sorted(l["defectSignature"] for l in lessons))
 
 
 class HumanScaleTests(unittest.TestCase):
