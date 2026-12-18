@@ -38,8 +38,8 @@ uncertainty and the list of stronger methods it does **not** cover.
 | 1 | Human-scale spatial validation + evidence envelope | done, fixtures only | `HUMAN_SCALE.md`, `QUALITY_EXPORT_SCHEMA.md` |
 | 2 | Skiff and ship continuous simulation | done, fixtures only | `VEHICLE_SIMULATION.md` |
 | 3 | Journey route graph and room purpose | done, fixtures + GitHub-copy model | `JOURNEY.md` |
-| 4 | Interface and HUD audit | next | |
-| 5 | Toxic City performance attribution | | |
+| 4 | Interface and arm-HUD audit | done, fixtures only (no right-arm HUD on GitHub) | `INTERFACE.md` |
+| 5 | Toxic City performance attribution | next | |
 | 6 | Five preflight findings | | |
 
 ## Commands
@@ -49,6 +49,7 @@ python3 tools/forge_quality_gate.py selftest
 python3 tools/forge_quality_gate.py check docs/pilot27/fixtures/human_scale_failing.json
 python3 tools/forge_quality_gate.py fixtures --write docs/pilot27/fixtures
 python3 tools/forge_quality_gate.py envelope-check report.json
+python3 tools/forge_quality_gate.py hud-sweep docs/pilot27/fixtures/interface_passing.json
 python3 -m unittest tools/tests/test_forge_quality_gate.py
 ```
 

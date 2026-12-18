@@ -329,5 +329,92 @@ class JourneyTests(unittest.TestCase):
         self.assertFalse(evidence.can_close_headset_complaint(res[0]["envelope"]))
 
 
+class InterfaceTests(unittest.TestCase):
+    from forge_quality import fixtures_interface as fi  # noqa: E402
+    from forge_quality import interface as ui  # noqa: E402
+
+    def _broken_one(self, element_id, **changes):
+        doc = self.fi.interface_passing()
+        for e in doc["interface"]["elements"]:
+            if e["id"] == element_id:
+                e.update(changes)
+        return {s for r in self.ui.run(doc) for s in r.signatures()}
+
+    def test_text_facing_follows_unity_axes(self):
+        eye, pos = (0.0, 1.6, 0.0), (0.0, 1.6, 2.0)
+        self.assertEqual(self.ui.read_text(eye, pos, (1, 0, 0), (0, 1, 0))["view"], "ok")
+        self.assertEqual(self.ui.read_text(eye, pos, (-1, 0, 0), (0, 1, 0))["view"], "mirrored")
+        self.assertEqual(self.ui.read_text(eye, pos, (-1, 0, 0), (0, 1, 0), double_sided=False)["view"], "hidden")
+        self.assertEqual(self.ui.read_text(eye, pos, (-1, 0, 0), (0, -1, 0))["view"], "upside_down")
+        # the same text read from the other side: a mirror of a mirror reads correctly
+        self.assertEqual(self.ui.read_text((0.0, 1.6, 4.0), pos, (-1, 0, 0), (0, 1, 0))["view"], "ok")
+
+    def test_each_world_defect_is_isolated(self):
+        self.assertEqual(self._broken_one("door_label_W002", right=[-1, 0, 0]), {"UI_TEXT_MIRRORED"})
+        self.assertEqual(self._broken_one("dock_arrow", glyph_dir=[-1, 0, 0]), {"UI_SYMBOL_INVERTED"})
+        self.assertEqual(self._broken_one("dev_menu", dismiss="none"), {"UI_NO_DISMISS"})
+        self.assertEqual(self._broken_one("punch_it", interaction={
+            "modes": ["ray"], "volume": {"center": [0.3, 1.2, 2.45], "size": [0.12, 0.12, 0.12]},
+            "feedback": self.fi.FEEDBACK}), {"UI_MODE_MISMATCH"})
+
+    def test_press_label_accepts_a_poke(self):
+        self.assertEqual(self._broken_one("lights_switch", label="PRESS FOR LIGHTS"), set())
+
+    def test_naive_threshold_flickers_where_hysteresis_holds(self):
+        hud = self.fi.interface_passing()["interface"]["hud"]
+        glance = next(t for t in hud["trajectories"] if t["name"] == "relaxed_glance")
+        naive = {f.signature for f in self.ui.check_hud_trajectory(self.fi.NAIVE, glance, "n")}
+        tuned = {f.signature for f in self.ui.check_hud_trajectory(self.fi.TUNED, glance, "t")}
+        self.assertIn("HUD_FLICKER", naive)
+        self.assertIn("HUD_DROPS_WHILE_READING", naive)
+        self.assertEqual(tuned, set())
+
+    def test_orientation_gates_block_climbing_and_steering(self):
+        hud = self.fi.interface_passing()["interface"]["hud"]
+        traj = {t["name"]: t for t in hud["trajectories"]}
+        no_elev = dict(self.fi.TUNED, max_elevation_deg=90.0)
+        no_gaze = dict(self.fi.TUNED, gaze_on_angle=180.0, gaze_off_angle=180.0)
+        sig = lambda cfg, name: {f.signature for f in self.ui.check_hud_trajectory(cfg, traj[name], "x")}  # noqa: E731
+        self.assertIn("HUD_FALSE_ACTIVATION", sig(no_elev, "ladder_climb"))
+        self.assertEqual(sig(self.fi.TUNED, "ladder_climb"), set())
+        self.assertIn("HUD_FALSE_ACTIVATION", sig(no_gaze, "helm_steering"))
+        self.assertEqual(sig(self.fi.TUNED, "helm_steering"), set())
+
+    def test_flipped_text_axis_reads_mirrored_on_the_arm(self):
+        hud = self.fi.interface_passing()["interface"]["hud"]
+        look = hud["trajectories"][0]
+        self.assertIn("HUD_TEXT_MIRRORED", {f.signature for f in self.ui.check_hud_trajectory(self.fi.MIRRORED, look, "m")})
+
+    def test_equal_show_and_hide_angles_are_flagged_statically(self):
+        self.assertEqual({f.signature for f in self.ui.hud_static(self.fi.NAIVE, "n")}, {"HUD_NO_HYSTERESIS"})
+        self.assertEqual(self.ui.hud_static(self.fi.TUNED, "t"), [])
+
+    def test_sweep_finds_a_range_and_none_without_dwell(self):
+        hud = self.fi.interface_passing()["interface"]["hud"]
+        rows = self.ui.sweep_hud(hud, self.fi.TUNED, [30, 40, 50], [0, 15], [0.0, 0.12])
+        passing = [r for r in rows if not r["blocking"]]
+        self.assertTrue(passing)
+        self.assertFalse([r for r in passing if r["dwell_s"] == 0.0])
+
+    def test_logged_events_catch_double_fire_and_stuck_control(self):
+        doc = self.fi.interface_failing()
+        sigs = {f.signature: f for r in self.ui.run(doc) for f in r.findings}
+        self.assertEqual(sigs["UI_MULTI_ACTIVATION"].subject, "launch_lever")
+        self.assertEqual(sigs["UI_STUCK_DISABLED"].subject, "launch_lever")
+
+    def test_fixture_cannot_close_a_headset_complaint(self):
+        res = runner.run_document(self.fi.interface_failing())
+        self.assertEqual(res[0]["envelope"]["verification_method"], "synthetic_fixture")
+        self.assertFalse(evidence.can_close_headset_complaint(res[0]["envelope"]))
+
+    def test_hud_sweep_command_runs(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "i.json"
+            p.write_text(json.dumps(self.fi.interface_passing()), encoding="utf-8")
+            out = subprocess.run([sys.executable, str(GATE), "hud-sweep", str(p), "--on", "40", "--gaps", "15",
+                                  "--dwells", "0.12"], capture_output=True, text=True, check=True).stdout
+            self.assertIn("1 of 1 settings pass", out)
+
+
 if __name__ == "__main__":
     unittest.main()

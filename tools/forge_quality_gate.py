@@ -72,26 +72,60 @@ def selftest(verbose=True) -> int:
     return 1 if bad else 0
 
 
+_LONG_LISTS = ("ticks", "samples")
+
+
+def _walk_long_lists(node, visit):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in _LONG_LISTS and isinstance(v, list) and v and isinstance(v[0], dict):
+                visit(node, k)
+            else:
+                _walk_long_lists(v, visit)
+    elif isinstance(node, list):
+        for v in node:
+            _walk_long_lists(v, visit)
+
+
 def _has_ticks(doc) -> bool:
-    return any(isinstance(v, dict) and any("ticks" in r for r in v.get("runs", [])) for v in doc.values())
+    found = []
+    _walk_long_lists(doc, lambda parent, key: found.append(key))
+    return bool(found)
 
 
 def _ticks_per_line(doc) -> str:
-    """JSON with every tick on its own line (valid JSON, about a third the size of indent=2)."""
+    """JSON with every tick or pose sample on its own line (valid JSON, about a third the size of indent=2)."""
     marker = "\u0000TICKS%d\u0000"
     stash = []
     clone = json.loads(json.dumps(doc))
-    for v in clone.values():
-        if isinstance(v, dict):
-            for r in v.get("runs", []):
-                if "ticks" in r:
-                    stash.append(r["ticks"])
-                    r["ticks"] = marker % (len(stash) - 1)
+
+    def visit(parent, key):
+        stash.append(parent[key])
+        parent[key] = marker % (len(stash) - 1)
+
+    _walk_long_lists(clone, visit)
     text = json.dumps(clone, indent=2)
-    for i, ticks in enumerate(stash):
-        body = "[\n" + ",\n".join("        " + json.dumps(t, separators=(",", ":")) for t in ticks) + "\n      ]"
+    for i, rows in enumerate(stash):
+        body = "[\n" + ",\n".join("        " + json.dumps(t, separators=(",", ":")) for t in rows) + "\n      ]"
         text = text.replace(json.dumps(marker % i), body)
     return text
+
+
+def cmd_hud_sweep(path: str, config_id: str, on: str, gaps: str, dwells: str) -> int:
+    from forge_quality import interface
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    hud = doc["interface"]["hud"]
+    cfgs = hud.get("configs") or [hud["config"]]
+    base = next((c for c in cfgs if c.get("id") == config_id), cfgs[0]) if config_id else cfgs[0]
+    nums = lambda s: [float(x) for x in s.split(",")]  # noqa: E731
+    rows = interface.sweep_hud(hud, base, nums(on), nums(gaps), nums(dwells))
+    print("base config %s; %d trajectories" % (base.get("id", "?"), len(hud.get("trajectories", []))))
+    print("%6s %6s %6s  %s" % ("show", "hide", "dwell", "blocking"))
+    for r in rows:
+        print("%6.0f %6.0f %6.2f  %s" % (r["on_angle"], r["off_angle"], r["dwell_s"], ", ".join(r["blocking"]) or "pass"))
+    passing = [r for r in rows if not r["blocking"]]
+    print("%d of %d settings pass every trajectory (modelled poses: a tuning range, not a headset result)" % (len(passing), len(rows)))
+    return 0
 
 
 def main(argv=None) -> int:
@@ -114,7 +148,15 @@ def main(argv=None) -> int:
     tl.add_argument("--geometry", required=True)
     tl.add_argument("--kind", required=True, choices=("headset_log", "editor_run"))
     tl.add_argument("--out", required=True)
+    hs = sub.add_parser("hud-sweep", help="grid of HUD show angle, hysteresis gap and dwell against the trajectories")
+    hs.add_argument("file")
+    hs.add_argument("--config", default="")
+    hs.add_argument("--on", default="25,30,35,40,45,50")
+    hs.add_argument("--gaps", default="0,10,15,20")
+    hs.add_argument("--dwells", default="0,0.12,0.3")
     a = ap.parse_args(argv)
+    if a.cmd == "hud-sweep":
+        return cmd_hud_sweep(a.file, a.config, a.on, a.gaps, a.dwells)
     if a.cmd == "telemetry":
         from forge_quality import telemetry
         geo = json.loads(Path(a.geometry).read_text(encoding="utf-8"))

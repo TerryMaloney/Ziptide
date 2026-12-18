@@ -212,4 +212,44 @@ Every step and link should carry `source`: the file (asset, script or design doc
 true; an optional dead end needs a `payoff`. `approach` and `exit` come from the human-scale checks on the
 real scene (`stand_points` is how many valid standing spots reach the interaction).
 
-Further sections (`interface`, `performance_inventory`) are added by later Pilot 27 batches in this file.
+## `interface` section
+
+```json
+"interface": {
+  "id": "dock_hub",
+  "viewpoints": [[0, 1.63, 2.0]],
+  "thresholds": {"min_ray_angle_deg": 1.5, "min_touch_size": 0.03, "contact_reach": 0.63},
+  "geometry": [{"name": "Crate_Stack", "center": [0.2, 1.2, 6.4], "size": [1.6, 2.4, 0.6], "kind": "solid"}],
+  "elements": [
+    {"id": "door_label_W002", "kind": "text", "label": "W002 DRY CISTERN", "owner": "WorldTravelStation",
+     "position": [0, 2.3, 5], "right": [1, 0, 0], "up": [0, 1, 0], "lossy_scale": [1, 1, 1], "double_sided": true,
+     "approach": [[0, 1.63, 2.0]]},
+    {"id": "dev_menu", "kind": "panel", "role": "dev_warp_menu", "owner": "DevMenu", "active_in": ["development"],
+     "follows_player": true, "dismiss": "gesture", "position": [-1.2, 1.6, 3.5], "right": [0.8, 0, 0.6], "up": [0, 1, 0]},
+    {"id": "dock_arrow", "kind": "symbol", "position": [1.5, 2, 5], "glyph_dir": [1, 0, 0], "points_to": [8, 1, 5]},
+    {"id": "punch_it", "kind": "control", "label": "PUNCH IT", "owner": "ShipCastOffRuntime",
+     "interaction": {"modes": ["contact", "ray"], "volume": {"center": [0.3, 1.2, 2.45], "size": [0.12, 0.12, 0.12]},
+                     "feedback": {"hover": ["outline"], "activate": ["visual", "haptic"]},
+                     "repeatable": true, "cooldown_s": 0}}
+  ],
+  "events": [{"t": 1.02, "control": "punch_it", "kind": "activate"}],
+  "hud": {"id": "right_arm_hud", "arm": "right",
+          "configs": [{"id": "game", "display_axis": "+y", "text_right_axis": "-z", "text_up_axis": "+x",
+                       "on_angle": 40, "off_angle": 55, "gaze_on_angle": 20, "gaze_off_angle": 35,
+                       "dwell_s": 0.12, "hold_s": 0.25, "max_distance": 0.75, "max_elevation_deg": 10,
+                       "source": "where the values were read"}],
+          "limits": {"activation_latency_s": 0.35, "min_visible_s": 0.4},
+          "trajectories": [{"name": "ladder", "activity": "climbing a ladder", "intent": [],
+                            "samples": [{"t": 0, "head": [0, 1.63, 0], "head_fwd": [0, 0, 1], "wrist": [0.2, 1.1, 0.4],
+                                         "wrist_right": [1, 0, 0], "wrist_up": [0, 1, 0]}]}]}
+}
+```
+
+- `right`/`up` are `transform.TransformVector(Vector3.right / Vector3.up)`: world axes with scale, so negative scale shows.
+- `modes`: `ray`, `poke`, `contact` (a strike), `grab`. Only list modes an interactor on the real rig can use.
+- `events.kind`: `hover_enter`, `hover_exit`, `select_enter`, `select_exit`, `select_rejected`, `activate`, `enabled`,
+  `disabled`, `feedback` (with `channel`).
+- HUD axes are wrist-local (`+x`, `-y`, ... or a vector); wrist forward is cross(right, up) as Unity computes it.
+  `intent` lists `{"kind": "look", "from", "settled", "to"}` spans; anything shown outside a look counts as false.
+
+Further sections (`performance_inventory`) are added by later Pilot 27 batches in this file.
