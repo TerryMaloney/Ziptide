@@ -1,0 +1,32 @@
+{
+  "schema": "ziptide.quality_report.v1",
+  "validator": "forge_quality.fixture",
+  "verification_method": "exported_scene_analysis",
+  "evidence_tier": "editor_execution",
+  "input_kind": "scene_export",
+  "geometry_input_kind": null,
+  "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "worktree_fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "worktree_dirty": false,
+  "input_hashes": {},
+  "scene_hashes": {
+    "Assets/Ziptide/Scenes/ToxicCity.unity": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "build_fingerprint": {},
+  "coverage": [
+    "fixture"
+  ],
+  "exclusions": [],
+  "player_configurations": [],
+  "remaining_uncertainty": [
+    "fixture envelope: proves the envelope check, says nothing about the game"
+  ],
+  "claims_not_covered": [
+    "unity_execution",
+    "packaged_apk",
+    "headset_telemetry",
+    "human_acceptance"
+  ],
+  "acceptance": {},
+  "generated_at": "2026-12-18T00:00:00+00:00"
+}
