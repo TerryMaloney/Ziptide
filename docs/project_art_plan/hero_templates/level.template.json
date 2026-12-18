@@ -39,7 +39,7 @@
       "id": "route_card",
       "stage": "geometry",
       "location": "external",
-      "path": "GameForge/route_cards/{{assetId}}.json"
+      "path": "docs/production/game_forge/ROUTE_CARD_ID.json"
     },
     {
       "id": "scene",
