@@ -1,0 +1,266 @@
+{
+  "schema": "ziptide.spatial_export.v1",
+  "scene": "Ship_MK2 cockpit + arena (fixture)",
+  "provenance": {
+    "producer": "tools/forge_spatial/fixtures.py",
+    "evidence_tier": "simulated",
+    "source_revision": "cceb56792a60a4fc821a3f876df326b3d688a27c",
+    "note": "Hand-built from main's builders; not measured from a Unity scene."
+  },
+  "player": {
+    "standing_eye": 1.55,
+    "reach": 0.75
+  },
+  "snapshots": [
+    {
+      "label": "before_select",
+      "interactables": [
+        {
+          "id": "FlightStick",
+          "active": true,
+          "enabled": true,
+          "position": [
+            1.0,
+            2.25,
+            2.25
+          ],
+          "parent": "Cockpit",
+          "parent_bounds": [
+            0.0,
+            2.6,
+            1.6,
+            3.0,
+            0.5,
+            2.7
+          ],
+          "interaction_manager": true
+        },
+        {
+          "id": "Throttle",
+          "active": true,
+          "enabled": true,
+          "position": [
+            1.65,
+            2.0,
+            1.4
+          ],
+          "parent": "Cockpit",
+          "parent_bounds": [
+            0.0,
+            2.6,
+            1.6,
+            3.0,
+            0.5,
+            2.7
+          ],
+          "interaction_manager": true
+        }
+      ]
+    },
+    {
+      "label": "after_select",
+      "interactables": [
+        {
+          "id": "FlightStick",
+          "active": false,
+          "enabled": true,
+          "position": [
+            1.0,
+            2.25,
+            2.25
+          ],
+          "parent": "Cockpit",
+          "parent_bounds": [
+            0.0,
+            2.6,
+            1.6,
+            3.0,
+            0.5,
+            2.7
+          ],
+          "interaction_manager": true
+        },
+        {
+          "id": "Throttle",
+          "active": true,
+          "enabled": true,
+          "position": [
+            1.65,
+            2.0,
+            1.4
+          ],
+          "parent": "Cockpit",
+          "parent_bounds": [
+            0.0,
+            2.6,
+            1.6,
+            3.0,
+            0.5,
+            2.7
+          ],
+          "interaction_manager": false
+        }
+      ]
+    },
+    {
+      "label": "after_travel",
+      "interactables": [
+        {
+          "id": "Throttle",
+          "active": true,
+          "enabled": true,
+          "position": [
+            9.0,
+            0.3,
+            1.4
+          ],
+          "parent": "Cockpit",
+          "parent_bounds": [
+            0.0,
+            2.6,
+            1.6,
+            3.0,
+            0.5,
+            2.7
+          ],
+          "interaction_manager": true
+        }
+      ]
+    }
+  ],
+  "ui_panels": [
+    {
+      "id": "WorldButton_Launch",
+      "position": [
+        0.0,
+        1.4,
+        2.0
+      ],
+      "face_normal": [
+        0,
+        0,
+        -1
+      ],
+      "approach_from": [
+        0.0,
+        1.55,
+        0.0
+      ],
+      "text": true,
+      "occluders": []
+    },
+    {
+      "id": "WorldButton_Back",
+      "position": [
+        2.0,
+        1.4,
+        2.0
+      ],
+      "face_normal": [
+        0,
+        0,
+        1
+      ],
+      "approach_from": [
+        2.0,
+        1.55,
+        0.0
+      ],
+      "text": true,
+      "occluders": []
+    },
+    {
+      "id": "Sign_Behind_Crate",
+      "position": [
+        4.0,
+        1.4,
+        2.0
+      ],
+      "face_normal": [
+        0,
+        0,
+        -1
+      ],
+      "approach_from": [
+        4.0,
+        1.55,
+        0.0
+      ],
+      "text": true,
+      "occluders": [
+        {
+          "name": "Crate",
+          "center": [
+            4.0,
+            1.4,
+            1.0
+          ],
+          "size": [
+            1.0,
+            1.0,
+            0.6
+          ],
+          "yaw": 0
+        }
+      ]
+    }
+  ],
+  "grips": [
+    {
+      "id": "sword_blade",
+      "expected_euler": [
+        0,
+        0,
+        0
+      ],
+      "actual_euler": [
+        0,
+        180,
+        90
+      ],
+      "tolerance_deg": 12,
+      "attach_offset": [
+        0.0,
+        0.0,
+        0.02
+      ]
+    },
+    {
+      "id": "arc_caster",
+      "expected_euler": [
+        0,
+        0,
+        0
+      ],
+      "actual_euler": [
+        3,
+        -4,
+        0
+      ],
+      "tolerance_deg": 12,
+      "attach_offset": [
+        0.0,
+        0.0,
+        0.01
+      ]
+    }
+  ],
+  "wrist_hud": [
+    {
+      "id": "WristHUD",
+      "activation": "palm_up_dot",
+      "threshold": 0.92,
+      "hysteresis": 0.0,
+      "dwell_s": 0.0,
+      "samples": [
+        0.95,
+        0.91,
+        0.93,
+        0.9,
+        0.94,
+        0.89,
+        0.93
+      ]
+    }
+  ]
+}
