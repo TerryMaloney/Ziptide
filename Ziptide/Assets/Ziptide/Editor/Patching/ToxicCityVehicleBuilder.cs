@@ -17,7 +17,6 @@ namespace Ziptide.Editor.Patching
         public const string RootName = "__TOXIC_CITY_VEHICLES";
         public const int ExpectedVehicleCount = 3;
         private const string PreviewRootName = "__VehicleVisual";
-        private static readonly Dictionary<Color, Material> Materials = new Dictionary<Color, Material>();
 
         public readonly struct Summary
         {
@@ -38,7 +37,6 @@ namespace Ziptide.Editor.Patching
 
             Transform root = new GameObject(RootName).transform;
             root.SetParent(cityRoot, false);
-            Materials.Clear();
 
             DistrictDef dispatch = FindDistrict(kit, "Dispatch");
             // ⚖ The expedition ride parks at the QUAY, beside the Dockmaster's booth: he hands over
@@ -64,7 +62,6 @@ namespace Ziptide.Editor.Patching
             Summary summary = Measure(root);
             Debug.Log("ZIPTIDE: TOXIC_CITY_VEHICLES vehicles=" + summary.Vehicles
                 + " pads=" + summary.Pads);
-            Materials.Clear();
             return summary;
         }
 
@@ -238,14 +235,7 @@ namespace Ziptide.Editor.Patching
 
         private static Material Mat(Color color)
         {
-            if (Materials.TryGetValue(color, out Material material) && material != null) return material;
-            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) shader = Shader.Find("Standard");
-            material = new Material(shader) { name = "VehiclePad_" + ColorUtility.ToHtmlStringRGB(color) };
-            if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", color);
-            else if (material.HasProperty("_Color")) material.SetColor("_Color", color);
-            Materials[color] = material;
-            return material;
+            return PatchMaterials.Get(color);
         }
 
         private static DistrictDef FindDistrict(CityLayoutDefinition kit, string id)

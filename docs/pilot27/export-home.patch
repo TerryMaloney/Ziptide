@@ -1,0 +1,38 @@
+--- a/Ziptide/Assets/Ziptide/Editor/Art/SpatialExporter.cs
++++ b/Ziptide/Assets/Ziptide/Editor/Art/SpatialExporter.cs
+@@ -97,10 +97,24 @@
+                 Ziptide.Editor.Patching.ScenePatcherSpaceLane.PatchActiveScene();
+                 EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
+             }
++            Export(dir,new[]{"SandboxTestLab","ToxicCity"});
++            Ziptide.Editor.Art.ExpeditionProbe.CheckCity();
++        }
++
++        public static void ExportHome()
++        {
++            if(!Application.isBatchMode) throw new Exception("Use a fresh batch session");
++            var dir=Path.GetFullPath("Library/ForgeSpatial");
++            Directory.CreateDirectory(dir);
++            Export(dir,new[]{"W000_DriftIn"});
++        }
++
++        static void Export(string dir,string[] levels)
++        {
+             var hash=Ziptide.Build.PilotFingerprint.Capture();
+-            foreach(string level in new[]{"SandboxTestLab","ToxicCity"})
++            foreach(string level in levels)
+             {
+-                string path="Assets/Ziptide/Scenes/"+level+".unity";
++                string path="Assets/Ziptide/Scenes/"+(level=="W000_DriftIn"?"Generated/":"")+level+".unity";
+                 EditorSceneManager.OpenScene(path);
+                 if(level=="ToxicCity")ExpeditionKit.Wreck(GameObject.Find("__FLATS_EXPEDITION_SITE").transform);
+                 Physics.SyncTransforms();
+@@ -133,7 +147,7 @@
+                 File.WriteAllText(Path.Combine(dir,level+".json"),JsonConvert.SerializeObject(doc));
+                 Debug.Log("P26_EXPORT "+level+" boxes="+doc.colliders.Length+" rides="+doc.ziplines.Length);
+             }
+-            Ziptide.Editor.Art.ExpeditionProbe.CheckCity();
++
+         }
+     }
+ }

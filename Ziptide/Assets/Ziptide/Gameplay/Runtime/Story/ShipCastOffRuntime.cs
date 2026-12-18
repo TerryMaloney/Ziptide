@@ -120,7 +120,15 @@ namespace Ziptide.Gameplay
             Transform deck = transform.Find("CockpitDeck");
             Vector3 pos;
             Vector3 readerStandsAt;
-            if (deck != null)
+            Transform socket = transform.Find("CastOffConsole_Anchor")
+                ?? transform.Find("SLV01_Scrapper/CastOffConsole_Anchor");
+            if (socket != null)
+            {
+                pos = socket.position;
+                readerStandsAt = pos - socket.forward;
+                Debug.Log("ZIPTIDE: CASTOFF_CONSOLE_LOCATION mode=anchor");
+            }
+            else if (deck != null)
             {
                 pos = deck.position - transform.right * 1.05f - transform.forward * 0.15f;
                 var deckCollider = deck.GetComponent<Collider>();
@@ -147,7 +155,7 @@ namespace Ziptide.Gameplay
             // FACING. WorldLabelFacing is the one contract: +Z points AWAY from the reader, so the
             // label reads instead of mirroring, and the button (built on the -Z face) ends up on the
             // side you are standing on instead of round the back where it used to be.
-            console.transform.rotation = WorldLabelFacing.FaceViewer(pos, readerStandsAt);
+            console.transform.rotation = socket != null ? socket.rotation : WorldLabelFacing.FaceViewer(pos, readerStandsAt);
             _consoleAnchor = console.transform;
 
             var pillar = GameObject.CreatePrimitive(PrimitiveType.Cube);

@@ -675,21 +675,7 @@ namespace Ziptide.Editor.Patching
 
         private static Material MaterialFor(string slot, Color color, bool emissive)
         {
-            if (Materials.TryGetValue(slot, out Material cached) && cached != null) return cached;
-
-            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) shader = Shader.Find("Standard");
-            if (shader == null) return null;
-
-            var material = new Material(shader) { name = "RingCity_" + slot };
-            if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", color);
-            else if (material.HasProperty("_Color")) material.SetColor("_Color", color);
-            if (emissive && material.HasProperty("_EmissionColor"))
-            {
-                material.EnableKeyword("_EMISSION");
-                material.SetColor("_EmissionColor", color * 1.9f);
-            }
-
+            var material = PatchMaterials.Get(color, emissive ? 1.9f : 0f);
             Materials[slot] = material;
             return material;
         }

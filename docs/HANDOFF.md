@@ -1,3 +1,20 @@
+## Pilot 27C | 2026-12-18 | local editor checkpoint
+
+- W000_DriftIn exported from saved scene with 51 boxes including BerthBay. Verified identical copy in Ziptide/Builds/sessions/20261218-130309-313-dbad2d/editor-W000_DriftIn.json beside editor-ToxicCity.json.
+- SpatialExporter predates this pass as untracked local code depending on other unpublished work. Its incremental change is archived in docs/pilot27/export-home.patch. Already applied locally.
+- PatchMaterials.CheckPalette ran twice in Unity. Saved city 126 materials, in-memory rebuild with stages A/B 78. Renderers 1248 to 1292. Investigate the 44 extra before promoting. Cap 60. No performance inference. Real miss 73F2F2, synthetic probes 000000 and FF00FF.
+- Pilot27ConsoleCheck.Run passed root and nested anchors on a rotated ship, deck fallback and berth fallback. Logs C:/ZiptideAI/FamilyQA/{ExportHome,CheckPalette,ConsoleRun}27c.log. No scene promotion, package, deployment or headset evidence.
+- Next full session retain berths 1-4 then the long ship berth absorbing 5. Vessel, kit and berth integrations deferred.
+
+### Zone assessment only
+
+TravelCoordinator already guards travel, autosaves, snapshots inventory, loads one scene asynchronously, teleports to default spawn, restores inventory and publishes completion. It can skip the crest.
+Add per-link airlock, blackout, lift, lock or fade sequences. Load during Load_Hold and resolve paired ZoneLink Arrive_FromA/B poses with safe reverse travel.
+For the lock transfer one skiff, occupants, cargo and helm state together at the destination waterline. Keep jobs, flags and persistent object identities in boot-owned world state.
+Contract 3 options are holster-only with a visible stow prompt, automatic stow with capacity checks, or same-world hand carry by stable ID.
+Recommend Terry approve same-world carry with rollback on failed load and exactly-once restoration. Preserve holster-only between worlds. No contract change yet.
+No objection to split C as a candidate. Seal the reported 12/48/8 near views, especially at the south lock, preserve the walking airlock and partition the 539 shared renderers before accepting budgets.
+
 ## 2026-12-12 - Family night | gpt/family-night-1212
 
 Build from C:/Ziptide-gpt, NOT main. Use C:/Unity/Editors/6000.2.9f1/Editor/Unity.exe and FullDevelopment.
