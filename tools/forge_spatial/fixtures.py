@@ -37,7 +37,9 @@ def toxic_city_canal_edge() -> Dict[str, Any]:
     ShantyWedgePlanner defaults (base storey 3.2-4.4 m, upper 2.7-3.3 m, up to 5 storeys on the
     inner rows, 0.7 m overhang), CityLayoutDefinition defaults (ring radius 62 m, width 9 m),
     ToxicCityVehicleBuilder (skiff at y=0.35), VehicleAuthor (tide_skiff hover 0.5 m).
-    The canal is straightened along Z near x=62 for readability.
+    Content/City/ToxicCityLayout.asset (in git) sets canalRingRadius 74, canalWidth 9; the inner
+    (canal-side) row gets the 5-storey maximum. The canal is straightened along Z near x=74 for
+    readability: the layout is written at the planner-default radius 62 and shifted by RING_SHIFT.
     """
     colliders: List[Dict[str, Any]] = [
         _box("TidalFlat/Mudflat", 0, 140, -0.80, -0.30, -60, 60),
@@ -59,7 +61,7 @@ def toxic_city_canal_edge() -> Dict[str, Any]:
     for i, h in enumerate([4.1, 2.9, 3.2]):
         colliders.append(_box("ShantyWedges/Wedge_0/Colliders/PlotB_S%d" % i, 68.3, 76.0, y, y + h, 7.1, 12.6))
         y += h
-    return {
+    doc = {
         "schema": "ziptide.spatial_export.v1",
         "scene": "W001_ToxicCity (fixture: canal edge)",
         "provenance": dict(FIXTURE_PROVENANCE),
@@ -78,6 +80,24 @@ def toxic_city_canal_edge() -> Dict[str, Any]:
             "route": [[62.0, 0.2, 40.0], [62.0, 0.2, -40.0]],
         }],
     }
+    return _shift_x(doc, RING_SHIFT)
+
+
+RING_SHIFT = 74.0 - 62.0  # ToxicCityLayout.asset canalRingRadius minus the planner default
+
+
+def _shift_x(doc: Dict[str, Any], dx: float) -> Dict[str, Any]:
+    def sh(p):
+        return [round(p[0] + dx, 4)] + list(p[1:])
+    for c in doc.get("colliders", []):
+        c["center"] = sh(c["center"])
+    for v in doc.get("vehicles", []):
+        for k in ("position", "mount_point"):
+            v[k] = sh(v[k])
+        for k in ("standing_points", "recovery_points", "drift_waypoints", "route"):
+            v[k] = [sh(p) for p in v.get(k, [])]
+        v["controls"] = {n: sh(p) for n, p in v.get("controls", {}).items()}
+    return doc
 
 
 def toxic_city_zipline() -> Dict[str, Any]:

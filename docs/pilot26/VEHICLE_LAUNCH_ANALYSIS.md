@@ -29,9 +29,11 @@ Because the ray origin moves up with the boat, this ratchets. In Toxic City:
 
 - The skiff rides at mudflat top (y = −0.30, `RingCityBuilder.BuildTidalFlat`) + 0.5 m hover
   (`VehicleAuthor`) ≈ 0.2 m, so the probe starts at ≈ 4.2 m.
-- Inner shanty storeys are 3.2–4.4 m (base) and 2.7–3.3 m (upper), up to 5 storeys, with up to
-  0.7 m overhang (`ShantyWedgePlanner` defaults). The first rows start ≈ 1.8 m past the canal edge
-  (`canalRingRadius + canalWidth*0.7`; ring 62 m, width 9 m).
+- Inner shanty storeys are 3.2–4.4 m (base) and 2.7–3.3 m (upper), with up to 0.7 m overhang
+  (`ShantyWedgePlanner` defaults). The 5-storey maximum is on the **inner row, the one beside the
+  canal** (`MaxStoreysInner` lerps to `MaxStoreysOuter` going outward). Rows start ≈ 1.8 m past the
+  canal edge (`canalRingRadius + canalWidth*0.7`). `Content/City/ToxicCityLayout.asset` (in git) sets
+  ring radius 74 m, width 9 m and 4 radial canals, so tall stacks also line the radial canals.
 - Every base-storey roof under 4.2 m is inside the window. Once on it, the next storey is inside
   the next window (Unity reports no hit for a box the ray starts inside, which is exactly what
   lets it skip the storey it is "in" and land on the one below its origin).
@@ -92,7 +94,7 @@ causeway, so the fix needs a design answer: raise the causeways into bridges wit
 | For | Against / unknown |
 |---|---|
 | Probe origin and window read directly from source (M1). | GPT's local `VehicleRuntime.cs` / `VehicleSafetyRuntime.cs` may have changed since Dec 12. **[confirm locally]** |
-| Storey heights from the planner's defaults fall inside the window. | The Toxic City layout asset may override ring radius, width, storeys. **[confirm locally: `CityLayoutDefinition` asset values]** |
+| Storey heights from the planner's defaults fall inside the window; ring 74 m / width 9 m from the committed `ToxicCityLayout.asset`. | GPT's local layout asset may differ. **[confirm locally]** |
 | The Jul 28 safety comment records the same symptom class on an earlier build. | Simulation is not physics: real colliders are mesh-merged per wedge for rendering but stay one box per storey for collision (`BuildWedges` comment), which matches the fixture. |
 | The water lock / `_state` overwrite is unconditional in `Update`. | Which of M1-alone (safety missing or changed) vs M1+M2 happened decides what the player saw. Only the log can tell. |
 
