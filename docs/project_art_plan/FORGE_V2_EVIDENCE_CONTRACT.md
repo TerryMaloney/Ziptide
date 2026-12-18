@@ -1,7 +1,7 @@
 # Game Forge V2 evidence contract
 
-How GPT's **Game Forge V2** (its local 27-category level framework with the W001 and W002 route
-cards, on Terry's PC) hands its measurements to the hero evidence checker, so a level is judged by
+How GPT's **Game Forge V2** (its local level framework, 30 categories as of 2026-12-17 per Terry's report, with the W001
+Toxic City and W002 Dry Cistern route cards, on Terry's PC) hands its measurements to the hero evidence checker, so a level is judged by
 one set of numbers whichever tool measured it.
 
 This page does not replace Game Forge. Game Forge keeps its own categories, route cards and
@@ -11,7 +11,7 @@ inbox, plus a map from Game Forge's categories onto eight reusable evidence area
 Status: **draft, written without seeing Game Forge V2.** It is not in this repository. Everything
 below that names Game Forge's internals is an assumption for GPT to confirm (see the last section).
 The synthetic reports in `tools/tests/test_forge_contract_gate.py` use invented category ids
-C01..C27.
+C01..C27; the count is read from each report, so 30 (or any number) works unchanged.
 
 ## The pieces
 
@@ -60,22 +60,22 @@ Write one file per route card per run to:
 <asset root>\Builds\HeroEvidence\<assetId>\forge\<anything>.json
 ```
 
-where `<assetId>` is the level manifest's id (for example `w001_dry_cistern`). The newest run (by
+where `<assetId>` is the level manifest's id (for example `w001_toxic_city`). The newest run (by
 `run.endedAt`) speaks for each area, even if it measured less than an older one: an older run never
 covers for a newer one that could not measure.
 
 ```json
 {
   "schema": "ziptide.forge_route_report/1",
-  "assetId": "w001_dry_cistern",
+  "assetId": "w001_toxic_city",
   "producer": {"name": "game_forge_v2", "version": "2.0.0", "sha256": "<sha256 of the framework build>"},
-  "routeCard": {"id": "W001", "path": "GameForge/route_cards/w001_dry_cistern.json", "sha256": "<sha256>"},
-  "scene": {"path": "Ziptide/Assets/Ziptide/Scenes/w001_dry_cistern.unity", "sha256": "<sha256>"},
+  "routeCard": {"id": "W001", "path": "docs/production/game_forge/W001.json", "sha256": "<sha256>"},
+  "scene": {"path": "Ziptide/Assets/Ziptide/Scenes/ToxicCity.unity", "sha256": "<sha256>"},
   "run": {"method": "scripted_playtest", "device": "editor",
           "startedAt": "2026-12-18T09:00:00-08:00", "endedAt": "2026-12-18T09:12:00-08:00"},
   "categoryMap": {
     "framework": "Game Forge V2",
-    "count": 27,
+    "count": 30,
     "categories": [
       {"id": "<Game Forge id>", "name": "Wayfinding", "areas": ["navigation"]},
       {"id": "<Game Forge id>", "name": "Lighting mood", "notCovered": "art direction, judged in the headset"}
@@ -128,16 +128,18 @@ An area whose numbers break a check is `FAILED`, and the level is rejected.
 One-time, per level (on the PC, in GPT's checkout):
 
 ```
-python tools/hero_evidence_gate.py new --template level --asset-id w001_dry_cistern --display-name "W001 Dry Cistern"
+python tools/hero_evidence_gate.py new --template level --asset-id w001_toxic_city --display-name "W001 Toxic City"
 ```
 
-Then edit `docs/project_art_plan/hero_assets/w001_dry_cistern.hero.json`: set the `route_card` and
-`scene` source paths to the real files, relative to the asset root. Same for W002.
+Then edit `docs/project_art_plan/hero_assets/w001_toxic_city.hero.json`: set the `route_card` source
+path to the real card (Terry reports `docs/production/game_forge/W001.json`) and `scene` to
+`Ziptide/Assets/Ziptide/Scenes/ToxicCity.unity`, relative to the asset root. Same for W002 Dry Cistern
+(`docs/production/game_forge/W002.json`, `Ziptide/Assets/Ziptide/Scenes/Generated/W002_DryCistern.unity`).
 
 See what a report would count, without recording anything:
 
 ```
-python tools/hero_evidence_gate.py forge-check C:\Ziptide-gpt\Builds\HeroEvidence\w001_dry_cistern\forge\w001_run.json
+python tools/hero_evidence_gate.py forge-check C:\Ziptide-gpt\Builds\HeroEvidence\w001_toxic_city\forge\w001_run.json
 ```
 
 It prints `usable=yes|no`, how many of the eight areas count, which Game Forge categories cover
@@ -146,7 +148,7 @@ each, and each check as ok, not measured or FAILS.
 Record it:
 
 ```
-python tools/hero_evidence_gate.py local w001_dry_cistern --asset-root C:\Ziptide-gpt --recorded-by gpt --pin
+python tools/hero_evidence_gate.py local w001_toxic_city --asset-root C:\Ziptide-gpt --recorded-by gpt --pin
 ```
 
 `--pin` records the route card's and scene's real sha256 in the manifest the first time. After
@@ -160,13 +162,14 @@ own evidence arrives. A level with all eight areas satisfied is still `incomplet
 
 ## What GPT must confirm before wiring this up
 
-1. **The 27 categories**: their ids and names, and which of the eight areas each one measures. The
+1. **The categories (30 as of 2026-12-17)**: their ids and names, and which of the eight areas each one measures. The
    map lives in each report so it can change, but an agreed default is worth writing down.
 2. **Gaps**: any of the eight areas no Game Forge category measures yet. `forge-check` shows them
    as `not counted (no category)`. Either Game Forge grows a category or a Unity PlayMode test
    covers it.
 3. **Route cards**: where W001 and W002 live, whether they are files that can be hashed, and the
-   level ids to use (`w001_dry_cistern` is an invented example).
+   level ids to use (`w001_toxic_city` and `w002_dry_cistern` are suggestions). Terry reports
+   the cards at `docs/production/game_forge/W001.json` and `W002.json`; they are not on GitHub yet.
 4. **Scenes**: whether W001 and W002 are built Unity scenes yet, and their paths. A route card with
    no built scene can only be measured as design intent, which does not count.
 5. **How runs are made**: which categories are scripted, which are scene analysis, which come from a
