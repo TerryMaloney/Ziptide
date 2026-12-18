@@ -252,4 +252,36 @@ real scene (`stand_points` is how many valid standing spots reach the interactio
 - HUD axes are wrist-local (`+x`, `-y`, ... or a vector); wrist forward is cross(right, up) as Unity computes it.
   `intent` lists `{"kind": "look", "from", "settled", "to"}` spans; anything shown outside a look counts as false.
 
-Further sections (`performance_inventory`) are added by later Pilot 27 batches in this file.
+## `performance_inventory` (batch 5)
+
+```json
+{
+  "performance_inventory": {
+    "id": "ToxicCity", "scene": "Assets/Ziptide/Scenes/ToxicCity.unity",
+    "targets": {"tris": 150000, "materials": 60, "renderers": 900, "lights": 1, "texture_mb": 128},
+    "reported_totals": [{"source": "audit run name", "tris": 202718, "materials": 114, "renderers": 1736}],
+    "meshes": {"<guid>:<id>": {"name": "Win_Quad", "tris": 12, "vertices": 24}},
+    "materials": {"<guid>:<id>": {"name": "City_408CBF", "shader": "Universal Render Pipeline/Lit",
+                                  "render_queue": -1, "keywords": [], "instancing": false, "transparent": false,
+                                  "properties": {"_Surface": 0}, "colors": {"_BaseColor": [0.25, 0.55, 0.75, 1]},
+                                  "textures": {"_BaseMap": "<guid>"}}},
+    "textures": {"<guid>": {"name": "FacadeAtlas", "width": 2048, "height": 2048, "format": "ASTC_6x6", "mips": true}},
+    "renderers": [{"path": "__TOXIC_CITY_ROOT/District_Market/Win_001", "mesh": "<guid>:<id>",
+                   "materials": ["<guid>:<id>"], "static": true, "lod_group": null, "lod_level": 0,
+                   "position": [12, 8, 40], "bounds_size": [1, 1.2, 0.1], "kind": "MeshRenderer", "runtime": false}],
+    "lights": [{"path": "Directional Light", "type": "directional", "mode": "realtime", "shadows": "soft", "range": 10}],
+    "effects": [{"path": "__TOXIC_RIVERS/Flow_01", "kind": "particles", "max_particles": 500, "culling": "pause"}],
+    "colliders": [{"path": "__TOXIC_RIVERS/RiverBed", "type": "mesh", "mesh": "<guid>:<id>", "tris": 12000,
+                   "convex": false, "moving": false}]
+  }
+}
+```
+
+- Rows with `"active": false` are left out of every total, as the audit leaves out inactive objects.
+- A renderer with `"mesh": null` (particle, line, trail) counts as a renderer with no triangles.
+- `materials` equivalence is decided by `signature` if the exporter gives one, else by shader, queue,
+  keywords, properties, colours and textures. A material with none of those is never called equivalent.
+- `runtime: true` keeps a renderer out of combine suggestions (moved, toggled, animated or flickering).
+- `limits` may override any value in `performance.DEFAULTS`.
+- `tools/forge_quality_gate.py scene-inventory` writes this section from a committed `.unity` file
+  (`input_kind: source`); see `PERFORMANCE.md` for what that parse cannot see.

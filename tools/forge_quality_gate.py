@@ -14,6 +14,10 @@ Commands:
   fixtures --write DIR | --list                      write or list the fixtures
   profiles                                           print the default player body profiles
   envelope-check FILE                                check a report's envelope is complete and honest
+  hud-sweep FILE [--config ID --on --gaps --dwells]  grid of arm-HUD settings against the trajectories
+  scene-inventory SCENE.unity --out DOC [--reported-tris N --reported-materials N --reported-renderers N
+                  --reported-source TEXT]            static performance inventory of a committed scene file
+  perf-rank FILE                                     ranked performance opportunities (estimated savings)
 
 A pass never covers rendered, packaged, headset or human acceptance unless the envelope's
 verification_method says so, and only human acceptance closes a headset complaint.
@@ -72,7 +76,7 @@ def selftest(verbose=True) -> int:
     return 1 if bad else 0
 
 
-_LONG_LISTS = ("ticks", "samples")
+_LONG_LISTS = ("ticks", "samples", "renderers")
 
 
 def _walk_long_lists(node, visit):
@@ -128,6 +132,44 @@ def cmd_hud_sweep(path: str, config_id: str, on: str, gaps: str, dwells: str) ->
     return 0
 
 
+def cmd_scene_inventory(scene: str, out: str, tris, materials, renderers, source: str) -> int:
+    from forge_quality import unity_inventory
+    reported = []
+    if tris or materials or renderers:
+        reported.append({"source": source or "reported totals", "tris": tris, "materials": materials,
+                         "renderers": renderers})
+    path = Path(scene).resolve()
+    doc = unity_inventory.quality_document(path, REPO, reported)
+    doc["provenance"]["source_sha256"] = evidence.sha256_file(path)
+    Path(out).write_text(_ticks_per_line(doc) + "\n", encoding="utf-8")
+    inv = doc["performance_inventory"]
+    print("wrote %s: %d renderers, %d materials, %d meshes, method=%s" % (
+        out, len(inv["renderers"]), len(inv["materials"]), len(inv["meshes"]), evidence.method_for_document(doc)))
+    return 0
+
+
+def cmd_perf_rank(path: str) -> int:
+    from forge_quality import performance
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    for rep in performance.run(doc):
+        m = rep.measurements
+        t, g = m["totals"], m["targets"]
+        print("%s  method=%s" % (rep.subject, evidence.method_for_document(doc)))
+        print("  totals   tris %d/%d  materials %d/%d  renderers %d/%d  lights %d/%d (real-time %d)" % (
+            t["tris"], g["tris"], t["materials"], g["materials"], t["renderers"], g["renderers"], t["lights"],
+            g["lights"], t["realtime_lights"]))
+        for f in rep.findings:
+            if f.signature in ("PF_INVENTORY_MISMATCH", "PF_INVENTORY_INCOMPLETE"):
+                print("  [%s] %s" % (f.severity, f.message))
+        for o in m["opportunities"]:
+            saving = ", ".join("%s -%s" % (k, v) for k, v in o["estimated_saving"].items()) or "-"
+            print("  #%-2d %-28s %-6s %-34s %s" % (o["rank"], o["category"], o["confidence"], saving, o["fix"][:70]))
+        p = m["projected_if_all_applied"]
+        print("  if all applied (estimate, overlapping): tris %d  materials %d  renderers %d  lights %d" % (
+            p["tris"], p["materials"], p["renderers"], p["lights"]))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -154,7 +196,21 @@ def main(argv=None) -> int:
     hs.add_argument("--on", default="25,30,35,40,45,50")
     hs.add_argument("--gaps", default="0,10,15,20")
     hs.add_argument("--dwells", default="0,0.12,0.3")
+    si = sub.add_parser("scene-inventory", help="static performance inventory of a committed .unity file")
+    si.add_argument("scene")
+    si.add_argument("--out", required=True)
+    si.add_argument("--reported-tris", type=int)
+    si.add_argument("--reported-materials", type=int)
+    si.add_argument("--reported-renderers", type=int)
+    si.add_argument("--reported-source", default="")
+    pr = sub.add_parser("perf-rank", help="ranked performance opportunities with estimated savings")
+    pr.add_argument("file")
     a = ap.parse_args(argv)
+    if a.cmd == "scene-inventory":
+        return cmd_scene_inventory(a.scene, a.out, a.reported_tris, a.reported_materials, a.reported_renderers,
+                                   a.reported_source)
+    if a.cmd == "perf-rank":
+        return cmd_perf_rank(a.file)
     if a.cmd == "hud-sweep":
         return cmd_hud_sweep(a.file, a.config, a.on, a.gaps, a.dwells)
     if a.cmd == "telemetry":

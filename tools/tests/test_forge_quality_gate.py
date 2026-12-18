@@ -418,3 +418,95 @@ class InterfaceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PerformanceTests(unittest.TestCase):
+    from forge_quality import fixtures_performance as fp  # noqa: E402
+    from forge_quality import performance as pf  # noqa: E402
+
+    def _rep(self, doc):
+        return self.pf.run(doc)[0]
+
+    def test_failing_fixture_lands_on_the_reported_totals(self):
+        t = self._rep(self.fp.performance_failing()).measurements["totals"]
+        self.assertEqual((t["tris"], t["materials"], t["renderers"]), (202_718, 114, 1_736))
+
+    def test_totals_are_counted_the_way_the_audit_counts(self):
+        doc = self.fp.performance_passing()
+        inv = doc["performance_inventory"]
+        inv["reported_totals"] = []
+        base = self._rep(doc).measurements["totals"]
+        inv["renderers"].append({"path": "__TOWN/Off", "mesh": "bld_00", "materials": ["town_00"], "active": False})
+        inv["renderers"].append({"path": "__TOWN/Lod1", "mesh": "bld_01", "materials": ["town_00"], "lod_group": "g",
+                                 "lod_level": 1})
+        inv["renderers"].append({"path": "__TOWN/Smoke", "mesh": None, "materials": ["glass"], "kind": "particles"})
+        inv["lights"].append({"path": "__TOWN/Fill", "type": "point", "mode": "baked"})
+        t = self._rep(doc).measurements["totals"]
+        self.assertEqual(t["renderers"], base["renderers"] + 2)   # inactive left out, particle renderer counted
+        self.assertEqual(t["tris"], base["tris"] + 600)           # every LOD level's MeshFilter counts
+        self.assertEqual((t["lights"], t["realtime_lights"]), (2, 1))  # baked lights count too
+
+    def test_inventory_that_does_not_add_up_is_reported(self):
+        doc = self.fp.performance_passing()
+        doc["performance_inventory"]["reported_totals"] = [{"source": "x", "renderers": 260}]
+        self.assertEqual(self._rep(doc).signatures(), {"PF_INVENTORY_MISMATCH"})
+
+    def test_equivalent_materials_are_found_under_target(self):
+        doc = self.fp.performance_passing()
+        inv = doc["performance_inventory"]
+        inv["materials"]["town_00_copy"] = dict(inv["materials"]["town_00"], name="Town_00 (copy)")
+        inv["renderers"][1]["materials"] = ["town_00_copy"]
+        inv["reported_totals"] = []
+        rep = self._rep(doc)
+        self.assertEqual(rep.signatures(), set())  # under every target: a minor finding, not a blocker
+        self.assertIn("PF_EQUIVALENT_MATERIALS", rep.signatures(blocking_only=False))
+
+    def test_lod_saving_is_never_claimed_against_the_static_total(self):
+        rep = self._rep(self.fp.performance_failing())
+        lod = next(f for f in rep.findings if f.signature == "PF_MISSING_LOD")
+        self.assertNotIn("tris", lod.details["estimated_saving"])
+        self.assertGreater(lod.details["evidence"]["audit_static_increase"], 0)
+        self.assertEqual(lod.details["kind"], "estimate")
+
+    def test_runtime_renderers_are_never_combined(self):
+        doc = self.fp.performance_failing()
+        for r in doc["performance_inventory"]["renderers"]:
+            if "Win_" in r["path"] or "Prop_" in r["path"]:
+                r["runtime"] = True
+        self.assertNotIn("PF_RENDERER_FRAGMENTATION", self._rep(doc).signatures(blocking_only=False))
+
+    def test_every_saving_is_labelled_an_estimate(self):
+        m = self._rep(self.fp.performance_failing()).measurements
+        self.assertTrue(m["opportunities"])
+        self.assertIn("not a measurement", m["estimate_note"])
+        ranks = [o["rank"] for o in m["opportunities"]]
+        self.assertEqual(ranks, sorted(ranks))
+        scores = [o["score"] for o in m["opportunities"]]
+        self.assertEqual(scores, sorted(scores, reverse=True))
+
+    def test_committed_toxic_city_is_static_analysis_and_falls_short_of_the_reported_totals(self):
+        from forge_quality import unity_inventory
+        scene = ROOT / "Ziptide" / "Assets" / "Ziptide" / "Scenes" / "ToxicCity.unity"
+        if not scene.exists():
+            self.skipTest("ToxicCity.unity not in this checkout")
+        doc = unity_inventory.quality_document(scene, ROOT, [self.fp.REPORTED])
+        self.assertEqual(evidence.method_for_document(doc), "static_source_analysis")
+        n = scene.read_text(encoding="utf-8", errors="replace").count("--- !u!23 ")
+        self.assertEqual(len(doc["performance_inventory"]["renderers"]), n)
+        self.assertIn("PF_INVENTORY_MISMATCH", self._rep(doc).signatures())
+
+    def test_scene_inventory_command(self):
+        scene = ROOT / "Ziptide" / "Assets" / "Ziptide" / "Scenes" / "ToxicCity.unity"
+        if not scene.exists():
+            self.skipTest("ToxicCity.unity not in this checkout")
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "inv.json"
+            r = subprocess.run([sys.executable, str(GATE), "scene-inventory", str(scene), "--out", str(out)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            doc = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(doc["provenance"]["input_kind"], "source")
+            self.assertNotIn(str(ROOT), json.dumps(doc["performance_inventory"]["scene"]))
+            r = subprocess.run([sys.executable, str(GATE), "perf-rank", str(out)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("static_source_analysis", r.stdout)

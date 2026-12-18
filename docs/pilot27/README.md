@@ -39,8 +39,8 @@ uncertainty and the list of stronger methods it does **not** cover.
 | 2 | Skiff and ship continuous simulation | done, fixtures only | `VEHICLE_SIMULATION.md` |
 | 3 | Journey route graph and room purpose | done, fixtures + GitHub-copy model | `JOURNEY.md` |
 | 4 | Interface and arm-HUD audit | done, fixtures only (no right-arm HUD on GitHub) | `INTERFACE.md` |
-| 5 | Toxic City performance attribution | next | |
-| 6 | Five preflight findings | | |
+| 5 | Toxic City performance attribution | done, fixtures + committed-scene parse (reported totals not on GitHub) | `PERFORMANCE.md` |
+| 6 | Five preflight findings | next | |
 
 ## Commands
 
@@ -50,6 +50,8 @@ python3 tools/forge_quality_gate.py check docs/pilot27/fixtures/human_scale_fail
 python3 tools/forge_quality_gate.py fixtures --write docs/pilot27/fixtures
 python3 tools/forge_quality_gate.py envelope-check report.json
 python3 tools/forge_quality_gate.py hud-sweep docs/pilot27/fixtures/interface_passing.json
+python3 tools/forge_quality_gate.py scene-inventory Ziptide/Assets/Ziptide/Scenes/ToxicCity.unity --out inv.json
+python3 tools/forge_quality_gate.py perf-rank docs/pilot27/fixtures/performance_failing.json
 python3 -m unittest tools/tests/test_forge_quality_gate.py
 ```
 

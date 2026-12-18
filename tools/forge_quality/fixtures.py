@@ -348,9 +348,11 @@ EXPECTED: Dict[str, List[str]] = {
 
 from . import fixtures_interface as _fi  # noqa: E402
 from . import fixtures_journey as _fj  # noqa: E402
+from . import fixtures_performance as _fp  # noqa: E402
 
 EXPECTED.update(_fj.EXPECTED)
 EXPECTED.update(_fi.EXPECTED)
+EXPECTED.update(_fp.EXPECTED)
 
 ALL = {
     "human_scale_failing": human_scale_failing,
@@ -362,3 +364,4 @@ ALL = {
 }
 ALL.update(_fj.ALL)
 ALL.update(_fi.ALL)
+ALL.update(_fp.ALL)

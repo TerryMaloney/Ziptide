@@ -1,0 +1,539 @@
+{
+  "schema": "ziptide.quality_export.v1",
+  "scene": "fixture_town",
+  "provenance": {
+    "input_kind": "fixture",
+    "fixture": "performance_passing",
+    "note": "synthetic renderer inventory; reproduces reported totals, not the real scene's split"
+  },
+  "performance_inventory": {
+    "meshes": {
+      "bld_00": {
+        "name": "Building_00",
+        "tris": 600
+      },
+      "bld_01": {
+        "name": "Building_01",
+        "tris": 600
+      },
+      "bld_02": {
+        "name": "Building_02",
+        "tris": 600
+      },
+      "bld_03": {
+        "name": "Building_03",
+        "tris": 600
+      },
+      "bld_04": {
+        "name": "Building_04",
+        "tris": 600
+      },
+      "bld_05": {
+        "name": "Building_05",
+        "tris": 600
+      },
+      "bld_06": {
+        "name": "Building_06",
+        "tris": 600
+      },
+      "bld_07": {
+        "name": "Building_07",
+        "tris": 600
+      },
+      "bld_08": {
+        "name": "Building_08",
+        "tris": 600
+      },
+      "bld_09": {
+        "name": "Building_09",
+        "tris": 600
+      },
+      "bld_10": {
+        "name": "Building_10",
+        "tris": 600
+      },
+      "bld_11": {
+        "name": "Building_11",
+        "tris": 600
+      },
+      "bld_12": {
+        "name": "Building_12",
+        "tris": 600
+      },
+      "bld_13": {
+        "name": "Building_13",
+        "tris": 600
+      },
+      "bld_14": {
+        "name": "Building_14",
+        "tris": 600
+      },
+      "bld_15": {
+        "name": "Building_15",
+        "tris": 600
+      },
+      "bld_16": {
+        "name": "Building_16",
+        "tris": 600
+      },
+      "bld_17": {
+        "name": "Building_17",
+        "tris": 600
+      },
+      "bld_18": {
+        "name": "Building_18",
+        "tris": 600
+      },
+      "bld_19": {
+        "name": "Building_19",
+        "tris": 600
+      }
+    },
+    "materials": {
+      "town_00": {
+        "name": "Town_00",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_00"
+        }
+      },
+      "town_01": {
+        "name": "Town_01",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_01"
+        }
+      },
+      "town_02": {
+        "name": "Town_02",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_02"
+        }
+      },
+      "town_03": {
+        "name": "Town_03",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_03"
+        }
+      },
+      "town_04": {
+        "name": "Town_04",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_04"
+        }
+      },
+      "town_05": {
+        "name": "Town_05",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_05"
+        }
+      },
+      "town_06": {
+        "name": "Town_06",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_06"
+        }
+      },
+      "town_07": {
+        "name": "Town_07",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_07"
+        }
+      },
+      "town_08": {
+        "name": "Town_08",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_08"
+        }
+      },
+      "town_09": {
+        "name": "Town_09",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_09"
+        }
+      },
+      "town_10": {
+        "name": "Town_10",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_10"
+        }
+      },
+      "town_11": {
+        "name": "Town_11",
+        "shader": "Universal Render Pipeline/Lit",
+        "textures": {
+          "_BaseMap": "tex_town_11"
+        }
+      },
+      "glass": {
+        "name": "Glass",
+        "shader": "Universal Render Pipeline/Lit",
+        "transparent": true,
+        "render_queue": 3000
+      }
+    },
+    "renderers": [
+        {"path":"__TOWN/Block_00/Bld_000","mesh":"bld_00","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_001","mesh":"bld_01","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_002","mesh":"bld_02","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_003","mesh":"bld_03","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_004","mesh":"bld_04","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_005","mesh":"bld_05","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_006","mesh":"bld_06","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_007","mesh":"bld_07","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_008","mesh":"bld_08","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_009","mesh":"bld_09","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_010","mesh":"bld_10","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_011","mesh":"bld_11","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_012","mesh":"bld_12","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_013","mesh":"bld_13","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_014","mesh":"bld_14","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_015","mesh":"bld_15","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_016","mesh":"bld_16","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_017","mesh":"bld_17","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_018","mesh":"bld_18","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_00/Bld_019","mesh":"bld_19","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_020","mesh":"bld_00","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_021","mesh":"bld_01","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_022","mesh":"bld_02","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_023","mesh":"bld_03","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_024","mesh":"bld_04","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_025","mesh":"bld_05","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_026","mesh":"bld_06","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_027","mesh":"bld_07","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_028","mesh":"bld_08","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_029","mesh":"bld_09","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_030","mesh":"bld_10","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_031","mesh":"bld_11","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_032","mesh":"bld_12","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_033","mesh":"bld_13","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_034","mesh":"bld_14","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_035","mesh":"bld_15","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_036","mesh":"bld_16","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_037","mesh":"bld_17","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_038","mesh":"bld_18","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_01/Bld_039","mesh":"bld_19","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_040","mesh":"bld_00","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_041","mesh":"bld_01","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_042","mesh":"bld_02","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_043","mesh":"bld_03","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_044","mesh":"bld_04","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_045","mesh":"bld_05","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_046","mesh":"bld_06","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_047","mesh":"bld_07","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_048","mesh":"bld_08","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_049","mesh":"bld_09","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_050","mesh":"bld_10","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_051","mesh":"bld_11","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_052","mesh":"bld_12","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_053","mesh":"bld_13","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_054","mesh":"bld_14","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_055","mesh":"bld_15","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_056","mesh":"bld_16","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_057","mesh":"bld_17","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_058","mesh":"bld_18","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_02/Bld_059","mesh":"bld_19","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_060","mesh":"bld_00","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_061","mesh":"bld_01","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_062","mesh":"bld_02","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_063","mesh":"bld_03","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_064","mesh":"bld_04","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_065","mesh":"bld_05","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_066","mesh":"bld_06","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_067","mesh":"bld_07","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_068","mesh":"bld_08","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_069","mesh":"bld_09","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_070","mesh":"bld_10","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_071","mesh":"bld_11","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_072","mesh":"bld_12","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_073","mesh":"bld_13","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_074","mesh":"bld_14","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_075","mesh":"bld_15","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_076","mesh":"bld_16","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_077","mesh":"bld_17","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_078","mesh":"bld_18","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_03/Bld_079","mesh":"bld_19","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_080","mesh":"bld_00","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_081","mesh":"bld_01","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_082","mesh":"bld_02","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_083","mesh":"bld_03","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_084","mesh":"bld_04","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_085","mesh":"bld_05","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_086","mesh":"bld_06","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_087","mesh":"bld_07","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_088","mesh":"bld_08","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_089","mesh":"bld_09","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_090","mesh":"bld_10","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_091","mesh":"bld_11","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_092","mesh":"bld_12","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_093","mesh":"bld_13","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_094","mesh":"bld_14","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_095","mesh":"bld_15","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_096","mesh":"bld_16","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_097","mesh":"bld_17","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_098","mesh":"bld_18","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_04/Bld_099","mesh":"bld_19","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_100","mesh":"bld_00","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_101","mesh":"bld_01","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_102","mesh":"bld_02","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_103","mesh":"bld_03","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_104","mesh":"bld_04","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_105","mesh":"bld_05","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_106","mesh":"bld_06","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_107","mesh":"bld_07","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_108","mesh":"bld_08","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_109","mesh":"bld_09","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_110","mesh":"bld_10","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_111","mesh":"bld_11","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_112","mesh":"bld_12","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_113","mesh":"bld_13","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_114","mesh":"bld_14","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_115","mesh":"bld_15","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_116","mesh":"bld_16","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_117","mesh":"bld_17","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_118","mesh":"bld_18","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_05/Bld_119","mesh":"bld_19","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_120","mesh":"bld_00","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_121","mesh":"bld_01","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_122","mesh":"bld_02","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_123","mesh":"bld_03","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_124","mesh":"bld_04","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_125","mesh":"bld_05","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_126","mesh":"bld_06","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_127","mesh":"bld_07","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_128","mesh":"bld_08","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_129","mesh":"bld_09","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_130","mesh":"bld_10","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_131","mesh":"bld_11","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_132","mesh":"bld_12","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_133","mesh":"bld_13","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_134","mesh":"bld_14","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_135","mesh":"bld_15","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_136","mesh":"bld_16","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_137","mesh":"bld_17","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_138","mesh":"bld_18","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_06/Bld_139","mesh":"bld_19","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_140","mesh":"bld_00","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_141","mesh":"bld_01","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_142","mesh":"bld_02","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_143","mesh":"bld_03","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_144","mesh":"bld_04","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_145","mesh":"bld_05","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_146","mesh":"bld_06","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_147","mesh":"bld_07","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_148","mesh":"bld_08","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_149","mesh":"bld_09","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_150","mesh":"bld_10","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_151","mesh":"bld_11","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_152","mesh":"bld_12","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_153","mesh":"bld_13","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_154","mesh":"bld_14","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_155","mesh":"bld_15","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_156","mesh":"bld_16","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_157","mesh":"bld_17","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_158","mesh":"bld_18","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_07/Bld_159","mesh":"bld_19","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_160","mesh":"bld_00","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_161","mesh":"bld_01","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_162","mesh":"bld_02","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_163","mesh":"bld_03","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_164","mesh":"bld_04","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_165","mesh":"bld_05","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_166","mesh":"bld_06","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_167","mesh":"bld_07","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_168","mesh":"bld_08","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_169","mesh":"bld_09","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_170","mesh":"bld_10","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_171","mesh":"bld_11","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_172","mesh":"bld_12","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_173","mesh":"bld_13","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_174","mesh":"bld_14","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_175","mesh":"bld_15","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_176","mesh":"bld_16","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_177","mesh":"bld_17","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_178","mesh":"bld_18","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_08/Bld_179","mesh":"bld_19","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_180","mesh":"bld_00","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_181","mesh":"bld_01","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_182","mesh":"bld_02","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_183","mesh":"bld_03","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_184","mesh":"bld_04","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_185","mesh":"bld_05","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_186","mesh":"bld_06","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_187","mesh":"bld_07","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_188","mesh":"bld_08","materials":["town_08"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_189","mesh":"bld_09","materials":["town_09"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_190","mesh":"bld_10","materials":["town_10"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_191","mesh":"bld_11","materials":["town_11"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_192","mesh":"bld_12","materials":["town_00"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_193","mesh":"bld_13","materials":["town_01"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_194","mesh":"bld_14","materials":["town_02"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_195","mesh":"bld_15","materials":["town_03"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_196","mesh":"bld_16","materials":["town_04"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_197","mesh":"bld_17","materials":["town_05"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_198","mesh":"bld_18","materials":["town_06"],"static":true},
+        {"path":"__TOWN/Block_09/Bld_199","mesh":"bld_19","materials":["town_07"],"static":true},
+        {"path":"__TOWN/Shopfront/Glass_0","mesh":"bld_00","materials":["glass"],"static":true,"bounds_size":[3,2.5,0.05]},
+        {"path":"__TOWN/Shopfront/Glass_1","mesh":"bld_00","materials":["glass"],"static":true,"bounds_size":[3,2.5,0.05]},
+        {"path":"__TOWN/Shopfront/Glass_2","mesh":"bld_00","materials":["glass"],"static":true,"bounds_size":[3,2.5,0.05]},
+        {"path":"__TOWN/Shopfront/Glass_3","mesh":"bld_00","materials":["glass"],"static":true,"bounds_size":[3,2.5,0.05]}
+      ],
+    "textures": {
+      "tex_town_00": {
+        "name": "Town_00",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_01": {
+        "name": "Town_01",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_02": {
+        "name": "Town_02",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_03": {
+        "name": "Town_03",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_04": {
+        "name": "Town_04",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_05": {
+        "name": "Town_05",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_06": {
+        "name": "Town_06",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_07": {
+        "name": "Town_07",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_08": {
+        "name": "Town_08",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_09": {
+        "name": "Town_09",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_10": {
+        "name": "Town_10",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      },
+      "tex_town_11": {
+        "name": "Town_11",
+        "width": 1024,
+        "height": 1024,
+        "format": "ASTC_6x6"
+      }
+    },
+    "lights": [
+      {
+        "path": "__LIGHTING/Sun",
+        "type": "directional",
+        "mode": "realtime",
+        "shadows": "soft"
+      }
+    ],
+    "effects": [
+      {
+        "path": "__TOWN/Chimney_0",
+        "kind": "particles",
+        "culling": "pause",
+        "max_particles": 200
+      },
+      {
+        "path": "__TOWN/Chimney_1",
+        "kind": "particles",
+        "culling": "pause",
+        "max_particles": 200
+      }
+    ],
+    "colliders": [
+      {
+        "path": "__TOWN/Block_00",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_01",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_02",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_03",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_04",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_05",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_06",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_07",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_08",
+        "type": "box"
+      },
+      {
+        "path": "__TOWN/Block_09",
+        "type": "box"
+      }
+    ],
+    "id": "Town_synthetic",
+    "scene": "fixture_town",
+    "reported_totals": [
+      {
+        "source": "fixture",
+        "tris": 122400,
+        "materials": 13,
+        "renderers": 204
+      }
+    ]
+  }
+}
