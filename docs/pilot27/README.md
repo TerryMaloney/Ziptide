@@ -36,8 +36,8 @@ uncertainty and the list of stronger methods it does **not** cover.
 | Batch | Priority | Status | Docs |
 |---|---|---|---|
 | 1 | Human-scale spatial validation + evidence envelope | done, fixtures only | `HUMAN_SCALE.md`, `QUALITY_EXPORT_SCHEMA.md` |
-| 2 | Skiff and ship continuous simulation | next | |
-| 3 | Journey route graph and room purpose | | |
+| 2 | Skiff and ship continuous simulation | done, fixtures only | `VEHICLE_SIMULATION.md` |
+| 3 | Journey route graph and room purpose | next | |
 | 4 | Interface and HUD audit | | |
 | 5 | Toxic City performance attribution | | |
 | 6 | Five preflight findings | | |

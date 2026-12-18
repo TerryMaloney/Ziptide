@@ -141,5 +141,127 @@ class HumanScaleTests(unittest.TestCase):
             self.assertEqual(r2.returncode, 0, r2.stdout)
 
 
+class SkiffTests(unittest.TestCase):
+    def setUp(self):
+        from forge_quality import skiff
+        import forge_spatial.vehicle as p26
+        from forge_quality.common import box_from_json
+        self.sk = skiff
+        self.course = skiff.Course("canal", [box_from_json(c) for c in fixtures._canal()],
+                                   p26.VehicleSpec("tide_skiff", hover_height=0.5), fixtures._DOCKS)
+
+    def _check(self, ctl, start, script, dts=(1 / 36,)):
+        ticks = self.sk.simulate(self.course, ctl, start, 0, script, dts)
+        return self.sk.check_run({"name": "t", "ticks": ticks}, self.course.boxes, self.course.spec,
+                                 self.sk.DEFAULT_LIMITS, self.course.docks)
+
+    def test_legacy_authority_is_a_live_defect_water_authority_only_latent(self):
+        script = [{"until": 1.0, "throttle": 0.2}]
+        live = self._check(self.sk.Controller(height="legacy_ray"), (0, 0, 12), script)
+        self.assertIn("SK_OVERHEAD_CAPTURE", live.signatures())
+        latent = self._check(self.sk.Controller(), (0, 0, 12), script)
+        self.assertEqual(latent.status, "pass")
+        self.assertIn("SK_LEGACY_PROBE_LATENT", latent.signatures(blocking_only=False))
+        self.assertNotIn("SK_OVERHEAD_CAPTURE", latent.signatures(blocking_only=False))
+
+    def test_github_dismount_model_lands_on_the_bank_edge(self):
+        import math
+        p = self.sk.legacy_exit(self.course.boxes, (1.4, 0.5, 6.0), 0.0)
+        self.assertIsNotNone(p)
+        probs = self.sk.exit_problems(self.course.boxes, p, 0.0, self.sk.DEFAULT_LIMITS)
+        self.assertIn("perch", probs)
+        q = self.sk.validated_exit(self.course.boxes, (1.4, 0.5, 6.0), 0.0, 0.0, self.sk.DEFAULT_LIMITS)
+        self.assertEqual(self.sk.exit_problems(self.course.boxes, q, 0.0, self.sk.DEFAULT_LIMITS), [])
+
+    def test_unlabelled_authority_is_reported(self):
+        doc = fixtures.skiff_passing()
+        doc["skiff_runs"]["runs"] = doc["skiff_runs"]["runs"][:1]
+        doc["skiff_runs"]["runs"][0]["ticks"][3]["authority"] = "mystery"
+        rep = self.sk.run(doc)[0]
+        self.assertIn("SK_AUTHORITY_UNLABELLED", rep.signatures(blocking_only=False))
+
+    def test_frame_time_groups_compare_end_points(self):
+        ctl = self.sk.Controller()
+        runs = []
+        for name, dts in (("a", (1 / 72,)), ("b", (1 / 72, 1 / 72, 1 / 72, 1 / 72, 0.1))):
+            runs.append({"name": name, "dt_group": "g",
+                         "ticks": self.sk.simulate(self.course, ctl, (0, 0, 14), 0, [{"until": 3, "throttle": 0.6}], dts)})
+        self.assertEqual(self.sk.check_dt_groups(runs, self.sk.DEFAULT_LIMITS), [])
+
+
+class ShipTests(unittest.TestCase):
+    def setUp(self):
+        from forge_quality import ship
+        self.sh = ship
+
+    def test_world_moving_flight_has_no_drift(self):
+        """ShipFlightRuntime holds the ship still and moves the world; controls stay with the ship."""
+        doc = fixtures.ship_passing()
+        for run in doc["ship_runs"]["runs"]:
+            for tk in run["ticks"]:
+                offset = tk["ship_pos"]
+                tk["ship_pos"] = [0.0, 0.0, 0.0]
+                for cid in list(tk.get("controls", {})):
+                    tk["controls"][cid] = [a - b for a, b in zip(tk["controls"][cid], offset)]
+                if tk.get("rider"):
+                    tk["rider"]["eye"] = [a - b for a, b in zip(tk["rider"]["eye"], offset)]
+                for p in tk.get("passengers", []):
+                    p["pos"] = [a - b for a, b in zip(p["pos"], offset)]
+        sigs = {s for r in self.sh.run(doc) for s in r.signatures()}
+        self.assertEqual(sigs, set())
+
+    def test_dock_margin_is_major_and_contact_is_critical(self):
+        doc = fixtures.ship_passing()
+        world = doc["ship_runs"]["world_colliders"]
+        for b in world:
+            if b["name"].startswith("Gantry_Leg"):
+                b["center"][0] = 2.6 if b["center"][0] > 0 else -2.6
+        rep = self.sh.run(doc)[0]
+        f = [f for f in rep.findings if f.signature == "SH_DOCK_CLEARANCE"][0]
+        self.assertEqual(f.severity, "major")
+        rep = self.sh.run(fixtures.ship_failing())[0]
+        f = [f for f in rep.findings if f.signature == "SH_DOCK_CLEARANCE"][0]
+        self.assertEqual(f.severity, "critical")
+
+    def test_release_at_mode_change_is_a_drop(self):
+        doc = fixtures.ship_passing()
+        run = doc["ship_runs"]["runs"][0]
+        for tk in run["ticks"]:
+            if tk["mode"] == "flying":
+                tk["helm"]["held"] = False
+        rep = [r for r in self.sh.run(doc) if r.subject == "landed_to_flying"][0]
+        f = [f for f in rep.findings if f.signature == "SH_HELM_DROPPED"][0]
+        self.assertIn("landed to flying", f.message)
+
+
+class TelemetryTests(unittest.TestCase):
+    def test_log_lines_round_trip_to_the_same_findings(self):
+        from forge_quality import skiff, telemetry
+        doc = fixtures.skiff_failing()
+        lines = []
+        for r in doc["skiff_runs"]["runs"]:
+            lines += ["12-18 10:00:00.000 I Unity: " + telemetry.skiff_line(r["name"], t) for t in r["ticks"]]
+        lines.append("12-18 10:00:00.000 I Unity: ZIPTIDE: QTICK v=9 kind=skiff run=x t=0 pos=0,0,0")
+        geometry = {k: v for k, v in doc.items() if k != "skiff_runs"}
+        geometry["skiff_runs"] = {k: v for k, v in doc["skiff_runs"].items() if k != "runs"}
+        geometry["provenance"] = {"input_kind": "scene_export", "source_commit": "abc"}
+        out = telemetry.build(lines, geometry, "headset_log")
+        self.assertEqual(out["provenance"]["telemetry_lines_skipped"], 1)
+        self.assertEqual(evidence.method_for_document(out), "headset_telemetry")
+        # dt groups live on the run, not in the log, so compare per-run signatures only
+        want = {r.subject: r.signatures() for r in skiff.run(doc)}
+        got = {r.subject: r.signatures() for r in skiff.run(out)}
+        for name, sigs in got.items():
+            self.assertEqual(sigs, want[name], name)
+
+    def test_fixture_geometry_caps_telemetry(self):
+        from forge_quality import telemetry
+        doc = fixtures.skiff_passing()
+        geometry = {"provenance": doc["provenance"], "skiff_runs": {"colliders": doc["skiff_runs"]["colliders"]}}
+        line = telemetry.skiff_line("r", doc["skiff_runs"]["runs"][0]["ticks"][0])
+        out = telemetry.build([line], geometry, "headset_log")
+        self.assertEqual(evidence.method_for_document(out), "synthetic_fixture")
+
+
 if __name__ == "__main__":
     unittest.main()

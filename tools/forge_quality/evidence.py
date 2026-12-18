@@ -103,6 +103,14 @@ def method_for_document(doc: Dict[str, Any]) -> str:
         raise ValueError("unknown input_kind %r; expected one of %s" % (kind, ", ".join(INPUT_KIND_CEILING)))
     claimed = prov.get("verification_method")
     ceiling = INPUT_KIND_CEILING[kind]
+    # Telemetry replayed against geometry: a trajectory is only as real as the walls it is checked
+    # against. Synthetic or hand-typed geometry caps the whole document at synthetic_fixture.
+    geo = prov.get("geometry_input_kind")
+    if geo is not None:
+        if geo not in INPUT_KIND_CEILING:
+            raise ValueError("unknown geometry_input_kind %r" % geo)
+        if geo == "fixture":
+            ceiling = "synthetic_fixture"
     if claimed is None:
         return ceiling
     if claimed not in METHOD_RANK:

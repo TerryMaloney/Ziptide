@@ -39,48 +39,51 @@ close a headset complaint (`evidence.can_close_headset_complaint`).
 
 ## `human_scale` section
 
-All positions are Unity world metres, Y up. Boxes are upright with an optional yaw.
+All positions are Unity world metres, Y up. `colliders`, `rules` and `player_profiles` sit at the
+top level of the document (shared with other sections); the element lists sit under `human_scale`.
+Boxes are upright with an optional yaw in degrees. `kind` is `solid`, `walkable`, `water`,
+`trigger`, `ui` or `visual` (the last two are ignored by clearance checks).
 
 ```json
-"human_scale": {
-  "classification_default": "interior",
-  "profiles": ["child", "average_adult", "tall_adult_equipped", "seated_player"],
-  "player_profiles": {"tall_adult": {"stature": 1.98}},
-  "rules": {"small_vehicle_gate": {"door_width": 0.85}},
+{
   "colliders": [
-    {"name": "Wall_L", "center": [0,1.5,0], "size": [0.2,3,10], "yaw": 0, "kind": "solid"}
+    {"name": "Corridor_WallL", "center": [-0.85,1.5,5.25], "size": [0.3,3,10.5], "yaw": 0, "kind": "solid"}
   ],
-  "doors": [
-    {"name": "CrewDoor", "classification": "interior", "center": [0,0,4], "forward": [0,0,1],
-     "width": 1.2, "height": 2.2}
-  ],
-  "boarding_gates": [ {"name": "SkiffGate", "classification": "small_vehicle_gate", "center": [2,0,1], "forward": [1,0,0]} ],
-  "corridors": [ {"name": "Spine", "path": [[0,0,0],[0,0,12]], "classification": "interior"} ],
-  "stairs": [ {"name": "Companionway", "bottom": [3,0,2], "top": [3,2.6,5.5]} ],
-  "ramps": [ {"name": "CargoRamp", "points": [[0,0,0],[0,0.4,3],[0,1.2,6]], "width": 2.0} ],
-  "controls": [
-    {"name": "Helm_Throttle", "position": [0,1.0,12.4], "operator": [0,0,11.3],
-     "operator_facing": [0,0,1], "posture": "standing", "hands": "either"}
-  ],
-  "turning_spaces": [ {"name": "Galley", "center": [0,0,9.8]} ],
-  "moving_doors": [
-    {"name": "Hatch", "type": "swing", "hinge": [0.6,0,4], "closed_dir": [-1,0,0],
-     "open_angle": 100, "width": 1.2, "height": 2.2, "frame": ["Frame_L","Frame_R"]}
-  ],
-  "standing_zones": [ {"name": "UseSpot", "center": [0,0.9,4.6], "size": [0.6,1.8,0.6]} ],
-  "climb_crests": [
-    {"name": "ShantyClimb", "holds": [[0,0.5,0],[0,1.4,0]], "lip": [0,3,0],
-     "over": [0,0,1], "top_depth": 1.2}
-  ]
+  "rules": {"small_vehicle_gate": {"door_width": 0.85, "provisional": false}},
+  "player_profiles": [{"id": "tall_adult", "stature": 1.98}],
+  "human_scale": {
+    "profiles": ["child", "average_adult", "tall_adult_equipped", "seated_player"],
+    "doors": [{"id": "MK2_CrewDoor", "center": [0,0,10.5], "yaw": 0,
+               "clear_width": 1.2, "clear_height": 2.2, "classification": "interior"}],
+    "boarding_gates": [{"id": "Skiff_BoardingGate", "classification": "small_vehicle_gate",
+                        "center": [6,0,8], "yaw": 0}],
+    "corridors": [{"id": "MK2_SpineCorridor", "path": [[0,0,0.5],[0,0,9.8]]}],
+    "stairs": [{"id": "MK2_DeckStair", "bottom": [3,0,0], "top": [3,2.5,4], "hand_height": 0.9}],
+    "ramps": [{"id": "CargoRamp", "path": [[6,0,-1.5],[6,0,0],[6,0.9,8.0],[6,0.95,10.0]]}],
+    "controls": [{"id": "Helm_Throttle", "position": [0,1.1,11.75], "hands": "either",
+                  "max_lean": 0.3, "own_colliders": ["Helm_Throttle_Body"],
+                  "operator_points": [{"id": "helm_stand", "position": [0,0,11.3], "posture": "standing"}]}],
+    "turning_spaces": [{"id": "CrewDoor_Approach", "position": [0,0,9.8]}],
+    "moving_doors": [{"id": "MK2_CrewDoor_Leaf", "kind": "swing", "hinge": [-0.65,0,10.5],
+                      "leaf_width": 1.3, "height": 2.3, "yaw_closed": 0, "open_angle": -100,
+                      "frame_colliders": ["Corridor_WallL", "Corridor_WallR"],
+                      "standing_zones": [{"name": "CrewDoor_UseSpot", "center": [0,1,9.9],
+                                          "size": [0.8,2,0.6], "kind": "trigger"}]}],
+    "climb_crests": [{"id": "Shanty_Climb_03", "holds": [[10,0.5,0],[10,1.0,0],[10,1.5,0]],
+                      "top_edge": [10,3.0,0.1], "approach": [0,0,1], "top_depth": 1.0}]
+  }
 }
 ```
 
-- Leave `width`/`height` out and the validator measures them from `colliders`.
-  Supplying both lets the report show where the declared and measured values disagree.
+- Leave `clear_width` / `clear_height` out and the validator measures them from `colliders`
+  (the report says `from colliders` vs `measured`).
+- A sliding door uses `"kind": "slide"` and `slide_vector` instead of `open_angle`.
+- `hands` is `either`, `both`, `left` or `right`. `posture` on an operator point is `standing`
+  or `seated`; seated points are checked only with seated profiles and vice versa.
 - `colliders` should be the **physics** colliders the player body actually meets
   (CharacterController / capsule layers), not render meshes.
-- `classification` is per element; it chooses the rule set. Unclassified elements use
-  `classification_default`.
+- `classification` is per element (`interior`, `small_vehicle_gate`, `outdoor`); it chooses the
+  rule set. Doors default to `interior`, boarding gates to `small_vehicle_gate`.
 
 ## What GPT's exporter needs to do
 
@@ -92,5 +95,55 @@ All positions are Unity world metres, Y up. Boxes are upright with an optional y
 3. Fill `provenance` from the actual checkout, including `worktree_dirty`.
 4. Run `python3 tools/forge_quality_gate.py check export.json --json-out report.json`.
 
-Further sections (`skiff_runs`, `ship_runs`, `journey`, `rooms`, `interface`,
-`performance_inventory`) are added by later Pilot 27 batches in this file.
+## `skiff_runs` section
+
+```json
+"skiff_runs": {
+  "vehicle": {"vehicle_id": "tide_skiff", "hover_height": 0.5, "hull_size": [1.25, 0.9, 2.62],
+              "seat_local": [0, 0.55, -0.2], "seated_eye_above_seat": 0.75},
+  "colliders": [{"name": "Canal_Water", "center": [0,-0.5,20], "size": [6,1,40], "kind": "water"}],
+  "docks": [{"id": "Dock_A", "position": [-1.5,0,3]}],
+  "limits": {"waterline_tolerance": 0.15},
+  "runs": [{"name": "bridge_pass", "dt_group": "optional: runs to compare across frame times",
+            "ticks": [{"t": 0.028, "dt": 0.028, "pos": [0,0.5,2.1], "yaw": 0, "state_pos": [0,0.5,2.1],
+                       "rider_eye": [0,1.8,1.9], "authority": "water", "speed": 0.3, "throttle": 1,
+                       "controller": true, "mounted": true}]}]
+}
+```
+
+Water must be exported as `kind: water` boxes (the canal surface collider or trigger). Events go on
+a tick: `"event": "dismount"` with `"exit_point"`, `"event": "recover"` with `"recover_to"`.
+
+## `ship_runs` section
+
+```json
+"ship_runs": {
+  "ship": {
+    "id": "MK2", "hull": {"name": "Hull", "center": [0,1.5,0], "size": [4,3,10]},
+    "interior_colliders": [{"name": "Wall_Port", "center": [-1.9,1.5,0], "size": [0.2,3,10]}],
+    "seats": [{"id": "pilot", "local": [0,0,2.9], "eye_local": [0,1.22,2.9]}],
+    "controls": [{"id": "Helm_Throttle", "local": [0.3,1.0,3.3]}],
+    "equipment": [{"name": "Crate_A", "center": [0.4,0.4,-3], "size": [1,0.8,1]}],
+    "landed_pose": {"ship_pos": [0,0.93,0], "ship_yaw": 0},
+    "ramps": [{"id": "Stern_Ramp", "hinge": [0,0,-5], "length": 3, "width": 2, "closed_angle": 90,
+               "open_angle": -18, "direction": -1, "frame_colliders": ["Ceiling","Deck"]}],
+    "dock_approaches": [{"id": "Shipyard_Pad", "poses": [{"ship_pos": [0,12,-20], "ship_yaw": 0}],
+                         "allowed_contacts": ["Ground"]}],
+    "cranes": [{"id": "Cargo_Crane", "load_size": [1,1,1], "load_path": [[6,6,-9],[0,1.5,-9]],
+                "ship_pose": {"ship_pos": [0,0.93,0], "ship_yaw": 0}, "allowed_contacts": ["Ground"]}]
+  },
+  "world_colliders": [{"name": "Ground", "center": [0,-0.5,0], "size": [60,1,60], "kind": "walkable"}],
+  "runs": [{"name": "takeoff", "ticks": [{"t": 1.01, "dt": 0.0139, "mode": "flying", "ship_pos": [0,0.95,0.01],
+            "ship_yaw": 0, "controls": {"Helm_Throttle": [0.3,1.95,3.31]},
+            "helm": {"control": "Helm_Throttle", "grip": true, "held": true},
+            "rider": {"seat": "pilot", "eye": [0,2.17,2.91]}, "events": [],
+            "passengers": [{"id": "Crew_Mara", "profile": "tall_adult_equipped", "pos": [0.8,0.95,-0.99]}]}]}]
+}
+```
+
+Ship-local coordinates: X right, Y up, Z toward the bow, origin at deck level. `seats[].local` is
+the floor point under the seat. Passengers can give `local` (ship frame) or `pos` (rig frame);
+`"moving": true` while they walk.
+
+Further sections (`journey`, `rooms`, `interface`, `performance_inventory`) are added by later
+Pilot 27 batches in this file.

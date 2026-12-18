@@ -115,6 +115,8 @@ def boxes_overlap(a: Box, b: Box, margin: float = 0.0) -> float:
             x1, z1 = poly[i]
             x2, z2 = poly[(i + 1) % 4]
             ax, az = -(z2 - z1), x2 - x1
+            n = math.hypot(ax, az) or 1.0
+            ax, az = ax / n, az / n  # unit axis, so the margin is in metres
             pa = [ax * x + az * z for x, z in ca]
             pb = [ax * x + az * z for x, z in cb]
             if max(pa) + margin < min(pb) or max(pb) + margin < min(pa):

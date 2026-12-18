@@ -3,8 +3,11 @@
 performance attribution. Every report is wrapped in an evidence envelope (forge_quality/evidence.py).
 
 Commands:
-  check FILE... [--json-out OUT] [--only SECTION]   run validators for every section present; exit 1 on
-                                                     a critical or major finding
+  check FILE... [--json-out OUT] [--only SECTION] [--quiet]
+                                                     run validators for every section present; exit 1 on
+                                                     a critical or major finding (--quiet hides minor/info)
+  telemetry LOG --geometry EXPORT --kind headset_log|editor_run --out DOC
+                                                     turn ZIPTIDE: QTICK log lines into skiff/ship runs
   selftest                                           run every broken fixture and every clean fixture and
                                                      print the detection matrix; exit 1 if a validator
                                                      missed its defect or flagged a clean fixture
@@ -69,6 +72,28 @@ def selftest(verbose=True) -> int:
     return 1 if bad else 0
 
 
+def _has_ticks(doc) -> bool:
+    return any(isinstance(v, dict) and any("ticks" in r for r in v.get("runs", [])) for v in doc.values())
+
+
+def _ticks_per_line(doc) -> str:
+    """JSON with every tick on its own line (valid JSON, about a third the size of indent=2)."""
+    marker = "\u0000TICKS%d\u0000"
+    stash = []
+    clone = json.loads(json.dumps(doc))
+    for v in clone.values():
+        if isinstance(v, dict):
+            for r in v.get("runs", []):
+                if "ticks" in r:
+                    stash.append(r["ticks"])
+                    r["ticks"] = marker % (len(stash) - 1)
+    text = json.dumps(clone, indent=2)
+    for i, ticks in enumerate(stash):
+        body = "[\n" + ",\n".join("        " + json.dumps(t, separators=(",", ":")) for t in ticks) + "\n      ]"
+        text = text.replace(json.dumps(marker % i), body)
+    return text
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -84,7 +109,23 @@ def main(argv=None) -> int:
     sub.add_parser("profiles")
     ec = sub.add_parser("envelope-check")
     ec.add_argument("file")
+    tl = sub.add_parser("telemetry")
+    tl.add_argument("log")
+    tl.add_argument("--geometry", required=True)
+    tl.add_argument("--kind", required=True, choices=("headset_log", "editor_run"))
+    tl.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "telemetry":
+        from forge_quality import telemetry
+        geo = json.loads(Path(a.geometry).read_text(encoding="utf-8"))
+        doc = telemetry.build(Path(a.log).read_text(encoding="utf-8", errors="replace").splitlines(), geo, a.kind)
+        doc["provenance"]["telemetry_sha256"] = evidence.sha256_file(Path(a.log))
+        doc["provenance"]["geometry_sha256"] = evidence.sha256_file(Path(a.geometry))
+        Path(a.out).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        n = sum(len(doc.get(k, {}).get("runs", [])) for k in ("skiff_runs", "ship_runs"))
+        print("wrote %s: %d run(s), %d line(s) skipped, method=%s" % (a.out, n, doc["provenance"]["telemetry_lines_skipped"],
+                                                                      evidence.method_for_document(doc)))
+        return 0
     if a.cmd == "check":
         return cmd_check(a.files, a.json_out, a.only, a.quiet)
     if a.cmd == "selftest":
@@ -96,7 +137,10 @@ def main(argv=None) -> int:
         d = Path(a.write)
         d.mkdir(parents=True, exist_ok=True)
         for name, fn in fixtures.ALL.items():
-            (d / (name + ".json")).write_text(json.dumps(fn(), indent=2) + "\n", encoding="utf-8")
+            doc = fn()
+            # Tick-by-tick runs are long; write them one tick per line so diffs stay readable.
+            text = json.dumps(doc, indent=2) if not _has_ticks(doc) else _ticks_per_line(doc)
+            (d / (name + ".json")).write_text(text + "\n", encoding="utf-8")
         print("wrote %d fixtures to %s" % (len(fixtures.ALL), d))
         return 0
     if a.cmd == "profiles":
