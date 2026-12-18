@@ -1,0 +1,249 @@
+{
+  "schema": "ziptide.forge_lesson_contract/1",
+  "description": "Validation and reconciliation contract for GPT's Game Forge lessons (docs/production/game_forge/lessons.json, owned by GPT). This file does not store lessons. It says how tools/forge_lessons_gate.py reads that file, what a sound lesson needs, and how evidence, confidence, staleness, contradictions, promotion and effectiveness are judged. Field names under fieldAliases are guesses until GPT confirms its own schema; the first name listed is canonical here.",
+  "lessonsPath": "docs/production/game_forge/lessons.json",
+  "inboxPath": "docs/production/game_forge/lessons_inbox",
+  "gapsPath": "docs/production/game_forge/campaign_verification_gaps.json",
+  "containers": {
+    "lessons": [
+      "lessons",
+      "entries",
+      "items"
+    ],
+    "attempts": [
+      "attempts",
+      "runs",
+      "sessions"
+    ]
+  },
+  "fieldAliases": {
+    "id": [
+      "id",
+      "lessonId",
+      "lesson_id"
+    ],
+    "attemptId": [
+      "attemptId",
+      "attempt_id",
+      "attempt",
+      "runId"
+    ],
+    "recordedAt": [
+      "recordedAt",
+      "recorded_at",
+      "createdAt",
+      "created_at",
+      "date"
+    ],
+    "recordedBy": [
+      "recordedBy",
+      "recorded_by",
+      "author",
+      "agent"
+    ],
+    "statement": [
+      "statement",
+      "lesson",
+      "text",
+      "summary"
+    ],
+    "status": [
+      "status",
+      "state"
+    ],
+    "confidence": [
+      "confidence"
+    ],
+    "evidence": [
+      "evidence",
+      "evidenceRefs",
+      "evidence_refs"
+    ],
+    "applicability": [
+      "applicability",
+      "appliesTo",
+      "applies_to",
+      "scope"
+    ],
+    "exceptions": [
+      "exceptions",
+      "except",
+      "notWhen"
+    ],
+    "recommendation": [
+      "recommendation",
+      "rule",
+      "action"
+    ],
+    "defectSignature": [
+      "defectSignature",
+      "defect_signature",
+      "defect",
+      "signature"
+    ],
+    "automatedCheck": [
+      "automatedCheck",
+      "automated_check",
+      "check",
+      "promotedTo"
+    ],
+    "supersedes": [
+      "supersedes"
+    ],
+    "supersededBy": [
+      "supersededBy",
+      "superseded_by",
+      "replacedBy"
+    ],
+    "reviewBy": [
+      "reviewBy",
+      "review_by",
+      "expiresAt",
+      "expires_at"
+    ]
+  },
+  "attemptFieldAliases": {
+    "id": [
+      "id",
+      "attemptId",
+      "attempt_id"
+    ],
+    "startedAt": [
+      "startedAt",
+      "started_at",
+      "date"
+    ],
+    "scope": [
+      "scope",
+      "applicability",
+      "appliesTo"
+    ],
+    "consulted": [
+      "consulted",
+      "lessonsConsulted",
+      "lessons_consulted",
+      "searched"
+    ],
+    "defects": [
+      "defects",
+      "defectSignatures",
+      "defects_found"
+    ],
+    "rework": [
+      "rework",
+      "reworkHours",
+      "rework_hours"
+    ]
+  },
+  "lessonsPerAttempt": {
+    "min": 1,
+    "max": 5
+  },
+  "statuses": {
+    "active": "counts when searching and judging",
+    "proposed": "captured but not yet accepted; searchable, flagged as proposed",
+    "superseded": "replaced by another lesson named in supersededBy; kept for history",
+    "retired": "no longer applies; kept for history with a reason"
+  },
+  "evidenceKinds": {
+    "measured_headset": {
+      "measured": true,
+      "confidenceCeiling": "high",
+      "buildSensitive": true
+    },
+    "measured_playmode": {
+      "measured": true,
+      "confidenceCeiling": "high",
+      "buildSensitive": true
+    },
+    "measured_editmode": {
+      "measured": true,
+      "confidenceCeiling": "high",
+      "buildSensitive": false
+    },
+    "measured_tool": {
+      "measured": true,
+      "confidenceCeiling": "high",
+      "buildSensitive": false
+    },
+    "human_review": {
+      "measured": false,
+      "confidenceCeiling": "medium",
+      "buildSensitive": true
+    },
+    "static_analysis": {
+      "measured": false,
+      "confidenceCeiling": "medium",
+      "buildSensitive": false
+    },
+    "design_intent": {
+      "measured": false,
+      "confidenceCeiling": "low",
+      "buildSensitive": false
+    },
+    "reported": {
+      "measured": false,
+      "confidenceCeiling": "low",
+      "buildSensitive": false
+    }
+  },
+  "confidenceLevels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "numericConfidence": {
+    "low": [
+      0.0,
+      0.5
+    ],
+    "medium": [
+      0.5,
+      0.8
+    ],
+    "high": [
+      0.8,
+      1.0
+    ]
+  },
+  "polarities": [
+    "do",
+    "avoid"
+  ],
+  "ops": [
+    "==",
+    "<=",
+    ">=",
+    "<",
+    ">"
+  ],
+  "automatedCheckTypes": {
+    "nunit": "Unity test full name; must exist under Ziptide/Assets/Ziptide/Tests",
+    "python_test": "path::Class.method or path::function under tools/tests",
+    "gate": "path of a tools/*.py gate that exists",
+    "gameplay_scenario": "a GV-* scenario id in docs/production/gameplay_verification/gameplay_verification_contracts.json"
+  },
+  "promotion": {
+    "minDistinctAttempts": 2,
+    "note": "A defect signature seen in this many distinct attempts must be covered by an automatedCheck that resolves, or it is listed as a promotion candidate. Only measured or human_review evidence counts toward recurrence."
+  },
+  "effectiveness": {
+    "minAttemptsPerSide": 3,
+    "note": "A lesson is judged only when at least this many later attempts consulted it and this many did not, within its applicability. Fewer stays INCOMPLETE; nothing is claimed from small samples."
+  },
+  "provenance": {
+    "required": [
+      "commit"
+    ],
+    "optional": [
+      "branch",
+      "assets",
+      "build",
+      "unity",
+      "dirty",
+      "paths",
+      "resultSha256"
+    ],
+    "note": "Evidence counts as current only when its commit is the current commit, or an ancestor of it with none of its covered paths changed since; build-sensitive kinds also need the current build id when one is given. Unknown or unpushed commits are UNVERIFIABLE, never current."
+  }
+}

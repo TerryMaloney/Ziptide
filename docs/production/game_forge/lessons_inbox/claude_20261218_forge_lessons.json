@@ -1,0 +1,184 @@
+{
+  "schema": "ziptide.forge_lesson_batch/1",
+  "description": "Lessons from Claude's Game Forge lesson-verification assignment (Terry's request, 2026-12-17). Proposed for GPT to add to lessons.json; this file is an inbox batch, not a lesson store.",
+  "attempts": [
+    {
+      "id": "claude-forge-lessons-20261218",
+      "startedAt": "2026-12-17",
+      "scope": {
+        "areas": [
+          "verification",
+          "evidence"
+        ],
+        "paths": [
+          "tools/**",
+          "docs/production/**",
+          "docs/project_art_plan/**"
+        ]
+      },
+      "consulted": [],
+      "consultedNote": "lessons.json is not on GitHub, so no lessons could be searched; recorded as none rather than guessed.",
+      "defects": [
+        "evidence-without-run-identity",
+        "framework-names-invented-before-seen",
+        "stacked-pr-stale-base",
+        "finding-stale-vs-local-fix"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "CLD-20261218-01",
+      "attemptId": "claude-forge-lessons-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Stamp every test or report file with the commit, branch, dirty flag and build it came from before any checker reads it; a result with no run identity cannot be told apart from one made on another branch or an older build.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "PR #125 tools/gameplay_verification/core.py read_nunit and judge at 637fa58: NUnit files are merged with no commit or build field",
+          "provenance": {
+            "commit": "637fa5896c56f9b4bd29661e3b082668630afa8d",
+            "branch": "claude/gameplay-verification"
+          }
+        },
+        {
+          "kind": "reported",
+          "ref": "Terry, 2026-12-17: GPT's local checkout already has fixes that GitHub code lacks"
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "verification"
+        ],
+        "paths": [
+          "tools/gameplay_verification/**",
+          "tools/hero_evidence/**",
+          "Builds/**"
+        ]
+      },
+      "exceptions": [
+        {
+          "when": {
+            "areas": [
+              "design_review"
+            ]
+          },
+          "why": "design intent and static reads are never measured, so they have no build to stamp"
+        }
+      ],
+      "recommendation": {
+        "action": "stamp_result_files",
+        "polarity": "do"
+      },
+      "defectSignature": "evidence-without-run-identity",
+      "automatedCheck": {
+        "type": "gate",
+        "ref": "tools/forge_lessons_gate.py"
+      }
+    },
+    {
+      "id": "CLD-20261218-02",
+      "attemptId": "claude-forge-lessons-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Before reporting a defect found in GitHub code, say which commit it was measured on and ask whether another agent's local checkout already fixed it; otherwise the finding is stale the moment it is read.",
+      "confidence": "low",
+      "evidence": [
+        {
+          "kind": "reported",
+          "ref": "Terry, 2026-12-17: checkpoint sessions, one-time payment and duplicate ingredient aggregation already exist in GPT's local project; PR #125 reported them as failures on GitHub main"
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "verification",
+          "review"
+        ]
+      },
+      "exceptions": [
+        {
+          "when": {
+            "areas": [
+              "release"
+            ]
+          },
+          "why": "for a release candidate only the pushed commit counts, local fixes do not"
+        }
+      ],
+      "recommendation": {
+        "action": "name_measured_commit_in_findings",
+        "polarity": "do"
+      },
+      "defectSignature": "finding-stale-vs-local-fix"
+    },
+    {
+      "id": "CLD-20261218-03",
+      "attemptId": "claude-forge-lessons-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "When writing against a framework that is not in the repository, read counts, ids and paths from the framework's own output and mark every example as invented; hard-coded guesses drift (27, then 29, then 30 categories; W001 named Dry Cistern; an invented route card folder).",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "PR #124 docs/project_art_plan/FORGE_V2_EVIDENCE_CONTRACT.md at 8d914b8; fixed in PR #126",
+          "provenance": {
+            "commit": "8d914b8edb5b9e40a0f7431c71517b9190ddcf6b",
+            "branch": "claude/blender-export-report"
+          }
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "evidence",
+          "documentation"
+        ],
+        "paths": [
+          "docs/**",
+          "tools/**"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "hardcode_external_framework_values",
+        "polarity": "avoid"
+      },
+      "defectSignature": "framework-names-invented-before-seen"
+    },
+    {
+      "id": "CLD-20261218-04",
+      "attemptId": "claude-forge-lessons-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Before opening a stacked PR, fetch the base branch's current head and branch from it; after the base moves, record the new base in the PR so review does not compare against an old commit.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "PR #125 branched from 296be1c while its base PR #124 had moved to 8d914b8",
+          "provenance": {
+            "commit": "637fa5896c56f9b4bd29661e3b082668630afa8d",
+            "branch": "claude/gameplay-verification"
+          }
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "workflow"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "branch_from_current_base_head",
+        "polarity": "do"
+      },
+      "defectSignature": "stacked-pr-stale-base"
+    }
+  ]
+}
