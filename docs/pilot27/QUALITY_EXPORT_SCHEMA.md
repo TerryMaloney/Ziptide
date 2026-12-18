@@ -145,5 +145,71 @@ Ship-local coordinates: X right, Y up, Z toward the bow, origin at deck level. `
 the floor point under the seat. Passengers can give `local` (ship frame) or `pos` (rig frame);
 `"moving": true` while they walk.
 
-Further sections (`journey`, `rooms`, `interface`, `performance_inventory`) are added by later
-Pilot 27 batches in this file.
+## `journey` section
+
+The critical path as data. One object, or a list of them. See `JOURNEY.md` for what each check means.
+Every step and link should carry `source`: the file (asset, script or design doc) it was read from.
+
+```json
+"journey": {
+  "id": "first_hour",
+  "start": {"location": "W000_ship", "flags": [], "items": []},
+  "items": {
+    "artifact_half_a": {"form": "holdable", "critical": true,
+                        "witness_flag": "ARTIFACT_HALF_A", "spent_flag": "ARTIFACT_JOINED"}
+  },
+  "persistence": {"flags": "at_save_points", "items_on_reload": ["artifact_half_a"],
+                  "items_on_travel": "holster_only", "reload_location": "saved"},
+  "steps": [{"id": "salvage_find", "at": "SpaceLane", "kind": "pickup",
+             "requires_flags": [], "forbid_flags": ["ARTIFACT_HALF_A"],
+             "requires_items": [], "requires_held": [], "forbid_items": [],
+             "consumes_items": [], "grants_flags": ["ARTIFACT_HALF_A"], "clears_flags": [],
+             "grants_items": ["artifact_half_a"], "removes_items": [],
+             "critical": true, "guidance": "FindGlow beacon", "saves": false,
+             "reward": false, "reward_persists": "at_save_points", "repeatable": false,
+             "hazard": false, "dev_only": false,
+             "source": "SpaceSalvageItemRuntime.cs"}],
+  "travel": [{"id": "lane_to_city", "from": "SpaceLane", "to": "W001",
+              "requires_flags": ["ARTIFACT_HALF_A"], "forbid_flags": [], "requires_items": [],
+              "autosave": true, "dev_only": false, "source": "W000_DriftInExit_WorldPack.asset"}],
+  "objectives": [{"id": "find_the_hum", "shown_when_flags": ["ARTIFACT_HALF_A"],
+                  "hidden_when_flags": [], "completed_by_flag": "ARTIFACT_HALF_B",
+                  "guidance": "contract on the Dispatch board"}],
+  "milestones": [{"id": "orbital_salvage", "flag": "ARTIFACT_HALF_A"}],
+  "allowed_out_of_order": [["toxic_city_job", "second_half"]],
+  "goal_flag": "W002_COMPLETE",
+  "max_states": 200000
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `items.*.form` | `holdable`: a grabbable object exists; `abstract`: only a flag or an inventory entry |
+| `items.*.witness_flag` / `spent_flag` | flag that says it was found / flag that says it was legitimately used up |
+| `persistence.flags` | `at_save_points` (flags saved on `saves` steps and autosaving travel) or `immediate` |
+| `persistence.items_on_reload` | `none`, `all`, or the list of item ids the profile keeps |
+| `persistence.items_on_travel` | `all` or `holster_only` (a hand-held item can be left behind) |
+| `steps.*.requires_held` | items that must be in a hand, not only owned; needs `form: holdable` |
+| `steps.*.hazard` | an accident, such as dropping an item in the canal; never chosen on purpose |
+| `steps.*.dev_only` + `available_in` + `writes_profile` + `separate_profile` | development shortcuts |
+| `milestones` | in design order; the last one's flag is the goal unless `goal_flag` is set |
+
+## `rooms` section
+
+```json
+"rooms": {
+  "id": "pump_works", "entry": "Dock",
+  "rooms": [{"id": "Control", "purpose": "pump controls", "optional": false, "accessible": true,
+             "payoff": "",
+             "interactions": [{"id": "pump_valve", "critical": true,
+                               "approach": {"reachable": true, "stand_points": 3, "reason": null},
+                               "exit": {"reachable": true, "reason": null}}]}],
+  "connections": [{"from": "Dock", "to": "Hall", "two_way": true}]
+}
+```
+
+`two_way` defaults to true; mark drops, one-way doors and closing gates `false`. `optional` defaults to
+true; an optional dead end needs a `payoff`. `approach` and `exit` come from the human-scale checks on the
+real scene (`stand_points` is how many valid standing spots reach the interaction).
+
+Further sections (`interface`, `performance_inventory`) are added by later Pilot 27 batches in this file.

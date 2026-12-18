@@ -346,6 +346,10 @@ EXPECTED: Dict[str, List[str]] = {
     "human_scale_passing": [],
 }
 
+from . import fixtures_journey as _fj  # noqa: E402
+
+EXPECTED.update(_fj.EXPECTED)
+
 ALL = {
     "human_scale_failing": human_scale_failing,
     "human_scale_passing": human_scale_passing,
@@ -354,3 +358,4 @@ ALL = {
     "ship_failing": ship_failing,
     "ship_passing": ship_passing,
 }
+ALL.update(_fj.ALL)

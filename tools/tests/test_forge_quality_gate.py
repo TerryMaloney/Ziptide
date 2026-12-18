@@ -263,5 +263,71 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(evidence.method_for_document(out), "synthetic_fixture")
 
 
+class JourneyTests(unittest.TestCase):
+    def setUp(self):
+        from forge_quality import fixtures_journey as fj
+        from forge_quality import journey as jr
+        self.fj, self.jr = fj, jr
+
+    def _variant(self, name):
+        return next(j for j in self.fj.journey_failing()["journey"] if j["id"] == "first_hour:" + name)
+
+    def test_each_broken_copy_raises_its_own_defect(self):
+        for j in self.fj.journey_failing()["journey"]:
+            name = j["id"].split(":")[1]
+            got = self.jr.check_journey(j).signatures()
+            for sig in self.fj.VARIANT_EXPECTED[name]:
+                self.assertIn(sig, got, name)
+
+    def test_clean_route_only_has_recoverable_notes(self):
+        rep = self.jr.check_journey(self.fj.journey_passing()["journey"][0])
+        self.assertEqual(rep.blocking, [])
+        self.assertTrue(all(f.signature == "JR_SAVE_INCONSISTENT" for f in rep.findings if f.severity == "minor"))
+
+    def test_witness_path_names_the_step_that_caused_the_soft_lock(self):
+        rep = self.jr.check_journey(self._variant("soft_lock"))
+        lock = next(f for f in rep.findings if f.signature == "JR_SOFT_LOCK")
+        self.assertEqual(lock.subject, "sell_paperweight")
+        self.assertEqual(lock.details["path"][0], "new_game")
+        self.assertIn("sell_paperweight", lock.details["path"])
+
+    def test_autosave_after_an_accident_is_reported_as_item_loss(self):
+        rep = self.jr.check_journey(self._variant("lost_in_canal"))
+        loss = [f for f in rep.findings if f.signature == "JR_LOST_CRITICAL_ITEM"]
+        self.assertEqual(len(loss), 1)
+        self.assertEqual(loss[0].subject, "drop_key_in_canal")
+        self.assertNotIn("JR_SOFT_LOCK", rep.signatures())
+
+    def test_reward_replay_through_reload_is_separate_from_missing_latch(self):
+        rep = self.jr.check_journey(self._variant("duplicate_reward"))
+        hows = {f.subject: f.details["how"] for f in rep.findings if f.signature == "JR_DUPLICATE_REWARD"}
+        self.assertEqual(hows, {"step restart_pumps": "no_latch", "step finish_contract": "reload_replay"})
+
+    def test_items_kept_in_the_save_remove_the_reload_soft_lock(self):
+        j = self._variant("reload_loses_items")
+        self.assertIn("JR_RELOAD_SOFT_LOCK", self.jr.check_journey(j).signatures())
+        j["persistence"]["items_on_reload"] = "all"
+        self.assertNotIn("JR_RELOAD_SOFT_LOCK", self.jr.check_journey(j).signatures())
+
+    def test_state_limit_is_reported_not_hidden(self):
+        j = self.fj.journey_passing()["journey"][0]
+        j["max_states"] = 5
+        rep = self.jr.check_journey(j)
+        self.assertTrue(rep.measurements["truncated"])
+        self.assertIn("JR_STATE_LIMIT", rep.signatures(blocking_only=False))
+
+    def test_one_way_room_is_a_trap(self):
+        sec = {"entry": "A", "rooms": [{"id": "A", "purpose": "x"}, {"id": "B", "purpose": "y", "payoff": "z"}],
+               "connections": [{"from": "A", "to": "B", "two_way": False}]}
+        self.assertIn("RM_NO_RETURN", self.jr.check_rooms(sec).signatures())
+
+    def test_github_model_is_static_source_analysis_only(self):
+        doc = self.fj.journey_github_model()
+        self.assertEqual(evidence.method_for_document(doc), "static_source_analysis")
+        res = runner.run_document(doc)
+        self.assertEqual(res[0]["envelope"]["verification_method"], "static_source_analysis")
+        self.assertFalse(evidence.can_close_headset_complaint(res[0]["envelope"]))
+
+
 if __name__ == "__main__":
     unittest.main()
