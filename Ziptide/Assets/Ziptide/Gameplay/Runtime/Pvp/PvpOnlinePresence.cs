@@ -38,6 +38,8 @@ namespace Ziptide.Gameplay
             public Transform root, head, lHand, rHand, weapon;
             public SuitAvatar suit;
             public RemotePvpTarget target;
+            public Transform prop;
+            public int propKind = -2;
             public float lastSeen;
         }
 
@@ -99,7 +101,7 @@ namespace Ziptide.Gameplay
                     lHandRot = _lHand != null ? _lHand.rotation : _head.rotation,
                     rHandPos = _rHand != null ? _rHand.position : _head.position,
                     rHandRot = _rHand != null ? _rHand.rotation : _head.rotation,
-                    heldWeapon = -1, // weapon-in-hand display is A6.2 polish
+                    heldWeapon = HeldWeapon(), // the others see what is in your right hand
                 });
             }
 
@@ -146,6 +148,7 @@ namespace Ziptide.Gameplay
             }
             r.lastSeen = Time.time;
             if (r.target != null) r.target.FollowHead(m.headPos);
+            ShowHeld(r, m);
             if (r.suit != null)
             {
                 // The sender uses the head position as a missing-controller sentinel.
@@ -157,6 +160,66 @@ namespace Ziptide.Gameplay
             r.head.SetPositionAndRotation(m.headPos, m.headRot);
             r.lHand.SetPositionAndRotation(m.lHandPos, m.lHandRot);
             r.rHand.SetPositionAndRotation(m.rHandPos, m.rHandRot);
+        }
+
+        // ── What is in my right hand (sent with the pose) / what the others hold (drawn) ──────────────
+        private UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInputInteractor[] _hands;
+        private float _handsScanAt;
+
+        private int HeldWeapon()
+        {
+            if (_hands == null || Time.time >= _handsScanAt)
+            {
+                _hands = FindObjectsOfType<UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInputInteractor>();
+                _handsScanAt = Time.time + 2f;
+            }
+            foreach (var h in _hands)
+            {
+                if (h == null || !h.hasSelection || !h.name.ToLowerInvariant().Contains("right")) continue;
+                foreach (var sel in h.interactablesSelected)
+                {
+                    var c = sel as Component;
+                    int kind = c != null ? WeaponKind(c.gameObject) : -1;
+                    if (kind >= 0) return kind;
+                }
+            }
+            return -1;
+        }
+
+        private static int WeaponKind(GameObject g)
+        {
+            if (g.GetComponentInChildren<TaserDartGunRuntime>() != null) return (int)PvpWeapon.Taser;
+            if (g.GetComponentInChildren<GravityGunRuntime>() != null) return (int)PvpWeapon.Gravity;
+            if (g.GetComponentInChildren<PrismBeamRuntime>() != null) return (int)PvpWeapon.PrismBeam;
+            if (g.GetComponentInChildren<SonicThumperRuntime>() != null) return (int)PvpWeapon.SonicThumper;
+            if (g.GetComponentInChildren<StaticNetGunRuntime>() != null) return (int)PvpWeapon.StaticNet;
+            if (g.GetComponentInChildren<MeleeWeaponRuntime>() != null) return (int)PvpWeapon.BreakerBlade;
+            return -1;
+        }
+
+        /// <summary>A simple weapon-coloured block in the remote player's right hand, so kids can see
+        /// who is armed with what. Rebuilt only when the held weapon changes.</summary>
+        private void ShowHeld(Remote r, PlayerPoseMsg m)
+        {
+            if (m.heldWeapon != r.propKind)
+            {
+                if (r.prop != null) Destroy(r.prop.gameObject);
+                r.prop = null;
+                r.propKind = m.heldWeapon;
+                if (m.heldWeapon >= 0)
+                {
+                    var kind = (PvpWeapon)m.heldWeapon;
+                    bool blade = kind == PvpWeapon.BreakerBlade || kind == PvpWeapon.TidePike;
+                    var go = Part(r.root, "HeldWeapon", Vector3.zero, Vector3.zero,
+                        blade ? new Vector3(0.03f, 0.03f, 0.7f) : new Vector3(0.05f, 0.09f, 0.24f),
+                        PvpFireFeed.ColorOf(kind));
+                    Emissive(go, PvpFireFeed.ColorOf(kind) * 0.6f);
+                    r.prop = go.transform;
+                }
+            }
+            if (r.prop == null || m.rHandPos == m.headPos) { if (r.prop != null) r.prop.gameObject.SetActive(false); return; }
+            r.prop.gameObject.SetActive(true);
+            r.prop.SetPositionAndRotation(m.rHandPos + m.rHandRot * new Vector3(0f, -0.02f, 0.1f), m.rHandRot);
         }
 
         // ── Remote avatar (primitive-built, PlayerAvatarRig palette) ─────────────────────────────

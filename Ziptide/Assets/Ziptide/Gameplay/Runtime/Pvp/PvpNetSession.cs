@@ -198,6 +198,7 @@ namespace Ziptide.Gameplay
                 int victim = NetSlots.LocalIndexOf(m.targetId, me);
                 _dir?.RegisterExternalKill(killer, victim);
                 PvpOnlinePresence.Instance?.MarkDown(m.targetId, (float)PvpRules.SpawnProtectionSeconds + 0.5f);
+                if (m.attackerId == me) Say("YOU TAGGED " + NetSlots.Label(m.targetId) + "!");
                 Debug.Log("ZIPTIDE: NET_KILL killer=" + NetSlots.Label(m.attackerId) + " victim=" + NetSlots.Label(m.targetId));
             }
         }
@@ -213,6 +214,7 @@ namespace Ziptide.Gameplay
             {
                 attackerId = killerSeat, targetId = me, weapon = PvpWeapon.Taser, amount = 0, killed = true,
             });
+            Say("TAGGED BY " + NetSlots.Label(killerSeat) + " - back in the fight");
             Debug.Log("ZIPTIDE: NET_KILL killer=" + NetSlots.Label(killerSeat) + " victim=" + NetSlots.Label(me) + " (me)");
         }
 
