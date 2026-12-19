@@ -1,3 +1,9 @@
+## Arena UI pass | 2026-12-19 later | Claude local session (stopped at Terry's request)
+
+- Branch `claude/arena-multiplayer` (D:/Ziptide-arena) now also has TEAM vs SPIKES (fast-forwarded from claude/arena-coop), the holo UI kit (Gameplay/Runtime/UI: HoloUi, HoloTile) with the redesigned match board, the 3-2-1 countdown, hit markers, the podium card and Spike health pips. Plan of 30: docs/design/SIDE_GAMES_30.md (status column). Board preview: docs/design/match_board_v2_preview.png.
+- Proof: arena PlayMode 8/8. EditMode 1751/1752. **OPEN, fix first:** ResourceDisciplineTests flags Gameplay/Runtime/UI/HoloUi.cs (one static shared Material + synthesized AudioClips, created once on purpose). Add a reviewed reason to the ExemptionLedger, or add cleanup, and re-run EditMode.
+- No APK yet (Terry asked: no build for now). Build later with ZIPTIDE_FAMILY_QA=1 (package com.terrymaloney.ziptest), then run tools/family_quest_install.ps1 -Launch.
+- Next from the list: #7 the same kit on the Lodge menu, Claims and the Home Hub (their tests look tiles up by `Tile_<label>` names; keep those names).
 ## Family arena + Spike bots | 2026-12-19 | Claude local session
 
 - Base: `claude/gpt-wip-snapshot-20261219` = GPT's C:/Ziptide-gpt working tree (gpt/family-night-1212 ac29cfd2 + uncommitted) captured with a temporary index; GPT's folder untouched. Branches: `claude/arena-multiplayer` (PvP online + Spike bots + music), `claude/arena-coop` (TEAM vs SPIKES on top). Worktrees D:/Ziptide-arena, D:/Ziptide-coop.
