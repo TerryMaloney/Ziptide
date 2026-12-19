@@ -13,7 +13,11 @@ section of `docs/TWO_QUEST_SETUP.md` (A6 v1 was presence only).
 3. **Everyone presses GO ONLINE** on the match board. The board's NET line shows
    `In room 3/4 - you are P2`. Up to four headsets. Each arena is its own room, so a kid in another arena
    never shows up as a ghost.
-4. **Play.** Online is free-for-all: everyone against everyone, no bots. Each player spawns at their
+4. **Pick the game** with the **TEAM vs SPIKES** tile under GO ONLINE (anyone can flip it; the whole room follows):
+   - **TEAM vs SPIKES (on):** everyone together against waves of Spike bots run by one headset (the host).
+     Spikes hunt whoever is closest, no friendly fire, getting tagged just respawns you. The HUD shows the
+     team's wave, enemies left and score.
+   - **EVERYONE vs EVERYONE (off):** free-for-all, no bots. Each player spawns at their
    own spot and wears a coloured nameplate (P1 teal, P2 amber, P3 green, P4 magenta). The HUD lists every
    seat's score. "YOU TAGGED P3!" / "TAGGED BY P1" pops up on the HUD. First to the kill target wins,
    then a rematch starts.
@@ -58,9 +62,16 @@ See `docs/audio/AUDIO_WORKFLOW.md` and the licence ledger entries `suno-neon-hor
   First family session = the real test. Watch logcat for `ZIPTIDE: NET_SEAT`, `NET_SEATED`,
   `NET_HIT_SENT`, `NET_HIT_TAKEN`, `NET_KILL`, `PVP_BOT_SPIKE`.
 
+## TEAM vs SPIKES (co-op)
+
+- The Photon master (host) runs Spike-only Horde waves (CoopRules.WaveSpikes: more Spikes for bigger rooms,
+  capped at 3 for Quest performance). Its bots target the nearest human on any headset.
+- Every other headset shows CoopBotPuppet Spikes that glide to the host's 10 Hz snapshots and play its poses.
+  Hits on a puppet go to the host (CoopMsg BotHit), which owns the Spike's health. Host bolts are drawn
+  everywhere. A bolt that reaches another headset's player sends that headset the hit.
+- Messages ride the optional IPvpCoopChannel (Photon event 16) so existing transports are unchanged.
+- If the host leaves, the next master starts a fresh wave.
+
 ## Next (not built)
 
-- **Co-op vs Spike bots online** (everyone vs the bots; Horde together). This needs host-run bots
-  replicated to the others: bot pose/state messages, bots targeting any player, and hits on bots sent to
-  the host.
 - Voice chat, a room-code picker (today: one room per arena), and held-weapon models instead of blocks.
