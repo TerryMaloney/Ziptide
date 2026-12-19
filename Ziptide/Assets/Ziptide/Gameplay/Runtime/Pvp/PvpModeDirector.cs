@@ -48,6 +48,15 @@ namespace Ziptide.Gameplay
         private readonly List<bool> _creatureWasAlive = new List<bool>();
         private float _nextWaveAt;
         private bool _betweenWaves;
+        private bool _coopHost, _coopClient; // TEAM vs SPIKES: the host runs the waves, the others mirror them
+
+        /// <summary>Host side of TEAM vs SPIKES: the wave numbers the session mirrors to the room.</summary>
+        public bool TryGetHorde(out int wave, out int alive, out int score, out bool between)
+        {
+            wave = _horde != null ? _horde.Wave : 0; alive = _horde != null ? _horde.Alive : 0;
+            score = _horde != null ? _horde.Score : 0; between = _betweenWaves;
+            return _horde != null && _coopHost;
+        }
 
         // Zones (patcher-baked under __PVP_ZONES) + runtime visuals.
         private struct Zone { public string Id; public Vector3 Pos; public float Radius; public Renderer Ring; }
@@ -140,7 +149,10 @@ namespace Ziptide.Gameplay
             // Family arena (online, seated): humans only, free-for-all deathmatch, all four seats sized
             // so any remote seat maps to a valid combatant index. The other modes are player-0-centric.
             bool online = PvpNetHub.InSeatedRoom;
-            if (online) _mode = PvpModeKind.Deathmatch;
+            bool coop = online && PvpNetSession.CoopOnline;
+            _coopHost = coop && PvpNetHub.Active.IsHost;
+            _coopClient = coop && !_coopHost;
+            if (online) _mode = coop ? PvpModeKind.Horde : PvpModeKind.Deathmatch;
 
             int lobbyBots = online ? 0
                 : ArenaModeSetup.UsesLobbyBots(_mode) ? Mathf.Clamp(ArenaMatchConfig.BotCount, 1, 3) : 0;
@@ -165,6 +177,7 @@ namespace Ziptide.Gameplay
                     BuildFragment();
                     break;
                 case PvpModeKind.Horde:
+                    if (_coopClient) { _status = "TEAM vs SPIKES - joining the host's wave"; break; }
                     _horde = new HordeState();
                     _betweenWaves = true;
                     _nextWaveAt = Time.time + hordeWaveDelay;
@@ -263,7 +276,10 @@ namespace Ziptide.Gameplay
             {
                 case PvpModeKind.KingOfTheHill: TickKoth(); break;
                 case PvpModeKind.FragmentRush: TickFragment(); break;
-                case PvpModeKind.Horde: TickHorde(); break;
+                case PvpModeKind.Horde:
+                    if (_coopClient) _status = PvpNetSession.Instance != null ? PvpNetSession.Instance.CoopStatus : "";
+                    else TickHorde();
+                    break;
                 case PvpModeKind.GunGame:
                     if (_gunGame != null)
                     {
@@ -347,7 +363,7 @@ namespace Ziptide.Gameplay
             if (_horde == null) return;
             if (_betweenWaves)
             {
-                _status = "HORDE  wave " + (_horde.Wave + 1) + " incoming…  score " + _horde.Score;
+                _status = (_coopHost ? "TEAM vs SPIKES" : "HORDE") + "  wave " + (_horde.Wave + 1) + " incoming…  score " + _horde.Score;
                 if (Time.time >= _nextWaveAt) StartWave();
                 return;
             }
@@ -362,7 +378,7 @@ namespace Ziptide.Gameplay
                     if (_horde.RegisterDown()) { OnWaveClear(); return; }
                 }
             }
-            _status = "HORDE  wave " + _horde.Wave + "  left " + _horde.Alive + "  score " + _horde.Score;
+            _status = (_coopHost ? "TEAM vs SPIKES" : "HORDE") + "  wave " + _horde.Wave + "  left " + _horde.Alive + "  score " + _horde.Score;
         }
 
         private void StartWave()
@@ -374,9 +390,10 @@ namespace Ziptide.Gameplay
             _creatureWasAlive.Clear();
             if (_bots.Count > 1) _bots.RemoveRange(1, _bots.Count - 1);
 
-            int wave = _horde.NextWave();
-            int nBots = HordeState.WaveBots(wave);
-            var creatures = HordeState.WaveCreatures(wave);
+            // TEAM vs SPIKES: Spikes only (creatures aren't mirrored), more of them for bigger rooms.
+            int wave = _coopHost ? _horde.NextWave(CoopRules.WaveSpikes(_horde.Wave + 1, PvpNetHub.Roster.Length)) : _horde.NextWave();
+            int nBots = _coopHost ? _horde.Alive : HordeState.WaveBots(wave);
+            var creatures = _coopHost ? new List<string>() : HordeState.WaveCreatures(wave);
 
             var arenaBot = _bots.Count > 0 ? _bots[0] : null;
             for (int i = 0; i < nBots; i++)

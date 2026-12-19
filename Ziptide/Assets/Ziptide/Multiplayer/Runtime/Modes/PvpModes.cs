@@ -173,6 +173,16 @@ namespace Ziptide.Multiplayer.Modes
             return Wave;
         }
 
+        /// <summary>Start the next wave with an explicit enemy count (TEAM vs SPIKES: Spikes only, sized to
+        /// the room — see CoopRules.WaveSpikes). Same scoring as the solo wave.</summary>
+        public int NextWave(int enemies)
+        {
+            Wave++;
+            Alive = enemies < 1 ? 1 : enemies;
+            WaveActive = true;
+            return Wave;
+        }
+
         /// <summary>An enemy went down. True = the wave is CLEAR (scene celebrates, then NextWave).</summary>
         public bool RegisterDown()
         {

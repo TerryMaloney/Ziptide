@@ -23,6 +23,10 @@ namespace Ziptide.Gameplay
         public bool ScanActive => IsAlive;
 
         private CapsuleCollider _body;
+        private Transform _head;
+
+        /// <summary>The remote player's head (what a host-run Spike aims at in TEAM vs SPIKES).</summary>
+        public Transform Head => _head;
         private float _downUntil;
         private float _flashUntil;
         private TextMesh _tag;
@@ -41,6 +45,9 @@ namespace Ziptide.Gameplay
             _body.height = 1.7f;
             _body.direction = 1;
 
+            _head = new GameObject("HeadPoint").transform;
+            _head.SetParent(transform, false);
+
             var tagGo = new GameObject("SeatTag");
             tagGo.transform.SetParent(transform, false);
             _tag = tagGo.AddComponent<TextMesh>();
@@ -58,6 +65,7 @@ namespace Ziptide.Gameplay
             if (_body == null) return;
             // Collider centre sits mid-torso; clamp so a crouching kid is still one solid body.
             _body.transform.position = headPos + Vector3.down * 0.75f;
+            if (_head != null) _head.position = headPos;
             if (_tag != null) _tag.transform.position = headPos + Vector3.up * 0.32f;
         }
 
@@ -74,6 +82,7 @@ namespace Ziptide.Gameplay
         {
             if (!IsAlive) return;
             _flashUntil = Time.time + 0.2f;
+            if (PvpNetSession.CoopOnline) return; // TEAM vs SPIKES: no friendly fire
             PvpNetSession.Instance?.SendHitTo(Seat, weapon);
         }
 

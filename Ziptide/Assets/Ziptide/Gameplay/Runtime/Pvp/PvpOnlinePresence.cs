@@ -45,6 +45,19 @@ namespace Ziptide.Gameplay
 
         public static PvpOnlinePresence Instance { get; private set; }
 
+        /// <summary>Nearest live remote player's head to <paramref name="from"/>, or null (TEAM vs SPIKES targeting).</summary>
+        public Transform NearestRemoteHead(Vector3 from)
+        {
+            Transform best = null;
+            float bestD = float.MaxValue;
+            foreach (var r in _remotes.Values)
+            {
+                if (r.target == null || !r.target.IsAlive || r.target.Head == null) continue;
+                float d = (r.target.Head.position - from).sqrMagnitude;
+                if (d < bestD) { bestD = d; best = r.target.Head; }
+            }
+            return best;
+        }
         /// <summary>The room announced that seat went down: its hitbox ignores hits until respawn.</summary>
         public void MarkDown(int seat, float seconds)
         {

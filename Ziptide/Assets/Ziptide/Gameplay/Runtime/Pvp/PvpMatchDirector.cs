@@ -77,6 +77,9 @@ namespace Ziptide.Gameplay
         public void ReportDeath(int killedIndex)
         {
             if (_match == null || _match.Phase != PvpPhase.Active) return;
+            // TEAM vs SPIKES: a player going down is a respawn, not a point for anyone.
+            if (killedIndex == 0 && PvpNetHub.InSeatedRoom && PvpNetSession.CoopOnline)
+            { Debug.Log("ZIPTIDE: COOP_PLAYER_DOWN"); return; }
             int killer = PvpHitSource.Current;
             bool unknown = killer < 0 || killer == killedIndex || killer >= _playerCount;
             // Online the 1v1 inference would hand the point to a random headset: no credit instead.

@@ -113,6 +113,31 @@ namespace Ziptide.Gameplay
 
         private PvpBotSpikeVisual _spike;
 
+        // ── TEAM vs SPIKES (host only) ─────────────────────────────────────────────────────────────
+        /// <summary>Set by the online session on the host: returns the nearest REMOTE player's head for a bot
+        /// at the given position (or null). The bot then hunts whichever human is closest.</summary>
+        public static System.Func<Vector3, Transform> RemoteTargetPicker;
+        /// <summary>Host mirror hook: (bot, muzzle origin, bolt velocity) on every shot.</summary>
+        public static event System.Action<PvpBot, Vector3, Vector3> BoltFired;
+        /// <summary>Stable id for mirroring this bot to other headsets.</summary>
+        public int NetId => GetInstanceID();
+        /// <summary>What Spike is doing right now (for the mirror).</summary>
+        public string Pose => _spike != null ? _spike.Pose : (IsAlive ? "Idle" : "Defeat");
+        private Transform _localHead;
+        private float _nextTargetPick;
+
+        private void PickTarget()
+        {
+            if (RemoteTargetPicker == null || Time.time < _nextTargetPick) return;
+            _nextTargetPick = Time.time + 0.5f;
+            if (_localHead == null) _localHead = _player;
+            Transform best = _localHead;
+            float bestD = best != null ? (best.position - transform.position).sqrMagnitude : float.MaxValue;
+            var remote = RemoteTargetPicker(transform.position);
+            if (remote != null && (remote.position - transform.position).sqrMagnitude < bestD) best = remote;
+            if (best != null && best != _player) { _player = best; _lastPlayerPos = best.position; }
+        }
+
         private void Start()
         {
             PvpMatchDirector.Instance?.Register(this);
@@ -171,6 +196,7 @@ namespace Ziptide.Gameplay
                 return;
             }
             if (_player == null) { FindPlayer(); if (_player == null) return; }
+            PickTarget();
             if (_brain == null) return;
 
             // ── PERCEIVE ─────────────────────────────────────────────────────
@@ -356,7 +382,11 @@ namespace Ziptide.Gameplay
             dir.Normalize();
             var go = new GameObject("PvpBolt");
             go.transform.position = origin + dir * 0.6f;
-            go.AddComponent<PvpBolt>().Init(dir * boltSpeed, _playerCombatant, _player, playerIndex);
+            var remote = _player.GetComponentInParent<RemotePvpTarget>();
+            var bolt = go.AddComponent<PvpBolt>();
+            if (remote != null) bolt.InitRemote(dir * boltSpeed, _player, remote.Seat, playerIndex);
+            else bolt.Init(dir * boltSpeed, _playerCombatant, _player, playerIndex);
+            BoltFired?.Invoke(this, go.transform.position, dir * boltSpeed);
             Debug.Log("ZIPTIDE: PVP_BOT_FIRE");
         }
 
@@ -493,7 +523,7 @@ namespace Ziptide.Gameplay
         {
             while (t != null)
             {
-                if (t.name == "XR Origin" || t.GetComponent<PvpPlayer>() != null) return true;
+                if (t.name == "XR Origin" || t.GetComponent<PvpPlayer>() != null || t.GetComponent<RemotePvpTarget>() != null) return true;
                 t = t.parent;
             }
             return false;

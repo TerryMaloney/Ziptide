@@ -51,6 +51,7 @@ namespace Ziptide.Gameplay
         private TextMesh _rules;
         private TextMesh _netLabel;
         private Renderer _onlineTile;
+        private Renderer _coopTile;
         private static readonly Color OnlineColor = new Color(0.20f, 0.30f, 0.55f);
         private static readonly Color OnlineLive = new Color(0.90f, 0.55f, 0.20f);
         private static readonly string[] Difficulties = { "rookie", "regular", "veteran", "nightmare" };
@@ -189,6 +190,13 @@ namespace Ziptide.Gameplay
                     Debug.Log("ZIPTIDE: LOBBY_ONLINE_START room=" + room + " ok=" + ok);
                 }
             });
+            // TEAM vs SPIKES: anyone in the room flips it, the whole room follows (PvpNetSession.SetCoop).
+            _coopTile = MakeTile("TEAM vs SPIKES", pos + new Vector3(0f, -(TileH + RowGap) - 0.12f, 0f), OnlineColor, () =>
+            {
+                var session = PvpNetSession.Ensure();
+                session.SetCoop(!PvpNetSession.CoopOnline);
+                Debug.Log("ZIPTIDE: LOBBY_COOP on=" + PvpNetSession.CoopOnline);
+            });
             var netGo = MakeLabel("", pos + new Vector3(0f, -0.22f, -0.05f), 0.009f);
             _netLabel = netGo.GetComponent<TextMesh>();
         }
@@ -202,6 +210,8 @@ namespace Ziptide.Gameplay
                     + (Ziptide.Multiplayer.PvpNetHub.IsOnline ? "" : "\nPlay together: everyone in this arena presses GO ONLINE");
             if (_onlineTile != null)
                 Paint(_onlineTile.gameObject, Ziptide.Multiplayer.PvpNetHub.IsOnline ? OnlineLive : OnlineColor);
+            if (_coopTile != null)
+                Paint(_coopTile.gameObject, PvpNetSession.CoopOnline ? OnlineLive : OnlineColor);
 
             // DS-09 evidence (log-only, 1 Hz, only while a ray points near the board): what the ray
             // ACTUALLY hits + board facing. Distinguishes facing/occlusion/layer/manager faults —

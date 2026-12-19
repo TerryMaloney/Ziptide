@@ -25,9 +25,9 @@ namespace ZiptideNet
     /// IPvpTransport over PUN2 RaiseEvent (one byte code per message kind, payload = object[]).
     /// Host = Photon MasterClient. Registered with <see cref="PvpNetHub"/> by <see cref="PhotonPvpLauncher"/>.
     /// </summary>
-    public sealed class PhotonPvpTransport : IPvpTransport, IOnEventCallback
+    public sealed class PhotonPvpTransport : IPvpTransport, IPvpCoopChannel, IOnEventCallback
     {
-        private const byte EvPose = 11, EvFire = 12, EvHit = 13, EvScore = 14, EvWall = 15;
+        private const byte EvPose = 11, EvFire = 12, EvHit = 13, EvScore = 14, EvWall = 15, EvCoop = 16;
 
         public PvpNetRole Role => PhotonNetwork.IsMasterClient ? PvpNetRole.Host : PvpNetRole.Client;
         public bool IsHost => PhotonNetwork.IsMasterClient;
@@ -40,6 +40,13 @@ namespace ZiptideNet
         public event Action<HitMsg> OnHit;
         public event Action<ScoreMsg> OnScore;
         public event Action<WallMsg> OnWall;
+        public event Action<CoopMsg> OnCoop;
+
+        // Team vs Spikes: bot snapshots are fire-and-forget (the next one replaces them); the rest is reliable.
+        public void SendCoop(CoopMsg m) => PhotonNetwork.RaiseEvent(EvCoop, new object[]
+        {
+            (int)m.kind, m.a, m.b, m.c, m.pos, m.dir, m.f
+        }, ToOthers, m.kind == CoopKind.Bot ? Unreliable : Reliable);
 
         private static readonly RaiseEventOptions ToOthers = new RaiseEventOptions { Receivers = ReceiverGroup.Others };
         private static readonly SendOptions Unreliable = new SendOptions { Reliability = false };
@@ -108,6 +115,13 @@ namespace ZiptideNet
                     {
                         score0 = (int)d[0], score1 = (int)d[1],
                         phase = (PvpPhase)(int)d[2], winnerIndex = (int)d[3],
+                    });
+                    break;
+                case EvCoop:
+                    OnCoop?.Invoke(new CoopMsg
+                    {
+                        kind = (CoopKind)(int)d[0], a = (int)d[1], b = (int)d[2], c = (int)d[3],
+                        pos = (Vector3)d[4], dir = (Vector3)d[5], f = (float)d[6],
                     });
                     break;
                 case EvWall:

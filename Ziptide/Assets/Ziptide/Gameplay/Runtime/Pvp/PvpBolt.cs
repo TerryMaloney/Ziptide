@@ -17,6 +17,22 @@ namespace Ziptide.Gameplay
         private float _life = 4f;
         private int _sourceIndex = 1;   // firer's combatant index — kill credit in N-way matches
         private const float HitRadius = 0.55f;
+        private int _remoteSeat = -1;   // TEAM vs SPIKES host: the target is another headset's player
+        private bool _visualOnly;       // mirror on a non-host headset: looks real, never hits
+
+        /// <summary>Host: a Spike shoots at a REMOTE player; reaching their head sends the hit to their headset.</summary>
+        public void InitRemote(Vector3 velocity, Transform head, int seat, int sourceIndex)
+        {
+            Init(velocity, null, head, sourceIndex);
+            _remoteSeat = seat;
+        }
+
+        /// <summary>Non-host headsets: the host's bolt, drawn and blocked by walls, but harmless.</summary>
+        public void InitVisual(Vector3 velocity)
+        {
+            Init(velocity, null, null, -1);
+            _visualOnly = true;
+        }
 
         public void Init(Vector3 velocity, PvpPlayer target, Transform head, int sourceIndex = 1)
         {
@@ -59,7 +75,7 @@ namespace Ziptide.Gameplay
             if (d > 0.0001f && Physics.Raycast(transform.position, step / d, out var hit, d, ~0, QueryTriggerInteraction.Ignore))
             {
                 var col = hit.collider;
-                bool isBot = col != null && col.GetComponentInParent<PvpBot>() != null;
+                bool isBot = col != null && (col.GetComponentInParent<PvpBot>() != null || col.GetComponentInParent<CoopBotPuppet>() != null);
                 bool isPlayer = col != null && IsRig(col.transform);
                 if (col != null && !isBot && !isPlayer) { Destroy(gameObject); return; }
             }
@@ -68,11 +84,13 @@ namespace Ziptide.Gameplay
             _life -= Time.deltaTime;
             if (_life <= 0f) { Destroy(gameObject); return; }
 
+            if (_visualOnly) return;
             Vector3 hp = _head != null ? _head.position
                        : (_target != null ? _target.transform.position : transform.position);
             if (Vector3.Distance(transform.position, hp) <= HitRadius)
             {
-                if (_target != null)
+                if (_remoteSeat >= 0) PvpNetSession.Instance?.SendSpikeHit(_remoteSeat);
+                else if (_target != null)
                 {
                     PvpHitSource.Report(_sourceIndex);
                     _target.ReceiveHit(PvpWeapon.Taser, transform.position, _velocity.sqrMagnitude > 0.001f ? _velocity.normalized : Vector3.forward);
@@ -85,7 +103,7 @@ namespace Ziptide.Gameplay
         {
             while (t != null)
             {
-                if (t.name == "XR Origin" || t.GetComponent<PvpPlayer>() != null) return true;
+                if (t.name == "XR Origin" || t.GetComponent<PvpPlayer>() != null || t.GetComponent<RemotePvpTarget>() != null) return true;
                 t = t.parent;
             }
             return false;

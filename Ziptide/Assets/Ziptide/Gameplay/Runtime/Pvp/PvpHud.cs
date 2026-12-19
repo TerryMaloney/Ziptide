@@ -79,6 +79,15 @@ namespace Ziptide.Gameplay
         private static string OnlineBoard(PvpMatchDirector dir, int hp, string modeLine)
         {
             int me = PvpNetHub.LocalSeat;
+            if (PvpNetSession.CoopOnline)
+            {
+                var team = new System.Text.StringBuilder("TEAM vs SPIKES  -  YOU ARE ").Append(NetSlots.Label(me))
+                    .Append("  (").Append(PvpNetHub.Roster.Length).Append(" players)");
+                team.Append("\nHP ").Append(hp).Append('/').Append(PvpRules.MaxHealth).Append(modeLine);
+                string b = PvpNetSession.Instance != null ? PvpNetSession.Instance.Banner : "";
+                if (b.Length > 0) team.Append('\n').Append(b);
+                return team.ToString();
+            }
             var sb = new System.Text.StringBuilder("FAMILY ARENA  -  YOU ARE ").Append(NetSlots.Label(me));
             sb.Append("\nHP ").Append(hp).Append('/').Append(PvpRules.MaxHealth).Append("   ");
             foreach (int seat in PvpNetHub.Roster)
