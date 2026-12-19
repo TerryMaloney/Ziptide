@@ -25,5 +25,13 @@ Folder: `C:\ZiptideAI\work\audio_gen\cyberprospect_20261219\`. **Status: awaitin
 | 4 Choir in the Static | Genome A's wordless choir over cyberpunk grit (vocals allowed in the negative prompt) | wordless choir pad, gritty synth bass, radio static, string drones, tide sounds, sacred awe, 76 BPM |
 | 5 Dark Prospector | tension bed: modular pulse, insects, cold neon shimmer | low modular synth sequence, sparse metallic hits, sub drone, alien insects, neon shimmer, wilderness tension |
 
-Next once Terry picks: lock the winning prompt as the "cyber-awe" strand beside Genomes A/B in
-`docs/design/FIRST_HOUR_MUSIC_DIRECTION.md`, then generate W000/W001 beds from it.
+**Terry's verdict (2026-12-19):** "not great, okay for now." None picked. Cause: quick tag prompts
+with no composer thinking behind them. New rule: composer brief first (`AUDIO_WORKFLOW.md` §3a).
+Terry's cyberpunk reference is his Suno track "Neon Horizon", now the W001 Toxic City test bed.
+
+## 2026-12-19 — Imported: Neon Horizon (Suno, Terry)
+
+- `aud_music_w001_toxiccity_bed.ogg` → `ToxicCityAudioProfile` (W001 Toxic City). Terry: "fine at
+  least for testing", will refine later.
+- `aud_music_sandbox_bed.ogg` (second take) → `SandboxAudioProfile` (Sandbox Test Lab).
+- Licence: `suno-neon-horizon` in the manifest, HOLD (free tier vs Pro at 2026-07-18 unrecorded).

@@ -56,6 +56,54 @@ sidecar with the WAV forever**; it is the provenance record §9 of the master pl
 Log tags (grep-able like the runtime ones): `ZIPTIDE: AUDIOGEN_GPU / AUDIOGEN_LOADED / AUDIOGEN_OK /
 AUDIOGEN_RELEASED / AUDIOGEN_FAIL reason=…`.
 
+## 3a. COMPOSER BRIEF FIRST — required before any music prompt (Terry, 2026-12-19)
+
+Terry's verdict on the first quick-prompt sketches: "okay for now, not great". The rule from now on:
+**work like a film composer scoring a scene, then prompt.** No music generation without a brief.
+
+1. **Research the film answer.** Ask: if this environment and story beat were a scene in a film,
+   how would it be scored? Look up (web search) real scores for comparable places and moments:
+   which films, which composers, what instrumentation, tempo, harmony and production techniques they
+   used, and why it works. At least three concrete references, with what each contributes.
+2. **Read the story.** Pull the world's row from `docs/storyboard/v2/WORLD_CATALOG_V2.md`, its people,
+   system and verb, plus `STORY_BIBLE_V2.md` for what the player knows and feels at that point.
+   For a boss or set piece, also the encounter's stages.
+3. **Write the brief** in `docs/audio/briefs/<cue_id>.md`, with these sections:
+   - *Scene:* where, when (time of day, weather), what the player is doing, how long they stay.
+   - *Emotional arc:* what the player should feel entering, after a minute and on the tenth loop.
+   - *Story subtext:* what the music knows that the player doesn't yet (foreshadowing, motifs).
+   - *Sound world:* the environment's own materials turned into instruments (canal water, neon hum,
+     rusted pipes, crystal, Bloom), plus the score's instruments.
+   - *Staging:* foreground / midground / background (the separation clause in
+     `FIRST_HOUR_MUSIC_DIRECTION.md` §1a-C); what must stay empty so gameplay sound reads.
+   - *Musical terms:* tempo, key/mode, meter, harmonic language, dynamics across the loop, kinship
+     tier (K0-K3) and strand (A intimate / B soar / cyber).
+   - *References:* the films/tracks from step 1 and the in-house references (below).
+   - *Avoid:* what would break it (horror register, vocals, busy percussion under dialogue …).
+4. **Compile the prompt** from the brief: the brief's nouns become tags in the §4 order; the Avoid
+   list becomes the negative prompt. Several prompt variants from one brief, not one prompt.
+5. **Generate, listen, log.** Every batch goes in `PROMPTS_LOG.md` with the brief's path and Terry's
+   verdict. Revise the brief, not just the prompt.
+
+The same brief feeds Suno/AIVA when a cue needs a real melody (§4).
+
+**In-house references (Terry's):**
+- **Cyberpunk:** "Neon Horizon" (Suno, now the W001 Toxic City test bed) is the cyberpunk reference.
+- **Awe / wilderness:** the *Prospect* (2018) score; Genomes A/B in `FIRST_HOUR_MUSIC_DIRECTION.md`.
+- **Tonal anchor:** `Zerogravity_Bloom_Favorite_1.wav` (dreamy, floating, mid-tempo).
+
+## 3b. Music wired in the game today
+
+| World pack | Profile | Clip | Status |
+|---|---|---|---|
+| `ToxicCity` (W001) | `ToxicCityAudioProfile` | `Clips/Music/aud_music_w001_toxiccity_bed.ogg` (Neon Horizon, 4:07 loop) | test only; licence on hold (`suno-neon-horizon`) |
+| `Sandbox` (Sandbox Test Lab) | `SandboxAudioProfile` | `Clips/Music/aud_music_sandbox_bed.ogg` (Neon Horizon 2nd take, 4:34 loop) | test only; licence on hold |
+| D0, W000, W002–W007, W009, W010, W012 | `DefaultCityAudioProfile` | `Zerogravity_Bloom_Favorite_1.wav` | placeholder |
+
+Imported tracks with a fade-out get looped the same way: cut the fade, then a 4 s equal-power
+crossfade of the tail into the head (`make_loop` in `generate_music.py`), then Vorbis q8 `.ogg`
+(Unity imports Streaming + Vorbis 0.6). Use OGG rather than WAV when the source is already lossy.
+
 ## 4. Prompting Stable Audio Open (it is not Suno)
 
 It was trained on Freesound and the Free Music Archive. What follows from that:

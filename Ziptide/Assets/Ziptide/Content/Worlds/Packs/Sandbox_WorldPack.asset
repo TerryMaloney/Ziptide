@@ -47,6 +47,6 @@ MonoBehaviour:
   gardens: []
   sockets: []
   deliberatelySilent: 1
-  audioProfile: {fileID: 0}
+  audioProfile: {fileID: 11400000, guid: 56ae9f450e734145ad6b511f00d227a2, type: 2}
   flagsRequired: []
   flagsGranted: []
