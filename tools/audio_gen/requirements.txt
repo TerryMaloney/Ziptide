@@ -1,0 +1,11 @@
+# Install torch first from the CUDA index (see setup_audio_gen.ps1), then these.
+diffusers
+transformers
+accelerate
+soundfile
+scipy
+einops
+pydub
+huggingface_hub
+sentencepiece
+torchsde

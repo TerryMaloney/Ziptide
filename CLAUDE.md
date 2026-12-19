@@ -138,5 +138,8 @@ only one Unity editor may have a given folder open.
   `FORGE_IV_CINEMATIC_PRESENCE.md`; its completed CP-0 rules are in
   `CINEMATIC_PRESENCE_CONSTITUTION.md`. Do not skip unfinished Forge III/device gates.
 - `docs/ZIPTIDE_MASTER_BUILD_PLAN.md` — long-term 80-world vision.
+- `docs/audio/AUDIO_WORKFLOW.md` — **local music/SFX generation** (Stable Audio Open on the RTX
+  3060: `tools/audio_gen/gen.ps1`), prompt recipes, VRAM rules (never during a headless build) and
+  the take → `Content/Audio/Clips/` → licence-manifest import path.
 - `docs/systems/SKYSCAPE_DESIGN.md` — **the Prospect bar.** Terry named the skyscape as one of the
   biggest things that drove him to make this game — read before touching any sky/vista/atmosphere work.
