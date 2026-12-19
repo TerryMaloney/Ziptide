@@ -26,7 +26,7 @@ What makes VR menus look and feel great (sources at the end):
 
 | # | Improvement | Status |
 |---|---|---|
-| 1 | **Holo UI kit** (`HoloUi`, `HoloTile`): dark glass face on a glowing rim, accent tab, Orbitron titles + Jura labels, one shared unlit material with per-tile colour blocks (Quest-cheap). | ✅ code, compile pending |
+| 1 | **Holo UI kit** (`HoloUi`, `HoloTile`): dark glass face on a glowing rim, accent tab, Orbitron titles + Jura labels, one shared unlit material with per-tile colour blocks (Quest-cheap). | ✅ PlayMode + rendered preview |
 | 2 | **Hover lifts the tile 3.5 cm toward you** and scales it up 4.5 %, the rim brightens, with a soft tick and a light buzz in that controller. | ✅ |
 | 3 | **Select presses it in**, flashes the rim white, plays a confirm chirp (a lower "deny" chirp on locked tiles) and a firm buzz. | ✅ |
 | 4 | **Clear states:** idle (dim teal), hover (bright teal), selected (amber), go (green), live (amber glow), locked (red, with the reason as the sub line). | ✅ |
@@ -41,14 +41,14 @@ What makes VR menus look and feel great (sources at the end):
 |---|---|---|
 | 9 | **Spike replaces the red orb bot** in every arena and mode, fully animated. | ✅ PlayMode proof |
 | 10 | **2–4 headsets in one arena:** seats P1–P4, own spawns, synced hits, kills and scores, held weapons, tag callouts. | ✅ PlayMode proof |
-| 11 | **TEAM vs SPIKES:** online co-op against host-run Spike waves, no friendly fire. | ✅ code, tests running |
-| 12 | **3-2-1 countdown** (big holo numbers + sound) at every match start and rematch; right now matches start instantly. | 🔨 |
-| 13 | **Hit markers:** a small "+1" pop and hit tick on every confirmed hit, so you know you landed it. | 🔨 |
-| 14 | **End-of-match podium card:** winner, everyone's score, best streak, with REMATCH / CHANGE MODE tiles, instead of one HUD line. | 🔨 |
+| 11 | **TEAM vs SPIKES:** online co-op against host-run Spike waves, no friendly fire. | ✅ PlayMode proof (host + mirror) |
+| 12 | **3-2-1 countdown** (big holo numbers + sound) at every match start and rematch; right now matches start instantly. | ✅ PlayMode proof |
+| 13 | **Hit markers:** a small "+1" pop and hit tick on every confirmed hit, so you know you landed it. | ✅ PlayMode proof |
+| 14 | **End-of-match podium card:** winner, everyone's score, best streak, with REMATCH / CHANGE MODE tiles, instead of one HUD line. | ✅ PlayMode proof |
 | 15 | **Per-mode music:** taiko vs cyber groove by mode, plus a short victory stinger. | ⬜ |
 | 16 | **Online modes beyond deathmatch:** King of the Hill and Team Deathmatch (2v2: kids vs dad) for humans. | ⬜ |
 | 17 | **Spike variety:** difficulty shows on the body (tint, glow speed), plus a big "boss Spike" every fifth co-op wave. | ⬜ |
-| 18 | **Readability for kids:** health pips above each Spike, a spawn-protection bubble, a respawn shimmer. | ⬜ |
+| 18 | **Readability for kids:** health pips above each Spike, a spawn-protection bubble, a respawn shimmer. | ✅ health pips (bubble/shimmer still ⬜) |
 | 19 | **Room roster panel** on the board: who is in the room, their seat colour and their score. | ⬜ |
 
 ## C. Race (Slipstream) and Fly (relay rings)

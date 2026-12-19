@@ -96,6 +96,35 @@ namespace Ziptide.Tests.PlayMode
             Assert.IsNull(GameObject.Find("__HitMarker"), "and it fades away");
         }
         [UnityTest]
+        public IEnumerator PodiumShowsWinnerAndRematchClearsIt_SpikesWearHealthPips()
+        {
+            var camGo = new GameObject("PodiumCam") { tag = "MainCamera" };
+            _spawned.Add(camGo);
+            camGo.AddComponent<Camera>().transform.position = new Vector3(1000, 1.6f, 1000);
+            var dirGo = new GameObject("PvpMatchDirector");
+            _spawned.Add(dirGo);
+            var dir = dirGo.AddComponent<PvpMatchDirector>();
+            var podium = PvpPodium.Ensure();
+            _spawned.Add(podium.gameObject);
+            yield return null;
+            dir.Reconfigure(2, 1);
+            dir.RegisterExternalKill(0, 1);
+            Assert.AreEqual(PvpPhase.Ended, dir.Phase);
+            Assert.IsNotNull(GameObject.Find("PodiumCard"), "the podium appears when the match ends");
+            dir.RematchNow();
+            yield return null;
+            Assert.IsNull(GameObject.Find("PodiumCard"), "and clears on rematch");
+
+            var bot = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            _spawned.Add(bot);
+            bot.transform.position = new Vector3(1010, 100, 1010);
+            var pvpBot = bot.AddComponent<PvpBot>();
+            yield return null;
+            var pips = bot.transform.Find("HealthPips");
+            Assert.IsNotNull(pips, "Spike shows its health");
+            Assert.AreEqual(PvpRules.MaxHealth, pips.childCount);
+        }
+        [UnityTest]
         public IEnumerator OnlineHitsKillsAndScoresAgreeFromSeatP2()
         {
             var dirGo = new GameObject("PvpMatchDirector");

@@ -125,6 +125,9 @@ namespace Ziptide.Gameplay
                 Rematch();
         }
 
+        /// <summary>The podium's REMATCH tile: skip the wait.</summary>
+        public void RematchNow() { if (_match != null && _match.IsOver) Rematch(); }
+
         private void Rematch()
         {
             _match = new PvpMatch(_playerCount, _killsToWin);

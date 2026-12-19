@@ -65,7 +65,7 @@ namespace Ziptide.Gameplay
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = name;
-            Object.Destroy(go.GetComponent<Collider>());
+            Object.DestroyImmediate(go.GetComponent<Collider>()); // never catch a ray or a sweep, even this frame
             go.transform.SetParent(parent, false);
             go.transform.localPosition = localPos;
             go.transform.localScale = size;

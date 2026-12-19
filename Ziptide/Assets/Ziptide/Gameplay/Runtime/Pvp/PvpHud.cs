@@ -21,6 +21,7 @@ namespace Ziptide.Gameplay
             if (_cam == null && Camera.main != null) _cam = Camera.main.transform;
             _player = FindObjectOfType<PvpPlayer>();
             BuildText();
+            PvpPodium.Ensure(); // end-of-match card (SIDE_GAMES_30 #14)
         }
 
         private void BuildText()

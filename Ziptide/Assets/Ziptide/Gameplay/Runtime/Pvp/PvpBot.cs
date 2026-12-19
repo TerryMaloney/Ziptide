@@ -109,9 +109,11 @@ namespace Ziptide.Gameplay
             }
             // The body is SpikeStalker (Terry, 2026-12-19). The capsule stays as the hitbox only.
             _spike = PvpBotSpikeVisual.Attach(transform, _renderer);
+            _pips = PvpHealthPips.Attach(transform, _combatant.MaxHealth, 1.3f);
         }
 
         private PvpBotSpikeVisual _spike;
+        private PvpHealthPips _pips;
 
         // ── TEAM vs SPIKES (host only) ─────────────────────────────────────────────────────────────
         /// <summary>Set by the online session on the host: returns the nearest REMOTE player's head for a bot
@@ -404,6 +406,7 @@ namespace Ziptide.Gameplay
             }
             Debug.Log("ZIPTIDE: PVP_BOT_HIT weapon=" + weapon + " hp=" + _combatant.Health);
             PvpHitMarker.ShowIfMine(point, killed);
+            _pips?.Set(_combatant.Health);
             if (killed) Die();
             else _spike?.Hit();
         }
@@ -439,6 +442,7 @@ namespace Ziptide.Gameplay
             if (_collider != null) _collider.enabled = true;
             SetColor(LiveColor);
             _spike?.Revived();
+            _pips?.Set(_combatant.MaxHealth);
             _brain = NewBrain();          // fresh brain — retreat stickiness resets with the new life
             _charge = new WeaponCharge();
             Debug.Log("ZIPTIDE: PVP_BOT_REVIVE");
