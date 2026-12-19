@@ -9,3 +9,4 @@ pydub
 huggingface_hub
 sentencepiece
 torchsde
+librosa  # optional: tempo/key estimates for briefs

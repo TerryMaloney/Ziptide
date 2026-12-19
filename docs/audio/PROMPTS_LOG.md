@@ -35,3 +35,11 @@ Terry's cyberpunk reference is his Suno track "Neon Horizon", now the W001 Toxic
   least for testing", will refine later.
 - `aud_music_sandbox_bed.ogg` (second take) → `SandboxAudioProfile` (Sandbox Test Lab).
 - Licence: `suno-neon-horizon` in the manifest, HOLD (free tier vs Pro at 2026-07-18 unrecorded).
+
+## 2026-12-19 — Round 1 from composer briefs (W000 + W001)
+
+First round under the brief-first rule. Briefs: `briefs/w000_drift_in.md`, `briefs/w001_toxic_venice.md`
+(film research: Moon, Arrival, Prospect, Blade Runner, Blade Runner 2049, Ghost in the Shell,
+Annihilation). Neon Horizon measured ≈99 BPM, G minor (librosa; low key confidence), so W001 cues use
+it. Twelve variants (the prompt variants at the end of each brief), two takes each, seeds 1219/1220,
+120 steps. Folder: `C:\ZiptideAI\work\audio_gen\briefs_round1_20261219\`. **Status: awaiting Terry.**
