@@ -86,6 +86,12 @@ and evidence path.
   attribution requirement to be verified on the model page before release.
 - **Distribution status:** **HOLD, test builds only.** Owner: Audio lane.
 
+### ui-fonts-ofl
+
+- **Fonts:** Orbitron Black (Matt McInerney) and Jura Medium (Daniel Johnson) in `Ziptide/Assets/Ziptide/Resources/Fonts`, used by the holo UI kit.
+- **License:** SIL Open Font License 1.1 (evidence text still to be saved).
+- **Distribution status:** **HOLD** until the OFL texts are filed. Owner: UI.
+
 ## Operator import checklist
 
 1. Save the original source/download record and license evidence in an appropriate repository or

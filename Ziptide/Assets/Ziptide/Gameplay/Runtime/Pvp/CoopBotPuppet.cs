@@ -77,6 +77,7 @@ namespace Ziptide.Gameplay
         public void ReceiveHit(PvpWeapon weapon, Vector3 point, Vector3 dir)
         {
             if (!_alive) return;
+            PvpHitMarker.ShowIfMine(point, false);
             PvpNetSession.Instance?.SendBotHit(BotId, weapon);
             if (_visual != null) _visual.Hit(); // instant local feedback; the host decides the damage
         }

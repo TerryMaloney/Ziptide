@@ -83,6 +83,7 @@ namespace Ziptide.Gameplay
             if (!IsAlive) return;
             _flashUntil = Time.time + 0.2f;
             if (PvpNetSession.CoopOnline) return; // TEAM vs SPIKES: no friendly fire
+            PvpHitMarker.ShowIfMine(point, false);
             PvpNetSession.Instance?.SendHitTo(Seat, weapon);
         }
 

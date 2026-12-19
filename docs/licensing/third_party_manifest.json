@@ -79,6 +79,23 @@
       "distributionStatus": "hold-verification",
       "shipsInCurrentRecoveryCandidate": false,
       "notes": "Covers aud_music_w000_drift_bed, aud_music_arena_taiko and aud_music_arena_cyber. Community License: free commercial use under US$1M annual revenue; verify the terms and any attribution requirement on the model page before release."
+    },
+    {
+      "id": "ui-fonts-ofl",
+      "creditsAnchor": "ui-fonts-ofl",
+      "category": "font",
+      "provider": "Orbitron (Matt McInerney) and Jura (Daniel Johnson), copied from the PUN2 demo skin folder",
+      "repositoryPath": "Ziptide/Assets/Ziptide/Resources/Fonts",
+      "packageId": "",
+      "owner": "ui",
+      "exactVersion": "Orbitron Black and Jura Medium TTFs as shipped in Assets/Photon/PhotonUnityNetworking/Demos/Shared Assets/Skin (PUN 2.55)",
+      "sourceRecord": "Copied 2026-12-19 for the holo UI kit (HoloUi) so the menu does not depend on Photon demo files that are stripped at release.",
+      "licenseId": "OFL-1.1",
+      "licenseEvidencePath": "verification-required",
+      "obligations": "verification-required",
+      "distributionStatus": "hold-verification",
+      "shipsInCurrentRecoveryCandidate": false,
+      "notes": "Both families are published under the SIL Open Font License 1.1 (embedding in a game is allowed; the font may not be sold on its own; keep the copyright notice). Save the OFL texts from the official font repositories as evidence before release."
     }
   ]
 }

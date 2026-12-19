@@ -195,6 +195,7 @@ namespace Ziptide.Gameplay
                 if (autoRevive && Time.time >= _reviveAt) Revive();
                 return;
             }
+            if (PvpCountdown.Active) return; // hold still until GO
             if (_player == null) { FindPlayer(); if (_player == null) return; }
             PickTarget();
             if (_brain == null) return;
@@ -402,6 +403,7 @@ namespace Ziptide.Gameplay
                 transform.position += k.normalized * 0.6f; // small knockback
             }
             Debug.Log("ZIPTIDE: PVP_BOT_HIT weapon=" + weapon + " hp=" + _combatant.Health);
+            PvpHitMarker.ShowIfMine(point, killed);
             if (killed) Die();
             else _spike?.Hit();
         }

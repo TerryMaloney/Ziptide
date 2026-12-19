@@ -76,6 +76,26 @@ namespace Ziptide.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator CountdownHoldsBotsAndMyHitsShowMarkers()
+        {
+            PvpCountdown.Run();
+            yield return null;
+            Assert.IsTrue(PvpCountdown.Active, "bots hold during 3-2-1");
+            yield return new WaitForSeconds(3.8f);
+            Assert.IsFalse(PvpCountdown.Active, "GO releases them");
+
+            var bot = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            _spawned.Add(bot);
+            bot.transform.position = new Vector3(980, 100, 980);
+            var pvpBot = bot.AddComponent<PvpBot>();
+            yield return null;
+            PvpHitSource.Report(0);
+            pvpBot.ReceiveHit(PvpWeapon.Taser, bot.transform.position, Vector3.forward);
+            Assert.IsNotNull(GameObject.Find("__HitMarker"), "my hit pops a marker");
+            yield return new WaitForSeconds(0.9f);
+            Assert.IsNull(GameObject.Find("__HitMarker"), "and it fades away");
+        }
+        [UnityTest]
         public IEnumerator OnlineHitsKillsAndScoresAgreeFromSeatP2()
         {
             var dirGo = new GameObject("PvpMatchDirector");
