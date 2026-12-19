@@ -31,7 +31,9 @@ namespace ZiptideNet
 
         public PvpNetRole Role => PhotonNetwork.IsMasterClient ? PvpNetRole.Host : PvpNetRole.Client;
         public bool IsHost => PhotonNetwork.IsMasterClient;
-        public int LocalPlayerId => PhotonNetwork.IsMasterClient ? 0 : 1;
+        // The seat claimed in the room (P1..P4), not "host or not": three or four headsets need
+        // distinct ids. -1 while the claim is in flight; presence and combat stay quiet until then.
+        public int LocalPlayerId => PvpNetHub.LocalSeat;
 
         public event Action<PlayerPoseMsg> OnPose;
         public event Action<FireMsg> OnFire;
@@ -148,10 +150,19 @@ namespace ZiptideNet
             PhotonNetwork.CurrentRoom.SetCustomProperties(new ExitGames.Client.Photon.Hashtable
                 { ["lap"+PhotonNetwork.LocalPlayer.ActorNumber] = milliseconds });
 
+        private const string SeatKey = "zseat";
+        private const string FamilyRegion = "usw"; // every headset in the house lands in one region
+        private int _seat = -1;
+
         private void Start()
         {
             if (_closed) return;
             PhotonNetwork.AutomaticallySyncScene = false;
+            var app = PhotonNetwork.PhotonServerSettings != null ? PhotonNetwork.PhotonServerSettings.AppSettings : null;
+#if !UNITY_EDITOR
+            if (app != null && string.IsNullOrEmpty(app.FixedRegion) && !PhotonNetwork.IsConnected)
+                app.FixedRegion = FamilyRegion;
+#endif
             _deadline = Time.realtimeSinceStartup + 25;
             if (PhotonNetwork.IsConnectedAndReady && !PhotonNetwork.InRoom) OnConnectedToMaster();
             else if (!PhotonNetwork.ConnectUsingSettings()) Fail("Connection busy. Retry.");
@@ -167,7 +178,7 @@ namespace ZiptideNet
         {
             if (_closed) return;
             PvpNetHub.Status = "Joining...";
-            var options = new RoomOptions { MaxPlayers = 2, IsVisible = false };
+            var options = new RoomOptions { MaxPlayers = Circuit ? 2 : NetSlots.MaxSeats, IsVisible = false };
             bool sent = !Circuit ? PhotonNetwork.JoinOrCreateRoom(Key, options, TypedLobby.Default) :
                 roomCode.EndsWith(":H", StringComparison.Ordinal)
                     ? PhotonNetwork.CreateRoom(Key, options, TypedLobby.Default)
@@ -183,18 +194,59 @@ namespace ZiptideNet
             _transport.Enable();
             if (Circuit) Ziptide.Gameplay.SlipstreamCircuit.Room = this;
             PvpNetHub.SetTransport(_transport);
+            if (!Circuit) ClaimSeat();
             Count();
         }
         private void Count()
         {
-            if (!_closed && PhotonNetwork.InRoom)
-                PvpNetHub.Status = PhotonNetwork.CurrentRoom.PlayerCount == 2 ? "Connected 2/2" : "Waiting 1/2";
+            if (_closed || !PhotonNetwork.InRoom) return;
+            int n = PhotonNetwork.CurrentRoom.PlayerCount;
+            if (Circuit) PvpNetHub.Status = n == 2 ? "Connected 2/2" : "Waiting 1/2";
+            else PvpNetHub.Status = "In room " + n + "/" + NetSlots.MaxSeats
+                + (_seat >= 0 ? " - you are " + NetSlots.Label(_seat) : " - finding a seat");
         }
-        public override void OnPlayerEnteredRoom(Player player) => Count();
+        public override void OnPlayerEnteredRoom(Player player) { PublishRoster(); Count(); }
         public override void OnPlayerLeftRoom(Player player)
         {
-            if (Circuit) Fail("Partner left. Pair again.");
-            else Count();
+            if (Circuit) { Fail("Partner left. Pair again."); return; }
+            PublishRoster();
+            Count();
+        }
+        public override void OnPlayerPropertiesUpdate(Player target, ExitGames.Client.Photon.Hashtable changed)
+        {
+            if (_closed || Circuit || !PhotonNetwork.InRoom) return;
+            if (NetSlots.MustRepick(Claims(), PhotonNetwork.LocalPlayer.ActorNumber, _seat)) ClaimSeat();
+            else PublishRoster();
+            Count();
+        }
+
+        // Seats live in each player's custom properties, so a leaver's seat frees itself.
+        private System.Collections.Generic.Dictionary<int, int> Claims()
+        {
+            var claims = new System.Collections.Generic.Dictionary<int, int>();
+            foreach (var p in PhotonNetwork.PlayerListOthers)
+                if (p.CustomProperties[SeatKey] is int s) claims[p.ActorNumber] = s;
+            if (_seat >= 0) claims[PhotonNetwork.LocalPlayer.ActorNumber] = _seat;
+            return claims;
+        }
+
+        private void ClaimSeat()
+        {
+            int me = PhotonNetwork.LocalPlayer.ActorNumber;
+            var others = Claims();
+            others.Remove(me);
+            int seat = NetSlots.Pick(others, me);
+            if (seat < 0) { Fail("Room full (4 max)"); return; }
+            _seat = seat;
+            PhotonNetwork.LocalPlayer.SetCustomProperties(new ExitGames.Client.Photon.Hashtable { [SeatKey] = seat });
+            Debug.Log("ZIPTIDE: NET_SEAT seat=" + NetSlots.Label(seat) + " actor=" + me);
+            PublishRoster();
+        }
+
+        private void PublishRoster()
+        {
+            if (_closed || Circuit || !PhotonNetwork.InRoom) return;
+            PvpNetHub.SetRoster(_seat, NetSlots.Roster(Claims()).ToArray());
         }
         public override void OnCreateRoomFailed(short code, string message) => Fail("Try a new code");
         public override void OnJoinRoomFailed(short code, string message) => Fail("Check code or room full");

@@ -61,11 +61,43 @@ namespace Ziptide.Gameplay
             string modeLine = PvpModeDirector.Instance != null && PvpModeDirector.Instance.StatusLine.Length > 0
                 ? "\n" + PvpModeDirector.Instance.StatusLine : "";
 
+            if (PvpNetHub.InSeatedRoom)
+            {
+                _text.text = OnlineBoard(dir, hp, modeLine);
+                return;
+            }
+
             _text.text = "PROVING FLOORS\nHP " + hp + "/" + PvpRules.MaxHealth + "    You " + you + " - " + opp
                 + (dir != null && dir.PlayerCount > 2 ? " Bots" : " Bot")
                 + modeLine
                 + (dir != null && dir.Phase == PvpPhase.Ended
                     ? "\nWINNER: " + (dir.Match.WinnerIndex == 0 ? "YOU" : "BOT") : "");
+        }
+
+        /// <summary>Family arena: one line per seat in the room ("P1 3  P2 5 (you)  P3 1"), the winner
+        /// by seat label, and the session's join/leave banner.</summary>
+        private static string OnlineBoard(PvpMatchDirector dir, int hp, string modeLine)
+        {
+            int me = PvpNetHub.LocalSeat;
+            var sb = new System.Text.StringBuilder("FAMILY ARENA  -  YOU ARE ").Append(NetSlots.Label(me));
+            sb.Append("\nHP ").Append(hp).Append('/').Append(PvpRules.MaxHealth).Append("   ");
+            foreach (int seat in PvpNetHub.Roster)
+            {
+                int local = NetSlots.LocalIndexOf(seat, me);
+                int score = dir != null ? dir.Score(local) : 0;
+                sb.Append(' ').Append(NetSlots.Label(seat)).Append(' ').Append(score);
+                if (seat == me) sb.Append("(you)");
+                sb.Append(' ');
+            }
+            sb.Append(modeLine);
+            if (dir != null && dir.Phase == PvpPhase.Ended)
+            {
+                int winnerSeat = NetSlots.SeatOf(dir.Match.WinnerIndex, me);
+                sb.Append("\nWINNER: ").Append(winnerSeat == me ? "YOU!" : NetSlots.Label(winnerSeat));
+            }
+            string banner = PvpNetSession.Instance != null ? PvpNetSession.Instance.Banner : "";
+            if (banner.Length > 0) sb.Append('\n').Append(banner);
+            return sb.ToString();
         }
     }
 }

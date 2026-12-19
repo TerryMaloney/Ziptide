@@ -44,6 +44,7 @@ namespace Ziptide.Gameplay
 
             Vector3 origin = _muzzle != null ? _muzzle.position : transform.position + transform.forward * 0.2f;
             Vector3 dir = _muzzle != null ? _muzzle.forward : transform.forward;
+            PvpFireFeed.Report(PvpWeapon.StaticNet, origin, dir); // other headsets draw it
 
             var net = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             net.name = "StaticNet";

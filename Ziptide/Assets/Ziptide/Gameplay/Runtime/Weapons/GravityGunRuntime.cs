@@ -81,6 +81,7 @@ namespace Ziptide.Gameplay
             Vector3 origin = _muzzle.position;
             Vector3 dir = _muzzle.forward;
             Vector3 beamEnd = origin + dir * def.range;
+            PvpFireFeed.Report(PvpWeapon.Gravity, origin, dir); // other headsets draw it
 
             // Ignore the gun's own colliders by raycasting all and picking the first non-self hit.
             var hits = Physics.RaycastAll(origin, dir, def.range);

@@ -114,6 +114,7 @@ namespace Ziptide.Gameplay
             Vector3 origin = MuzzlePos();
             Vector3 dir = MuzzleDir();
             float range = (float)PvpRules.PrismRange;
+            PvpFireFeed.Report(PvpWeapon.PrismBeam, origin, dir); // other headsets draw it
 
             Vector3 end = origin + dir * range;
             if (Physics.Raycast(origin, dir, out var hit, range, ~0, QueryTriggerInteraction.Ignore))

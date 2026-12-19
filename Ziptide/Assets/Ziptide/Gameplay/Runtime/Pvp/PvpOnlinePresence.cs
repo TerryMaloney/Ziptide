@@ -37,12 +37,22 @@ namespace Ziptide.Gameplay
         {
             public Transform root, head, lHand, rHand, weapon;
             public SuitAvatar suit;
+            public RemotePvpTarget target;
             public float lastSeen;
+        }
+
+        public static PvpOnlinePresence Instance { get; private set; }
+
+        /// <summary>The room announced that seat went down: its hitbox ignores hits until respawn.</summary>
+        public void MarkDown(int seat, float seconds)
+        {
+            if (_remotes.TryGetValue(seat, out var r) && r.target != null) r.target.MarkDown(seconds);
         }
         private readonly Dictionary<int, Remote> _remotes = new Dictionary<int, Remote>();
 
         private void OnEnable()
         {
+            Instance = this;
             PvpNetHub.TransportChanged += Rebind;
             Rebind(PvpNetHub.Active);
         }
@@ -53,6 +63,7 @@ namespace Ziptide.Gameplay
             if (_bound != null) _bound.OnPose -= OnRemotePose;
             _bound = null;
             ClearRemotes();
+            if (Instance == this) Instance = null;
         }
 
         private void ClearRemotes()
@@ -72,7 +83,8 @@ namespace Ziptide.Gameplay
 
         private void Update()
         {
-            if (!PvpNetHub.IsOnline || !EnsureLocalRig()) return;
+            // No seat yet = no identity to send under (two headsets would both claim id -1).
+            if (!PvpNetHub.IsOnline || PvpNetHub.LocalSeat < 0 || !EnsureLocalRig()) return;
 
             _sendTimer -= Time.deltaTime;
             if (_sendTimer <= 0f)
@@ -124,7 +136,7 @@ namespace Ziptide.Gameplay
 
         private void OnRemotePose(PlayerPoseMsg m)
         {
-            if (m.playerId == PvpNetHub.Active.LocalPlayerId) return; // that's me echoing on loopback
+            if (m.playerId < 0 || m.playerId == PvpNetHub.Active.LocalPlayerId) return; // unseated, or my own echo
 
             if (!_remotes.TryGetValue(m.playerId, out var r))
             {
@@ -133,6 +145,7 @@ namespace Ziptide.Gameplay
                 Debug.Log("ZIPTIDE: NET_PRESENCE remote=" + m.playerId + " joined");
             }
             r.lastSeen = Time.time;
+            if (r.target != null) r.target.FollowHead(m.headPos);
             if (r.suit != null)
             {
                 // The sender uses the head position as a missing-controller sentinel.
@@ -149,9 +162,12 @@ namespace Ziptide.Gameplay
         // ── Remote avatar (primitive-built, PlayerAvatarRig palette) ─────────────────────────────
         private Remote BuildRemote(int id)
         {
-            var root = new GameObject("__RemotePlayer_" + id);
-            var suit = SuitAvatar.Spawn(id == 0 ? SuitAvatar.LookGoliath : SuitAvatar.LookApex, root.transform);
-            if (suit != null) return new Remote { root = root.transform, suit = suit };
+            var root = new GameObject("__RemotePlayer_" + NetSlots.Label(id));
+            // Hittable body + P1..P4 nameplate: every PvP weapon can now land on another headset's player.
+            var target = root.AddComponent<RemotePvpTarget>();
+            target.Init(id);
+            var suit = SuitAvatar.Spawn(id % 2 == 0 ? SuitAvatar.LookGoliath : SuitAvatar.LookApex, root.transform);
+            if (suit != null) return new Remote { root = root.transform, suit = suit, target = target };
             var head = new GameObject("Head").transform; head.SetParent(root.transform, false);
             // Helmet + visor so the peer reads as a person, not a floating cube.
             Part(head, "Skull", Vector3.zero, Vector3.zero, new Vector3(0.20f, 0.24f, 0.24f), Plate);
@@ -164,7 +180,7 @@ namespace Ziptide.Gameplay
             var lHand = BuildGlove(root.transform, "GloveL", true);
             var rHand = BuildGlove(root.transform, "GloveR", false);
 
-            return new Remote { root = root.transform, head = head, lHand = lHand, rHand = rHand };
+            return new Remote { root = root.transform, head = head, lHand = lHand, rHand = rHand, target = target };
         }
 
         private Transform BuildGlove(Transform parent, string name, bool left)

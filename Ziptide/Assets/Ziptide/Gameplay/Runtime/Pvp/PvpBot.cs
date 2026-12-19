@@ -83,6 +83,7 @@ namespace Ziptide.Gameplay
         {
             _slowUntil = Mathf.Max(_slowUntil, Time.time + seconds);
             _slowFactor = Mathf.Clamp(factor, 0.1f, 1f);
+            _spike?.Stunned();
         }
 
         // Nav (baked by ScenePatcherPvP/ScenePatcherArena under __PVP_BOTNAV)
@@ -106,7 +107,11 @@ namespace Ziptide.Gameplay
                 if (shader == null) shader = Shader.Find("Standard");
                 if (shader != null) { _mat = new Material(shader); _renderer.material = _mat; SetColor(LiveColor); }
             }
+            // The body is SpikeStalker (Terry, 2026-12-19). The capsule stays as the hitbox only.
+            _spike = PvpBotSpikeVisual.Attach(transform, _renderer);
         }
+
+        private PvpBotSpikeVisual _spike;
 
         private void Start()
         {
@@ -255,7 +260,13 @@ namespace Ziptide.Gameplay
                 {
                     _telegraphing = false;
                     SetColor(LiveColor);
-                    if (HasLineOfSight() && _charge.TryFire(Time.time)) FireBolt(_lockedAim);
+                    if (HasLineOfSight() && _charge.TryFire(Time.time)) { FireBolt(_lockedAim); _spike?.Fired(); }
+                    else _spike?.CalmDown();
+                }
+                else if (_spike != null)
+                {
+                    float span = Mathf.Max(0.05f, telegraphSeconds * _profile.FireCooldownScale);
+                    _spike.Charge(0.25f + 0.75f * (1f - (_telegraphUntil - Time.time) / span));
                 }
             }
             else if (d.WantFire && _charge.CanFire(Time.time))
@@ -264,6 +275,7 @@ namespace Ziptide.Gameplay
                 _telegraphUntil = Time.time + telegraphSeconds * _profile.FireCooldownScale;
                 _lockedAim = ToV3(_brain.ComputeAimPoint(perception, boltSpeed)); // lead + error, dodgeable
                 SetColor(TelegraphColor);
+                _spike?.Telegraph();
             }
         }
 
@@ -336,7 +348,9 @@ namespace Ziptide.Gameplay
         {
             if (_playerCombatant == null) _playerCombatant = FindObjectOfType<PvpPlayer>();
             if (_playerCombatant == null || _player == null) return;
-            Vector3 origin = transform.position + Vector3.up * 0.5f;
+            Vector3 origin = _spike != null && _spike.Muzzle != null
+                ? _spike.Muzzle.position - _spike.Muzzle.forward * 0.6f // spawn offset below adds it back
+                : transform.position + Vector3.up * 0.5f;
             Vector3 dir = aimPoint - origin;
             if (dir.sqrMagnitude < 0.0001f) dir = transform.forward;
             dir.Normalize();
@@ -359,6 +373,7 @@ namespace Ziptide.Gameplay
             }
             Debug.Log("ZIPTIDE: PVP_BOT_HIT weapon=" + weapon + " hp=" + _combatant.Health);
             if (killed) Die();
+            else _spike?.Hit();
         }
 
         private void Die()
@@ -366,6 +381,7 @@ namespace Ziptide.Gameplay
             _dead = true;
             _reviveAt = Time.time + reviveDelay;
             SetColor(DeadColor);
+            _spike?.Down();
             if (_collider != null) _collider.enabled = false;
             PvpMatchDirector.Instance?.ReportDeath(PlayerIndex);
             Debug.Log("ZIPTIDE: PVP_BOT_DOWN");
@@ -390,6 +406,7 @@ namespace Ziptide.Gameplay
             transform.position = _home;
             if (_collider != null) _collider.enabled = true;
             SetColor(LiveColor);
+            _spike?.Revived();
             _brain = NewBrain();          // fresh brain — retreat stickiness resets with the new life
             _charge = new WeaponCharge();
             Debug.Log("ZIPTIDE: PVP_BOT_REVIVE");

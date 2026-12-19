@@ -61,7 +61,34 @@ namespace Ziptide.Multiplayer
         {
             OnlineStopper?.Invoke();
             SetTransport(null);
+            SetRoster(-1, null);
             Status = "offline";
         }
+
+        // ── Seats (family play, up to NetSlots.MaxSeats headsets) ─────────────────────────────────────
+
+        /// <summary>This headset's seat in the room (0..3), or -1 while offline / still claiming.</summary>
+        public static int LocalSeat { get; private set; } = -1;
+
+        /// <summary>Every claimed seat in the room, sorted, including mine. Empty when offline.</summary>
+        public static int[] Roster { get; private set; } = new int[0];
+
+        /// <summary>Raised when my seat or the set of seats changes (join, leave, re-pick).</summary>
+        public static event Action RosterChanged;
+
+        /// <summary>The adapter reports the room's seats. Pass -1/null to clear (offline).</summary>
+        public static void SetRoster(int localSeat, int[] roster)
+        {
+            var next = roster ?? new int[0];
+            bool same = localSeat == LocalSeat && next.Length == Roster.Length;
+            for (int i = 0; same && i < next.Length; i++) same = next[i] == Roster[i];
+            if (same) return;
+            LocalSeat = localSeat;
+            Roster = next;
+            RosterChanged?.Invoke();
+        }
+
+        /// <summary>True once online with a seat: the arena switches to human-vs-human rules.</summary>
+        public static bool InSeatedRoom => IsOnline && LocalSeat >= 0;
     }
 }

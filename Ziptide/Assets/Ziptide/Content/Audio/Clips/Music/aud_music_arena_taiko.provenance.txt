@@ -1,0 +1,27 @@
+{
+  "file": "w001_fight_a_taiko_s1219_loop.wav",
+  "prompt": "Driving cinematic sci-fi combat cue, taiko drums and metallic percussion, pulsing analog synth bass, short urgent string ostinato, heroic, energetic, kid-friendly, no horror, 99 BPM, G minor, high quality stereo, seamless loop",
+  "negative_prompt": "low quality, muddy, mono, distorted, vocals, singing",
+  "seed": 1219,
+  "steps": 120,
+  "guidance": 7.0,
+  "requested_seconds": 40.0,
+  "generated_seconds": 43.0,
+  "final_seconds": 40.0,
+  "loop": true,
+  "crossfade_seconds": 3.0,
+  "channels": 2,
+  "sample_rate": 44100,
+  "peak_db_target": -1.0,
+  "model": "stabilityai/stable-audio-open-1.0",
+  "generator": "tools/audio_gen/generate_music.py (diffusers StableAudioPipeline, fp16)",
+  "license": "Stability AI Community License (stable-audio-open-1.0); AI-generated original work",
+  "created": "2026-12-19T06:51:08",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "generation_seconds": 33.4,
+  "peak_vram_gb": 5.47,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8"
+  }
+}

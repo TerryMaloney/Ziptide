@@ -47,7 +47,7 @@ MonoBehaviour:
   gardens: []
   sockets: []
   beltFloors: []
-  audioProfile: {fileID: 11400000, guid: 6fbda911a1633ed4eac94eed037a0781, type: 2}
+  audioProfile: {fileID: 11400000, guid: 011357227321422c9719a620399d2362, type: 2}
   deliberatelySilent: 0
   flagsRequired: []
   flagsGranted:

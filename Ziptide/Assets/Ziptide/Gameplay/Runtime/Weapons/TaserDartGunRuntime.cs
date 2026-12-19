@@ -96,6 +96,7 @@ namespace Ziptide.Gameplay
 
             Vector3 origin = _muzzle.position;
             Vector3 dir = _muzzle.forward;
+            PvpFireFeed.Report(Ziptide.Multiplayer.PvpWeapon.Taser, origin, dir); // other headsets draw it
             var dart = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             dart.name = "TaserDart";
             dart.transform.position = origin + dir * 0.12f;

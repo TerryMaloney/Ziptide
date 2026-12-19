@@ -167,9 +167,10 @@ namespace Ziptide.Gameplay
             });
         }
 
-        // A6 v1 — the ONLINE toggle: connect two headsets into one room and render each other's
-        // presence. Photon-free here (PvpNetHub.StartOnline no-ops gracefully in a build without
-        // netcode). Room code is the shared ZIP-001 for the first smoke.
+        // A6.2 — the ONLINE toggle: up to four headsets in the SAME arena press it and land in one room
+        // (one room per arena scene, so players in different arenas never ghost into each other). Seated
+        // online play is human-vs-human deathmatch (PvpNetSession). Photon-free here: StartOnline
+        // no-ops gracefully in a build without netcode.
         private void BuildOnline(Vector3 pos)
         {
             _onlineTile = MakeTile("GO ONLINE", pos, OnlineColor, () =>
@@ -182,9 +183,10 @@ namespace Ziptide.Gameplay
                 else
                 {
                     PvpOnlinePresence.Ensure();
-                    var code = Ziptide.Multiplayer.PvpNetHub.RoomCode;
-                    bool ok = Ziptide.Multiplayer.PvpNetHub.StartOnline(code.StartsWith("RUN-") ? "ZIP-001" : code);
-                    Debug.Log("ZIPTIDE: LOBBY_ONLINE_START room=" + Ziptide.Multiplayer.PvpNetHub.RoomCode + " ok=" + ok);
+                    PvpNetSession.Ensure();
+                    string room = PvpNetSession.RoomFor(gameObject.scene.name);
+                    bool ok = Ziptide.Multiplayer.PvpNetHub.StartOnline(room);
+                    Debug.Log("ZIPTIDE: LOBBY_ONLINE_START room=" + room + " ok=" + ok);
                 }
             });
             var netGo = MakeLabel("", pos + new Vector3(0f, -0.22f, -0.05f), 0.009f);
@@ -196,7 +198,8 @@ namespace Ziptide.Gameplay
         private void Update()
         {
             if (_netLabel != null)
-                _netLabel.text = "NET: " + Ziptide.Multiplayer.PvpNetHub.Status;
+                _netLabel.text = "NET: " + Ziptide.Multiplayer.PvpNetHub.Status
+                    + (Ziptide.Multiplayer.PvpNetHub.IsOnline ? "" : "\nPlay together: everyone in this arena presses GO ONLINE");
             if (_onlineTile != null)
                 Paint(_onlineTile.gameObject, Ziptide.Multiplayer.PvpNetHub.IsOnline ? OnlineLive : OnlineColor);
 

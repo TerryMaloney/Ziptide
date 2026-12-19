@@ -1,0 +1,27 @@
+{
+  "file": "w001_fight_b_cyber_groove_s1219_loop.wav",
+  "prompt": "Cyberpunk action groove, gritty analog bassline, punchy electronic drums with metal hits, brassy synth stabs, rising strings, urgent but fun, 99 BPM, G minor, high quality stereo",
+  "negative_prompt": "low quality, muddy, mono, distorted, vocals, singing",
+  "seed": 1219,
+  "steps": 120,
+  "guidance": 7.0,
+  "requested_seconds": 40.0,
+  "generated_seconds": 43.0,
+  "final_seconds": 40.0,
+  "loop": true,
+  "crossfade_seconds": 3.0,
+  "channels": 2,
+  "sample_rate": 44100,
+  "peak_db_target": -1.0,
+  "model": "stabilityai/stable-audio-open-1.0",
+  "generator": "tools/audio_gen/generate_music.py (diffusers StableAudioPipeline, fp16)",
+  "license": "Stability AI Community License (stable-audio-open-1.0); AI-generated original work",
+  "created": "2026-12-19T06:52:27",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "generation_seconds": 33.4,
+  "peak_vram_gb": 5.47,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8"
+  }
+}

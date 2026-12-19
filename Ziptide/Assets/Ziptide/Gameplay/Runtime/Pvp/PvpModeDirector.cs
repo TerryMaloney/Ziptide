@@ -137,8 +137,14 @@ namespace Ziptide.Gameplay
             _betweenWaves = false;
             _status = "";
 
-            int lobbyBots = ArenaModeSetup.UsesLobbyBots(_mode) ? Mathf.Clamp(ArenaMatchConfig.BotCount, 1, 3) : 0;
-            int combatants = ArenaModeSetup.CombatantCount(Mathf.Max(1, lobbyBots));
+            // Family arena (online, seated): humans only, free-for-all deathmatch, all four seats sized
+            // so any remote seat maps to a valid combatant index. The other modes are player-0-centric.
+            bool online = PvpNetHub.InSeatedRoom;
+            if (online) _mode = PvpModeKind.Deathmatch;
+
+            int lobbyBots = online ? 0
+                : ArenaModeSetup.UsesLobbyBots(_mode) ? Mathf.Clamp(ArenaMatchConfig.BotCount, 1, 3) : 0;
+            int combatants = online ? NetSlots.MaxSeats : ArenaModeSetup.CombatantCount(Mathf.Max(1, lobbyBots));
             _dir?.Reconfigure(combatants, ArenaModeSetup.KillsToWinFor(_mode));
 
             StaffBots(lobbyBots);

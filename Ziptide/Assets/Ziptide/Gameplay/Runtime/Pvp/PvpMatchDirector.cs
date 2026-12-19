@@ -78,12 +78,26 @@ namespace Ziptide.Gameplay
         {
             if (_match == null || _match.Phase != PvpPhase.Active) return;
             int killer = PvpHitSource.Current;
-            if (killer < 0 || killer == killedIndex || killer >= _playerCount)
-                killer = PvpRoundLogic.KillerOf(killedIndex);
+            bool unknown = killer < 0 || killer == killedIndex || killer >= _playerCount;
+            // Online the 1v1 inference would hand the point to a random headset: no credit instead.
+            if (unknown && PvpNetHub.InSeatedRoom) { Debug.Log("ZIPTIDE: PVP_DOWN_NO_CREDIT killed=" + killedIndex); return; }
+            if (unknown) killer = PvpRoundLogic.KillerOf(killedIndex);
             bool ended = _match.RegisterKill(killer);
             Debug.Log("ZIPTIDE: PVP_KILL killer=" + killer + " killed=" + killedIndex
                 + " score=" + _match.Score(0) + "-" + _match.Score(1));
             KillScored?.Invoke(killer, killedIndex);
+            if (ended) EndNow();
+        }
+
+        /// <summary>Another headset announced a kill (online play): credit it here so every scoreboard in
+        /// the room agrees. Indices are LOCAL (the session translated seats). Never re-announced.</summary>
+        public void RegisterExternalKill(int killer, int killed)
+        {
+            if (_match == null || _match.Phase != PvpPhase.Active) return;
+            if (killer < 0 || killer >= _playerCount || killer == killed) return;
+            bool ended = _match.RegisterKill(killer);
+            Debug.Log("ZIPTIDE: PVP_KILL_REMOTE killer=" + killer + " killed=" + killed);
+            KillScored?.Invoke(killer, killed);
             if (ended) EndNow();
         }
 
