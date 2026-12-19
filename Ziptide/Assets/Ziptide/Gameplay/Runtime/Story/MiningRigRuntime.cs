@@ -15,7 +15,8 @@ namespace Ziptide.Gameplay
     /// </summary>
     public class MiningRigRuntime : MonoBehaviour
     {
-        private static readonly Color BodyColor = new Color(0.20f, 0.22f, 0.26f);
+        private Transform _rotor;
+        private double _displayed = -1;
         private static readonly Color HopperColor = new Color(0.30f, 0.55f, 0.45f);
         private static readonly Color HopperFlash = new Color(0.55f, 0.95f, 0.75f);
 
@@ -23,7 +24,7 @@ namespace Ziptide.Gameplay
         private string _worldId;
         private MineState _mine;
         private TextMesh _readout;
-        private Renderer _hopper;
+        private Material _hopperPaint;
         private float _flashUntil;
 
         /// <summary>Build + bind. Called by the spawner right after AddComponent (runtime only).</summary>
@@ -65,30 +66,38 @@ namespace Ziptide.Gameplay
 
         private void Build()
         {
-            var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            body.name = "RigBody";
-            body.transform.SetParent(transform, false);
-            body.transform.localPosition = new Vector3(0f, 0.6f, 0f);
-            body.transform.localScale = new Vector3(0.8f, 1.2f, 0.8f);
-            Paint(body, BodyColor);
+            var casing = FoundryShell.At(transform, Vector3.zero);
+            var c = Vector3.zero;
+            var q = Quaternion.identity;
+            casing.Lathe(0,c,q,0,0,.42f,0,.46f,.08f,.41f,.19f,.22f,.26f,.22f,.9f,.36f,1f,.37f,1.17f,0,1.2f);
+            casing.Lathe(1,c,q,.23f,.79f,.3f,.84f,.31f,.93f,.23f,.97f);
+            casing.Lathe(2,c,q,.36f,1.03f,.375f,1.04f,.375f,1.07f,.36f,1.08f);
+            for (int i=0;i<4;i++)
+            {
+                var v=Quaternion.Euler(0,45+90*i,0)*Vector3.forward;
+                casing.Drum(1,v*.39f+Vector3.up*.14f,v*.29f+Vector3.up*.98f,.043f);
+            }
+            casing.Seal();
+            var body = gameObject.AddComponent<CapsuleCollider>();
+            body.center = Vector3.up*.59f;
+            body.height = 1.18f;
+            body.radius = .35f;
+            var rotor = FoundryShell.At(transform,Vector3.up*.51f);
+            rotor.Lathe(1,c,q,.22f,-.17f,.29f,-.15f,.29f,.16f,.22f,.18f);
+            for (int n=0;n<6;n++)
+            {
+                var v=Quaternion.Euler(0,60*n,0)*Vector3.forward*.29f;
+                rotor.Drum(0,v-Vector3.up*.14f,Quaternion.Euler(0,24,0)*v+Vector3.up*.15f,.031f);
+            }
+            rotor.Seal();
+            _rotor = rotor.transform;
 
-            var drill = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            drill.name = "Drill";
-            var dc = drill.GetComponent<Collider>(); if (dc != null) Destroy(dc);
-            drill.transform.SetParent(transform, false);
-            drill.transform.localPosition = new Vector3(0f, 0.25f, 0.5f);
-            drill.transform.localRotation = Quaternion.Euler(60f, 0f, 0f);
-            drill.transform.localScale = new Vector3(0.15f, 0.5f, 0.15f);
-            Paint(drill, HopperColor);
-
-            // The hopper — select it to collect the stored yield.
-            var hopper = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var hopper = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             hopper.name = "Hopper";
             hopper.transform.SetParent(transform, false);
             hopper.transform.localPosition = new Vector3(0f, 1.35f, 0f);
-            hopper.transform.localScale = new Vector3(0.55f, 0.3f, 0.55f);
+            hopper.transform.localScale = new Vector3(0.56f, 0.15f, 0.56f);
             Paint(hopper, HopperColor);
-            _hopper = hopper.GetComponent<Renderer>();
             var interactable = hopper.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
             var mgr = Object.FindObjectOfType<XRInteractionManager>();
             if (mgr != null) interactable.interactionManager = mgr;
@@ -96,7 +105,7 @@ namespace Ziptide.Gameplay
 
             var readoutGo = new GameObject("Readout");
             _readout = readoutGo.AddComponent<TextMesh>();
-            _readout.characterSize = 0.03f;
+            _readout.characterSize = 0.0038f;
             _readout.fontSize = 48;
             _readout.anchor = TextAnchor.MiddleCenter;
             _readout.alignment = TextAlignment.Center;
@@ -115,11 +124,16 @@ namespace Ziptide.Gameplay
                 if (_mine.storageCap > 0 && _mine.stored > _mine.storageCap) _mine.stored = _mine.storageCap;
                 _mine.lastResolvedAtUnix = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
-                if (_readout != null)
+                bool full = _mine.storageCap > 0 && _mine.stored >= _mine.storageCap;
+                if (!full && _rotor && _mine.ratePerSecond > 0)
+                    _rotor.Rotate(0,60*Time.deltaTime,0,Space.Self);
+                double count = System.Math.Floor(_mine.stored);
+                if (_readout != null && count != _displayed)
                 {
-                    _readout.text = _def.resourceId.Replace('_', ' ') + "\n"
-                        + System.Math.Floor(_mine.stored) + (_mine.storageCap > 0 ? " / " + _mine.storageCap : "")
-                        + "\n< select hopper to collect >";
+                    _displayed = count;
+                    _readout.text = _def.resourceId.Replace('_',' ') + "  " + count
+                        + (_mine.storageCap > 0 ? " / " + _mine.storageCap : "")
+                        + (count > 0 ? "\nTap green cap" : "");
                 }
             }
 
@@ -127,10 +141,10 @@ namespace Ziptide.Gameplay
             if (cam != null && _readout != null)
                 _readout.transform.rotation = Quaternion.LookRotation(_readout.transform.position - cam.transform.position);
 
-            if (_hopper != null && _flashUntil > 0f && Time.time > _flashUntil)
+            if (_hopperPaint != null && _flashUntil > 0f && Time.time > _flashUntil)
             {
                 _flashUntil = 0f;
-                Tint(_hopper, HopperColor);
+                Tint(HopperColor);
             }
         }
 
@@ -140,30 +154,35 @@ namespace Ziptide.Gameplay
             if (profile == null || _mine == null) return;
             double amt = ProfileEconomy.CollectMine(profile, _mine);
             if (amt <= 0) return;
-            if (_hopper != null) { Tint(_hopper, HopperFlash); _flashUntil = Time.time + 0.4f; }
+            if (_hopperPaint != null) { Tint(HopperFlash); _flashUntil = Time.time + 0.4f; }
             Debug.Log("ZIPTIDE: MINE_COLLECT id=" + _def.id + " amt=" + System.Math.Floor(amt) +
                       " resource=" + _def.resourceId);
         }
 
-        private static void Paint(GameObject go, Color color)
+        private void Paint(GameObject go, Color color)
         {
             var r = go.GetComponent<Renderer>();
             if (r == null) return;
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (shader == null) shader = Shader.Find("Standard");
             if (shader == null) return;
-            var mat = new Material(shader);
+            var mat = _hopperPaint = new Material(shader);
             if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
             else if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
             r.sharedMaterial = mat;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
-        private static void Tint(Renderer r, Color color)
+        private void Tint(Color color)
         {
-            if (r == null || r.material == null) return;
-            if (r.material.HasProperty("_BaseColor")) r.material.SetColor("_BaseColor", color);
-            else if (r.material.HasProperty("_Color")) r.material.color = color;
+            if (!_hopperPaint) return;
+            if (_hopperPaint.HasProperty("_BaseColor")) _hopperPaint.SetColor("_BaseColor", color);
+            else if (_hopperPaint.HasProperty("_Color")) _hopperPaint.color = color;
+        }
+
+        private void OnDestroy()
+        {
+            if (_hopperPaint) Destroy(_hopperPaint);
         }
     }
 }

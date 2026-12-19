@@ -1,0 +1,1645 @@
+{
+ "version": "DryCistern v02 (staged candidate, not a production replacement)",
+ "space": "machine-local Unity metres; origin = cistern_pump RepairableMachine root at W002 (113.154, 7.0475, 69.374), identity rotation, front -Z",
+ "floor_y_machine_local": -0.1,
+ "pump_sockets": {
+  "SOCKET_Pump_RelaySignature": [
+   0,
+   3.1,
+   1.79
+  ],
+  "SOCKET_Pump_Panel": [
+   0,
+   0.85,
+   -0.42
+  ],
+  "SOCKET_Pump_ValveHome": [
+   0.88,
+   0.9,
+   -0.48
+  ],
+  "SOCKET_Pump_WheelPivot": [
+   0.0,
+   2.07,
+   -0.03
+  ],
+  "SOCKET_Pump_StandSpot": [
+   0,
+   -0.1,
+   -0.95
+  ],
+  "SOCKET_Pump_ValveStand": [
+   0.88,
+   -0.1,
+   -1.05
+  ],
+  "SOCKET_Pump_SightWater_L_Bottom": [
+   -0.6,
+   0.19,
+   -0.04
+  ],
+  "SOCKET_Pump_SightWater_R_Bottom": [
+   0.6,
+   0.19,
+   -0.04
+  ]
+ },
+ "pump_keepouts": [
+  {
+   "name": "flow_-1",
+   "center": [
+    -0.6,
+    0.705,
+    -0.04
+   ],
+   "size": [
+    0.13,
+    1.03,
+    0.13
+   ]
+  },
+  {
+   "name": "flow_1",
+   "center": [
+    0.6,
+    0.705,
+    -0.04
+   ],
+   "size": [
+    0.13,
+    1.03,
+    0.13
+   ]
+  },
+  {
+   "name": "valve_home",
+   "center": [
+    0.88,
+    0.9,
+    -0.48
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "wheel_sweep",
+   "center": [
+    0.0,
+    2.07,
+    0.01
+   ],
+   "size": [
+    1.0,
+    1.0,
+    0.34
+   ]
+  },
+  {
+   "name": "panel",
+   "center": [
+    0.0,
+    0.85,
+    -0.42
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ]
+  },
+  {
+   "name": "socket",
+   "center": [
+    0.0,
+    0.85,
+    -0.405
+   ],
+   "size": [
+    0.24,
+    0.24,
+    0.12
+   ]
+  },
+  {
+   "name": "switch",
+   "center": [
+    0.0,
+    0.72,
+    -0.43
+   ],
+   "size": [
+    0.34,
+    0.24,
+    0.1
+   ]
+  },
+  {
+   "name": "lamp",
+   "center": [
+    0.0,
+    1.34,
+    -0.37
+   ],
+   "size": [
+    0.18,
+    0.07,
+    0.035
+   ]
+  },
+  {
+   "name": "label",
+   "center": [
+    0.0,
+    1.58,
+    -0.4
+   ],
+   "size": [
+    0.56,
+    0.12,
+    0.02
+   ]
+  }
+ ],
+ "lights": {
+  "LIGHT_PumpWorkLamp": {
+   "pos": [
+    -0.949999988079071,
+    2.3999998569488525,
+    -0.25
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.72,
+    0.38
+   ],
+   "range": 6.0,
+   "intensity": 1.6,
+   "note": "the warm island at the machine"
+  },
+  "LIGHT_SteleGlyphs": {
+   "pos": [
+    0,
+    1.7999999999999998,
+    1.5
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.5,
+    0.12
+   ],
+   "range": 4.0,
+   "intensity": 0.8,
+   "note": "glyph glow; keep readable when power drops"
+  },
+  "LIGHT_OculusShaft(module-local)": {
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "type": "spot",
+   "angle": 24,
+   "color": [
+    0.85,
+    0.92,
+    1.0
+   ],
+   "range": 30.0,
+   "intensity": 4.0,
+   "note": "the single shaft of surface light; pair with URP volumetric fog"
+  }
+ },
+ "modules": {
+  "Module_AncientValve_4m": {
+   "sockets": {
+    "SOCKET_AncientValve_Pivot": [
+     0.0,
+     3.1,
+     -0.45
+    ]
+   },
+   "tris": 1772
+  },
+  "Module_Aqueduct_8m": {
+   "sockets": {
+    "SOCKET_Aqueduct_WaterBottom": [
+     -0.7,
+     5.92,
+     0.0
+    ]
+   },
+   "tris": 1868
+  },
+  "Module_Aqueduct_8m_GateEnd": {
+   "sockets": {
+    "SOCKET_Aqueduct_WaterBottom": [
+     -0.7,
+     5.92,
+     0.0
+    ]
+   },
+   "tris": 1900
+  },
+  "Module_ArchBay_4m": {
+   "sockets": {},
+   "tris": 320
+  },
+  "Module_Bridge_12m": {
+   "sockets": {},
+   "tris": 660
+  },
+  "Module_ClimbWall_4x6": {
+   "sockets": {
+    "SOCKET_ClimbGrip_00": [
+     -0.25,
+     0.6,
+     -0.446
+    ],
+    "SOCKET_ClimbGrip_01": [
+     0.22,
+     1.1,
+     -0.389
+    ],
+    "SOCKET_ClimbGrip_02": [
+     -0.2,
+     1.6,
+     -0.616
+    ],
+    "SOCKET_ClimbGrip_03": [
+     0.25,
+     2.1,
+     -0.124
+    ],
+    "SOCKET_ClimbGrip_04": [
+     -0.15,
+     2.6,
+     -0.435
+    ],
+    "SOCKET_ClimbGrip_05": [
+     0.28,
+     3.1,
+     -0.367
+    ],
+    "SOCKET_ClimbGrip_06": [
+     -0.25,
+     3.6,
+     -0.28
+    ],
+    "SOCKET_ClimbGrip_07": [
+     0.2,
+     4.1,
+     -0.7
+    ],
+    "SOCKET_ClimbGrip_08": [
+     -0.2,
+     4.6,
+     -0.534
+    ],
+    "SOCKET_ClimbGrip_09": [
+     0.25,
+     5.1,
+     -0.53
+    ],
+    "SOCKET_ClimbGrip_10": [
+     0.0,
+     5.6,
+     -0.283
+    ]
+   },
+   "tris": 1572
+  },
+  "Module_DryGauge": {
+   "sockets": {
+    "SOCKET_Gauge_WaterlineWindow": [
+     0.0,
+     1.8,
+     -0.49
+    ]
+   },
+   "tris": 790
+  },
+  "Module_FloorChannel_4x4": {
+   "sockets": {},
+   "tris": 324
+  },
+  "Module_Flowstone": {
+   "sockets": {},
+   "tris": 312
+  },
+  "Module_GlyphWall_4m": {
+   "sockets": {},
+   "tris": 1768
+  },
+  "Module_LadderCatwalk": {
+   "sockets": {
+    "SOCKET_Ladder_Bottom": [
+     0.0,
+     0.0,
+     -0.6
+    ],
+    "SOCKET_Ladder_Top": [
+     0.0,
+     5.9,
+     -0.6
+    ]
+   },
+   "tris": 1280
+  },
+  "Module_Oculus_6m": {
+   "sockets": {
+    "SOCKET_Oculus_SunShaft": [
+     0.0,
+     0.6,
+     0.0
+    ]
+   },
+   "tris": 144
+  },
+  "Module_Pillar": {
+   "sockets": {},
+   "tris": 276
+  },
+  "Module_PipeBells": {
+   "sockets": {
+    "SOCKET_PipeBell_0_247": [
+     -1.0,
+     0.955,
+     -0.05
+    ],
+    "SOCKET_PipeBell_1_330Hz": [
+     -0.6,
+     1.108,
+     -0.05
+    ],
+    "SOCKET_PipeBell_2_371": [
+     -0.2,
+     1.165,
+     -0.05
+    ],
+    "SOCKET_PipeBell_3_412": [
+     0.2,
+     1.213,
+     -0.05
+    ],
+    "SOCKET_PipeBell_4_495Hz": [
+     0.6,
+     1.29,
+     -0.05
+    ],
+    "SOCKET_PipeBell_5_660Hz": [
+     1.0,
+     1.399,
+     -0.05
+    ],
+    "SOCKET_PipeBell_Mallet": [
+     1.42,
+     0.82,
+     -0.22
+    ]
+   },
+   "tris": 1624
+  },
+  "Module_PipeRun_Elbow": {
+   "sockets": {},
+   "tris": 384
+  },
+  "Module_PipeRun_Straight_4m": {
+   "sockets": {
+    "SOCKET_SteamLeak": [
+     1.95,
+     0.2,
+     0.0
+    ]
+   },
+   "tris": 532
+  },
+  "Module_Stair_4m_2m": {
+   "sockets": {},
+   "tris": 396
+  },
+  "Module_SteamVent": {
+   "sockets": {
+    "SOCKET_SteamVent": [
+     0.0,
+     0.1,
+     0.0
+    ]
+   },
+   "tris": 184
+  },
+  "Module_Vault_4x4": {
+   "sockets": {},
+   "tris": 360
+  }
+ },
+ "hall_placements": [
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    -4,
+    -0.1,
+    -10
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    -4,
+    5.9,
+    -10
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    -4,
+    -0.1,
+    -6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    -4,
+    5.9,
+    -6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    -4,
+    -0.1,
+    -2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    -4,
+    5.9,
+    -2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    -4,
+    -0.1,
+    2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    -4,
+    5.9,
+    2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    -4,
+    1.9,
+    -16.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    -4,
+    5.9,
+    4.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_AncientValve_4m",
+   "pos": [
+    -4,
+    -0.1,
+    4.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    0,
+    -0.1,
+    -10
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    0,
+    5.9,
+    -10
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    0,
+    -0.1,
+    -6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Oculus_6m",
+   "pos": [
+    0,
+    11.9,
+    -6.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    0,
+    -0.1,
+    -2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    0,
+    5.9,
+    -2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    0,
+    -0.1,
+    2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    0,
+    5.9,
+    2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    0,
+    1.9,
+    -16.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    0,
+    5.9,
+    4.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    0,
+    -0.1,
+    4.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    4,
+    -0.1,
+    -10
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    4,
+    5.9,
+    -10
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    4,
+    -0.1,
+    -6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    4,
+    5.9,
+    -6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    4,
+    -0.1,
+    -2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    4,
+    5.9,
+    -2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    4,
+    -0.1,
+    2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Vault_4x4",
+   "pos": [
+    4,
+    5.9,
+    2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_FloorChannel_4x4",
+   "pos": [
+    4,
+    1.9,
+    -16.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    4,
+    5.9,
+    4.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    4,
+    -0.1,
+    4.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    -0.1,
+    -10
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    5.9,
+    -10
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    -0.1,
+    -6
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    5.9,
+    -6
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    5.9,
+    -2
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    -0.1,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    5.9,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    -6.5,
+    -0.1,
+    -12.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    -6.5,
+    5.9,
+    -12.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    -6.5,
+    -0.1,
+    4.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    -6.5,
+    5.9,
+    4.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    -0.1,
+    -10
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    5.9,
+    -10
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    -0.1,
+    -6
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    5.9,
+    -6
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    -0.1,
+    -2
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    5.9,
+    -2
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    -0.1,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    5.9,
+    2
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    6.5,
+    -0.1,
+    -12.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    6.5,
+    5.9,
+    -12.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    6.5,
+    -0.1,
+    4.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    6.5,
+    5.9,
+    4.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_ClimbWall_4x6",
+   "pos": [
+    -6.2,
+    -0.1,
+    -2.0
+   ],
+   "yaw": -90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    1.9,
+    -16.0
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    -6.5,
+    7.9,
+    -16.0
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    -6.5,
+    1.9,
+    -18.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    1.9,
+    -16.0
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    6.5,
+    7.9,
+    -16.0
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_Pillar",
+   "pos": [
+    6.5,
+    1.9,
+    -18.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    -4,
+    1.9,
+    -18.6
+   ],
+   "yaw": 180
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    -4,
+    7.9,
+    -18.6
+   ],
+   "yaw": 180
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    4,
+    1.9,
+    -18.6
+   ],
+   "yaw": 180
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    4,
+    7.9,
+    -18.6
+   ],
+   "yaw": 180
+  },
+  {
+   "module": "Module_ArchBay_4m",
+   "pos": [
+    0,
+    1.9,
+    -18.6
+   ],
+   "yaw": 180
+  },
+  {
+   "module": "Module_GlyphWall_4m",
+   "pos": [
+    0,
+    7.9,
+    -18.6
+   ],
+   "yaw": 180
+  },
+  {
+   "module": "Module_Stair_4m_2m",
+   "pos": [
+    0,
+    -0.1,
+    -10.0
+   ],
+   "yaw": 180
+  },
+  {
+   "module": "Module_Bridge_12m",
+   "pos": [
+    0,
+    2.6,
+    -5.7
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_DryGauge",
+   "pos": [
+    -3.6,
+    -0.1,
+    2.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Aqueduct_8m",
+   "pos": [
+    3.3,
+    -0.1,
+    -7.7
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Aqueduct_8m_GateEnd",
+   "pos": [
+    3.3,
+    -0.1,
+    0.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_LadderCatwalk",
+   "pos": [
+    5.45,
+    -0.1,
+    4.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_PipeBells",
+   "pos": [
+    -4.3,
+    -0.1,
+    -6.8
+   ],
+   "yaw": -90
+  },
+  {
+   "module": "Module_PipeRun_Straight_4m",
+   "pos": [
+    -5.55,
+    5.3,
+    -9.0
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_PipeRun_Straight_4m",
+   "pos": [
+    -5.55,
+    5.3,
+    -5.0
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_PipeRun_Straight_4m",
+   "pos": [
+    -5.55,
+    5.3,
+    -1.0
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_PipeRun_Elbow",
+   "pos": [
+    -5.55,
+    3.3,
+    -11.0
+   ],
+   "yaw": 90
+  },
+  {
+   "module": "Module_SteamVent",
+   "pos": [
+    -4.8,
+    -0.1,
+    -8.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_SteamVent",
+   "pos": [
+    -4.8,
+    -0.1,
+    0.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_SteamVent",
+   "pos": [
+    -2.6,
+    -0.1,
+    0.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_SteamVent",
+   "pos": [
+    4.9,
+    -0.1,
+    -12.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Flowstone",
+   "pos": [
+    0,
+    13.1,
+    -1.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Flowstone",
+   "pos": [
+    -4.0,
+    12.9,
+    -10.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Flowstone",
+   "pos": [
+    4.0,
+    12.5,
+    2.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "module": "Module_Flowstone",
+   "pos": [
+    -2.0,
+    11.7,
+    4.2
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "hall_sockets": {
+  "SOCKET_Zip_Top": [
+   3.45,
+   8.1,
+   -11.5
+  ],
+  "SOCKET_Zip_Land": [
+   -5.0,
+   4.1,
+   -17.2
+  ],
+  "SOCKET_Zip_Board": [
+   3.75,
+   5.8,
+   -11.4
+  ]
+ },
+ "hall_colliders": [
+  {
+   "name": "COL_LandingParapet_-6",
+   "center": [
+    -3.55,
+    2.4,
+    -14.15
+   ],
+   "size": [
+    4.9,
+    1.0,
+    0.3
+   ]
+  },
+  {
+   "name": "COL_LandingParapet_1",
+   "center": [
+    3.55,
+    2.4,
+    -14.15
+   ],
+   "size": [
+    4.9,
+    1.0,
+    0.3
+   ]
+  },
+  {
+   "name": "COL_Balcony_Floor",
+   "center": [
+    -8.0,
+    5.65,
+    -2.0
+   ],
+   "size": [
+    2.4,
+    0.3,
+    4.0
+   ]
+  },
+  {
+   "name": "COL_ZipAnchorPost",
+   "center": [
+    3.950000047683716,
+    7.100000381469727,
+    -11.199999809265137
+   ],
+   "size": [
+    0.2,
+    2.6,
+    0.2
+   ]
+  },
+  {
+   "name": "COL_ZipLandingPost",
+   "center": [
+    -5.0,
+    3.0999999046325684,
+    -17.200000762939453
+   ],
+   "size": [
+    0.2,
+    2.4,
+    0.2
+   ]
+  }
+ ],
+ "zipline": {
+  "length_m": 10.95,
+  "drop_m": 4.0,
+  "angle_deg": 21.4,
+  "min_clearance_rider_m": 0.37,
+  "at": [
+   2.61,
+   5.69,
+   -12.07
+  ],
+  "min_clearance_t015_085_m": 0.416,
+  "mid_at_t_dy_nearest": [
+   0.5,
+   -1.9,
+   [
+    -1.0,
+    3.85,
+    -14.0
+   ]
+  ],
+  "rider_model": "hands 0.3 m below the cable, body 1.7 m below the hands; t 0.10..0.90",
+  "cable_above_board_deck_m": 2.3,
+  "cable_above_landing_floor_m": 2.2
+ },
+ "pipe_bell_notes_hz": {
+  "0": {
+   "hz": 247.5,
+   "length_m": 1.848,
+   "strike": [
+    -1.0,
+    0.9545370659277825,
+    -0.05
+   ],
+   "relay_signature": false
+  },
+  "1": {
+   "hz": 330.0,
+   "length_m": 1.6,
+   "strike": [
+    -0.6,
+    1.108,
+    -0.05
+   ],
+   "relay_signature": true
+  },
+  "2": {
+   "hz": 371.25,
+   "length_m": 1.508,
+   "strike": [
+    -0.19999999999999996,
+    1.1647334307505932,
+    -0.05
+   ],
+   "relay_signature": false
+  },
+  "3": {
+   "hz": 412.5,
+   "length_m": 1.431,
+   "strike": [
+    0.20000000000000018,
+    1.2127282265280837,
+    -0.05
+   ],
+   "relay_signature": true
+  },
+  "4": {
+   "hz": 495.0,
+   "length_m": 1.306,
+   "strike": [
+    0.6000000000000001,
+    1.2900353917196958,
+    -0.05
+   ],
+   "relay_signature": true
+  },
+  "5": {
+   "hz": 660.0,
+   "length_m": 1.131,
+   "strike": [
+    1.0,
+    1.3985500730629448,
+    -0.05
+   ],
+   "relay_signature": false
+  }
+ },
+ "inscriptions": {
+  "pump_relay_signature_objects": [
+   "Pump_RelaySignature_0_F008",
+   "Pump_RelaySignature_1_F009",
+   "Pump_RelaySignature_2_F011"
+  ],
+  "hall": [
+   {
+    "where": "landing parapet (right of the stair, facing the hall)",
+    "ids": [
+     "F015",
+     "F026",
+     "F012"
+    ],
+    "phrase": "safe_return"
+   },
+   {
+    "where": "zipline landing post plate",
+    "ids": [
+     "F026",
+     "F090"
+    ],
+    "phrase": "return, return(active)"
+   }
+  ],
+  "modules": {
+   "GlyphWall": "water_off F034 F096 | water_on F162 F065 (separate toggle objects)",
+   "ArchBay piers": "F004 gate",
+   "Pillar": "F031 foundry",
+   "DryGauge": "F032 water(dormant)",
+   "Aqueduct": "F000 F001 water flow",
+   "PipeBells": "F008 F009 F011 relay_signature (brass)",
+   "AncientValve": "F030 F037 machine | power(dormant)"
+  }
+ },
+ "cable_low_points_m": [
+  8.5,
+  7.39,
+  6.25,
+  7.6,
+  7.6
+ ],
+ "light_plan_v02": {
+  "note": "Colder / wetter: one cold surface shaft + cold bounce fills, warm light only at the work islands. Positions machine-local; relative energy from the review renders (Cycles watts), scale to URP by eye. Pair with cold volumetric fog (density ~0.045).",
+  "cold_fill": [
+   {
+    "pos": [
+     0,
+     1.0,
+     -6.0
+    ],
+    "color": [
+     0.55,
+     0.72,
+     0.95
+    ],
+    "rel": 260
+   },
+   {
+    "pos": [
+     4.0,
+     5.0,
+     -4.0
+    ],
+    "color": [
+     0.5,
+     0.66,
+     0.9
+    ],
+    "rel": 220
+   },
+   {
+    "pos": [
+     -6.0,
+     5.0,
+     -2.0
+    ],
+    "color": [
+     0.5,
+     0.66,
+     0.9
+    ],
+    "rel": 200
+   },
+   {
+    "pos": [
+     0,
+     9.0,
+     -12.0
+    ],
+    "color": [
+     0.45,
+     0.6,
+     0.85
+    ],
+    "rel": 260
+   }
+  ],
+  "warm_islands": [
+   {
+    "what": "glyph wall wash",
+    "pos": [
+     0,
+     3.0,
+     3.6
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.15
+    ],
+    "rel": 160
+   },
+   {
+    "what": "gauge",
+    "pos": [
+     -3.6,
+     3.0,
+     1.2
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.6
+    ],
+    "rel": 80
+   },
+   {
+    "what": "pipe bells",
+    "pos": [
+     -3.4,
+     2.4,
+     -6.8
+    ],
+    "color": [
+     1.0,
+     0.62,
+     0.3
+    ],
+    "rel": 140
+   },
+   {
+    "what": "ancient valve",
+    "pos": [
+     -4.0,
+     2.6,
+     3.4
+    ],
+    "color": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "rel": 120
+   },
+   {
+    "what": "zip anchor lamp",
+    "pos": [
+     3.95,
+     8.6,
+     -11.2
+    ],
+    "color": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "rel": 120
+   },
+   {
+    "what": "zip landing",
+    "pos": [
+     -5.0,
+     4.2,
+     -17.2
+    ],
+    "color": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "rel": 220
+   },
+   {
+    "what": "entrance arch",
+    "pos": [
+     0,
+     4.6,
+     -17.6
+    ],
+    "color": [
+     1.0,
+     0.6,
+     0.3
+    ],
+    "rel": 160
+   },
+   {
+    "what": "catwalk gate",
+    "pos": [
+     5.45,
+     6.9,
+     3.6
+    ],
+    "color": [
+     1.0,
+     0.6,
+     0.25
+    ],
+    "rel": 90
+   }
+  ],
+  "shaft": {
+   "from": [
+    0.8,
+    18.0,
+    -6.0
+   ],
+   "to": [
+    0,
+    -0.1,
+    -5.0
+   ],
+   "angle_deg": 22,
+   "color": [
+    0.85,
+    0.92,
+    1.0
+   ]
+  }
+ },
+ "toggle_objects": [
+  "Glyphs_WaterOff",
+  "Glyphs_WaterOn",
+  "Aqueduct_Water",
+  "AncientValve_Wheel",
+  "Gauge_Waterline",
+  "Pump_SightWater_L",
+  "Pump_SightWater_R",
+  "Pump_Flywheel"
+ ]
+}

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: W000_DriftInExit_WorldPack
   m_EditorClassIdentifier: 
   packId: w000_drift_in_exit
-  displayName: Toxic City
-  sceneName: ToxicCity
+  displayName: Leave
+  sceneName: MilestoneA_GrabCube
   defaultTheme: {fileID: 0}
   availableThemes: []
   jobs: []
@@ -25,7 +25,8 @@ MonoBehaviour:
   mines: []
   gardens: []
   sockets: []
-  deliberatelySilent: 0
+  beltFloors: []
   audioProfile: {fileID: 0}
+  deliberatelySilent: 0
   flagsRequired: []
   flagsGranted: []

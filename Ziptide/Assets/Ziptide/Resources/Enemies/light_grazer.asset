@@ -15,7 +15,7 @@ MonoBehaviour:
   id: light_grazer
   displayName: 
   archetype: 0
-  maxHealth: 14
+  maxHealth: 6
   moveSpeed: 1.6
   damage: 2
   biomeId: dry_cistern
@@ -23,3 +23,4 @@ MonoBehaviour:
   - resourceId: spore
     amount: 2
   shockable: 1
+  statScaleVersion: 1

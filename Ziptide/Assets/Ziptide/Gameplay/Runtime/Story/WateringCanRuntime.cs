@@ -30,6 +30,15 @@ namespace Ziptide.Gameplay
 
         private ToolDefinition _canTool;
         private Transform _stream;
+        private bool _trigger;
+        private TextMesh _tip;
+        private float _until;
+
+        private void Feedback(string message)
+        {
+            _tip.text=message;
+            _until=Time.time+1.8f;
+        }
         private Transform _waterLevel;
         public bool IsHeld => TryGetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>(out var grab) && grab.isSelected;
 
@@ -61,21 +70,26 @@ namespace Ziptide.Gameplay
 
         private void BuildVisual()
         {
-            var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            body.name = "Body"; StripCollider(body);
-            body.transform.SetParent(transform, false);
-            body.transform.localScale = new Vector3(0.2f, 0.24f, 0.2f);
-            Paint(body, new Color(0.35f, 0.55f, 0.65f));
-
-            var spout = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            spout.name = "Spout"; StripCollider(spout);
-            spout.transform.SetParent(transform, false);
-            spout.transform.localPosition = new Vector3(0f, 0.06f, 0.17f);
-            spout.transform.localRotation = Quaternion.Euler(35f, 0f, 0f);
-            spout.transform.localScale = new Vector3(0.05f, 0.05f, 0.16f);
-            Paint(spout, new Color(0.3f, 0.48f, 0.58f));
-
-            // Visible water level — a blue slab inside the body that sinks as you pour.
+            var kit=FoundryShell.At(transform,Vector3.zero);
+            kit.Lathe(1,Vector3.zero,Quaternion.identity,0,-.12f,.085f,-.12f,.108f,-.09f,.102f,.065f,.072f,.104f,.066f,.12f,0,.12f);
+            kit.Drum(0,new Vector3(0,.02f,.05f),new Vector3(0,.106f,.245f),.026f);
+            kit.Drum(2,new Vector3(0,.106f,.245f),new Vector3(0,.11f,.26f),.038f);
+            kit.Drum(0,new Vector3(0,-.07f,-.07f),new Vector3(0,-.05f,-.165f),.018f);
+            kit.Drum(0,new Vector3(0,.07f,-.07f),new Vector3(0,.06f,-.165f),.018f);
+            kit.Drum(0,new Vector3(0,-.05f,-.165f),new Vector3(0,.06f,-.165f),.022f);
+            kit.Seal();
+            var grab=GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+            if(grab){
+                grab.activated.AddListener(_=>_trigger=true);
+                grab.deactivated.AddListener(_=>_trigger=false);
+                grab.selectExited.AddListener(_=>_trigger=false);
+            }
+            _tip=new GameObject("Pour guide").AddComponent<TextMesh>();
+            _tip.transform.SetParent(transform,false);
+            _tip.anchor=TextAnchor.MiddleCenter;
+            _tip.fontSize=48;
+            _tip.characterSize=.0035f;
+            _tip.color=Color.cyan;
             var level = GameObject.CreatePrimitive(PrimitiveType.Cube);
             level.name = "WaterLevel"; StripCollider(level);
             level.transform.SetParent(transform, false);
@@ -84,7 +98,7 @@ namespace Ziptide.Gameplay
             _waterLevel = level.transform;
 
             // The falling stream — hidden until the pour law says water is moving.
-            var stream = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var stream = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             stream.name = "Stream"; StripCollider(stream);
             stream.transform.SetParent(transform, false);
             stream.transform.localPosition = new Vector3(0f, -0.15f, 0.28f);
@@ -108,16 +122,34 @@ namespace Ziptide.Gameplay
                 _scanTimer = 0f;
                 return;
             }
-            float tilt = Vector3.Angle(transform.up, Vector3.up);
+            bool held=IsHeld;
+            float tilt = !held ? 0f : _trigger ? PourCore.PourFullDeg : Vector3.Angle(transform.up, Vector3.up);
+            var cam=Camera.main;
+            if(cam){
+                _tip.transform.position=transform.position+Vector3.up*.2f;
+                _tip.transform.rotation=Quaternion.LookRotation(_tip.transform.position-cam.transform.position);
+                _tip.gameObject.SetActive((cam.transform.position-transform.position).sqrMagnitude<5f);
+                if(Time.time>=_until) _tip.text=!held?"GRAB CAN":_nearPlot==null?"MOVE OVER SOIL":
+                    _can.fill01<.01f?"UPRIGHT TO REFILL":"TILT / HOLD TRIGGER";
+            }
             _can = PourCore.Tick(_can, tilt, Time.deltaTime, out float poured);
 
             bool pouring = poured > 0f;
             if (_stream != null && _stream.gameObject.activeSelf != pouring)
                 _stream.gameObject.SetActive(pouring);
             if (_stream != null && pouring)
-                _stream.rotation = Quaternion.identity; // water falls DOWN however the can is held
+                {
+                    Vector3 tip=transform.TransformPoint(0,.11f,.26f);
+                    float drop=_nearPlot ? Mathf.Clamp(tip.y-_nearPlot.transform.position.y-.06f,.04f,2f) : .48f;
+                    _stream.position=tip-Vector3.up*drop*.5f;
+                    _stream.rotation=Quaternion.identity;
+                    _stream.localScale=new Vector3(.019f,drop*.5f,.019f);
+                } // water falls DOWN however the can is held
             if (_waterLevel != null)
-                _waterLevel.localScale = new Vector3(0.16f, 0.18f * Mathf.Max(0.02f, _can.fill01), 0.16f);
+                {
+                _waterLevel.localScale=new Vector3(.221f,.14f*Mathf.Max(.02f,_can.fill01),.018f);
+                _waterLevel.localPosition=Vector3.up*(-.08f+.07f*_can.fill01);
+            }
 
             // Find the plot under the pour (cheap scan on a timer — gardens are small).
             _scanTimer -= Time.deltaTime;
@@ -137,7 +169,9 @@ namespace Ziptide.Gameplay
                 {
                     _pouredOnPlot = 0f;
                     Debug.Log("ZIPTIDE: GARDEN_POUR plotTend fill=" + _can.fill01.ToString("F2"));
-                    _nearPlot.TryTend(_canTool);
+                    var outcome=_nearPlot.TryTend(_canTool);
+                    Feedback(outcome==TendStatus.Success?"WATERED!":outcome==TendStatus.AlreadyTended?"ALREADY WATERED":
+                        outcome==TendStatus.ToolNotApplicable?"NO WATER NEEDED":"PLANT A SEED FIRST");
                 }
             }
             else if (tilt <= RefillTiltMaxDeg && _can.fill01 < 1f)
@@ -155,7 +189,10 @@ namespace Ziptide.Gameplay
             float bestSqr = PlotReach * PlotReach;
             foreach (var plot in Object.FindObjectsOfType<GardenPlotRuntime>())
             {
-                float d = (plot.transform.position - transform.position).sqrMagnitude;
+                Vector3 diff=plot.transform.position-transform.TransformPoint(0,.11f,.26f);
+                if(diff.y>.16f || diff.y < -2.2f) continue;
+                float d=diff.x*diff.x+diff.z*diff.z;
+                if(d>.72f*.72f) continue;
                 if (d < bestSqr) { bestSqr = d; best = plot; }
             }
             return best;

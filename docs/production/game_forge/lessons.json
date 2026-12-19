@@ -1,0 +1,361 @@
+[
+  {
+    "id": "L001",
+    "tags": [
+      "warp",
+      "audio",
+      "haptics",
+      "crossing"
+    ],
+    "status": "verified",
+    "question": "Do sound, visual and haptic cues use the same onset times and respect the mixer?",
+    "lesson": "The prior PlayClipAtPoint bypassed Sfx and used a different clip length. Compare Call.wav with the 1.45s departure; audition with RILL and muted Sfx.",
+    "evidence": "ZiptideGateEffect.cs; tools/bake_undertow.py",
+    "attemptId": "legacy-import-L001",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "ZiptideGateEffect.cs; tools/bake_undertow.py"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "sound",
+        "feedback"
+      ],
+      "areas": [
+        "warp",
+        "audio",
+        "haptics",
+        "crossing"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "warp-cue-desync"
+  },
+  {
+    "id": "L002",
+    "tags": [
+      "zipline",
+      "traversal",
+      "pause"
+    ],
+    "status": "verified",
+    "question": "What happens if time stops midway through a ride?",
+    "lesson": "Treat zero elapsed time as no movement, not end of ride. Check position and momentum after pause and resume.",
+    "evidence": "TraversalCoreTests.Zipline_PauseDoesNotTeleportOrChangeMomentum",
+    "attemptId": "legacy-import-L002",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "TraversalCoreTests.Zipline_PauseDoesNotTeleportOrChangeMomentum"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "traversal",
+        "comfort"
+      ],
+      "areas": [
+        "zipline",
+        "traversal",
+        "pause"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "zipline-pause-momentum"
+  },
+  {
+    "id": "L003",
+    "tags": [
+      "augment",
+      "ability",
+      "inventory",
+      "cooldown"
+    ],
+    "status": "verified",
+    "question": "Does unequip/re-equip mint a fresh charge?",
+    "lesson": "Key cooldown by effect ID, not inventory instance. Test A-B-A with two definitions sharing an ID.",
+    "evidence": "EquipmentSwapTests.SwappingDoesNotRefillSpentDash",
+    "attemptId": "legacy-import-L003",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "EquipmentSwapTests.SwappingDoesNotRefillSpentDash"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "abilities",
+        "wearables"
+      ],
+      "areas": [
+        "augment",
+        "ability",
+        "inventory",
+        "cooldown"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "swap-refills-cooldown"
+  },
+  {
+    "id": "L004",
+    "tags": [
+      "ship",
+      "vehicle",
+      "collider",
+      "cockpit",
+      "asset"
+    ],
+    "status": "reported",
+    "question": "Do visible surfaces match collision after real engine import?",
+    "lesson": "Compare eye-height paths at both extremes, overlay art and collision, check facing against a named front anchor. Collider-only checks missed a reversed cabin.",
+    "evidence": "SLV01_Scrapper/audit_claude_pilot14/AUDIT.md",
+    "attemptId": "legacy-import-L004",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "SLV01_Scrapper/audit_claude_pilot14/AUDIT.md"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "vehicle",
+        "art"
+      ],
+      "areas": [
+        "ship",
+        "vehicle",
+        "collider",
+        "cockpit",
+        "asset"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "vehicle-art-collision-mismatch"
+  },
+  {
+    "id": "L005",
+    "tags": [
+      "mission",
+      "payout",
+      "save",
+      "checkpoint",
+      "crafting",
+      "verification"
+    ],
+    "status": "verified",
+    "question": "Is the finding from the build under review?",
+    "lesson": "Compare checkout, generated IDs and runtime caller. A pure helper may pay twice even when the mission session owns a receipt.",
+    "evidence": "MissionCheckpointSession.cs; JobCheckpointTests; MiningServiceTests",
+    "attemptId": "legacy-import-L005",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "MissionCheckpointSession.cs; JobCheckpointTests; MiningServiceTests"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "progression",
+        "persistence"
+      ],
+      "areas": [
+        "mission",
+        "payout",
+        "save",
+        "checkpoint",
+        "crafting",
+        "verification"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "finding-stale-vs-local-fix"
+  },
+  {
+    "id": "L006",
+    "tags": [
+      "zipline",
+      "asset",
+      "socket",
+      "traversal"
+    ],
+    "status": "verified",
+    "question": "Is the attachment point actually where the player stands?",
+    "lesson": "Check board and cable transforms separately on the imported prefab. The stern cable is above and outboard of the standing deck. Test boarding, landing and the intervening path separately.",
+    "evidence": "ExpeditionTests.WreckRoute; Editor/Art/ExpeditionProbe.cs; play25.xml",
+    "attemptId": "legacy-import-L006",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "ExpeditionTests.WreckRoute; Editor/Art/ExpeditionProbe.cs; play25.xml"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "traversal",
+        "art"
+      ],
+      "areas": [
+        "zipline",
+        "asset",
+        "socket",
+        "traversal"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "boarding-anchor-offset"
+  },
+  {
+    "id": "L007",
+    "tags": [
+      "jetpack",
+      "socket",
+      "fbx",
+      "avatar"
+    ],
+    "status": "verified",
+    "question": "Do nested pivots survive FBX import?",
+    "lesson": "Compare bounds and nozzle pivots in Unity against the final export log. An imported nozzle rotated and doubled the depth. Validate pod-local placement before saving the prefab.",
+    "evidence": "JetPackAuthor.Bake; FamilyQA/jet25.log; HeroEquipment/v01/work/jetpack.log",
+    "attemptId": "pilot25-mk2",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "JetPackAuthor.Bake; FamilyQA/jet25.log; HeroEquipment/v01/work/jetpack.log"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "wearables",
+        "art"
+      ],
+      "areas": [
+        "jetpack",
+        "socket",
+        "fbx",
+        "avatar"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "fbx-child-pivot-drift"
+  },
+  {
+    "id": "L008",
+    "tags": [
+      "scale",
+      "ship",
+      "boat",
+      "skiff",
+      "cockpit",
+      "vehicle",
+      "layout"
+    ],
+    "status": "reported",
+    "question": "Can a suited player turn, work and leave after the deck is furnished?",
+    "lesson": "Block out the usable deck and control reach beside a human before detailing the hull. Compare both the docked and flying setups. Recheck crane, gear, ramp and exit clearance after dressing.",
+    "evidence": "docs/production/GAME_FORGE_V2.md Pilot 25 family playtest, session 20261217-191134-930-75fe88",
+    "attemptId": "pilot25-family-playtest",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "docs/production/GAME_FORGE_V2.md Pilot 25 family playtest, session 20261217-191134-930-75fe88"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "scale",
+        "vehicle",
+        "flight",
+        "architecture",
+        "comfort"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "furnished-space-too-small"
+  },
+  {
+    "id": "L009",
+    "tags": [
+      "vehicle",
+      "skiff",
+      "bridge"
+    ],
+    "status": "reported",
+    "question": "Can a roof become the surface that drives a boat?",
+    "lesson": "Test under stacked terrain. Give water its own vertical datum, test edges independently and prove there is a way back to the dock.",
+    "evidence": "docs/production/GAME_FORGE_V2.md Pilot 25 family playtest, session 20261217-191134-930-75fe88",
+    "attemptId": "pilot25-family-playtest",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "docs/production/GAME_FORGE_V2.md Pilot 25 family playtest, session 20261217-191134-930-75fe88"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "vehicle"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "skiff-overhead-launch"
+  },
+  {
+    "id": "L010",
+    "tags": [
+      "flight",
+      "vehicle",
+      "lever"
+    ],
+    "status": "reported",
+    "question": "Who owns the pivot while the hand is selecting it?",
+    "lesson": "Observe parent and local pose during selection on a moving vehicle. Verify release and grab again while the ship is turning.",
+    "evidence": "docs/production/GAME_FORGE_V2.md Pilot 25 family playtest, session 20261217-191134-930-75fe88",
+    "attemptId": "pilot25-family-playtest",
+    "recordedAt": "2026-12-17",
+    "reviewStatus": "proposed",
+    "confidence": "low",
+    "references": [
+      {
+        "kind": "reported",
+        "ref": "docs/production/GAME_FORGE_V2.md Pilot 25 family playtest, session 20261217-191134-930-75fe88"
+      }
+    ],
+    "applicability": {
+      "categories": [
+        "flight",
+        "vehicle"
+      ]
+    },
+    "exceptions": [],
+    "defectSignature": "mounted-control-disappears"
+  }
+]

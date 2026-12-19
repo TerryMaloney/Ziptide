@@ -29,6 +29,61 @@ namespace Ziptide.Gameplay
         private GameObject _orb;
         private Renderer _orbRenderer;
         private Material _orbMat;
+        private Material[] _shell;
+        private Mesh _robot;
+
+        [System.Serializable]
+        private class ShellData
+        {
+            public float[] v, n;
+            public int[] t, m;
+        }
+
+        private void ReleaseShell()
+        {
+            if (_shell != null)
+                foreach (var mat in _shell) if (mat && mat != _orbMat) Destroy(mat);
+            if (_robot) Destroy(_robot);
+            if (_orbMat) Destroy(_orbMat);
+            _shell = null;
+        }
+
+        private void FitShell(Shader shader)
+        {
+            var asset = Resources.Load<TextAsset>("RillShell");
+            if (!asset) return;
+            var d = JsonUtility.FromJson<ShellData>(asset.text);
+            var points = new Vector3[d.v.Length / 3];
+            var normals = new Vector3[points.Length];
+            for (int i = 0, j = 0; i < points.Length; i++, j += 3)
+            {
+                points[i] = new Vector3(d.v[j],d.v[j+1],d.v[j+2]);
+                normals[i] = new Vector3(d.n[j],d.n[j+1],d.n[j+2]);
+            }
+            _robot = new Mesh { name="RILL / Lantern", vertices=points, normals=normals, subMeshCount=5 };
+            var colors = new[] { new Color(.30f,.235f,.17f), new Color(.02f,.035f,.06f),
+                Color.cyan, new Color(.66f,.45f,.21f), new Color(.33f,.33f,.32f) };
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            _shell = new Material[5];
+            for (int k=0; k<5; k++)
+            {
+                var indices = new System.Collections.Generic.List<int>();
+                for (int i=0; i<d.m.Length; i++)
+                    if (d.m[i]==k)
+                        for (int j=0; j<3; j++) indices.Add(d.t[3*i+j]);
+                _robot.SetTriangles(indices,k);
+                _shell[k] = k==2 ? _orbMat : new Material(lit ? lit : shader) { color=colors[k] };
+                if (lit && (k==0 || k==3 || k==4))
+                {
+                    _shell[k].SetFloat("_Metallic", k==0 ? .65f : k==3 ? .85f : .70f);
+                    _shell[k].SetFloat("_Smoothness", k==0 ? .58f : k==3 ? .67f : .55f);
+                }
+            }
+            _orb.GetComponent<MeshFilter>().sharedMesh = _robot;
+            _orbRenderer.sharedMaterials = _shell;
+            _orb.transform.localScale = Vector3.one * .12f;
+            Debug.Log("ZIPTIDE: RILL_SHELL triangles=" + d.m.Length);
+        }
         private TextMesh _text;
 
         private readonly Queue<RillLine> _pending = new Queue<RillLine>();
@@ -67,8 +122,8 @@ namespace Ziptide.Gameplay
 
         private static readonly Color DormantColor = new Color(0.25f, 0.45f, 0.65f);
         private static readonly Color StirringColor = new Color(0.30f, 0.80f, 0.95f);
-        private static readonly Color RememberingColor = new Color(0.55f, 0.85f, 0.75f);
-        private static readonly Color LateColor = new Color(0.85f, 0.80f, 0.45f);
+        private static readonly Color RememberingColor = new Color(0.13f, 0.87f, 0.61f);
+        private static readonly Color LateColor = new Color(1f, 0.61f, 0.15f);
 
         private void Awake()
         {
@@ -81,10 +136,13 @@ namespace Ziptide.Gameplay
         private void OnDestroy()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
+            ReleaseShell();
+            if (_orb) Destroy(_orb);
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            _cityCue=null;
             EnqueueMatching(RillTrigger.WorldEnter, scene.name);
         }
 
@@ -208,6 +266,12 @@ namespace Ziptide.Gameplay
 
         // ── Delivery ─────────────────────────────────────────────────────────
 
+        private RillLine _cityCue;
+        public void BriefCity(string key,string text)
+        {
+            _cityCue=new RillLine{id="city_"+key,text=text,once=false};
+        }
+
         private void DriveSubtitle()
         {
             if (_text == null) return;
@@ -223,9 +287,10 @@ namespace Ziptide.Gameplay
                 if (_lineTimer <= 0f) { _text.text = ""; _currentFullText = ""; }
             }
 
-            if (_lineTimer <= 0f && _pending.Count > 0)
+            if (_lineTimer <= 0f && (_cityCue!=null || _pending.Count > 0))
             {
-                var line = _pending.Dequeue();
+                var line = _cityCue ?? _pending.Dequeue();
+                _cityCue=null;
                 // Wrap BEFORE the reveal so the typewriter substring includes the line breaks —
                 // TextMesh has no wrapping and unwrapped lines ran off-screen on device.
                 _currentFullText = SubtitleText.Wrap(line.FormatSubtitle());
@@ -260,6 +325,7 @@ namespace Ziptide.Gameplay
 
             if (_orb == null)
             {
+                ReleaseShell();
                 _orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 _orb.name = "__RillOrb";
                 var menu = GetComponent<PlayerMenuRuntime>();
@@ -275,7 +341,8 @@ namespace Ziptide.Gameplay
                     if (shader != null)
                     {
                         _orbMat = new Material(shader);
-                        _orbRenderer.material = _orbMat;
+                        _orbRenderer.sharedMaterial = _orbMat;
+                        FitShell(shader);
                         _orbRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                     }
                 }
@@ -294,21 +361,55 @@ namespace Ziptide.Gameplay
             }
         }
 
+        /// <summary>Stay outside the work area even after a snap turn or teleport.</summary>
+        public static Vector3 ShoulderPoint(Transform eye, Vector3 previous, bool speaking, float dt, float time)
+        {
+            // Fixed angular limits keep the eye in both lenses, off the interaction axis.
+            var q = Quaternion.Inverse(eye.rotation) * (previous - eye.position);
+            var goal = new Vector3(speaking ? -.36f : -.46f, .025f + .012f*Mathf.Sin(time*1.7f), .87f);
+            if (q.z < .60f || q.z > 1.15f || q.x > -.20f || q.x < -.68f) q = goal;
+            q = Vector3.Lerp(q, goal, 1f - Mathf.Exp(-7f * dt));
+            q.x = Mathf.Clamp(q.x, -.57f*q.z, -.39f*q.z);
+            q.y = Mathf.Clamp(q.y, -.10f*q.z, .13f*q.z);
+            return eye.position + eye.rotation * q;
+        }
+
+        private Vector3 _lookOffset;
+        private bool _holdingLook;
+
+        /// <summary>During the gaze tutorial, follow translation but keep a stable bearing
+        /// so turning toward RILL can actually satisfy the 18 degree dwell cone.</summary>
+        public static Vector3 TutorialBearing(Transform eye, Vector3 previousOffset)
+        {
+            if (previousOffset.sqrMagnitude > .25f &&
+                Vector3.Dot(eye.forward,previousOffset.normalized) > .5f) return previousOffset;
+            return eye.rotation * new Vector3(-.37f,.035f,.89f);
+        }
+
         private void DriveOrb()
         {
             if (_cam == null) return;
 
             if (_orb != null)
             {
-                // Hover near the left shoulder with a small idle bob; drift, don't snap (it's alive).
-                // While SPEAKING it leans in toward your gaze — a companion talking TO you, not near you.
-                bool speaking = _lineTimer > 0f;
-                float side = speaking ? -0.22f : -0.38f;
-                float fwd = speaking ? 0.62f : 0.55f;
-                Vector3 target = _cam.position + _cam.forward * fwd + _cam.right * side
-                               + _cam.up * (-0.02f + Mathf.Sin(Time.time * 1.7f) * 0.02f);
-                _orb.transform.position = Vector3.Lerp(_orb.transform.position, target, Time.deltaTime * 4f);
+                var observer = Ziptide.Gameplay.Tutorial.FirstHourObservationAdapter.Instance;
+                bool looking = observer && observer.IsTracking &&
+                    observer.ActiveBeatId == Ziptide.Gameplay.Tutorial.FirstHourObservationAdapter.LookBeatId;
+                if (looking)
+                {
+                    _lookOffset = TutorialBearing(_cam, _holdingLook ? _lookOffset : Vector3.zero);
+                    _orb.transform.position = _cam.position + _lookOffset;
+                }
+                else
+                {
+                    _orb.transform.position = ShoulderPoint(_cam, _orb.transform.position,
+                        _lineTimer > 0f, Time.deltaTime, Time.time);
+                }
+                _holdingLook = looking;
 
+                Vector3 facing = _orb.transform.position - _cam.position;
+                if (facing.sqrMagnitude > .0001f)
+                    _orb.transform.rotation = Quaternion.LookRotation(facing);
                 if (_orbMat != null)
                 {
                     var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;

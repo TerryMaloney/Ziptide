@@ -82,9 +82,7 @@ var me = SuitAvatar.Spawn(myLook);
 me.BindLocal(xrCamera.transform, leftController.transform, rightController.transform);
 ```
 
-This hides the helmet so you never see the inside of your own face, and reads the transforms directly,
-with no smoothing. **Not wired into the rig yet:** the local rig still wears `PlayerAvatarRig`'s gloves
-and chest. Swapping it is an XR-rig change, which needs Terry's sign-off.
+PlayerAvatarRig.Wear binds both controllers. BindLocal renders only the two glove branches for the owner. Other suit parts still pose; unbinding restores previously visible renderers. Separate preview and network instances retain full armor. See ../project_art_plan/ANTIGRAVITY_HERO_BRIEFS.md.
 
 ## Budget (actual)
 

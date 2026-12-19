@@ -23,6 +23,18 @@ namespace Ziptide.Gameplay
             // World entry: advance idle/offline economy for this world FIRST (independent of the visual
             // profile — a world without a WorldProfile still has an economy keyed by its scene name).
             ResolveEconomyOnEntry();
+            if(gameObject.scene.name=="ToxicCity")
+            {
+                var site=GameObject.Find("__FLATS_EXPEDITION_SITE");
+                if(site && site.scene==gameObject.scene) ExpeditionKit.Wreck(site.transform);
+            }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (gameObject.scene.name == ZiptideConstants.SceneSandbox)
+            {
+                var marker=GameObject.Find("__SPAWN_enemy");
+                if (marker && marker.scene==gameObject.scene) SpikeStalkerCombatRuntime.Place(marker.transform);
+            }
+#endif
 
             if (worldProfile == null) return;
 

@@ -1,0 +1,124 @@
+[
+  {
+    "path": "Ziptide/Assets/Ziptide/Content/Ziptide.Content.asmdef",
+    "name": "Ziptide.Content",
+    "references": [
+      "Ziptide.Core",
+      "Ziptide.Visuals",
+      "Ziptide.Multiplayer"
+    ],
+    "includePlatforms": []
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Core/Ziptide.Core.asmdef",
+    "name": "Ziptide.Core",
+    "references": [
+      "Unity.XR.Interaction.Toolkit",
+      "Unity.InputSystem",
+      "Unity.ugui"
+    ],
+    "includePlatforms": []
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Editor/Ziptide.Editor.asmdef",
+    "name": "Ziptide.Editor",
+    "references": [
+      "Ziptide.Core",
+      "Ziptide.Visuals",
+      "Ziptide.Gameplay",
+      "Ziptide.Content",
+      "Unity.XR.Interaction.Toolkit",
+      "Unity.InputSystem",
+      "Ziptide.Multiplayer",
+      "Ziptide.Ship"
+    ],
+    "includePlatforms": [
+      "Editor"
+    ]
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Gameplay/Ziptide.Gameplay.asmdef",
+    "name": "Ziptide.Gameplay",
+    "references": [
+      "Ziptide.Core",
+      "Ziptide.Visuals",
+      "Ziptide.Content",
+      "Ziptide.Multiplayer",
+      "Unity.XR.Interaction.Toolkit",
+      "Unity.TextMeshPro",
+      "Unity.InputSystem",
+      "Unity.ugui"
+    ],
+    "includePlatforms": []
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Multiplayer/Ziptide.Multiplayer.asmdef",
+    "name": "Ziptide.Multiplayer",
+    "references": [
+      "Ziptide.Core"
+    ],
+    "includePlatforms": []
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Platform.Quest/Ziptide.Platform.Quest.asmdef",
+    "name": "Ziptide.Platform.Quest",
+    "references": [
+      "Ziptide.Core"
+    ],
+    "includePlatforms": []
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Ship/Ziptide.Ship.asmdef",
+    "name": "Ziptide.Ship",
+    "references": [
+      "Ziptide.Core",
+      "Ziptide.Content",
+      "Ziptide.Gameplay",
+      "Unity.XR.Interaction.Toolkit",
+      "Unity.InputSystem"
+    ],
+    "includePlatforms": []
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Tests/EditMode/Ziptide.Tests.EditMode.asmdef",
+    "name": "Ziptide.Tests.EditMode",
+    "references": [
+      "Ziptide.Core",
+      "Ziptide.Content",
+      "Ziptide.Gameplay",
+      "Ziptide.Multiplayer",
+      "Ziptide.Ship",
+      "Ziptide.Visuals",
+      "Unity.XR.Interaction.Toolkit",
+      "Unity.InputSystem",
+      "UnityEngine.TestRunner",
+      "UnityEditor.TestRunner",
+      "Ziptide.Editor"
+    ],
+    "includePlatforms": [
+      "Editor"
+    ]
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/Ziptide.Tests.PlayMode.asmdef",
+    "name": "Ziptide.Tests.PlayMode",
+    "references": [
+      "Ziptide.Core",
+      "Ziptide.Gameplay",
+      "UnityEngine.TestRunner",
+      "Unity.XR.Interaction.Toolkit",
+      "Unity.InputSystem"
+    ],
+    "includePlatforms": []
+  },
+  {
+    "path": "Ziptide/Assets/Ziptide/Visuals/Ziptide.Visuals.asmdef",
+    "name": "Ziptide.Visuals",
+    "references": [
+      "Ziptide.Core",
+      "Unity.RenderPipelines.Core.Runtime",
+      "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": []
+  }
+]

@@ -55,6 +55,30 @@ namespace Ziptide.Gameplay
         /// <summary>The spot the drone spawned at; combat behavior patrols/orbits around it.</summary>
         public Vector3 HomePos => _homePos;
 
+        private Transform _fins;
+        private Vector3 _restShape;
+
+        private void BuildSkimmer()
+        {
+            var shell=FoundryShell.At(transform,Vector3.zero);
+            shell.name="Canal skimmer";
+            shell.Lathe(0,Vector3.zero,Quaternion.identity,.17f,-.46f,.41f,-.35f,.52f,-.16f,.52f,.06f,.48f,.19f);
+            shell.Lathe(1,Vector3.zero,Quaternion.identity,.49f,.17f,.5f,.23f,.33f,.44f,.24f,.49f);
+            for(int side=-1;side<=1;side+=2)
+            {
+                Vector3 hub=new Vector3(side*.68f,0,0);
+                shell.Drum(0,new Vector3(side*.36f,0,0),hub,.094f);
+                shell.Lathe(1,hub,Quaternion.identity,.235f,-.12f,.26f,.02f,.23f,.14f,.154f,.14f,.154f,-.12f,.235f,-.12f);
+                shell.Lathe(2,hub,Quaternion.identity,.151f,-.10f,.151f,.10f,.126f,.10f,.126f,-.10f,.151f,-.10f);
+                shell.Drum(0,new Vector3(side*.22f,-.15f,-.25f),new Vector3(side*.31f,-.24f,-.64f),.095f);
+            }
+            shell.Drum(0,Vector3.forward*.35f,Vector3.forward*.54f,.25f);
+            shell.Drum(2,Vector3.forward*.54f,Vector3.forward*.57f,.16f);
+            shell.Seal();
+            _fins=shell.transform;
+            _restShape=_fins.localScale;
+        }
+
         private void Awake()
         {
             _homePos = transform.position;
@@ -73,6 +97,8 @@ namespace Ziptide.Gameplay
             }
 
             // Die from the pistol/hitscan too: a TargetRuntime hit kills the drone (center reaction).
+            if(gameObject.scene.name==ZiptideConstants.SceneToxicCity && GetComponent<MeshFilter>())
+                BuildSkimmer();
             _target = GetComponent<TargetRuntime>();
             if (_target != null)
                 _target.OnHit.AddListener(Kill);
@@ -80,12 +106,15 @@ namespace Ziptide.Gameplay
 
         private void OnDestroy()
         {
+            if(_mat) Destroy(_mat);
             if (_target != null) _target.OnHit.RemoveListener(Kill);
         }
 
         private void Update()
         {
             // CombatDriven drones have their motion owned by DroneCombatBehavior; skip the idle hover.
+            if(_fins && _state==State.Active)
+                _fins.localRotation=Quaternion.Euler(3*Mathf.Sin(Time.time*2),0,6*Mathf.Sin(Time.time*2.6f+_homePos.x));
             if (_state != State.Active || CombatDriven) return;
             float y = _homePos.y + Mathf.Sin(Time.time * bobSpeed) * bobAmplitude;
             transform.position = new Vector3(_homePos.x, y, _homePos.z);
@@ -183,6 +212,7 @@ namespace Ziptide.Gameplay
             if (_state == State.Dead) return;
             _state = State.Dead;
             SetColor(deadColor);
+            if(_fins) StartCoroutine(FoldFins());
             Debug.Log("ZIPTIDE: DRONE_DOWN name=" + gameObject.name + " zone=" + zone);
             OnDroneDisabled?.Invoke(this);
 
@@ -217,6 +247,16 @@ namespace Ziptide.Gameplay
 
         // ── Respawn (practice/sandbox/patrol) ───────────────────────────────
 
+        private IEnumerator FoldFins()
+        {
+            for(float t=0;t<1 && _state==State.Dead;t+=Time.deltaTime*3.5f)
+            {
+                _fins.localScale=Vector3.Lerp(_restShape,new Vector3(.52f,.7f,.82f),Mathf.SmoothStep(0,1,t));
+                yield return null;
+            }
+            if(_state==State.Dead && _fins) _fins.gameObject.SetActive(false);
+        }
+
         private IEnumerator RespawnAfter()
         {
             yield return new WaitForSeconds(respawnDelay);
@@ -230,6 +270,7 @@ namespace Ziptide.Gameplay
             if (rb != null) Destroy(rb); // back to script-driven hover (Update sets position)
             transform.position = _homePos;
             transform.rotation = Quaternion.identity;
+            if(_fins){_fins.localScale=_restShape;_fins.gameObject.SetActive(true);}
             SetColor(activeColor);
             _state = State.Active;
             Debug.Log("ZIPTIDE: DRONE_RESPAWN name=" + gameObject.name);

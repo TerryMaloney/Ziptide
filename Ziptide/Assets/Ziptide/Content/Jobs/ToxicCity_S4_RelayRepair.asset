@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd3a0febc2594cf48cf42284b6dff3bd, type: 3}
   m_Name: ToxicCity_S4_RelayRepair
   m_EditorClassIdentifier: 
+  stepId: restore_signal
   stepLabel: Seat the relay cell and bring the signal back online
   machineId: signal_relay
   count: 1

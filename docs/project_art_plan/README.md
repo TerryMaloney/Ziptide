@@ -66,3 +66,5 @@ Companion program: **`DAMAGE_RESPONSE_AND_RUIN.md`** — the response matrix (de
 - No scene/prefab YAML edits.
 - No cross-lane ownership without a named claim.
 - Never raise budgets merely to make an asset easier to build.
+
+Hero assets and level work: [read the workflow and W001 intake before editing](HERO_AND_LEVEL_WORKFLOW.md).

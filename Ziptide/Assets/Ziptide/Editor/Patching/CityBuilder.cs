@@ -212,6 +212,7 @@ namespace Ziptide.Editor.Patching
                 new Vector3(d.bounds.x, SlabThickness, d.bounds.y), pal.concrete, true);
 
             BuildFacadeRing(districtRoot, kit, d, pal);
+            if(kit.sceneName==ZiptideConstants.SceneToxicCity && string.IsNullOrEmpty(d.buildingStyleId)) QuayFronts(districtRoot,pal,kit,d);
             DressRoofs(districtRoot, d.roofKit, pal);
 
             if (d.landmarks != null)
@@ -367,6 +368,140 @@ namespace Ziptide.Editor.Patching
         }
 
         // Facades line the district edges with GAPS (walkable streets pass between them).
+        // Consolidate only freshly authored static facades. Keep colliders and
+        // names for navigation, and consume the original RNG before this pass.
+        public static bool CoversRoute(CityLayoutDefinition kit,DistrictDef district,Vector3 center,Vector3 size)
+        {
+            var box=new Bounds(new Vector3(center.x,0,center.z),new Vector3(size.x+1.2f,2,size.z+1.2f));
+            foreach(var link in kit.connections)
+            {
+                if(link==null || link.tier>0) continue;
+                string other=link.fromDistrictId==district.id?link.toDistrictId:
+                    link.toDistrictId==district.id?link.fromDistrictId:null;
+                if(other==null) continue;
+                var next=FindDistrict(kit,other);
+                if(next==null) continue;
+                Vector3 axis=Vector3.ProjectOnPlane(next.anchor-district.anchor,Vector3.up).normalized;
+                var transverse=Vector3.Cross(Vector3.up,axis);
+                float padding=Mathf.Min(1.2f,link.width*.3f);
+                for(int lane=-1;lane<=1;lane++)
+                    if(box.IntersectRay(new Ray(transverse*(lane*padding),axis))) return true;
+            }
+            if(district.heroBuildings!=null) foreach(var hero in district.heroBuildings)
+            {
+                if(hero==null) continue;
+                var door=hero.localPos+hero.doorLocalPos;
+                if(box.Contains(new Vector3(door.x,0,door.z))) return true;
+            }
+            return false;
+        }
+
+        // End a rail only where its outside edge is still supported by the plaza.
+        public static float RailInset(Vector2 bounds,Vector3 direction,float width)
+        {
+            float x=Mathf.Abs(direction.x),z=Mathf.Abs(direction.z);
+            float half=width*.5f+.2f;
+            float a=(bounds.x*.5f-z*half)/Mathf.Max(.001f,x);
+            float b=(bounds.y*.5f-x*half)/Mathf.Max(.001f,z);
+            return Mathf.Max(0,Mathf.Min(a,b)-.4f);
+        }
+
+        private static void QuayFronts(Transform district, GlobalPalette pal,CityLayoutDefinition kit,DistrictDef districtDef)
+        {
+            var vertices = new List<Vector3>();
+            var tris = new List<int>[5];
+            for(int k=0;k<tris.Length;k++) tris[k]=new List<int>();
+            int buildings=0, panes=0;
+            void Quad(int slot,Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+            {
+                int i=vertices.Count;
+                vertices.Add(a);vertices.Add(b);vertices.Add(c);vertices.Add(d);
+                var t=tris[slot];
+                t.Add(i);t.Add(i+1);t.Add(i+2);t.Add(i);t.Add(i+2);t.Add(i+3);
+            }
+            // Omit procedural filler only where it would seal a road or entry.
+            var gaps=new List<Transform>();
+            foreach(Transform face in district)
+            {
+                if(!face.name.StartsWith("Facade_",System.StringComparison.Ordinal)) continue;
+                if(CoversRoute(kit,districtDef,face.localPosition,face.localScale))
+                {
+                    gaps.Add(face);
+                    continue;
+                }
+                var old=face.GetComponent<MeshRenderer>();
+                if(!old) continue;
+                int finish=old.sharedMaterial==Mat(pal.building1)?0:1;
+                var size=face.localScale;
+                float h=size.y;
+                bool alongX=face.name.StartsWith("Facade_X",System.StringComparison.Ordinal);
+                var forward=alongX?Vector3.forward:Vector3.right;
+                if(Vector3.Dot(face.localPosition,forward)>0) forward=-forward;
+                var right=Vector3.Cross(Vector3.up,forward);
+                Vector3 foot=face.localPosition-Vector3.up*(h*.5f);
+                float w=(alongX?size.x:size.z)*.5f, d=(alongX?size.z:size.x)*.5f;
+                Vector3 P(float x,float y,float z)=>foot+right*x+Vector3.up*y+forward*z;
+                Vector3 Corner(int i,float y,float rim)
+                {
+                    float x=w+rim,z=d+rim, cut=.36f+rim*.35f;
+                    switch(i%8){
+                        case 0:return P(-x+cut,y,z);
+                        case 1:return P(x-cut,y,z);
+                        case 2:return P(x,y,z-cut);
+                        case 3:return P(x,y,-z+cut);
+                        case 4:return P(x-cut,y,-z);
+                        case 5:return P(-x+cut,y,-z);
+                        case 6:return P(-x,y,-z+cut);
+                        default:return P(-x,y,z-cut);
+                    }
+                }
+                void Course(int slot,float low,float high,float a,float b)
+                {
+                    for(int k=0;k<8;k++)
+                        Quad(slot,Corner(k,low,a),Corner(k+1,low,a),Corner(k+1,high,b),Corner(k,high,b));
+                }
+                Course(2,0,.38f,.05f,0);
+                Course(finish,.38f,h-.46f,0,0);
+                Course(2,h-.46f,h-.24f,0,.12f);
+                Course(4,h-.24f,h-.15f,.12f,.12f);
+                Course(2,h-.15f,h,.12f,-.1f);
+                for(int i=1;i<=5;i+=2)
+                    Quad(2,Corner(0,h,-.1f),Corner(i,h,-.1f),Corner(i+1,h,-.1f),Corner(i+2,h,-.1f));
+                void Panel(int slot,float x,float y,float rx,float ry,float z)
+                    =>Quad(slot,P(x-rx,y-ry,z),P(x+rx,y-ry,z),P(x+rx,y+ry,z),P(x-rx,y+ry,z));
+                foreach(Transform pane in face)
+                {
+                    if(pane.name!="Win") continue;
+                    float x=Vector3.Dot(Vector3.Scale(pane.localPosition,size),right);
+                    float y=(pane.localPosition.y+.5f)*h;
+                    x=Mathf.Clamp(x,-w+.86f,w-.86f);
+                    Panel(2,x,y,.51f,.42f,d+.012f);
+                    Panel(3,x,y,.43f,.30f,d+.035f);
+                    Panel(2,x,y,.03f,.30f,d+.05f);
+                    Panel(4,x,y-.34f,.46f,.035f,d+.055f);
+                    Object.DestroyImmediate(pane.GetComponent<MeshRenderer>());
+                    Object.DestroyImmediate(pane.GetComponent<MeshFilter>());
+                    panes++;
+                }
+                Object.DestroyImmediate(old);
+                Object.DestroyImmediate(face.GetComponent<MeshFilter>());
+                buildings++;
+            }
+            foreach(var gap in gaps) Object.DestroyImmediate(gap.gameObject);
+            if(buildings==0) return;
+            var result=NewChild(district,"CanalFronts");
+            var mesh=new Mesh{name="Quay | "+district.name};
+            if(vertices.Count>65535) mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
+            mesh.SetVertices(vertices);mesh.subMeshCount=5;
+            for(int i=0;i<5;i++) mesh.SetTriangles(tris[i],i);
+            mesh.RecalculateNormals();
+            result.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
+            var renderer=result.gameObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials=new[]{Mat(pal.building1),Mat(pal.building2),Mat(pal.metal),Mat(pal.facadeWindow),Mat(pal.accent)};
+            renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            Debug.Log("ZIPTIDE: CANAL_FRONTS "+district.name+" buildings="+buildings+" windows="+panes);
+        }
+
         private static void BuildFacadeRing(Transform districtRoot, CityLayoutDefinition kit, DistrictDef d, GlobalPalette pal)
         {
             float halfX = d.bounds.x * 0.5f;
@@ -608,6 +743,16 @@ namespace Ziptide.Editor.Patching
             float angle = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg;
 
             string name = c.kind + "_" + c.fromDistrictId + "_" + c.toDistrictId;
+            // Terminate the southern road at the foot of the raised ring crossing.
+            var ring = kit.rings;
+            if (name == "GroundStreet_Shipyard_Dispatch" && kit.sceneName == ZiptideConstants.SceneToxicCity &&
+                ring != null && ring.enabled && ring.buildCanalRing && ring.causewayCount == 4 &&
+                Mathf.Abs(ring.canalRingRadius - 74f) < .01f && Mathf.Abs(ring.canalWidth - 9f) < .01f &&
+                Mathf.Abs(a.x) < .01f && Mathf.Abs(b.x) < .01f && a.z < -89 && b.z >= -59)
+            {
+                length = -89f - a.z;
+                mid.z = a.z + length * .5f;
+            }
             var slab = Cube(connRoot, name, Vector3.zero, new Vector3(c.width, SlabThickness, length), kit.palette.catwalk, true);
             slab.transform.SetParent(connRoot, true);
             slab.transform.position = root.TransformPoint(mid);
@@ -615,10 +760,17 @@ namespace Ziptide.Editor.Patching
 
             // Railings on elevated/over-canal walkways and bridges (the catwalk-fall fix).
             if (c.kind == ConnectionKind.ElevatedWalkway || c.kind == ConnectionKind.Bridge || c.tier > 0)
-                AddRailings(slab, c.width, length, kit.palette.rail);
+            {
+                bool plaza=kit.sceneName==ZiptideConstants.SceneToxicCity && c.tier==0 &&
+                    Mathf.Abs(from.anchor.y-to.anchor.y)<.01f;
+                float start=plaza?RailInset(from.bounds,delta.normalized,c.width):0;
+                float end=plaza?RailInset(to.bounds,delta.normalized,c.width):0;
+                if(length>start+end)
+                    AddRailings(slab,c.width,length-start-end,kit.palette.rail,(start-end)*.5f);
+            }
         }
 
-        private static void AddRailings(GameObject slab, float width, float length, Color color)
+        private static void AddRailings(GameObject slab, float width, float length, Color color,float offset=0)
         {
             for (int side = -1; side <= 1; side += 2)
             {
@@ -628,7 +780,7 @@ namespace Ziptide.Editor.Patching
                 // Convert to local scale (parent slab is scaled).
                 Vector3 ps = slab.transform.localScale;
                 rail.transform.localScale = new Vector3(RailThickness / ps.x, RailHeight / ps.y, length / ps.z);
-                rail.transform.localPosition = new Vector3(side * (width * 0.5f) / ps.x, (SlabThickness * 0.5f + RailHeight * 0.5f) / ps.y, 0f);
+                rail.transform.localPosition = new Vector3(side * (width * 0.5f) / ps.x, (SlabThickness * 0.5f + RailHeight * 0.5f) / ps.y, offset/ps.z);
                 var r = rail.GetComponent<Renderer>();
                 if (r != null) { r.sharedMaterial = Mat(color); r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; }
             }
@@ -653,6 +805,21 @@ namespace Ziptide.Editor.Patching
             ship.localPosition = new Vector3(s.shipLocalPos.x, kit.walkwayHeight + s.shipLocalPos.y, s.shipLocalPos.z);
             ship.localRotation = Quaternion.Euler(0f, s.shipRotationY, 0f);
             ShipHullBuilder.Build(ship, s.shipSize, kit.palette);
+
+            var scrapperPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                Ziptide.Editor.Art.ScrapperPrefabBuilder.PrefabPath);
+            if (scrapperPrefab != null)
+            {
+                foreach (Renderer primR in ship.GetComponentsInChildren<Renderer>(true))
+                    primR.enabled = false;
+                // The replacement hull owns collision too. The berth is a sibling, not a child.
+                foreach (Collider oldHull in ship.GetComponentsInChildren<Collider>(true))
+                    oldHull.enabled = false;
+                var slv = (GameObject)PrefabUtility.InstantiatePrefab(scrapperPrefab);
+                slv.name = "SLV01_Scrapper";
+                slv.transform.SetParent(ship, false);
+                slv.transform.localPosition = Vector3.zero;
+            }
 
             // PUNCH IT — the two berths whose launch is a STORY BEAT rather than a boarding station.
             //
@@ -710,8 +877,12 @@ namespace Ziptide.Editor.Patching
             // ship costume. Destinations = every authored world pack whose scene ships in the build
             // (skip Exit return-packs and this world's own pack); story-gating happens at runtime.
             var station = ship.gameObject.AddComponent<ShipBoardingStation>();
+            bool hasSlv01 = ship.Find("SLV01_Scrapper") != null;
+            Vector3 cockpitPos = hasSlv01
+                ? new Vector3(0f, 2.52f, 3.45f)
+                : new Vector3(0f, s.shipSize.y * 0.75f, s.shipSize.z * 0.25f);   // cockpit deck on the hull top
             station.Configure(CollectDestinationPacks(kit.sceneName),
-                new Vector3(0f, s.shipSize.y * 0.75f, s.shipSize.z * 0.25f),   // cockpit deck on the hull top
+                cockpitPos,
                 new Vector3(-s.shipSize.x * 0.5f - 1.2f, 0.2f, 0f));           // boarding panel by the door side
         }
 
@@ -760,6 +931,19 @@ namespace Ziptide.Editor.Patching
         // Internal: WorldPoiBuilder stages CombatCamp encounters through the same creature factory.
         internal static void MakeCreature(Transform parent, string name, Vector3 pos, string creatureId, float respawnDelay)
         {
+            if (creatureId == "spike_stalker")
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                    "Assets/Ziptide/Resources/Enemies/SpikeStalker_Bot.prefab");
+                var spike = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, parent);
+                spike.name = name;
+                spike.transform.position = pos;
+                var runtime = spike.GetComponent<CreatureRuntime>();
+                runtime.respawnDelay = respawnDelay;
+                UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(runtime);
+                return;
+            }
+
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             go.transform.position = pos;

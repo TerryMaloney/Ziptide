@@ -158,6 +158,10 @@ namespace Ziptide.Gameplay
         private IEnumerator TravelCoroutine(string sceneName, Vector3? gatePos, bool skipGate)
         {
             _travelling = true;
+            // Lane descent already has an atmosphere arrival. Only one visual owner per crossing.
+            if (SceneManager.GetActiveScene().name==Ziptide.Core.ZiptideConstants.SceneSpaceLane &&
+                sceneName==Ziptide.Core.ZiptideConstants.SceneToxicCity) skipGate=true;
+            Debug.Log("ZIPTIDE: PASSAGE from="+SceneManager.GetActiveScene().name+" to="+sceneName+" tide="+!skipGate);
             bool travelCompletionEmitted = false;
             Debug.Log("ZIPTIDE: TRAVEL_START dest=" + sceneName);
 
@@ -194,7 +198,7 @@ namespace Ziptide.Gameplay
                     lead = 0f;
                 }
             }
-            if (lead > 0f) yield return new WaitForSeconds(lead);
+            if (lead > 0f) yield return new WaitForSecondsRealtime(lead);
 
             // 1. Save the profile + inventory before anything is destroyed by scene unload.
             //    AutosaveNow is guarded internally — a save hiccup can never strand travel.

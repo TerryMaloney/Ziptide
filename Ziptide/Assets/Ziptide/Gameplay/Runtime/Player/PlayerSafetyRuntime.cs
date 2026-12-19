@@ -37,6 +37,8 @@ namespace Ziptide.Gameplay
             for (int i = 0; i < snap.Length; i++)
                 if (snap[i] != null) snap[i].enabled = false;
 
+            var menu = rigRoot.GetComponent<PlayerMenuRuntime>();
+            bool allow = !Ziptide.Core.FlightSignals.Piloting && !Ziptide.Core.FlightSignals.Driving && !(menu && menu.IsOpen);
             int readyCount = 0;
             for (int i = 0; i < smooth.Length; i++)
             {
@@ -45,6 +47,7 @@ namespace Ziptide.Gameplay
                 provider.turnSpeed = DefaultSmoothTurnSpeed;
                 bool ready = IsTurnActionReady(provider.leftHandTurnAction.action)
                     || IsTurnActionReady(provider.rightHandTurnAction.action);
+                ready &= allow && readyCount == 0 && provider.gameObject.activeInHierarchy;
                 provider.enabled = ready;
                 if (ready) readyCount++;
             }

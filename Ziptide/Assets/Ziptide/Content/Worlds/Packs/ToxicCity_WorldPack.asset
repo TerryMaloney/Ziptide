@@ -24,13 +24,13 @@ MonoBehaviour:
     localPosition: {x: 0, y: 0.1, z: -58}
     localEulerAngles: {x: 0, y: 0, z: 0}
   collectibles:
-  - placementId: 
+  - placementId: flats_half
     itemId: artifact_half_b
     displayName: the humming half
-    localPosition: {x: 151.6, y: 1.4, z: 87.5}
+    localPosition: {x: 153.3, y: 0.15, z: 85.2}
     flagOnCollect: ARTIFACT_HALF_B
     accentColor: {r: 0.45, g: 0.85, b: 0.82, a: 1}
-  - placementId: 
+  - placementId: flats_log
     itemId: waker_log_flats
     displayName: survey log slate
     localPosition: {x: 148.4, y: 0.4, z: 84.6}

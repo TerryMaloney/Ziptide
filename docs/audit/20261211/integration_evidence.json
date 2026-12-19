@@ -1,0 +1,2926 @@
+[
+  {
+    "symbol": "FirstHourDirector",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryAutomaticOwnerCatalog.cs",
+        "line": 65,
+        "text": "Required(\"FIRST_HOUR_DIRECTOR\", \"Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs\", \"Ziptide.Gameplay.FirstHourDirector\", RecoveryFeatureId.FirstHourDirector),"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryExposureProfile.cs",
+        "line": 62,
+        "text": "RecoveryFeatureId.FirstHourDirector,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryFeatureId.cs",
+        "line": 36,
+        "text": "FirstHourDirector = 27,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs",
+        "line": 126,
+        "text": "FirstHourDirector.Instance?.Accept(\"SIGNATURE_CREATURE_OBSERVED\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs",
+        "line": 174,
+        "text": "FirstHourDirector.Instance?.Accept(\"FIRST_HOUR_PAYOFF_OBSERVED\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourDirectorTests.cs",
+        "line": 29,
+        "text": "ReadRepoFile(\"Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs\");"
+      }
+    ]
+  },
+  {
+    "symbol": "FirstHourW001Orchestrator",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryAutomaticOwnerCatalog.cs",
+        "line": 66,
+        "text": "Required(\"FIRST_HOUR_W001_ORCHESTRATOR\", \"Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs\", \"Ziptide.Gameplay.FirstHourW001Orchestrator\", RecoveryFeatureId.FirstHourW001Orchestrator),"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryExposureProfile.cs",
+        "line": 63,
+        "text": "RecoveryFeatureId.FirstHourW001Orchestrator,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryFeatureId.cs",
+        "line": 37,
+        "text": "FirstHourW001Orchestrator = 28"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 330,
+        "text": "var orchestrator = FirstHourW001Orchestrator.Instance;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourDirectorTests.cs",
+        "line": 32,
+        "text": "ReadRepoFile(\"Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourDirectorTests.cs",
+        "line": 99,
+        "text": "Ziptide.Gameplay.FirstHourW001Orchestrator.MinimumSafeDistance, 2f,"
+      }
+    ]
+  },
+  {
+    "symbol": "JobDirector",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.Checkpoints.cs",
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.cs"
+    ],
+    "serialized_files": [
+      "Ziptide/Assets/Ziptide/Scenes/D0_City.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W000_DriftIn.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W002_DryCistern.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W003_GlassShelf.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W004_BroadcastTomb.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W005_OxidizedCanopy.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W006_MirrorFlats.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W007_SableStation.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W008_SealedArchive.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W009_Chitinwall.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W010_TidalArray.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W011_TheHum.unity",
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W012_MarasLastJump.unity",
+      "Ziptide/Assets/Ziptide/Scenes/ToxicCity.unity"
+    ],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Jobs/JobRewards.cs",
+        "line": 9,
+        "text": "/// <c>JobDirector</c> calls this once when a job's last step finishes."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Spec/WorldSpec.cs",
+        "line": 74,
+        "text": "[Header(\"Pack contents (spawned by JobDirector at scene start)\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/BuildSocketSpawnDefinition.cs",
+        "line": 8,
+        "text": "/// JobDirector spawns a BuildSocketRuntime per entry at the MachineSite POI's socket plinth. Pay"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/ChoiceSpawnDefinition.cs",
+        "line": 7,
+        "text": "/// A two-option story choice set-piece authored as PACK DATA (GAME_PLAN M1): JobDirector spawns a"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/CollectibleSpawnDefinition.cs",
+        "line": 7,
+        "text": "/// A physical pickup authored as PACK DATA (GAME_PLAN M1): JobDirector spawns a grabbable"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/GardenSpawnDefinition.cs",
+        "line": 7,
+        "text": "/// A garden planter authored as PACK DATA (Quality Bar P3): JobDirector spawns a GardenPlotRuntime"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/MachineSpawnDefinition.cs",
+        "line": 7,
+        "text": "/// A repairable machine authored as PACK DATA (GAME_PLAN M2): JobDirector spawns a RepairableMachine"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/MineSpawnDefinition.cs",
+        "line": 7,
+        "text": "/// A placed extractor authored as PACK DATA (GAME_PLAN M2): JobDirector spawns a MiningRigRuntime"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/WorldGating.cs",
+        "line": 9,
+        "text": "/// (<c>JobDirector</c> for granting; the travel/offer UI for the requirement check) calls into it."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/WorldPackDefinition.cs",
+        "line": 8,
+        "text": "/// Data-driven world pack: scene name, themes, jobs, and spawn markers. Used by JobDirector and travel."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/WorldPackDefinition.cs",
+        "line": 38,
+        "text": "\"Pure data — JobDirector materializes CollectibleRuntime objects, like spawnMarkers.\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/WorldPackDefinition.cs",
+        "line": 43,
+        "text": "\"Pure data — JobDirector materializes ChoiceStation objects, like spawnMarkers.\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/WorldPackDefinition.cs",
+        "line": 48,
+        "text": "\"power). Pure data — JobDirector materializes RepairableMachine objects, like spawnMarkers.\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/WorldPackValidator.cs",
+        "line": 9,
+        "text": "/// no-opping jobs/travel. Headless (data-only) — EditMode-tested; JobDirector logs the results."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Audit/WorldAuditRunner.cs",
+        "line": 81,
+        "text": "// JobDirector validates a pack at world entry, which is on device and too late; this is"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Audit/WorldPackAuditRules.cs",
+        "line": 12,
+        "text": "/// The validator itself is not new and is not unused: <c>JobDirector</c> calls it at world entry."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/FlatsSiteAuthor.cs",
+        "line": 29,
+        "text": "/// literal name \"Marker_flats_site\" so JobDirector's scene fallback resolves it and the"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherD0.cs",
+        "line": 15,
+        "text": "/// Idempotent scene patcher for D0 City: ensures D0_City scene exists, blockout (plaza, terraces, alley, railings), and runtime objects (JobDirector, DispatchKiosk, ObjectiveBoard, DeliveryCradle). Call from BuildAndroid or menu."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherD0.cs",
+        "line": 214,
+        "text": "var go = PatcherUtil.EnsureRootObject(\"JobDirector\", Vector3.zero);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherD0.cs",
+        "line": 215,
+        "text": "var director = PatcherUtil.EnsureComponent<JobDirector>(go);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherToxicCity.cs",
+        "line": 416,
+        "text": "/// no machines at all — JobDirector materialises repairables from the PACK, so there was"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherToxicCity.cs",
+        "line": 482,
+        "text": "var jdGo = PatcherUtil.EnsureRootObject(\"JobDirector\", Vector3.zero);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherToxicCity.cs",
+        "line": 483,
+        "text": "var director = PatcherUtil.EnsureComponent<JobDirector>(jdGo);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ToxicCityContractBuilder.cs",
+        "line": 19,
+        "text": "/// that GameObject name (JobDirector.CheckGoToMarker)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ToxicCityContractBuilder.cs",
+        "line": 57,
+        "text": "// authored into the scene by FlatsSiteAuthor and resolved by JobDirector's scene"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ToxicCityContractBuilder.cs",
+        "line": 90,
+        "text": "+ \"WorldPack as job 0.\\n\\nStill needed (T-Dog/runtime): JobDirector -> JobRewards.Grant on \""
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldJobLibrary.cs",
+        "line": 16,
+        "text": "/// target (JobDirector materializes them as Marker_&lt;id&gt; at runtime — pure data, no scene objects)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldJobLibrary.cs",
+        "line": 54,
+        "text": "// A physical pickup in the world (JobDirector spawns a CollectibleRuntime from pack data)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldJobLibrary.cs",
+        "line": 73,
+        "text": "// A repairable machine in the world (JobDirector spawns a RepairableMachine from pack data)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldJobLibrary.cs",
+        "line": 94,
+        "text": "// A placed extractor (idle economy made visible; JobDirector spawns a MiningRigRuntime)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldJobLibrary.cs",
+        "line": 393,
+        "text": "// The marker itself is pack DATA — JobDirector creates Marker_<id> at runtime."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldJobLibrary.cs",
+        "line": 452,
+        "text": "// Physical pickups + machines + mines are PACK data (JobDirector spawns the runtimes at"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldStubGenerator.cs",
+        "line": 18,
+        "text": "/// WorldPackDefinition (+ exit pack) · spawn · JobDirector/kiosk/board · Build Settings entry."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldStubGenerator.cs",
+        "line": 454,
+        "text": "var jdGo = PatcherUtil.EnsureRootObject(\"JobDirector\", Vector3.zero);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/WorldStubGenerator.cs",
+        "line": 455,
+        "text": "var director = PatcherUtil.EnsureComponent<JobDirector>(jdGo);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Audio/AudioDirector.cs",
+        "line": 66,
+        "text": "var jd = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltPadSpawner.cs",
+        "line": 9,
+        "text": "/// <see cref=\"BeltFloorSpawnDefinition\"/> entries at scene start (the JobDirector"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DeliveryCradleSocketInteractor.cs",
+        "line": 9,
+        "text": "/// Socket that accepts delivery items (by itemId) and notifies JobDirector for DeliverToSocketStep."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DeliveryCradleSocketInteractor.cs",
+        "line": 13,
+        "text": "[Tooltip(\"Socket id reported to JobDirector (e.g. delivery_cradle).\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DeliveryCradleSocketInteractor.cs",
+        "line": 19,
+        "text": "private JobDirector _director;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DeliveryCradleSocketInteractor.cs",
+        "line": 21,
+        "text": "public void Bind(JobDirector director)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DeliveryCradleSocketInteractor.cs",
+        "line": 30,
+        "text": "_director = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DispatchKiosk.cs",
+        "line": 7,
+        "text": "/// XR interactable kiosk to accept/start a job. Assign JobDirector or it will be found at runtime."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DispatchKiosk.cs",
+        "line": 20,
+        "text": "private JobDirector _director;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DispatchKiosk.cs",
+        "line": 22,
+        "text": "public void Bind(JobDirector director)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/DispatchKiosk.cs",
+        "line": 30,
+        "text": "_director = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobCollectible.cs",
+        "line": 8,
+        "text": "/// Place on a grabbable item. When the player grabs it, reports collect to JobDirector for CollectItemIdCountStep."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobCollectible.cs",
+        "line": 14,
+        "text": "private JobDirector _director;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobCollectible.cs",
+        "line": 25,
+        "text": "_director = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobCollectible.cs",
+        "line": 38,
+        "text": "public void Bind(JobDirector director)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobTarget.cs",
+        "line": 6,
+        "text": "/// Place on a target with TargetRuntime. When the target is hit, notifies JobDirector for ShootTargetsCountStep."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobTarget.cs",
+        "line": 12,
+        "text": "private JobDirector _director;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobTarget.cs",
+        "line": 22,
+        "text": "_director = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobTarget.cs",
+        "line": 33,
+        "text": "public void Bind(JobDirector director)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/MissionCheckpointSession.cs",
+        "line": 9,
+        "text": "/// <summary>Adapter owned by JobDirector for one explicitly configured campaign contract."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/ObjectiveBoard.cs",
+        "line": 15,
+        "text": "[SerializeField] private JobDirector jobDirector;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/ObjectiveBoard.cs",
+        "line": 30,
+        "text": "public void Bind(JobDirector director)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/ObjectiveBoard.cs",
+        "line": 60,
+        "text": "jobDirector = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/BuildSocketRuntime.cs",
+        "line": 13,
+        "text": "/// (ProfileEconomy resolves idle accrual). Spawned by JobDirector from"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/BuildSocketRuntime.cs",
+        "line": 30,
+        "text": "/// <summary>Build + bind. Called by JobDirector right after AddComponent (runtime only).</summary>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ChoiceStation.cs",
+        "line": 12,
+        "text": "/// Self-built at runtime by JobDirector from <see cref=\"ChoiceSpawnDefinition\"/> pack data (never in"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/CollectibleRuntime.cs",
+        "line": 11,
+        "text": "/// (<see cref=\"JobDirector.ReportCollect\"/>), sets its story flag (this is how a Transmission"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/CollectibleRuntime.cs",
+        "line": 13,
+        "text": "/// Transmission clarity tier, then absorbs (destroys). Spawned at runtime by JobDirector from"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/CollectibleRuntime.cs",
+        "line": 24,
+        "text": "private JobDirector _director;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/CollectibleRuntime.cs",
+        "line": 30,
+        "text": "public void Init(CollectibleSpawnDefinition def, JobDirector director)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/CollectibleRuntime.cs",
+        "line": 117,
+        "text": "if (_director == null) _director = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/GardenPlotRuntime.cs",
+        "line": 19,
+        "text": "/// Spawned by JobDirector from <see cref=\"GardenSpawnDefinition\"/> pack data at the HarvestGrove"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/GardenPlotRuntime.cs",
+        "line": 40,
+        "text": "/// <summary>Build + bind. Called by JobDirector right after AddComponent (runtime only).</summary>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/MiningRigRuntime.cs",
+        "line": 13,
+        "text": "/// you). Spawned by JobDirector from <see cref=\"MineSpawnDefinition\"/> pack data."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RepairableMachine.cs",
+        "line": 26,
+        "text": "private JobDirector _director;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RepairableMachine.cs",
+        "line": 58,
+        "text": "public void Init(MachineSpawnDefinition def, JobDirector director)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RepairableMachine.cs",
+        "line": 314,
+        "text": "if (_director == null) _director = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RepairPartSafetyInstallerRuntime.cs",
+        "line": 6,
+        "text": "/// <summary>Finds data-spawned repair parts after JobDirector builds them and attaches the safety rail.</summary>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ShipCastOffRuntime.cs",
+        "line": 257,
+        "text": "// The machine is spawned at runtime by JobDirector, so keep looking until found —"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ShipCastOffRuntime.cs",
+        "line": 269,
+        "text": "// observes and its repaired state — divergence from the JobDirector-spawned machine"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/TransmissionConsole.cs",
+        "line": 12,
+        "text": "/// screen. Spawned by JobDirector next to any fragment pickup (the playback device lives where the"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 189,
+        "text": "// finishes loading — JobDirector materialises them in its own Start. Rebind a moment later."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 215,
+        "text": "var director = FindObjectOfType<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/HazardZoneRuntime.cs",
+        "line": 10,
+        "text": "/// Player detection is a cheap poll against the rig position (same style as JobDirector's marker"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobDirectorMarkerResolutionTests.cs",
+        "line": 22,
+        "text": "_director = new GameObject(\"JobDirector\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobDirectorMarkerResolutionTests.cs",
+        "line": 23,
+        "text": "_director.AddComponent<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobDirectorMarkerResolutionTests.cs",
+        "line": 41,
+        "text": "var resolved = _director.GetComponent<JobDirector>().ResolveMarker(\"dispatch_inside\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobDirectorMarkerResolutionTests.cs",
+        "line": 58,
+        "text": "var resolved = _director.GetComponent<JobDirector>().ResolveMarker(\"shipyard_office\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobDirectorMarkerResolutionTests.cs",
+        "line": 68,
+        "text": "var director = _director.GetComponent<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobDirectorMarkerResolutionTests.cs",
+        "line": 79,
+        "text": "Assert.IsNull(_director.GetComponent<JobDirector>().ResolveMarker(\"no_such_marker\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobDirectorMarkerResolutionTests.cs",
+        "line": 85,
+        "text": "var director = _director.GetComponent<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 285,
+        "text": "var director = Object(\"director\").AddComponent<JobDirector>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 290,
+        "text": "var bind = typeof(JobDirector).GetMethod(\"BindMissionMachine\", BindingFlags.Instance | BindingFlags.NonPublic);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 291,
+        "text": "var unbind = typeof(JobDirector).GetMethod(\"UnbindMissionCheckpoint\", BindingFlags.Instance | BindingFlags.NonPublic);"
+      }
+    ]
+  },
+  {
+    "symbol": "MissionCheckpointSession",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/MissionCheckpointSession.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.Checkpoints.cs",
+        "line": 10,
+        "text": "private MissionCheckpointSession _mission;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.Checkpoints.cs",
+        "line": 25,
+        "text": "if (!MissionCheckpointSession.TryOpen(profile, gameObject.scene.name, worldPack, out _mission, out string error))"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 42,
+        "text": "private MissionCheckpointSession Open(PlayerProfile profile, WorldPackDefinition pack)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 44,
+        "text": "Assert.IsTrue(MissionCheckpointSession.TryOpen(profile, \"FirstWorld\", pack, out var session, out string error), error);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 47,
+        "text": "private static void Commit(MissionCheckpointSession session)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 49,
+        "text": "private static void Finish(MissionCheckpointSession session)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 132,
+        "text": "Assert.IsFalse(MissionCheckpointSession.TryOpen(profile, \"FirstWorld\", pack, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 206,
+        "text": "Assert.IsFalse(MissionCheckpointSession.TryOpen(profile, \"FirstWorld\", pack, out _, out string error));"
+      }
+    ]
+  },
+  {
+    "symbol": "MissionRewards",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Content/Runtime/Jobs/MissionRewards.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/MissionCheckpointSession.cs",
+        "line": 97,
+        "text": "if (!MissionRewards.TryGrant(profile, job, worldId, candidate.RunId, pack.flagsGranted,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/MissionCheckpointSession.cs",
+        "line": 140,
+        "text": "if (!MissionRewards.TryGrant(Profile, _job, WorldId, RunId, _worldFlags,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 142,
+        "text": "Assert.IsFalse(MissionRewards.TryGrant(profile, pack.jobs[0], \"FirstWorld\", \"run\", pack.flagsGranted, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 153,
+        "text": "Assert.IsFalse(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"run\", null, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 162,
+        "text": "Assert.IsTrue(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"run\", null, out var result, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 166,
+        "text": "Assert.IsTrue(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"another-run\", null, out result, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 176,
+        "text": "Assert.IsTrue(MissionRewards.TryGrant(profile, job, \"FirstWorld\", run, null, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 179,
+        "text": "Assert.IsFalse(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"three\", null, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 187,
+        "text": "Assert.IsTrue(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"run\", pack.flagsGranted, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 240,
+        "text": "Assert.IsTrue(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"run\", null, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 241,
+        "text": "Assert.IsTrue(MissionRewards.TryGrant(profile, job, \"SecondWorld\", \"run\", null, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 249,
+        "text": "Assert.IsFalse(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"run\", null, out _, out _, importLegacy: true));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 251,
+        "text": "Assert.IsFalse(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"run\", null, out _, out _));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 262,
+        "text": "Assert.IsFalse(MissionRewards.TryGrant(profile, job, \"FirstWorld\", \"run\", null, out _, out _));"
+      }
+    ]
+  },
+  {
+    "symbol": "JobRewards",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Content/Runtime/Jobs/JobRewards.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Jobs/JobDefinition.cs",
+        "line": 28,
+        "text": "\"Resolved by JobRewards.Grant — data-driven, so a designer tunes the payout, not code.\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/WorldPacks/WorldGating.cs",
+        "line": 10,
+        "text": "/// Mirrors <see cref=\"JobRewards\"/>: data + profile in, deterministic result out."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ToxicCityContractBuilder.cs",
+        "line": 14,
+        "text": "/// credits + sets the `toxiccity_complete` flag via JobDefinition.reward / JobRewards.Grant."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ToxicCityContractBuilder.cs",
+        "line": 90,
+        "text": "+ \"WorldPack as job 0.\\n\\nStill needed (T-Dog/runtime): JobDirector -> JobRewards.Grant on \""
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.cs",
+        "line": 403,
+        "text": "// JobRewards.Grant + the self-bootstrapping SaveSystem (so no _Boot edit needed). This is the"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.cs",
+        "line": 408,
+        "text": "JobRewards.Grant(_runtime.Definition, profile);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstRouteFeelTests.cs",
+        "line": 73,
+        "text": "StringAssert.DoesNotContain(\"JobRewards.Grant\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 126,
+        "text": "// 1. CAMPAIGN — a contract pays out (JobRewards routes through RewardRouter)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 131,
+        "text": "JobRewards.Grant(job, profile);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobRewardsTests.cs",
+        "line": 31,
+        "text": "JobRewards.Grant(job, profile);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobRewardsTests.cs",
+        "line": 43,
+        "text": "JobRewards.Grant(job, profile);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobRewardsTests.cs",
+        "line": 53,
+        "text": "JobRewards.Grant(Job(\"\"), profile);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobRewardsTests.cs",
+        "line": 62,
+        "text": "JobRewards.Grant(Job(\"\", (\"credits\", 50)), profile);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobRewardsTests.cs",
+        "line": 71,
+        "text": "JobRewards.Grant(job, profile);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobRewardsTests.cs",
+        "line": 79,
+        "text": "Assert.DoesNotThrow(() => JobRewards.Grant(null, profile));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/JobRewardsTests.cs",
+        "line": 80,
+        "text": "Assert.DoesNotThrow(() => JobRewards.Grant(Job(\"\", (\"credits\", 1)), null));"
+      }
+    ]
+  },
+  {
+    "symbol": "SaveSystem",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/Persistence/SaveSystem.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Persistence/ProfileSerializer.cs",
+        "line": 7,
+        "text": "/// Kept separate from SaveSystem so it is fully unit-testable in EditMode — no headset, no disk."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryAutomaticOwnerCatalog.cs",
+        "line": 52,
+        "text": "Required(\"SAVE_SYSTEM_BOOTSTRAP\", \"Ziptide/Assets/Ziptide/Gameplay/Runtime/Persistence/SaveSystem.cs\", \"Ziptide.Gameplay.SaveSystem\", RecoveryFeatureId.SaveSystem),"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryExposureProfile.cs",
+        "line": 49,
+        "text": "RecoveryFeatureId.SaveSystem,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryFeatureId.cs",
+        "line": 22,
+        "text": "SaveSystem = 13,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/WeaponOwnership.cs",
+        "line": 11,
+        "text": "/// save field. That is deliberate: `SaveSystem` is a protected owner, and a schema change to store"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltFloorRuntime.cs",
+        "line": 24,
+        "text": "/// <see cref=\"LedgerSource.Factory\"/>) onto the live SaveSystem profile."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltFloorRuntime.cs",
+        "line": 117,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltFloorRuntime.cs",
+        "line": 169,
+        "text": "if (autosave) SaveSystem.AutosaveNow(\"belt_edit\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltFloorRuntime.cs",
+        "line": 195,
+        "text": "SaveSystem.AutosaveNow(\"belt_stamp\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltFloorRuntime.cs",
+        "line": 207,
+        "text": "SaveSystem.AutosaveNow(\"belt_edit\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltFloorRuntime.cs",
+        "line": 618,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltMinePortRuntime.cs",
+        "line": 52,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/CreatureRuntime.cs",
+        "line": 141,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/EcologyDirector.cs",
+        "line": 93,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/NestRuntime.cs",
+        "line": 125,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/WardenBehavior.cs",
+        "line": 43,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Inventory/HolsterSocketInteractor.cs",
+        "line": 195,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Items/ItemFactory.cs",
+        "line": 87,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Items/ReleaseFeel.cs",
+        "line": 128,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.Checkpoints.cs",
+        "line": 11,
+        "text": "private SaveSystem _missionSaveOwner;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.Checkpoints.cs",
+        "line": 24,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.Checkpoints.cs",
+        "line": 31,
+        "text": "_missionSaveOwner = SaveSystem.Instance;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.Checkpoints.cs",
+        "line": 40,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.cs",
+        "line": 44,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.cs",
+        "line": 403,
+        "text": "// JobRewards.Grant + the self-bootstrapping SaveSystem (so no _Boot edit needed). This is the"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.cs",
+        "line": 405,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/MissionCheckpointSession.cs",
+        "line": 10,
+        "text": "/// All logical and physical mutations settle before Commit; disk IO remains SaveSystem's job.</summary>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Photo/PhotoCaptureCamera.cs",
+        "line": 97,
+        "text": "SaveSystem save = SaveSystem.Instance;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/ComfortVignette.cs",
+        "line": 13,
+        "text": "/// Self-bootstrapped like SaveSystem (no scene edit); strength is a device-level setting in"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/CreditsHud.cs",
+        "line": 82,
+        "text": "var save = SaveSystem.Instance;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/SystemFocusLifecycle.cs",
+        "line": 66,
+        "text": "/// wires real detection. SaveSystem's own pause-save is intentionally KEPT beneath this"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/SystemFocusLifecycle.cs",
+        "line": 68,
+        "text": "/// Always-required safety class (like SaveSystem) — deliberately NOT RecoveryRuntimeGate-gated;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/SystemFocusLifecycle.cs",
+        "line": 137,
+        "text": "// (The OS-pause path is already covered by SaveSystem's own hook — layered defense.)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/SystemFocusLifecycle.cs",
+        "line": 139,
+        "text": "SaveSystem.AutosaveNow(\"system_overlay\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/ArenaLobbyBoard.cs",
+        "line": 248,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/PvpProgressionRuntime.cs",
+        "line": 10,
+        "text": "/// like SaveSystem (no scene edit, so every already-committed arena gets it): on each scene"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/PvpProgressionRuntime.cs",
+        "line": 93,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/PvpProgressionRuntime.cs",
+        "line": 143,
+        "text": "SaveSystem.AutosaveNow(\"pvp_match\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs",
+        "line": 63,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs",
+        "line": 146,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs",
+        "line": 198,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/BeaconThreadRuntime.cs",
+        "line": 61,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/BuildSocketRuntime.cs",
+        "line": 46,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/BuildSocketRuntime.cs",
+        "line": 88,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ChoiceStation.cs",
+        "line": 34,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ChoiceStation.cs",
+        "line": 112,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/CollectibleRuntime.cs",
+        "line": 125,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/GardenPlotRuntime.cs",
+        "line": 89,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/GardenPlotRuntime.cs",
+        "line": 121,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/KeySocketRuntime.cs",
+        "line": 42,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/KeySocketRuntime.cs",
+        "line": 104,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/MiningRigRuntime.cs",
+        "line": 40,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/MiningRigRuntime.cs",
+        "line": 139,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RillCompanion.cs",
+        "line": 97,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RillCompanion.cs",
+        "line": 132,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RillCompanion.cs",
+        "line": 146,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RillCompanion.cs",
+        "line": 175,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RillCompanion.cs",
+        "line": 290,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ShipCastOffRuntime.cs",
+        "line": 230,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ShipCastOffRuntime.cs",
+        "line": 262,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/SpaceSalvageItemRuntime.cs",
+        "line": 43,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/SpaceSalvageItemRuntime.cs",
+        "line": 117,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/TransmissionConsole.cs",
+        "line": 69,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 128,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 366,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 373,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs",
+        "line": 158,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubRuntime.cs",
+        "line": 72,
+        "text": "/// all persistence to SaveSystem and all scene change to the callback supplied by BootLoader."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubRuntime.cs",
+        "line": 144,
+        "text": "bool canContinue = SaveSystem.HasExistingProfile;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubRuntime.cs",
+        "line": 229,
+        "text": "SaveSystem.Instance == null)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubRuntime.cs",
+        "line": 255,
+        "text": "PlayerProfile profile = SaveSystem.Instance.StartNewProfile();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubRuntime.cs",
+        "line": 260,
+        "text": "// Load remains SaveSystem's sole profile recovery/migration path."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubRuntime.cs",
+        "line": 261,
+        "text": "SaveSystem.Instance.Load();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestMissionRuntime.cs",
+        "line": 361,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestTableRuntime.cs",
+        "line": 76,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestTableRuntime.cs",
+        "line": 84,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestTableRuntime.cs",
+        "line": 104,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestTableRuntime.cs",
+        "line": 414,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/HangarBayRuntime.cs",
+        "line": 96,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/HangarBayRuntime.cs",
+        "line": 108,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ProximityTravelTrigger.cs",
+        "line": 46,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/QuartersPhotoWall.cs",
+        "line": 25,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/QuartersRoom.cs",
+        "line": 143,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/QuartersRoom.cs",
+        "line": 188,
+        "text": "var prof = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/QuartersRoom.cs",
+        "line": 219,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/SalvageCacheRuntime.cs",
+        "line": 18,
+        "text": "/// SaveSystem profile, which travel-autosave persists."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/SalvageCacheRuntime.cs",
+        "line": 84,
+        "text": "double granted = GrantTo(SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipBoardingStation.cs",
+        "line": 83,
+        "text": "var prof = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipBoardingStation.cs",
+        "line": 142,
+        "text": "var prof = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipBoardingStation.cs",
+        "line": 301,
+        "text": "PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipBoardingStation.cs",
+        "line": 361,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipBoardingStation.cs",
+        "line": 381,
+        "text": "SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null) ?? \"?\")))"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipRefit.cs",
+        "line": 33,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs",
+        "line": 133,
+        "text": "SaveSystem.AutosaveNow(\"travel_fallback\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs",
+        "line": 201,
+        "text": "SaveSystem.AutosaveNow(\"travel\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/WorldRuntime.cs",
+        "line": 46,
+        "text": "var save = SaveSystem.Instance;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/WorldTravelStation.cs",
+        "line": 64,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/WorldTravelStation.cs",
+        "line": 149,
+        "text": "+ \" missing=\" + (WorldGating.FirstMissingRequirement(pack, SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null) ?? \"?\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 155,
+        "text": "var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/SpaceTargetRuntime.cs",
+        "line": 172,
+        "text": "SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ArmouryCarouselCoreTests.cs",
+        "line": 124,
+        "text": "// SaveSystem is a protected owner; a schema change to store what the flag set already"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ComfortSettingsTests.cs",
+        "line": 106,
+        "text": "StringAssert.DoesNotContain(\"SaveSystem.\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ComfortSettingsTests.cs",
+        "line": 121,
+        "text": "StringAssert.DoesNotContain(\"SaveSystem.\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourObservationCoreTests.cs",
+        "line": 184,
+        "text": "StringAssert.DoesNotContain(\"SaveSystem\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 146,
+        "text": "string source = Read(\"Gameplay\", \"Runtime\", \"Persistence\", \"SaveSystem.cs\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 163,
+        "text": "StringAssert.Contains(\"SaveSystem.Instance.StartNewProfile()\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 164,
+        "text": "StringAssert.Contains(\"SaveSystem.Instance.Load();\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/RepairableMachineSignalTests.cs",
+        "line": 210,
+        "text": "StringAssert.DoesNotContain(\"SaveSystem\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/RepairableMachineSignalTests.cs",
+        "line": 230,
+        "text": "StringAssert.DoesNotContain(\"SaveSystem\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/SaveAutosaveTests.cs",
+        "line": 8,
+        "text": "/// call from TravelCoordinator with NO live SaveSystem (EditMode has none — the runtime"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/SaveAutosaveTests.cs",
+        "line": 16,
+        "text": "Assert.IsNull(SaveSystem.Instance, \"EditMode should have no bootstrapped SaveSystem\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/SaveAutosaveTests.cs",
+        "line": 17,
+        "text": "Assert.DoesNotThrow(() => SaveSystem.AutosaveNow(\"travel\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/SaveAutosaveTests.cs",
+        "line": 18,
+        "text": "Assert.IsFalse(SaveSystem.TryAutosaveNow(\"travel\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/WristScannerResultTests.cs",
+        "line": 205,
+        "text": "StringAssert.DoesNotContain(\"SaveSystem\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ZiplineSignalTests.cs",
+        "line": 153,
+        "text": "StringAssert.DoesNotContain(\"SaveSystem\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryActualSceneSnapshotTests.cs",
+        "line": 34,
+        "text": "_saveBackup = RecoverySaveFileBackup.CaptureAndClear(SaveSystem.SavePath);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenPerformanceRouteTests.cs",
+        "line": 46,
+        "text": "_saveBackup = RecoverySaveFileBackup.CaptureAndClear(SaveSystem.SavePath);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenPerformanceRouteTests.cs",
+        "line": 85,
+        "text": "Assert.IsFalse(SaveSystem.HasExistingProfile,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoverySaveFileBackup.cs",
+        "line": 10,
+        "text": "/// must be allowed to exercise SaveSystem's real persistentDataPath without destroying a local"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 57,
+        "text": "_saveBackup = RecoverySaveFileBackup.CaptureAndClear(SaveSystem.SavePath);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 95,
+        "text": "Assert.IsFalse(SaveSystem.HasExistingProfile,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 132,
+        "text": "PlayerProfile live = SaveSystem.Instance.Profile;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 153,
+        "text": "SaveSystem.Instance.Load();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 279,
+        "text": "SaveSystem save = FindRequired<SaveSystem>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 311,
+        "text": "SaveSystem save = FindRequired<SaveSystem>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 318,
+        "text": "Assert.AreEqual(identity.SaveSystemId, save.GetInstanceID(), \"SaveSystem identity changed.\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 369,
+        "text": "Assert.IsNotNull(SaveSystem.Instance);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 370,
+        "text": "PlayerProfile profile = SaveSystem.Instance.Profile;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 380,
+        "text": "Assert.IsTrue(File.Exists(SaveSystem.SavePath),"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 382,
+        "text": "string json = File.ReadAllText(SaveSystem.SavePath);"
+      }
+    ]
+  },
+  {
+    "symbol": "TravelCoordinator",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs"
+    ],
+    "serialized_files": [
+      "Ziptide/Assets/Scenes/SampleScene.unity",
+      "Ziptide/Assets/Ziptide/Scenes/_Boot.unity"
+    ],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryAutomaticOwnerCatalog.cs",
+        "line": 57,
+        "text": "Required(\"TRAVEL_COORDINATOR\", \"Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs\", \"Ziptide.Gameplay.TravelCoordinator\", RecoveryFeatureId.TravelCoordinator),"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryExposureProfile.cs",
+        "line": 54,
+        "text": "RecoveryFeatureId.TravelCoordinator,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryFeatureId.cs",
+        "line": 26,
+        "text": "TravelCoordinator = 17,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/ZiptideConstants.cs",
+        "line": 78,
+        "text": "public const string GoTravelCoordinator = \"TravelCoordinator\";"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Audit/RigDumpExporter.cs",
+        "line": 27,
+        "text": "\"XROrigin\", \"TravelCoordinator\", \"PlayerRigPersistence\", \"DashLocomotion\", \"ProximityTravel\""
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Audit/WorldAuditRunner.cs",
+        "line": 39,
+        "text": "\"TravelCoordinator\","
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Audit/WorldAuditRunner.cs",
+        "line": 324,
+        "text": "if (Object.FindObjectOfType<TravelCoordinator>() == null)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Audit/WorldAuditRunner.cs",
+        "line": 326,
+        "text": "\"No TravelCoordinator in scene. It may arrive as DontDestroyOnLoad from another scene, but verify patcher ran.\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherBoot.cs",
+        "line": 14,
+        "text": "///   - XR Origin (PlayerRigPersistence, TravelCoordinator, AudioDirector, etc.)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherD2.cs",
+        "line": 67,
+        "text": "|| root.name == \"__TravelCoordinator\" || root.GetComponent<TravelCoordinator>() != null"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherD2.cs",
+        "line": 171,
+        "text": "if (Object.FindObjectOfType<TravelCoordinator>() != null) return;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherD2.cs",
+        "line": 173,
+        "text": "PatcherUtil.EnsureComponent<TravelCoordinator>(go);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarp.cs",
+        "line": 13,
+        "text": "/// Routes through <see cref=\"TravelCoordinator\"/> so the normal load + inventory-restore path is"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarp.cs",
+        "line": 87,
+        "text": "while (TravelCoordinator.IsTravelling && t < TimeoutSeconds) { t += Time.unscaledDeltaTime; yield return null; }"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarp.cs",
+        "line": 89,
+        "text": "TravelCoordinator.TravelTo(sceneName);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarp.cs",
+        "line": 93,
+        "text": "while (TravelCoordinator.IsTravelling && t < TimeoutSeconds) { t += Time.unscaledDeltaTime; yield return null; }"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarpBoard.cs",
+        "line": 31,
+        "text": "/// singleton). Tiles call <see cref=\"TravelCoordinator.TravelTo\"/>."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarpBoard.cs",
+        "line": 211,
+        "text": "TravelCoordinator.TravelTo(scene);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Persistence/SaveSystem.cs",
+        "line": 9,
+        "text": "/// Application.persistentDataPath. Lives beside TravelCoordinator / AudioDirector as a"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Persistence/SaveSystem.cs",
+        "line": 12,
+        "text": "/// Save points: app pause, app quit, and every scene travel (TravelCoordinator calls"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/InputMutationRepairDriver.cs",
+        "line": 43,
+        "text": "_sawTravel = TravelCoordinator.IsTravelling;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/InputMutationRepairDriver.cs",
+        "line": 44,
+        "text": "_wasTravelling = TravelCoordinator.IsTravelling;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/InputMutationRepairDriver.cs",
+        "line": 80,
+        "text": "bool travelling = TravelCoordinator.IsTravelling;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/InputMutationRepairDriver.cs",
+        "line": 123,
+        "text": "if (TravelCoordinator.IsTravelling)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/InputMutationRepairDriver.cs",
+        "line": 175,
+        "text": "if (TravelCoordinator.IsTravelling)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerMenuRuntime.cs",
+        "line": 12,
+        "text": "/// every content world. Return to Ship uses TravelCoordinator from other worlds and becomes a"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerMenuRuntime.cs",
+        "line": 55,
+        "text": "if (TravelCoordinator.IsTravelling)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerMenuRuntime.cs",
+        "line": 121,
+        "text": "TravelCoordinator.TravelTo(ZiptideConstants.SceneW000);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs",
+        "line": 371,
+        "text": "// When TravelCoordinator is driving the load, it owns teleport, wiring, and restore."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs",
+        "line": 373,
+        "text": "if (TravelCoordinator.IsTravelling)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs",
+        "line": 891,
+        "text": "while (Time.realtimeSinceStartup < travelDeadline && TravelCoordinator.IsTravelling)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerSafetyRuntime.cs",
+        "line": 217,
+        "text": "while (TravelCoordinator.IsTravelling && Time.realtimeSinceStartup < deadline)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/QuestDeviceCorrectionsRuntime.cs",
+        "line": 84,
+        "text": "while (TravelCoordinator.IsTravelling && Time.realtimeSinceStartup < travelDeadline)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/KeySocketRuntime.cs",
+        "line": 18,
+        "text": "/// It owns nothing: `ShipCastOffRuntime` still owns arming and launch, `TravelCoordinator` still"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ShipCastOffRuntime.cs",
+        "line": 14,
+        "text": "/// SPACEFLIGHT_PHYSICS law), then TravelCoordinator carries you to the target scene. Free-flight"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ShipCastOffRuntime.cs",
+        "line": 351,
+        "text": "TravelCoordinator.TravelTo(targetScene, skipGate: suppressGateEffect, gatePos: gateAnchor);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 11,
+        "text": "/// destination into ShipCastOffRuntime; it never launches or calls TravelCoordinator itself."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 17,
+        "text": "/// jobs, TravelCoordinator owns travel, CreatureRuntime owns the disable. This class listens to"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 158,
+        "text": "TravelCoordinator.TravelCompleted += OnTravelCompleted;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 176,
+        "text": "TravelCoordinator.TravelCompleted -= OnTravelCompleted;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/BootLoader.cs",
+        "line": 8,
+        "text": "/// world via TravelCoordinator. _Boot is always the first scene in the build (index 0) and is"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/BootLoader.cs",
+        "line": 9,
+        "text": "/// never unloaded. All singletons (PlayerRigPersistence, TravelCoordinator, AudioDirector, etc.)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/BootLoader.cs",
+        "line": 30,
+        "text": "// TravelCoordinator as the sole travel path and preserves skipGate for the empty _Boot."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/BootLoader.cs",
+        "line": 38,
+        "text": "TravelCoordinator.TravelTo(destination, skipGate: true);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestMissionRuntime.cs",
+        "line": 367,
+        "text": "TravelCoordinator.TravelTo(back, transform.position);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestTableRuntime.cs",
+        "line": 447,
+        "text": "TravelCoordinator.TravelTo(scene, transform.position);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ProximityTravelTrigger.cs",
+        "line": 60,
+        "text": "TravelCoordinator.TravelTo(destinationSceneName, transform.position);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipBoardingStation.cs",
+        "line": 15,
+        "text": "/// <see cref=\"TravelCoordinator.TravelTo\"/> — the ONLY legal path (locked contract #1). A disembark"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipBoardingStation.cs",
+        "line": 475,
+        "text": "TravelCoordinator.TravelTo(sceneName); // the ONLY legal path (locked contract #1)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ZiptideGateEffect.cs",
+        "line": 7,
+        "text": "/// opens it's still awesome\"). Wraps EVERY scene travel via TravelCoordinator:"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/WorldTravelStation.cs",
+        "line": 72,
+        "text": "// WorldGating check and never touches TravelCoordinator, so it's fully reversible /"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/WorldTravelStation.cs",
+        "line": 281,
+        "text": "// TravelCoordinator handles SaveBeforeTravel + XRI-ready gate + RestoreAfterTravel."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/WorldTravelStation.cs",
+        "line": 283,
+        "text": "if (gatePos.HasValue) TravelCoordinator.TravelTo(sceneName, gatePos.Value);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/WorldTravelStation.cs",
+        "line": 284,
+        "text": "else TravelCoordinator.TravelTo(sceneName);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Multiplayer/Runtime/Conquest/ConquestMissionCore.cs",
+        "line": 176,
+        "text": "/// campaign + the pending battle here before TravelCoordinator carries the player to the mission"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 22,
+        "text": "/// travels home through TravelCoordinator (the only legal path)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 48,
+        "text": "[Tooltip(\"Scene TravelCoordinator returns to from the RETURN panel.\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 248,
+        "text": "TravelCoordinator.TravelTo(returnScene);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourHolsterAdapterTests.cs",
+        "line": 153,
+        "text": "StringAssert.DoesNotContain(\"TravelCoordinator\", socketSource + helperSource);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourObservationCoreTests.cs",
+        "line": 183,
+        "text": "StringAssert.DoesNotContain(\"TravelCoordinator\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 19,
+        "text": "bool first = TravelCoordinator.TryPublishTravelCompleted("
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 24,
+        "text": "bool duplicate = TravelCoordinator.TryPublishTravelCompleted("
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 42,
+        "text": "Assert.IsFalse(TravelCoordinator.TryPublishTravelCompleted("
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 47,
+        "text": "Assert.IsFalse(TravelCoordinator.TryPublishTravelCompleted("
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 63,
+        "text": "Assert.IsTrue(TravelCoordinator.TryPublishTravelCompleted("
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 76,
+        "text": "TravelCoordinator.FirstHourOutboundSignal,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 77,
+        "text": "TravelCoordinator.MapFirstHourTravelSignal(ZiptideConstants.SceneToxicCity));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 80,
+        "text": "TravelCoordinator.MapFirstHourTravelSignal(\"ToxicCity\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 83,
+        "text": "TravelCoordinator.FirstHourReturnSignal,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 84,
+        "text": "TravelCoordinator.MapFirstHourTravelSignal(ZiptideConstants.SceneW000));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 87,
+        "text": "TravelCoordinator.MapFirstHourTravelSignal(\"W000_DriftIn\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 93,
+        "text": "Assert.IsNull(TravelCoordinator.MapFirstHourTravelSignal(\"W007_SableStation\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 97,
+        "text": "Assert.IsTrue(TravelCoordinator.TryPublishTravelCompleted("
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs",
+        "line": 164,
+        "text": "\"TravelCoordinator.cs\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 137,
+        "text": "StringAssert.Contains(\"TravelCoordinator.TravelTo(destination, skipGate: true);\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 138,
+        "text": "Assert.AreEqual(1, Count(source, \"TravelCoordinator.TravelTo(\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 172,
+        "text": "StringAssert.DoesNotContain(\"TravelCoordinator\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 268,
+        "text": "StringAssert.DoesNotContain(\"TravelCoordinator.\", helm);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 272,
+        "text": "Assert.AreEqual(1, Count(castOff, \"TravelCoordinator.TravelTo(\"));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/RecoveryPlayabilityDeviceTests.cs",
+        "line": 22,
+        "text": "StringAssert.Contains(\"TravelCoordinator.TravelTo(ZiptideConstants.SceneW000)\", source);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/SaveAutosaveTests.cs",
+        "line": 8,
+        "text": "/// call from TravelCoordinator with NO live SaveSystem (EditMode has none — the runtime"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryBootSceneSmokeTests.cs",
+        "line": 203,
+        "text": "Assert.IsFalse(TravelCoordinator.IsTravelling,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryBootSceneSmokeTests.cs",
+        "line": 204,
+        "text": "\"TravelCoordinator entered travelling state after SETTINGS.\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryBuildProfileTests.cs",
+        "line": 38,
+        "text": "RecoveryBuildProfile.ResolveProfile(true).Allows(RecoveryFeatureId.TravelCoordinator));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryExposureProfileTests.cs",
+        "line": 135,
+        "text": "Assert.IsTrue(RecoveryRuntimeGate.Allows(RecoveryFeatureId.TravelCoordinator));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenPerformanceRouteTests.cs",
+        "line": 58,
+        "text": "TravelCoordinator.TravelCompleted += OnTravelCompleted;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenPerformanceRouteTests.cs",
+        "line": 70,
+        "text": "TravelCoordinator.TravelCompleted -= OnTravelCompleted;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenPerformanceRouteTests.cs",
+        "line": 107,
+        "text": "TravelCoordinator.TravelTo(ZiptideConstants.SceneToxicCity);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenPerformanceRouteTests.cs",
+        "line": 116,
+        "text": "TravelCoordinator.TravelTo(ZiptideConstants.SceneW000);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenPerformanceRouteTests.cs",
+        "line": 191,
+        "text": "Assert.IsFalse(TravelCoordinator.IsTravelling);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenTravelVisualCapture.cs",
+        "line": 41,
+        "text": "TravelCoordinator.TravelCompleted -= MarkCompletedDestinationPending;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenTravelVisualCapture.cs",
+        "line": 42,
+        "text": "TravelCoordinator.TravelCompleted += MarkCompletedDestinationPending;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenTravelVisualCapture.cs",
+        "line": 47,
+        "text": "// TravelCoordinator's completion publication (the prior synchronous assert interrupted the"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoverySceneTestIsolation.cs",
+        "line": 39,
+        "text": "// TravelCoordinator mid-hop; unloading first could permit a late autosave or activation"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 22,
+        "text": "/// After the initial bootstrap scene load every hop must go through TravelCoordinator. The test"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 68,
+        "text": "TravelCoordinator.TravelCompleted += OnTravelCompleted;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 80,
+        "text": "TravelCoordinator.TravelCompleted -= OnTravelCompleted;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 139,
+        "text": "TravelCoordinator.TravelTo(ZiptideConstants.SceneToxicCity);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 147,
+        "text": "TravelCoordinator.TravelTo(ZiptideConstants.SceneW000);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 268,
+        "text": "Assert.IsFalse(TravelCoordinator.IsTravelling,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 269,
+        "text": "\"TravelCompleted fired before TravelCoordinator released its travelling state.\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 280,
+        "text": "TravelCoordinator travel = FindRequired<TravelCoordinator>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 304,
+        "text": "Assert.IsFalse(TravelCoordinator.IsTravelling);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 312,
+        "text": "TravelCoordinator travel = FindRequired<TravelCoordinator>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs",
+        "line": 320,
+        "text": "\"TravelCoordinator identity changed.\");"
+      }
+    ]
+  },
+  {
+    "symbol": "ShipCastOffRuntime",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ShipCastOffRuntime.cs"
+    ],
+    "serialized_files": [
+      "Ziptide/Assets/Ziptide/Scenes/Generated/W000_DriftIn.unity",
+      "Ziptide/Assets/Ziptide/Scenes/ToxicCity.unity"
+    ],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/CityBuilder.cs",
+        "line": 628,
+        "text": "var castOff = ship.GetComponent<ShipCastOffRuntime>()"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/CityBuilder.cs",
+        "line": 629,
+        "text": "?? ship.gameObject.AddComponent<ShipCastOffRuntime>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/CityBuilder.cs",
+        "line": 635,
+        "text": "var castOff = ship.GetComponent<ShipCastOffRuntime>()"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/CityBuilder.cs",
+        "line": 636,
+        "text": "?? ship.gameObject.AddComponent<ShipCastOffRuntime>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/FirstHourSurfaceAuthor.cs",
+        "line": 37,
+        "text": "ShipCastOffRuntime castOff = FindInScene<ShipCastOffRuntime>(scene);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/KeySocketRuntime.cs",
+        "line": 18,
+        "text": "/// It owns nothing: `ShipCastOffRuntime` still owns arming and launch, `TravelCoordinator` still"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/KeySocketRuntime.cs",
+        "line": 123,
+        "text": "var castOff = GetComponentInParent<ShipCastOffRuntime>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 11,
+        "text": "/// destination into ShipCastOffRuntime; it never launches or calls TravelCoordinator itself."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 17,
+        "text": "private ShipCastOffRuntime _castOff;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 20,
+        "text": "public void Configure(ShipCastOffRuntime castOff)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 27,
+        "text": "if (_castOff == null) _castOff = FindObjectOfType<ShipCastOffRuntime>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 40,
+        "text": "/// ShipCastOffRuntime builds its console in Start as well, so the order is not ours to"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 48,
+        "text": "if (_castOff == null) _castOff = FindObjectOfType<ShipCastOffRuntime>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 70,
+        "text": "/// Derived from ShipCastOffRuntime.ButtonLocalPos so the two rows cannot drift apart."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 73,
+        "text": "ShipCastOffRuntime.ButtonLocalPos - new Vector3(0f, 0.34f, 0f);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs",
+        "line": 77,
+        "text": "if (_castOff == null) _castOff = FindObjectOfType<ShipCastOffRuntime>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ArtifactThreadTests.cs",
+        "line": 30,
+        "text": "string castOff = Source(\"Gameplay\", \"Runtime\", \"Story\", \"ShipCastOffRuntime.cs\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 182,
+        "text": "var castOff = go.AddComponent<ShipCastOffRuntime>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HomeHubFlowTests.cs",
+        "line": 264,
+        "text": "string castOff = Read(\"Gameplay\", \"Runtime\", \"Story\", \"ShipCastOffRuntime.cs\");"
+      }
+    ]
+  },
+  {
+    "symbol": "ShipFlightRuntime",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs"
+    ],
+    "serialized_files": [
+      "Ziptide/Assets/Ziptide/Scenes/SpaceLane_Trial.unity"
+    ],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/FlightSignals.cs",
+        "line": 4,
+        "text": "/// that must not reference the Ship assembly. ShipFlightRuntime raises TargetDisabled on every"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherSpaceLane.cs",
+        "line": 16,
+        "text": "/// lane with a dock pad, an open cockpit frame, a helm running <see cref=\"ShipFlightRuntime\"/>,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherSpaceLane.cs",
+        "line": 589,
+        "text": "var flight = PatcherUtil.EnsureComponent<ShipFlightRuntime>(go);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherSpaceLane.cs",
+        "line": 615,
+        "text": "helm != null ? helm.GetComponent<ShipFlightRuntime>() : null);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherSpaceLane.cs",
+        "line": 628,
+        "text": "PatcherUtil.SetObjectRef(so, \"flight\", helm.GetComponent<ShipFlightRuntime>());"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs",
+        "line": 797,
+        "text": "/// ShipFlightRuntime idiom, the fall net is disarmed, and the rig is pinned to its boot pose."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/HelmCompassRuntime.cs",
+        "line": 18,
+        "text": "[SerializeField] private ShipFlightRuntime flight;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/RingCourseLightsRuntime.cs",
+        "line": 16,
+        "text": "[SerializeField] private ShipFlightRuntime flight;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/SpaceTargetRuntime.cs",
+        "line": 9,
+        "text": "/// pure <see cref=\"SpaceCombatCore\"/>; visuals only — ShipFlightRuntime owns the fire/hit/"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/SpaceTargetRuntime.cs",
+        "line": 95,
+        "text": "/// to the reaction layer. Called by ShipFlightRuntime; a drone nobody flies past simply"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 19,
+        "text": "var p = ShipFlightRuntime.ParamsFrom(null);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 31,
+        "text": "Assert.AreEqual(25f, ShipFlightRuntime.ParamsFrom(def).maxSpeed);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 43,
+        "text": "Assert.AreEqual(10f, ShipFlightRuntime.ParamsFrom(def).pitchRateDeg,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 47,
+        "text": "Assert.AreEqual(FlightParams.Default.pitchRateDeg, ShipFlightRuntime.ParamsFrom(def).pitchRateDeg,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 60,
+        "text": "Assert.AreEqual(2.5f, ShipFlightRuntime.ParamsFrom(def).boostMultiplier);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 63,
+        "text": "Assert.AreEqual(3f, ShipFlightRuntime.ParamsFrom(def).boostMultiplier,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 67,
+        "text": "Assert.AreEqual(1f, ShipFlightRuntime.ParamsFrom(def).boostMultiplier,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 78,
+        "text": "var p = ShipFlightRuntime.ParamsFrom(racer);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 86,
+        "text": "ShipFlightRuntime.ParamsFrom(maxHandling).pitchRateDeg,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 90,
+        "text": "var q = ShipFlightRuntime.ParamsFrom(overTuned);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 95,
+        "text": "Assert.GreaterOrEqual(ShipFlightRuntime.ParamsFrom(barge).pitchRateDeg, 8f,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 104,
+        "text": "var p = ShipFlightRuntime.ParamsFrom(ShipLoadoutCore.Resolve(chassis, null));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShipFlightParamsTests.cs",
+        "line": 125,
+        "text": "var p = ShipFlightRuntime.ParamsFrom(def);"
+      }
+    ]
+  },
+  {
+    "symbol": "SpaceTargetRuntime",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Ship/Runtime/SpaceTargetRuntime.cs"
+    ],
+    "serialized_files": [
+      "Ziptide/Assets/Ziptide/Scenes/SpaceLane_Trial.unity"
+    ],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherSpaceLane.cs",
+        "line": 386,
+        "text": "/// Named parts matter downstream: SpaceTargetRuntime finds \"Eye\" to light on wake, and"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherSpaceLane.cs",
+        "line": 391,
+        "text": "// Direct child of LaneContent — SpaceTargetRuntime's lane math assumes this frame."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherSpaceLane.cs",
+        "line": 423,
+        "text": "// Tool arms, stowed flat along the flanks. SpaceTargetRuntime swings them out on wake."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherSpaceLane.cs",
+        "line": 445,
+        "text": "drone.AddComponent<SpaceTargetRuntime>(); // serialized defaults: 6 armor, \"scrap\" ×6"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 79,
+        "text": "private SpaceTargetRuntime[] _targets = System.Array.Empty<SpaceTargetRuntime>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 318,
+        "text": "_targets = laneContent.GetComponentsInChildren<SpaceTargetRuntime>(true);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 536,
+        "text": "SpaceTargetRuntime hit = null;"
+      }
+    ]
+  },
+  {
+    "symbol": "ReentryArrivalRuntime",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ReentryArrivalRuntime.cs"
+    ],
+    "serialized_files": [
+      "Ziptide/Assets/Ziptide/Scenes/ToxicCity.unity"
+    ],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryAutomaticOwnerCatalog.cs",
+        "line": 64,
+        "text": "Required(\"REENTRY_ARRIVAL_RUNTIME\", \"Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ReentryArrivalRuntime.cs\", \"Ziptide.Gameplay.ReentryArrivalRuntime\", RecoveryFeatureId.ReentryArrival),"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherToxicCity.cs",
+        "line": 153,
+        "text": "var runtime = PatcherUtil.EnsureComponent<ReentryArrivalRuntime>(go);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ShipCastOffRuntime.cs",
+        "line": 327,
+        "text": "// ReentryArrivalRuntime picks the same burn up on the far side. The keyed transit is not"
+      }
+    ]
+  },
+  {
+    "symbol": "RingCityBuilder",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Editor/Patching/RingCityBuilder.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/City/ShantyWedgePlanner.cs",
+        "line": 111,
+        "text": "/// RingCityBuilder.BuildRadialCanals.</summary>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/CityBuilder.cs",
+        "line": 45,
+        "text": "RingCityBuilder.Build(root, kit);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/FlatsSiteAuthor.cs",
+        "line": 21,
+        "text": "/// RingCityBuilder actually generates: the breach bearing is computed with the same formula,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/FlatsSiteAuthor.cs",
+        "line": 49,
+        "text": "/// The bearing of the breach you drive out through. Mirrors RingCityBuilder's breach"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ExpeditionSiteTests.cs",
+        "line": 13,
+        "text": "/// these tests pin the site against the SAME ring numbers RingCityBuilder builds from, and pin"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/RingCityLayoutTests.cs",
+        "line": 116,
+        "text": "\"Ziptide/Editor/Patching/RingCityBuilder.cs\".Replace('/', System.IO.Path.DirectorySeparatorChar)));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/RingCityLayoutTests.cs",
+        "line": 139,
+        "text": "\"Ziptide/Editor/Patching/RingCityBuilder.cs\".Replace('/', System.IO.Path.DirectorySeparatorChar)));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ShantyWedgePlannerTests.cs",
+        "line": 16,
+        "text": "// ToxicCityLayout's ring numbers, as RingCityBuilder.BuildWedges passes them."
+      }
+    ]
+  },
+  {
+    "symbol": "ForgeVisualApplier",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeVisualApplier.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Items/ItemDefinition.cs",
+        "line": 17,
+        "text": "\"Assigned in data by ForgeAuthor; applied by ItemFactory via ForgeVisualApplier.\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/ArtModuleRegistry.cs",
+        "line": 13,
+        "text": "/// kit exists (the ForgeVisualApplier.TryApply shape). Editor-side on purpose: all consumers are"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/ForgeBuildingKit.cs",
+        "line": 12,
+        "text": "/// Forge recipe's baked textured mesh at runtime — the exact ItemFactory/ForgeVisualApplier"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Audit/ArtConformanceAuditRules.cs",
+        "line": 39,
+        "text": "ForgeVisualApplier.VisualChildName, // \"ForgeVisual\" — every Forge mesh + creature look"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Items/ItemFactory.cs",
+        "line": 43,
+        "text": "Ziptide.Visuals.ForgeVisualApplier.TryApply(built, def.forgeRecipeId);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Items/ItemPhysicalStability.cs",
+        "line": 7,
+        "text": "/// ItemFactory creates primitive roots first and ForgeVisualApplier may then replace the look with a"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Items/ItemRuntime.cs",
+        "line": 32,
+        "text": "Ziptide.Visuals.ForgeVisualApplier.TryApply(gameObject, definition.forgeRecipeId);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ArtConformanceAuditRulesTests.cs",
+        "line": 41,
+        "text": "var forge = New(ForgeVisualApplier.VisualChildName, root.transform);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/QuestWeaponAndCouplerRegressionTests.cs",
+        "line": 103,
+        "text": "Assert.That(ForgeVisualApplier.TryApply(item, \"pistol_scrap_mk1\"), Is.True);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryForgeVisualOwnershipTests.cs",
+        "line": 35,
+        "text": "// ItemRuntime.Awake -> ForgeVisualApplier, exactly as it is for a scene-authored weapon."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeCreatureVisualApplier.cs",
+        "line": 7,
+        "text": "/// FORGE II P3+P4 consumption seam for CREATURES — what <see cref=\"ForgeVisualApplier\"/> is to"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeModuleLook.cs",
+        "line": 9,
+        "text": "/// <see cref=\"ForgeVisualApplier\"/>. Because a kit module's look lives in CHILD renderers (the"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeModuleLook.cs",
+        "line": 32,
+        "text": "if (!ForgeVisualApplier.TryApply(gameObject, recipeId)) return;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeModuleLook.cs",
+        "line": 61,
+        "text": "if (p.name == ForgeVisualApplier.VisualChildName) return true;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeModuleLook.cs",
+        "line": 83,
+        "text": "if (p.name == ForgeVisualApplier.VisualChildName) return true;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeRecipeDefinition.cs",
+        "line": 95,
+        "text": "/// ForgeVisualApplier. The asset under Resources/Forge is the live, editable truth."
+      }
+    ]
+  },
+  {
+    "symbol": "ForgeCreatureVisualApplier",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeCreatureVisualApplier.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ForgeBodyLibrary.cs",
+        "line": 14,
+        "text": "/// ForgeCreatureVisualApplier by creatureId, so authoring a body here upgrades every spawn of"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/CreatureBehaviorBase.cs",
+        "line": 41,
+        "text": "if (Ziptide.Visuals.ForgeCreatureVisualApplier.TryApply(gameObject, Runtime.creatureId))"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/CreatureBehaviorBase.cs",
+        "line": 50,
+        "text": "if (t.name == Ziptide.Visuals.ForgeCreatureVisualApplier.VisualChildName) return true;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ForgeBodyTellTests.cs",
+        "line": 31,
+        "text": "var vis = new GameObject(ForgeCreatureVisualApplier.VisualChildName);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeBodyTell.cs",
+        "line": 9,
+        "text": "/// carries every tell the primitives did. Added by <see cref=\"ForgeCreatureVisualApplier\"/> next"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Visuals/Runtime/Forge/ForgeBodyTell.cs",
+        "line": 123,
+        "text": "var vis = host.transform.Find(ForgeCreatureVisualApplier.VisualChildName);"
+      }
+    ]
+  },
+  {
+    "symbol": "ArtModuleRegistry",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Editor/Art/ArtModuleRegistry.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/BuildingKitLibrary.cs",
+        "line": 51,
+        "text": "ArtModuleRegistry.Register(\"buildingModule:\" + styleId + \"/WallSolid\","
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/BuildingKitLibrary.cs",
+        "line": 53,
+        "text": "ArtModuleRegistry.Register(\"buildingModule:\" + styleId + \"/WallWindow\","
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/CavernKitLibrary.cs",
+        "line": 28,
+        "text": "ArtModuleRegistry.Register(\"cavernModule:rock/FloorPad\", BuildFloorPad);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/CavernKitLibrary.cs",
+        "line": 29,
+        "text": "ArtModuleRegistry.Register(\"cavernModule:rock/Stalactite\", BuildStalactite);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/CavernKitLibrary.cs",
+        "line": 30,
+        "text": "ArtModuleRegistry.Register(\"cavernModule:rock/ShaftWall\", BuildShaftWall);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/ForgeBuildingKit.cs",
+        "line": 9,
+        "text": "/// WRAPPING the primitive kit's factories (via <see cref=\"ArtModuleRegistry.TryGetFactory\"/>):"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/ForgeBuildingKit.cs",
+        "line": 35,
+        "text": "if (!ArtModuleRegistry.TryGetFactory(id, out var primitive)) return; // nothing to upgrade"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Art/ForgeBuildingKit.cs",
+        "line": 37,
+        "text": "ArtModuleRegistry.Register(id, () =>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/BuildingBuilder.cs",
+        "line": 11,
+        "text": "/// ArtModuleRegistry (\"buildingModule:&lt;styleId&gt;/&lt;Module&gt;\") with primitive fallback, so Picasso's"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/BuildingBuilder.cs",
+        "line": 170,
+        "text": "if (Ziptide.Editor.Art.ArtModuleRegistry.TryBuild(regId, out var kit))"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ForgeRecipeLibrary.cs",
+        "line": 46,
+        "text": "// ArtModuleRegistry; runtime swap by ForgeModuleLook, the item-applier pattern)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherCavern.cs",
+        "line": 126,
+        "text": "ArtModuleRegistry.TryBuild(\"cavernModule:rock/FloorPad\", out var pad))"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherCavern.cs",
+        "line": 136,
+        "text": "if (!ArtModuleRegistry.TryBuild(\"cavernModule:rock/Stalactite\", out var stal)) continue;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/ScenePatcherCavern.cs",
+        "line": 207,
+        "text": "if (ArtModuleRegistry.TryBuild(\"cavernModule:rock/ShaftWall\", out var wall))"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/BuildingKitLibraryTests.cs",
+        "line": 8,
+        "text": "/// HARDWIRING 0.2 — the first ArtModuleRegistry fulfillment. Pins: both shipped styles register"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/BuildingKitLibraryTests.cs",
+        "line": 22,
+        "text": "Assert.IsTrue(ArtModuleRegistry.Has(\"buildingModule:\" + style + \"/\" + module),"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/BuildingKitLibraryTests.cs",
+        "line": 29,
+        "text": "Assert.IsTrue(ArtModuleRegistry.TryBuild(\"buildingModule:salvage_row/WallWindow\", out var kit));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/BuildingKitLibraryTests.cs",
+        "line": 42,
+        "text": "Assert.IsTrue(ArtModuleRegistry.TryBuild(\"buildingModule:toxic_tenement/WallSolid\", out var kit));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ForgeBuildingKitTests.cs",
+        "line": 77,
+        "text": "ArtModuleRegistry.Clear();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ForgeBuildingKitTests.cs",
+        "line": 84,
+        "text": "Assert.IsTrue(ArtModuleRegistry.TryBuild(id, out var go), id + \" unfulfilled\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ForgeBuildingKitTests.cs",
+        "line": 105,
+        "text": "ArtModuleRegistry.Clear();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/ForgeBuildingKitTests.cs",
+        "line": 109,
+        "text": "Assert.IsTrue(ArtModuleRegistry.TryBuild(\"buildingModule:salvage_row/WallSolid\", out var go));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/HeadsetBuildBlockerRegressionTests.cs",
+        "line": 89,
+        "text": "Assert.IsTrue(Ziptide.Editor.Art.ArtModuleRegistry.TryBuild(\"cavernModule:rock/FloorPad\", out var pad),"
+      }
+    ]
+  },
+  {
+    "symbol": "RillCompanion",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RillCompanion.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Story/FollowUpTracker.cs",
+        "line": 8,
+        "text": "/// directly unit-testable. RillCompanion owns the wiring: registers a line the moment its watched flag"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Story/FollowUpTracker.cs",
+        "line": 9,
+        "text": "/// is first noticed, then ticks once per gate crossing (<see cref=\"RillCompanion.OnGateDeparture\"/>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Story/RillLineLibrary.cs",
+        "line": 56,
+        "text": "/// RillCompanion so it's testable without a MonoBehaviour/scene.</summary>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Editor/Patching/SkyVistaLibrary.cs",
+        "line": 26,
+        "text": "/// <summary>RILL's signature color (RillCompanion StirringColor) — canon-seeded in early skies.</summary>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Inventory/ShipArmouryRuntime.cs",
+        "line": 89,
+        "text": "var rill = Object.FindObjectOfType<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs",
+        "line": 298,
+        "text": "if (GetComponent<RillCompanion>() == null)"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs",
+        "line": 300,
+        "text": "gameObject.AddComponent<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs",
+        "line": 45,
+        "text": "private RillCompanion _spineRill;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs",
+        "line": 136,
+        "text": "var rill = FindObjectOfType<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs",
+        "line": 207,
+        "text": "if (_spineRill == null) _spineRill = FindObjectOfType<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RepairableMachine.cs",
+        "line": 322,
+        "text": "var spineRill = FindObjectOfType<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/SpaceSalvageItemRuntime.cs",
+        "line": 124,
+        "text": "var rill = FindObjectOfType<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 44,
+        "text": "private RillCompanion _rill;"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs",
+        "line": 424,
+        "text": "if (_rill == null) _rill = FindObjectOfType<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ReentryArrivalRuntime.cs",
+        "line": 45,
+        "text": "var rill = FindObjectOfType<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ShipBoardingStation.cs",
+        "line": 241,
+        "text": "var rill = FindObjectOfType<RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs",
+        "line": 189,
+        "text": "RillCompanion.OnGateDeparture(sceneName);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/RingCourseLightsRuntime.cs",
+        "line": 70,
+        "text": "var rill = FindObjectOfType<Ziptide.Gameplay.RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 410,
+        "text": "var rill = FindObjectOfType<Ziptide.Gameplay.RillCompanion>();"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Ship/Runtime/ShipFlightRuntime.cs",
+        "line": 483,
+        "text": "var rill = FindObjectOfType<Ziptide.Gameplay.RillCompanion>();"
+      }
+    ]
+  },
+  {
+    "symbol": "RewardRouter",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Core/Runtime/Economy/ResourceLedger.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Economy/GardenService.cs",
+        "line": 168,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Garden, y.resourceId, y.amount * mult,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Economy/ProductionGraph.cs",
+        "line": 11,
+        "text": "/// (RewardRouter, RecipeCost) when idle, works durationTicks, then grants the outputs"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Economy/ProductionGraph.cs",
+        "line": 12,
+        "text": "/// (RewardRouter, Factory). Conveyors/splitters/bins exist as layout vocabulary and validation"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Economy/ProductionGraph.cs",
+        "line": 83,
+        "text": "RecipeService.TrySpend(profile, r); // routes through RewardRouter.RecipeCost"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Economy/ProductionGraph.cs",
+        "line": 90,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Factory, r.producesId, r.producesAmount,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Economy/RecipeService.cs",
+        "line": 36,
+        "text": "RewardRouter.TrySpend(profile, LedgerSource.RecipeCost, c.resourceId, c.amount,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Economy/ResourceNode.cs",
+        "line": 37,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Campaign, result.resourceId, result.amount,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Jobs/JobRewards.cs",
+        "line": 28,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Campaign, r.resourceId, r.amount,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Content/Runtime/Jobs/MissionRewards.cs",
+        "line": 79,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Campaign, grant.Key, grant.Value,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Economy/ProfileEconomy.cs",
+        "line": 78,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Factory, mine.resourceId, amt, reason: mine.machineId);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Core/Runtime/Persistence/PlayerProfile.cs",
+        "line": 28,
+        "text": "/// Mutate ONLY through RewardRouter — the mode contract's single economy path.</summary>"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltFloorRuntime.cs",
+        "line": 23,
+        "text": "/// and pays sunk items through the ONE economy path (<see cref=\"RewardRouter\"/>,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Automation/BeltFloorRuntime.cs",
+        "line": 625,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Factory, c.resourceId, n,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/CreatureRuntime.cs",
+        "line": 145,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Campaign, l.resourceId, l.amount,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/PvpProgressionRuntime.cs",
+        "line": 13,
+        "text": "/// economy path (RewardRouter, LedgerSource.Multiplayer, \"credits\"), updates the arena career"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/PvpProgressionRuntime.cs",
+        "line": 111,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Multiplayer, \"credits\", pay.Total,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/BuildSocketRuntime.cs",
+        "line": 99,
+        "text": "RewardRouter.TrySpend(profile, LedgerSource.UpgradeCost, \"credits\", _def.buildCost,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/SalvageCacheRuntime.cs",
+        "line": 10,
+        "text": "/// scrap through the ONE economy path (<see cref=\"RewardRouter\"/>, source"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/SalvageCacheRuntime.cs",
+        "line": 22,
+        "text": "[Tooltip(\"Resource paid on open (RewardRouter id).\")]"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/SalvageCacheRuntime.cs",
+        "line": 91,
+        "text": "/// <summary>Pure grant seam (EditMode-tested): the cache pays through RewardRouter with the"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Gameplay/Runtime/World/SalvageCacheRuntime.cs",
+        "line": 96,
+        "text": "return RewardRouter.Grant(profile, LedgerSource.Salvage, resource, pay,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Multiplayer/Runtime/PvpProgression.cs",
+        "line": 59,
+        "text": "/// RewardRouter/profile flags — this file never touches a profile."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/CrashProofingTests.cs",
+        "line": 58,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Campaign, \"credits\", 7);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 26,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Debug, \"credits\", 10);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 29,
+        "text": "Assert.AreEqual(0, RewardRouter.Grant(profile, LedgerSource.Campaign, \"credits\", amount));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 30,
+        "text": "Assert.IsFalse(RewardRouter.TrySpend(profile, LedgerSource.UpgradeCost, \"credits\", amount));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 38,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Debug, \"credits\", double.MaxValue);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 39,
+        "text": "Assert.AreEqual(0, RewardRouter.Grant(profile, LedgerSource.Campaign, \"credits\", double.MaxValue));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 52,
+        "text": "Assert.AreEqual(0, RewardRouter.Grant(profile, LedgerSource.Campaign, \"credits\", 1));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 53,
+        "text": "Assert.IsFalse(RewardRouter.TrySpend(profile, LedgerSource.UpgradeCost, \"credits\", 1));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 62,
+        "text": "Assert.AreEqual(1.25d, RewardRouter.Grant(profile, LedgerSource.Campaign, \"credits\", 1.25d));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 63,
+        "text": "Assert.IsTrue(RewardRouter.TrySpend(profile, LedgerSource.UpgradeCost, \"credits\", 1.25d));"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 126,
+        "text": "// 1. CAMPAIGN — a contract pays out (JobRewards routes through RewardRouter)."
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 157,
+        "text": "Assert.IsTrue(RewardRouter.TrySpend(profile, LedgerSource.UpgradeCost, \"stun_charge_cell\", 1,"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 159,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Multiplayer, \"mineral\", 2, reason: \"territory_income\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 160,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Multiplayer, \"memory_shard\", 1, reason: \"conquest_reward\");"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 200,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Debug, \"spore\", 10000);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 201,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Debug, \"mineral\", 10000);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 225,
+        "text": "Assert.IsFalse(RewardRouter.TrySpend(profile, LedgerSource.RecipeCost, \"mineral\", 5),"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/GoldenMetaLoopTests.cs",
+        "line": 229,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Debug, \"credits\", 1);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 118,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Debug, \"credits\", 23);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 164,
+        "text": "for (int i = 0; i < 501; i++) RewardRouter.Grant(profile, LedgerSource.Debug, \"other\", 1);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/MissionResumeTests.cs",
+        "line": 259,
+        "text": "RewardRouter.Grant(profile, LedgerSource.Debug, \"credits\", double.MaxValue);"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/WristScannerResultTests.cs",
+        "line": 206,
+        "text": "StringAssert.DoesNotContain(\"RewardRouter\", source);"
+      }
+    ]
+  },
+  {
+    "symbol": "WiringValidator",
+    "definitions": [
+      "Ziptide/Assets/Ziptide/Editor/Validation/WiringValidator.cs"
+    ],
+    "serialized_files": [],
+    "references": [
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/WiringValidatorTests.cs",
+        "line": 8,
+        "text": "/// THE BOTH-SIDES GATE, in CI. Runs <see cref=\"WiringValidator\"/> every push so a one-sided wiring"
+      },
+      {
+        "path": "Ziptide/Assets/Ziptide/Tests/EditMode/WiringValidatorTests.cs",
+        "line": 18,
+        "text": "bool ok = WiringValidator.Validate(out List<string> issues);"
+      }
+    ]
+  }
+]

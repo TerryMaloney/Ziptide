@@ -104,8 +104,10 @@ namespace Ziptide.Tests.EditMode
         public void TheObservationBeats_ArePipedThroughTheirAdapter()
         {
             string source = DirectorSource;
-            StringAssert.Contains("FirstHourObservationAdapter.Instance.SignalCompleted += Accept", source);
-            StringAssert.Contains("FirstHourObservationAdapter.Instance.SignalCompleted -= Accept", source);
+            StringAssert.Contains("_observer.SignalCompleted += Accept", source);
+            StringAssert.Contains("_observer.SignalCompleted -= Accept", source);
+            StringAssert.Contains("var adapter = FirstHourObservationAdapter.Instance;",source);
+            StringAssert.Contains("BindObserver(adapter);",source);
             StringAssert.Contains("adapter.BeginBeat(_watchedBeatId)", source);
         }
 

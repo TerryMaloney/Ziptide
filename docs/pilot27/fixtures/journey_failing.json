@@ -1,0 +1,4892 @@
+{
+  "schema": "ziptide.quality_export.v1",
+  "provenance": {
+    "input_kind": "fixture",
+    "fixture": "journey_failing",
+    "note": "synthetic journey, not exported from Unity"
+  },
+  "journey": [
+    {
+      "id": "first_hour:missing_prereq",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "holster_only",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs",
+          "requires_flags": [
+            "BEACON_FOLLOWED"
+          ]
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "return_half_a",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_a"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed: docs/design/AFFORDANCE_SHEEN_AND_LOST_ITEMS.md"
+        },
+        {
+          "id": "return_half_b",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_b"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed"
+        },
+        {
+          "id": "return_key",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_items": [
+            "artifact_key"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "guidance": "beacon thread points at it",
+          "source": "proposed"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "seat_key also needs BEACON_FOLLOWED (synthetic), which nothing grants"
+    },
+    {
+      "id": "first_hour:circular",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "holster_only",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs",
+          "requires_flags": [
+            "BERTH_UNLOCKED"
+          ]
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "return_half_a",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_a"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed: docs/design/AFFORDANCE_SHEEN_AND_LOST_ITEMS.md"
+        },
+        {
+          "id": "return_half_b",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_b"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed"
+        },
+        {
+          "id": "return_key",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_items": [
+            "artifact_key"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "guidance": "beacon thread points at it",
+          "source": "proposed"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        },
+        {
+          "id": "unlock_berth",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_flags": [
+            "BERTH_UNLOCKED"
+          ],
+          "guidance": "door",
+          "source": "synthetic"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "join needs BERTH_UNLOCKED (synthetic), which only unlocks after the join"
+    },
+    {
+      "id": "first_hour:not_holdable",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "abstract",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED",
+          "note": "a collectible pickup that destroys itself on grab"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "holster_only",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "return_half_a",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_a"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed: docs/design/AFFORDANCE_SHEEN_AND_LOST_ITEMS.md"
+        },
+        {
+          "id": "return_half_b",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_b"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed"
+        },
+        {
+          "id": "return_key",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_items": [
+            "artifact_key"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "guidance": "beacon thread points at it",
+          "source": "proposed"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "the second half is absorbed into the inventory on pickup and never held"
+    },
+    {
+      "id": "first_hour:reload_loses_items",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": "none",
+        "items_on_travel": "all",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "carried items are not in the save and nothing returns them"
+    },
+    {
+      "id": "first_hour:lost_in_canal",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "all",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "the key can fall in the canal and nothing returns it"
+    },
+    {
+      "id": "first_hour:duplicate_reward",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "holster_only",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": false,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)",
+          "reward_persists": "immediate"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "return_half_a",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_a"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed: docs/design/AFFORDANCE_SHEEN_AND_LOST_ITEMS.md"
+        },
+        {
+          "id": "return_half_b",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_b"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed"
+        },
+        {
+          "id": "return_key",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_items": [
+            "artifact_key"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "guidance": "beacon thread points at it",
+          "source": "proposed"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "the W002 job has no latch; the contract reward is kept before its latch is saved"
+    },
+    {
+      "id": "first_hour:dead_objective",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "holster_only",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "return_half_a",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_a"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed: docs/design/AFFORDANCE_SHEEN_AND_LOST_ITEMS.md"
+        },
+        {
+          "id": "return_half_b",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_b"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed"
+        },
+        {
+          "id": "return_key",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_items": [
+            "artifact_key"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "guidance": "beacon thread points at it",
+          "source": "proposed"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        },
+        {
+          "id": "read_the_pump_log",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "PUMP_LOG_READ",
+          "guidance": "log slate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "an objective waits for PUMP_LOG_READ (synthetic), which nothing grants"
+    },
+    {
+      "id": "first_hour:missing_guidance",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "holster_only",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "return_half_a",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_a"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed: docs/design/AFFORDANCE_SHEEN_AND_LOST_ITEMS.md"
+        },
+        {
+          "id": "return_half_b",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_b"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed"
+        },
+        {
+          "id": "return_key",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_items": [
+            "artifact_key"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "guidance": "beacon thread points at it",
+          "source": "proposed"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "nothing points the player at the key socket"
+    },
+    {
+      "id": "first_hour:out_of_order",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "holster_only",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "return_half_a",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_a"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed: docs/design/AFFORDANCE_SHEEN_AND_LOST_ITEMS.md"
+        },
+        {
+          "id": "return_half_b",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_b"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed"
+        },
+        {
+          "id": "return_key",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_items": [
+            "artifact_key"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "guidance": "beacon thread points at it",
+          "source": "proposed"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "the berth's boarding station reaches W002 once the Toxic City job is done"
+    },
+    {
+      "id": "first_hour:dev_shortcut",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "holster_only",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "return_half_a",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_a"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed: docs/design/AFFORDANCE_SHEEN_AND_LOST_ITEMS.md"
+        },
+        {
+          "id": "return_half_b",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_items": [
+            "artifact_half_b"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "guidance": "ship lost-and-found shelf",
+          "source": "proposed"
+        },
+        {
+          "id": "return_key",
+          "kind": "recovery",
+          "requires_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_items": [
+            "artifact_key"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "guidance": "beacon thread points at it",
+          "source": "proposed"
+        },
+        {
+          "id": "drop_key_in_canal",
+          "at": "W001",
+          "kind": "hazard",
+          "hazard": true,
+          "requires_items": [
+            "artifact_key"
+          ],
+          "removes_items": [
+            "artifact_key"
+          ],
+          "source": "canal water in W001"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development",
+            "release"
+          ],
+          "separate_profile": false,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs",
+          "writes_profile": true,
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ]
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "a warp that gives the first half's flag without the item, in release, on the real save"
+    },
+    {
+      "id": "first_hour:soft_lock",
+      "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md",
+      "start": {
+        "location": "W000_ship"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": [
+          "artifact_half_a",
+          "artifact_half_b",
+          "artifact_key"
+        ],
+        "items_on_travel": "all",
+        "reload_location": "saved"
+      },
+      "steps": [
+        {
+          "id": "new_game",
+          "at": "W000_ship",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "critical": true,
+          "guidance": "title menu",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 0-2"
+        },
+        {
+          "id": "coupler_repair",
+          "at": "W000_ship",
+          "kind": "interaction",
+          "requires_flags": [
+            "FIRST_HOUR_STARTED"
+          ],
+          "forbid_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "grants_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "critical": true,
+          "guidance": "RILL line + panel sheen",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a75 min 2-10 (flag name is this model's)"
+        },
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "kind": "pickup",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow beacon on the wreck",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.1; SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "accept_contract",
+          "at": "W001",
+          "kind": "objective",
+          "forbid_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "critical": true,
+          "guidance": "Dispatch board",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a73"
+        },
+        {
+          "id": "finish_contract",
+          "at": "W001",
+          "kind": "reward",
+          "requires_flags": [
+            "FIRST_JOB_ACCEPTED"
+          ],
+          "forbid_flags": [
+            "FIRST_JOB_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_JOB_COMPLETE",
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "reward": {
+            "credits": "per job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.2 (the paperweight is payment in kind)"
+        },
+        {
+          "id": "join_halves",
+          "kind": "join",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT after 25 s",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.3; ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "W001_berth",
+          "kind": "seat",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "beacon thread to the coupler socket",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4-2.5; KeySocketRuntime.cs"
+        },
+        {
+          "id": "restart_pumps",
+          "at": "W002",
+          "kind": "reward",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_ship",
+          "kind": "objective",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "RILL + holo-map",
+          "saves": true,
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.7; docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "dev_warp",
+          "kind": "dev",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "separate_profile": true,
+          "source": "Gameplay/Runtime/DevTools/DevWarp.cs"
+        },
+        {
+          "id": "sell_paperweight",
+          "at": "W001",
+          "requires_items": [
+            "artifact_half_b"
+          ],
+          "consumes_items": [
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "PAPERWEIGHT_SOLD"
+          ],
+          "forbid_flags": [
+            "PAPERWEIGHT_SOLD"
+          ],
+          "source": "synthetic"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_ship",
+          "to": "SpaceLane",
+          "requires_flags": [
+            "COUPLER_REPAIRED"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "ShipCastOffRuntime.cs (gate suppressed until the key)"
+        },
+        {
+          "id": "lane_to_toxic_city",
+          "from": "SpaceLane",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "hangar_walk",
+          "from": "W001",
+          "to": "W001_berth",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "berth_to_city",
+          "from": "W001_berth",
+          "to": "W001",
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.4"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "docs/design/FIRST_HOUR_DIRECTORS_CUT.md \u00a72.5"
+        },
+        {
+          "id": "boarding_to_w002",
+          "from": "W001_berth",
+          "to": "W002",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "proposed: W002 pack flagsRequired gains KEY_SEATED"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002",
+          "to": "W000_ship",
+          "source": "proposed: W002 exit pack to W000_DriftIn"
+        },
+        {
+          "id": "toxic_city_to_home",
+          "from": "W001",
+          "to": "W000_ship",
+          "source": "ToxicCityExit_WorldPack.asset"
+        },
+        {
+          "id": "home_to_toxic_city",
+          "from": "W000_ship",
+          "to": "W001",
+          "requires_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "source": "W000_DriftInExit_WorldPack.asset"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "find_the_hum",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "completed_by_flag": "ARTIFACT_HALF_B",
+          "guidance": "contract on the Dispatch board"
+        },
+        {
+          "id": "join_the_halves",
+          "shown_when_flags": [
+            "ARTIFACT_HALF_A",
+            "ARTIFACT_HALF_B"
+          ],
+          "completed_by_flag": "ARTIFACT_JOINED",
+          "guidance": "RILL hint"
+        },
+        {
+          "id": "follow_the_beacon",
+          "shown_when_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "completed_by_flag": "KEY_SEATED",
+          "guidance": "beacon thread"
+        },
+        {
+          "id": "restart_the_pumps",
+          "shown_when_flags": [
+            "KEY_SEATED"
+          ],
+          "completed_by_flag": "W002_COMPLETE",
+          "guidance": "job markers"
+        },
+        {
+          "id": "go_home",
+          "shown_when_flags": [
+            "W002_COMPLETE"
+          ],
+          "completed_by_flag": "FIRST_HOUR_COMPLETE",
+          "guidance": "exit gate"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "FIRST_JOB_COMPLETE"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ],
+      "broken": "the second half can be sold to the Dockmaster's shop and never comes back"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "pump_works_broken",
+      "entry": "Dock",
+      "rooms": [
+        {
+          "id": "Dock",
+          "purpose": "arrival and ship berth"
+        },
+        {
+          "id": "Hall",
+          "purpose": "hub to the job rooms"
+        },
+        {
+          "id": "Storage",
+          "optional": true,
+          "purpose": "loot",
+          "payoff": ""
+        },
+        {
+          "id": "Office",
+          "purpose": ""
+        },
+        {
+          "id": "Pit",
+          "optional": true,
+          "purpose": "drop shortcut",
+          "payoff": "ore node"
+        },
+        {
+          "id": "Control",
+          "purpose": "pump controls",
+          "interactions": [
+            {
+              "id": "pump_valve",
+              "critical": true,
+              "approach": {
+                "reachable": false,
+                "stand_points": 0,
+                "reason": "console flush against the wall"
+              },
+              "exit": {
+                "reachable": false,
+                "reason": "door closes behind the player"
+              }
+            }
+          ]
+        },
+        {
+          "id": "Sealed",
+          "purpose": "future content",
+          "accessible": true
+        }
+      ],
+      "connections": [
+        {
+          "from": "Dock",
+          "to": "Hall"
+        },
+        {
+          "from": "Hall",
+          "to": "Storage"
+        },
+        {
+          "from": "Hall",
+          "to": "Office"
+        },
+        {
+          "from": "Hall",
+          "to": "Control"
+        },
+        {
+          "from": "Hall",
+          "to": "Pit",
+          "two_way": false
+        }
+      ]
+    }
+  ]
+}

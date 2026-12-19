@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd3a0febc2594cf48cf42284b6dff3bd, type: 3}
   m_Name: W002_DryCistern_S5
   m_EditorClassIdentifier: 
+  stepId: restore_pump
   stepLabel: Repair the cistern pump
   machineId: cistern_pump
   count: 1

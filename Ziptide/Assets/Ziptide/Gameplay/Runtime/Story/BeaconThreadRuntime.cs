@@ -27,6 +27,7 @@ namespace Ziptide.Gameplay
         [Tooltip("Item id of the joined key the thread reaches for.")]
         [SerializeField] private string keyItemId = ArtifactJoinRuntime.KeyItemId;
 
+        private KeySocketRuntime _seat;
         private LineRenderer _line;
         private Material _material;
         private Transform _key;
@@ -77,11 +78,13 @@ namespace Ziptide.Gameplay
             }
             if (_key == null) { _line.enabled = false; return; }
 
-            float distance = Vector3.Distance(_key.position, transform.position);
+            if (!_seat) _seat=GetComponent<KeySocketRuntime>();
+            Vector3 finish=_seat ? _seat.SeatPosition : transform.position;
+            float distance = Vector3.Distance(_key.position, finish);
             if (distance > MaxRange) { _line.enabled = false; return; }
 
             _line.enabled = true;
-            Draw(_key.position, transform.position, distance);
+            Draw(_key.position, finish, distance);
         }
 
         /// <summary>A sagging arc, brightening as the key closes — the thread reads as PULL.</summary>

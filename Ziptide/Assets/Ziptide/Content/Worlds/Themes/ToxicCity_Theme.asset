@@ -48,7 +48,7 @@ MonoBehaviour:
     accentColor: {r: 0.45, g: 0.5, b: 0.38, a: 1}
     angularSizeDegrees: 22
     distance: 50
-    direction: {x: 0, y: 0.5, z: 0.866}
+    direction: {x: 0, y: 0.500011, z: 0.86601907}
     rotationSpeed: 5
     followPlayer: 1
-  skyVista: {fileID: 0}
+  skyVista: {fileID: 11400000, guid: 1cce19c5f6145b844bbe937b841f4a39, type: 2}

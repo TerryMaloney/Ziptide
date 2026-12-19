@@ -35,6 +35,18 @@ namespace Ziptide.Gameplay
             // "Use the kiosk to start" is only fair if you can FIND the kiosk (Test Day 1) —
             // and fair only if it says HOW ("a menu somewhere that explains how the games work").
             ObjectiveBeacon.Attach(gameObject, new Color(0.3f, 0.85f, 0.95f));
+            if(gameObject.scene.name==Ziptide.Core.ZiptideConstants.SceneToxicCity)
+            {
+                var casing=FoundryShell.At(transform,Vector3.zero);
+                casing.Lathe(0,Vector3.zero,Quaternion.identity,.42f,-1.2f,.43f,-1.12f,.23f,-.93f,.18f,-.45f,.33f,-.3f,.33f,.14f,.23f,.28f,0,.28f);
+                casing.Drum(1,new Vector3(0,0,-.20f),new Vector3(0,0,-.36f),.31f);
+                casing.Drum(0,new Vector3(0,0,-.36f),new Vector3(0,0,-.4f),.25f);
+                casing.Drum(2,new Vector3(0,0,-.4f),new Vector3(0,0,-.44f),.175f);
+                casing.Drum(2,Vector3.up*.27f,Vector3.up*.3f,.23f);
+                casing.Seal();
+                var box=GetComponent<BoxCollider>();
+                if(box) {box.isTrigger=false;box.size=new Vector3(.73f,.75f,.91f);}
+            }
             BuildHowToSign();
         }
 
@@ -47,6 +59,11 @@ namespace Ziptide.Gameplay
 
             var tm = go.AddComponent<TextMesh>();
             tm.text = "CONTRACT KIOSK\n1  SELECT TO ACCEPT\n2  FOLLOW MARKERS\n3  COMPLETE - GET PAID";
+            if(gameObject.scene.name==Ziptide.Core.ZiptideConstants.SceneToxicCity)
+            {
+                go.transform.localPosition=Vector3.up*.61f;
+                tm.text="MOSS   /   DISPATCH\nTAP THE CYAN CORE";
+            }
             tm.characterSize = HowToCharacterSize;
             tm.fontSize = HowToFontSize;
             tm.lineSpacing = 0.9f;

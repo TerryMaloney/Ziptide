@@ -79,8 +79,7 @@ namespace Ziptide.Content
                     if (n.progressTicks <= 0)
                     {
                         // Idle: try to start a batch by paying the inputs (all-or-nothing).
-                        if (!RecipeService.CanAfford(profile, r)) continue;
-                        RecipeService.TrySpend(profile, r); // routes through RewardRouter.RecipeCost
+                        if (!RecipeService.TrySpend(profile, r)) continue; // routes through RewardRouter.RecipeCost
                         n.progressTicks = duration;
                     }
 

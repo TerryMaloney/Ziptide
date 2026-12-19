@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "checks": {
+    "identity": "What changes for the inhabitants and which silhouette tells the player where to go?",
+    "route": "Can a first-time rider navigate the mandatory route without reading or help?",
+    "exploration": "Can the player leave the route twice and rejoin without losing the objective?",
+    "scale": "How does concept scale compare with measured in-scene dimensions and usable space? Can short and tall players board, turn, reach, work and exit without overlap in every state?",
+    "architecture": "Do buildings have purpose, entrances, interior activity and readable exits?",
+    "art": "Are the hero silhouette, material, wear, scale and interaction points approved in both eyes?",
+    "light": "Do lighting and atmospheric transitions preserve contrast at player height?",
+    "sound": "Can you locate threats, machines and exits by sound with music muted?",
+    "music": "Does the score respond to pressure, discovery, recovery and replay without masking cues?",
+    "traversal": "Is there a physical shortcut with safe release, landing and an accessible bypass?",
+    "vehicle": "Is driving useful, optional and recoverable after abandoning the vehicle?",
+    "flight": "Is travel purposeful and is there a safe route for low-motion players?",
+    "encounter": "What is learned safely, remixed under pressure and then mastered?",
+    "creature": "Can children predict behavior before contact and avoid harm without shooting?",
+    "inscriptions": "Which stable Foundry phrases recur, where are their concept-matched forms, and what non-text cue teaches them?",
+    "wearables": "What is worn, which shared mount fits every look, how are duration, charges, warning and lockout shown, and what remains visible to the owner and observers?",
+    "abilities": "Which temporary powers can be borrowed, how do players recognize the input, expiry and shared cooldown, what blocks stacking, and what is the ordinary route without them?",
+    "weapons": "Where is a tool learned, what counters what, and how does an empty player recover?",
+    "seeds": "How are seeds found, identified, replanted and replenished?",
+    "growth": "Can the player see planting, water response, growth, harvest and material payout?",
+    "machines": "Can hands build, attach, power, diagnose, repair and dismantle without trapping a save?",
+    "belts": "Can a physical item be traced from source to sink, including a reversible jam?",
+    "craft": "Are inputs reachable, payment atomic and output actually useful?",
+    "progression": "Is a rare find earned and do early pickup and full inventory have a recovery?",
+    "feedback": "Are RILL, HUD, haptics, visual and audio tells synchronized, skippable and accessible?",
+    "replay": "What changes on retry without moving safe anchors or repeating unique rewards?",
+    "persistence": "Do suspend, death, travel and profile swap preserve exact-once ownership?",
+    "comfort": "Can short, tall, seated and standing players reach everything with stable vision?",
+    "performance": "Does the worst overlapping scene meet the selected Quest profile with thermal headroom?",
+    "social": "What happens with a second player or when solo ownership is required?",
+    "exit": "Can a returning player see the result and get home without a developer shortcut?"
+  },
+  "worlds": [
+    "W001",
+    "W002"
+  ],
+  "recipes": {
+    "stun_charge_cell": {
+      "id": "recipe_stun_charge_cell",
+      "costs": {
+        "spore": 2,
+        "mineral": 2
+      },
+      "producesId": "stun_charge_cell",
+      "producesAmount": 1,
+      "requiredMachineType": 6,
+      "durationTicks": 12
+    }
+  }
+}

@@ -327,6 +327,8 @@ namespace Ziptide.Editor.Patching
             pack.packId = cfg.packId;
             pack.displayName = cfg.displayName;
             pack.sceneName = cfg.sceneName;
+            if (pack.sceneName == "W011_Undercroft" && !pack.audioProfile)
+                pack.audioProfile = AssetDatabase.LoadAssetAtPath<Ziptide.Content.AudioProfile>("Assets/Ziptide/Content/Audio/Understone.asset");
             pack.spawnMarkers.Clear();
             var first = plan.Chambers[0];
             pack.spawnMarkers.Add(new SpawnMarkerDefinition

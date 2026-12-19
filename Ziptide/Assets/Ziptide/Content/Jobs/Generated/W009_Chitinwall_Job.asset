@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W009_Chitinwall_Job
   m_EditorClassIdentifier: 
   jobId: w009_pylons
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Raise the Swarm-Deterrent Pylons
   steps:
   - {fileID: 11400000, guid: 195a856d79d5f534ea69a3f564123f0d, type: 2}

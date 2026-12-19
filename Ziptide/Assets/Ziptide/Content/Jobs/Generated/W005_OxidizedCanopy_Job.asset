@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W005_OxidizedCanopy_Job
   m_EditorClassIdentifier: 
   jobId: w005_harvest
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Scrub the Spores, Work the Canopy
   steps:
   - {fileID: 11400000, guid: c80732497d76b224ea8c06a939c52753, type: 2}

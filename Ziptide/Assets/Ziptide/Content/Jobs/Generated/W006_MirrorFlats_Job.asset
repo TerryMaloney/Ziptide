@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W006_MirrorFlats_Job
   m_EditorClassIdentifier: 
   jobId: w006_prisms
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Align the Prism Towers
   steps:
   - {fileID: 11400000, guid: eb3f71d19af30ef4b9665e8c1d8d8a55, type: 2}

@@ -15,6 +15,98 @@ Contract 3 options are holster-only with a visible stow prompt, automatic stow w
 Recommend Terry approve same-world carry with rollback on failed load and exactly-once restoration. Preserve holster-only between worlds. No contract change yet.
 No objection to split C as a candidate. Seal the reported 12/48/8 near views, especially at the south lock, preserve the walking airlock and partition the 539 shared renderers before accepting budgets.
 
+## Pilot 27B | engineering package checked, 2026-12-18
+
+C:/Ziptide-gpt/Ziptide/Builds/sessions/20261218-130309-313-dbad2d/Ziptide-FullDevelopment.apk
+SHA-256 8df2f79dd277352046fcfd42276b801368378d22037347b7d168c54838bf87b7
+
+Pilot27Candidate.json and Pilot27_GPT_intake.md are in C:/ZiptideAI/FamilyQA. Package proof matches archived local inputs. No installation. The newer v05 ship, v03 skiff, kit and symbols are intake only. Follow docs/pilot27/LOCAL_INTEGRATION.md before further edits.
+
+## Pilot 27 | PC engineering, 2026-12-18
+
+Preserve D:/ZiptideAI/Pilot26-before27 and the Pilot 26 pin. See docs/pilot27/LOCAL_INTEGRATION.md for scope. No headset work today. Do not install a package based on modification time. Use a separate Pilot 27 engineering pin only after inspection.
+
+## Pilot 26 | local QA, 2026-12-18
+
+Pinned engineering build at C:/Ziptide-gpt/Ziptide/Builds/sessions/20261218-075036-567-65d481/Ziptide-FullDevelopment.apk
+
+SHA-256 0a22e6f61d32b52cb883cf6909a8141926aca78d468fbeff2d63b067f9bad7e8
+
+The signed package and archived input fingerprint match locally. See package-proof.json beside the APK. The source had uncommitted changes. The Unity XML stamps alone cannot identify that source. Keep the local snapshot and the build directory. Use C:/ZiptideAI/FamilyQA/Install26.ps1 with Terry's Quest to verify the installed copy and start capture. No device connected at packaging.
+
+Passed 1745 EditMode, 3 targeted PlayMode and 371 Python tests. Final scene probes recorded 506 Plaza, 217 wreck, 1440 canal and 321 bridge samples without hits. Four legacy roof-ray findings still need a live steering test. The world audit reports 0 blockers and 218 warnings. Toxic City has 114 materials against the 60 cap and 1736 renderers against a 900 target. Separate preflight still has five baseline findings for SpaceLane_Trial and W011_Undercroft. Terry should test before family play.
+
+See docs/pilot26/LOCAL_INTEGRATION.md for the current route and risk register. The acceptance matrix stays open for Terry. Working tree is local. The pre-edit snapshot lives on D:/ZiptideAI/Pilot25-before26. Never select an APK by file date. Use the QA pin in C:/ZiptideAI/FamilyQA/Pilot26Candidate.json only after successful package and spatial verification. Headset acceptance is pending.
+
+New gameplay includes water-datum canal steering, dock recovery, lever persistence, a 20 degree forward neutral grip, SpikeStalker hit feedback, a wider assisted tower crest, guided zip launches, district frontage changes, bridges, a wrist and RILL pass, descent presentation changes and isolated W002 practice. Keep the ordinary campaign save separate.
+
+Find the full-size fit yard west of Sandbox spawn across the gold strips. The Scrapper and skiff are stationary blockouts, with no operational crane, new vehicle travel or connected helms. The old ship and boat are still active in the campaign. Do not swap models in place. The new forward basis, 352 ship boxes, 18 skiff boxes, hinge pose, new helm location and vessel footprints all need to be adopted by their owners together.
+
+The exact physical dimensions, grid answers and scope are in C:/ZiptideAI/FamilyQA/Pilot26_GPT_asset_review.md. Review spatial26f.json, Deck26.json and Wreck26f.json. The tester should drive beneath bridges before the kids try them. The old roof-probe hazard remains detectable by design. Five static preflight findings from Pilot 25 remain. Never assert Quest performance from Unity frame-delta samples alone.
+
+## Pilot 25 | family playtest reopened
+See docs/production/GAME_FORGE_V2.md section Pilot 25 for the complete Quest report. Prioritize stranded skiff and lost flight controls. Ship and skiff scale rejected. Dry Cistern unplayed. No replacement build. Keep L004 and L006 open for imported collision and traversal, add player-sized clearance checks. The previous launch and test results below remain technical evidence only.
+
+## Pilot 25 Mk2 | 20261217-191134-930-75fe88
+Local family QA com.terrymaloney.ziptest, gpt/family-night-1212 ec2a8920 with uncommitted changes. Do not reset. See Ziptide/Builds/sessions/20261217-191134-930-75fe88/pilot25 for tests and JetKit input hashes. C:/ZiptideAI/FamilyQA/GoMk25.log and install25-result.log track build and device independently. Installed hash verified, see pilot25/device.json and quest25live.log. Sensor-lock launch initially blocked. Retry reached New Game and W000_DriftIn. Strict smoke failed on transient NO_RAY_INTERACTORS, later two active rays and XRI_READY. Investigate PlayerRigPersistence before release.
+JetPackAuthor.Bake corrects FBX depth and nested nozzle pivots. Final export log 7484 triangles. Goliath/Apex -0.297/-0.194 m, visual suppression in skiff. Test preview, display and seat transitions. Built-in tanks vs backrest and arm reach still need art review. Five other accessories absent. No human visual acceptance.
+1743 EditMode and 3 expedition PlayMode passed. World audit 0 blockers 207 warnings. 317 gate tests and 25 operator checks passed. Full preflight still red on five existing SpaceLane_Trial / W011_Undercroft working pack findings. Duet 3d0f36c3 tools integrated locally with flat-list fix, 30 baseline IDs, context category matching and L007. No PRs merged. Historical references unmeasured. #123 and #125 stale-evidence risks remain open.
+
+## Pilot 25 | local candidate, not installed
+gpt/family-night-1212, existing uncommitted pilot work. Do not reset. See SYSTEM_MAP, WIRING_MAP, Game Forge V2, lessons L002/L004/L006. C:/ZiptideAI/FamilyQA: bake25.log, EditMode25final.xml (1743/1743), PlayMode25final.xml (3/3), Play25.txt (family checklist), route25.log and route25b.log caught the davit, transom and rail. route25c.log clean at 101 centerline samples each. W001 landing mud -0.30, W002 terrain Y 6.09. This is not tracked-player clearance. Recheck moving starts, grab reach, landing and zip comfort on Quest, including short and tall players.
+Use C:/Unity/Editors/6000.2.9f1/Editor/Unity.exe (Hub copy lacks Android). Preflight passed. Suite25.ps1 then Build25.ps1 (build only, checks fresh session; wait on outstanding handoffs first). Verify changes after scene patching. Do not run Queue13 or stale install templates. Check the authorized Quest and package hash before update, keep saves, launch, mirror and capture logcat.
+Scope: selective pump, bells, climb, glyph wall, not full demo hall. Verify the climb is reachable and the optional tune is discoverable. V04 is a development Sandbox spawn. Verify alert, run, aim, weak point, defeat, respawn and LOD transitions. No acceptance inferred. No jetpack art handoff in this pass.
+
+## Pilot 16e | Unity review only, Pilot 13 still installed
+Local gpt/family-night-1212 + working changes. C:/ZiptideAI/FamilyQA: edit16e.xml 1722/1722, motion16e.xml 2/2. Spike16e/ has PNGs, XML and partial hashes for visual comparison only. Warning and launch now on barrel in front capture via hand bind matrix. Overheated plate swap preserves dark joints. Check side view, audio mix and tracking in headset before promotion. See WIRING_MAP. Scrapper controls now relative to rest pose; physical steering remains opt-in. Test grab/release on device.
+Claude PC: v03 first renders show improved shoulder and leg curves; still consider segmented abdomen protection without closing the articulation. No acceptance; wait for final export/hash report. Revalidate handedness, marker alignment and clip timing before replacing anything.
+
+## Spike v02 editor review | local, not promoted
+C:/ZiptideAI/FamilyQA: import15c.log, motion15.xml 2/2, edit15.xml 1722/1722. SpikeAuthor.ReviewV02 -> Editor/SpikeReview/v02, NOT Resources. PlayMode measured thigh excursion 34.77 degrees and one launch. Raw muzzle X=-0.54 and UpperArm_R X=-0.34 under +Z forward: verify against unmirrored v03 before promotion. Review muzzle trajectory, hitbox fit, missing audio/glow sync, headset performance and appearance. No device approval. Claude-PC-v03.txt and Duet-123.txt are proposed follow-ups, not delivery receipts.
+
+## Pilot 14 candidate | local only, Pilot 13 still installed
+C:/Ziptide-gpt gpt/family-night-1212 ec2a8920 + local work. C:/ZiptideAI/FamilyQA/finalHero14.xml 1722/1722 EditMode; motion14.xml SpikeMotionTests passed with original prefab (then added listener to test). Context check 922 sources / 0 issues. See WIRING_MAP Hero pilot 14. No APK, Quest or scene traversal claim. Check actual station reachability, exit panels, visible roof vs raised collision, stair and deck transitions with tracked offset, and gameplay sandbox LOS. Rebuild city via standard patch path. Do not overwrite Claude PC v02; validate and stage separately. Keep Pilot 13 steering.
+
+## 2026-12-17 | Hero pilot planning, no runtime changes
+Local C:/ZiptideAI/ArtReview/SpikeStalker/pilot13/PLAN.md + SpikePlate.svg + source-proof.json. PR #122 predates local rig. PC art candidate v02, Duet offline evidence validation (prompts staged, not confirmed started), GPT local movement evidence. See plan for 12/8/4 m test. Pilot 13 remains installed. SLV-01 collision and helm still open.
+
+## Pilot 13 | Terry's Quest 3S playtest | installed 20261214-160711-144-7293bb
+1. Ship first: player gets stuck in walls. Helm has major issues, precise failure not isolated. Reproduce walking to helm, taking control, releasing, recentering and walking away. Distinguish helm from flight handling.
+2. SpikeStalker: stationary in play and does not match concept art. Verify actual spawned model against concept and preview, then observe movement and animation in Sandbox. 1720 passing EditMode tests and packaged assets did not establish in-game behavior.
+3. Flight handles well now, possibly a touch too fast. Try a small speed reduction only; preserve controls.
+Keep: excellent Toxic City skyscape, much better RILL placement, standout transport sequence with room for further polish. Feedback only, no fixes or redeploy this pass.
+
+## Clear view 11 / local ec2a8920 plus dirty changes
+C:/ZiptideAI/FamilyQA/clear11.xml 1715 passed; MossDusk11.png is an isolated desktop render. No new APK/device evidence. Pilot 10 predates this. Five local pack findings remain. See WIRING_MAP and project_art_plan/ANTIGRAVITY_HERO_BRIEFS.md. Next: test on Quest, helm release/recenter, head and hand clearance, full city horizon and fog. Staged art only until reviewed.
+
+## 2026-12-14 - Pilot 10 / Undertow | local only, verified APK, NOT installed
+Session 20261214-053525-512-6b21b5. C:/ZiptideAI/FamilyQA/final10.xml 1703 passed. pilot10.log, packed10.txt, home10.txt, tideproof10.txt. Play10.ps1 checks package before update. Prior Pilot 09 fallback. No headset signoff. Next: observe uncoached Moss to helm to Cinder, save/return mid-repair, stereo crossing and frame pacing. Do not reset owner data.
+
+## 2026-12-14 - Pilot 09 / Homecoming | gpt/family-night-1212, local only
+C:/ZiptideAI/FamilyQA/final09.xml 1697 passed. Build 20261214-022036-882-373f6d, verified not installed. packed09.txt and homeproof09.txt: serialized dedicated exit Return to ship / W000_DriftIn; verify_home.py rejects Pilot 08. Play09.ps1 ready. Audit 0 blockers / 194 warnings. Preflight still red on five local pack findings (SpaceLane_Trial, W011_Undercroft). Device unknown.
+Next: migrate Moss and Cinder from revision 0 only after semantic step, pickup, repair and old-save receipt tests (WorldJobLibrary opts in W000 alone). Check lost physical artifact recovery, then uncoached short route. Keep existing owner saves. WIRING_MAP describes campaign markers. Do not confuse full APK checks with campaign completion.
+
+## 2026-12-14 - Pilot 08 / Second Spring | local gpt/family-night-1212
+Session 20261214-021142-934-23e518, uncommitted. Unity 6000.2.9f1, C:/ZiptideAI/FamilyQA/final08.xml 1696/1696 passed. Verify pilot08.log and packed08.txt before install. Pilot 07 fallback. No device check before Thursday. See WIRING_MAP and production/FIRST_LEVEL_PRODUCT_CONTRACT.md. Priority: one continuous travel, rewards and resume proof, not additional planets.
+
+## 2026-12-14 - Pilot 07 / First Light | local gpt/family-night-1212
+Uncommitted local session 20261213-174026-760-b0ae3d; C:/ZiptideAI/FamilyQA/final07.xml 1695 passed, zero failed. pilot07.log and packed07.txt verify QA APK. Unity audit 0 blockers / 190 warnings. No device or visual signoff. See WIRING_MAP. Play07.ps1 for owner profile QA update only; Pilot 06 fallback. Check headset comfort before child test. Inspect runtime ferry clearance, arch visibility and return state.
+
+## 2026-12-13 - Pilot 06 / Canal Works | local gpt/family-night-1212
+
+Session 20261213-165511-636-905c91. Evidence C:/ZiptideAI/FamilyQA/final06.xml 1693 passed, zero skipped. Check pilot06.log and packed06.txt before install. Pilot 05 is a verified fallback. Keep the save. No network changes. Same five working-only level findings as 05. See WIRING_MAP. Verify corners and crossings, water credit, tool repairs after reload and both eyes at startup. No performance claim without device sampling.
+
+## 2026-12-13 - Pilot 05 / Moss | local family-night-1212, ec2a8920 plus uncommitted work
+
+PC evidence C:/ZiptideAI/FamilyQA. Pilot 04 verified in verify04.log. Its quest.log shows 109 height corrections, city reached, tutorial still on comfort, one dew bulb planted. Terry confirmed zipline and coupler. See moss05b.xml for final EditMode results and sky05.log for the editor bake. Not device certified. Keep the profile. Do not install until headset returns.
+- Session 20261213-162639-200-809e47 (BuildOnly). Inspect pilot05.log before use. EditMode moss05b.xml 1692 passed, gates05err.txt 244 passed, 25 Quest operator checks passed, diff --check clean. Fast preflight fails working-only packs SpaceLane_Trial and W011_Undercroft (A1, D2 each; D3 check searches only Assets/Ziptide/Scenes while Unity opened Assets/Scenes/W011_Undercroft.unity). World audit 0 blockers / 186 warnings. Not a release pass.
+- ToxicCity: 1874 static renderers, 108 materials, 192320 triangles. Start consolidation with ring, shipyard, quay and dispatch. CityBuilder already static-flags nonmoving parts; inspect batches, don't merge across districts or moving hooks. Trial: replace repeated windows with atlas strips, share facade trim, compare timings on same route.
+- Parent sheet: C:/ZiptideAI/FamilyQA/Pilot05-Playtest.txt. Run python tools/moss_playtest.py on a quest.log for event counts vs baseline04.txt. No user video upload required. Only count a zipline arrival on reason=arrived and require a successful GARDEN_TEND, not just a pour.
+- Run Ziptide > Art > Bake opening skies after changing SkyVistaTexture or the Moss vista assets. Orbit/*.bytes are raw RGBA32; missing data falls back to runtime generation.
+- Confirm analog trace, cockpit head offset on entry/exit, BOTH eyes during startup and launch; check ORBIT_BAKED and MOSS_GUIDE. A bearing is not a collision-free route. Comfort beat still requires actual interaction. No invented story flags.
+- Roller driver turns occupied modules through BeltFloorSave.RecordTurn; no resource grant. Test a placed module, reload, verify one payout. Water via tilt or held trigger over planted soil. Validate a child's reach.
+- Next: headset frame timing, proper art and route review, tool-driven assembly beyond rotation, meaningful repair jobs, rigged creature reactions, city payoff, audio and test with a fresh slot. No claim of final art or complete onboarding.
+
 ## 2026-12-12 - Family night | gpt/family-night-1212
 
 Build from C:/Ziptide-gpt, NOT main. Use C:/Unity/Editors/6000.2.9f1/Editor/Unity.exe and FullDevelopment.
@@ -1825,4 +1917,23 @@ stand-ins swappable via Tripo later · **report honestly what was BUILT, not pla
 - **Heads-up:** M0 remains open because melee orientation failed and the second full route could not be repeated due to no world escape/menu path. Boot, coupler, travel, and post-travel input now have strong positive device evidence, but freeze-lift scope belongs to the recovery owner. No code, scene, prefab, test implementation, workflow, asset, build, or APK changed. The ZIP and screenshots are hashed in the report but still need durable binary archival if required beyond conversation/file-library retention. Do not mix ship art polish into the recovery candidate unless geometry blocks play.
 - **Commit:** `2b211631cf188a5de633ae392ab08ddf15ea84f9` (device verdict report); this queue entry commit follows.
 
+Hero assets and level work: [read the workflow and W001 intake before editing](project_art_plan/HERO_AND_LEVEL_WORKFLOW.md).
 
+Pilot 17 LOCAL only: SLV orientation, hatch/ramp, Spike v03 review, RILL palette, skiff hull and ride contact. C:/ZiptideAI/FamilyQA/edit17b.xml 1726 passed; motion17.xml 2 passed; Spike17/ warning, launch, impact. No new APK. Next: ship art clearance, canal encounter, hero review.
+
+Pilot 17 follow-up, local C:/ZiptideAI/FamilyQA: edit17c.xml 1728 passed incl. QuayRun bidirectional and recovery tests. After controller correction edit17d.xml 21 focused vehicle/canal tests passed. Ride on ring -> six optional gates; pilot controller consumes contact yaw and bank corrections. Next verify on device: remount, missed gate return, boat grounding, sightlines, helm, hatch. No APK yet. Spike v03 remains editor review only. No claim of device approval or full drone chase.
+
+Pilot 18 local: six-arch W001 QuayRun now has recon and two timed lane hazards, swept crossing, optional clean finish and cancellation. See HERO_AND_LEVEL_WORKFLOW.md and WIRING_MAP.md. C:/ZiptideAI/FamilyQA/edit18b.xml 1730 EditMode passed after correcting terminal pulse state. No device or scene verification. Next: check sightlines, gate clearance, patrol overlap and short rider visibility in PlayMode, then Quest. No APK. Pursuit proxy only, no new combat NPC or quest state.
+
+Pilot 19 local ec2a8920 + dirty tree, 2026-12-17. Start docs/production/GAME_FORGE_V2.md; python tools/game_forge_gate.py --review. Two planned routes and 27 required questions; static checks pass, shared city ambience flagged. B moved beside wreck and RILL guides before report, split costs validated before payment. Evidence C:/ZiptideAI/FamilyQA/edit19b.xml 1732 passed; forge19tests.err 250 passed. WorldSpec 6 steps green. dev_preflight stops at five working-pack findings on SpaceLane and W011, index clean. No new APK. Next: verify space pickup, wreck clearance, both arrival orders, then W002 flow and sound, renewable ingredients, physical bench and cell sink. Keep report and sample job independent of optional loops.
+
+Pilot 20 (local dirty ec2a8920): orbit crossing + shared signal, W001 dual-contact latch and log shortcut. FamilyQA/play20b.xml 3 focused PlayMode passed (synthetic interaction, no Quest). Next verify XR hands and proximity at wreck. Do not duplicate pickup or bind latch to moving wreck art. No APK.
+Evidence: C:/Ziptide-evidence detached 277eb7a2, ignored inbox C:/Ziptide-gpt/Builds/HeroEvidence/spike_stalker. Local manifest v03 only. FamilyQA/spike20.json rejected on generic creature sockets and clips. One FBX hash 6f109cd2... + actual prefab pinned, report and two real XMLs ingested. Pilot 13 remains v01 only. Resolve rig roles and missing actions plus measured locomotion, art references and headset evidence before promotion.
+
+Pilot 21 local only ec2a8920 + dirty tree: SLV v02 raised engine and stair rebuild, inset helm controls, stance z3.80, CargoRack_2 z3.42, boarding and flight use actual anchor. Skiff v01 shared material, original waterline, crane on finish; bronze RILL v02 at .12 scale. Nine input hashes verified. C:/ZiptideAI/FamilyQA/Pilot21Backup holds pre-change assets and selected source snapshots (not a whole checkout). Evidence in FamilyQA: import21.log, PlayMode-21.xml 1 focused pass, anchor21.xml 1732 passed. No APK or device signoff. Check ramp, overhead engine silhouette, adult/child grip comfort, cargo access, Quay waterline, finish animation and RILL FOV on Quest. See WIRING_MAP. Keep local art paths intact; do not overwrite from old generators.
+
+Pilot 22 local gpt/family-night-1212 ec2a8920 + dirty. FamilyQA/edit22.xml 1735 passed. No new APK/device claim. See WIRING_MAP for powers. PR124 detached 296be1cf, local review pins only, FamilyQA/spike22b.log v03 rejected. COL markers EMPTY. Human aliases pending. Static bindings accepted by forge-check, no measurements. Wreck and cistern staged only; use Claude RESULT and preserve latch/job interaction ownership. New Foundry registry and branches are design contracts only. Next: approved alphabet plate, wreck route and zip integration, cistern cold wet kit, distinct W002 ambience.
+
+Pilot 23 local only ec2a8920 + dirty gpt/family-night-1212. C:/ZiptideAI/FamilyQA/bake23.log: JetPackAuthor 2896 tris; edit23.xml: 1740/1740 EditMode incl 72/90/120 simulated tick tests and both catalog back mounts. 30 design categories, both PR124 reports usable but physically unmeasured. See WIRING_MAP and GAME_FORGE_V2. No APK/Quest validation or network equipment. Verify heat, relight, expiry, low ceiling, meter legibility, menu suspension, preview clipping and skin swap. Next: Flats wreck art/zip, W002 water, distinct ambience. Preserve staged art.
+
+Pilot 24 local gpt/family-night-1212 ec2a8920 + dirty. Applied L001-L005 (see docs/production/game_forge/lessons.json). Warp call/answer with Cozy, 6 reusable bell clips, Understone profile and generator W002 binding. Fixed paused ride teleport and A/B/A cooldown. Existing local MissionCheckpointSession, OpeningContracts and split-cost tests pass; do not infer PR125 branch fixed. C:/ZiptideAI/FamilyQA/mix24.xml 1743 passed, RTX 3060, Tide24/tide0..6 isolated departure renders. No build or headset claim. New lesson loop in AGENTS.md. Channel preferred. Remaining staged: wreck/zip, Cistern v02 and pump/bell interactions, Spike v04. Review in scene and on headset. No sibling writes.

@@ -131,6 +131,7 @@ namespace Ziptide.Editor.Patching
             }
             EnsureReturnDoor();
             EnsureSandboxContent();
+            Pilot26Yard.Build();
         }
 
         private const string GravityGunDefPath = "Assets/Ziptide/Resources/Items/Sandbox_GravityGun.asset";
@@ -280,12 +281,21 @@ namespace Ziptide.Editor.Patching
                 tower.AddComponent<Ziptide.Gameplay.ClimbableSurface>(); // collider exists first (gotcha #6)
             }
 
-            if (GameObject.Find("SandboxZipline") == null)
+            // Keep the stud face fixed. Extend the landing behind it, away from the approach.
+            var crest=GameObject.Find("ClimbTower").transform;
+            crest.position=new Vector3(13.15f,2.5f,-9f);
+            crest.localScale=new Vector3(2.5f,5,3.6f);
+            var zip = GameObject.Find("SandboxZipline") ?? new GameObject("SandboxZipline");
+            PatcherUtil.EnsureComponent<Ziptide.Gameplay.ZiplineRuntime>(zip);
+            zip.GetComponent<Ziptide.Gameplay.ZiplineRuntime>().ConfigureTower();
+            if (!GameObject.Find("CrestRail"))
             {
-                var zip = new GameObject("SandboxZipline");
-                zip.AddComponent<Ziptide.Gameplay.ZiplineRuntime>()
-                   .Init(new Vector3(12.5f, 5.6f, -9f),   // tower top —
-                         new Vector3(0f, 1.6f, 0f));      // — down to spawn: climb up, ride home
+                var rail=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                rail.name="CrestRail";
+                rail.transform.position=new Vector3(14.31f,5.47f,-9);
+                rail.transform.localScale=new Vector3(.14f,.94f,3.55f);
+                rail.GetComponent<Renderer>().sharedMaterial=PatchMaterials.Get(new Color(.96f,.62f,.11f));
+                rail.AddComponent<Ziptide.Gameplay.ClimbableSurface>().buildHoldVisuals=false;
             }
 
             // 1.4c: the other two verbs join the corner — the tower is now reachable THREE ways

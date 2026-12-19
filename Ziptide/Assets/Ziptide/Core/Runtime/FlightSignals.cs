@@ -8,6 +8,7 @@ namespace Ziptide.Core
     {
         public static System.Action<string> TargetDisabled;
         public static System.Action<int> GateCleared;
+        public static bool Piloting, Driving;
         public static System.Action DockRequested;
         public static System.Action ReturnToTable;
     }

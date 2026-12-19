@@ -48,17 +48,20 @@ MonoBehaviour:
     localPosition: {x: -20, y: 0.080000006, z: -8}
     localEulerAngles: {x: 0, y: 0, z: 0}
   collectibles:
-  - itemId: mineral_sample
+  - placementId: sample_ruin
+    itemId: mineral_sample
     displayName: mineral sample
     localPosition: {x: -139.5019, y: -0.00922288, z: -19.644814}
     flagOnCollect: 
     accentColor: {r: 0, g: 0, b: 0, a: 0}
-  - itemId: mineral_sample
+  - placementId: sample_camp_a
+    itemId: mineral_sample
     displayName: mineral sample
     localPosition: {x: -90.35769, y: -3.2198198, z: 79.830795}
     flagOnCollect: 
     accentColor: {r: 0, g: 0, b: 0, a: 0}
-  - itemId: mineral_sample
+  - placementId: sample_grove
+    itemId: mineral_sample
     displayName: mineral sample
     localPosition: {x: -74.68743, y: 2.4979315, z: -74.3261}
     flagOnCollect: 
@@ -69,7 +72,7 @@ MonoBehaviour:
     displayName: cistern pump
     localPosition: {x: 113.15401, y: 7.047499, z: 69.3744}
     partItemId: pump_valve
-    partLocalPosition: {x: -143.5019, y: -0.00922288, z: -19.144814}
+    partLocalPosition: {x: 114.034004, y: 7.047499, z: 68.894394}
   mines:
   - id: cistern_extractor
     resourceId: mineral
@@ -80,21 +83,27 @@ MonoBehaviour:
   - id: garden_grove_0
     plantId: dew_bulb
     localPosition: {x: -78.88743, y: 2.9779317, z: -73.726105}
+    hazardStrength01: 0
   - id: garden_grove_1
     plantId: rust_fern
     localPosition: {x: -75.68743, y: 2.9779317, z: -73.726105}
+    hazardStrength01: 0
   - id: garden_grove_2
     plantId: glass_reed
     localPosition: {x: -72.487434, y: 2.9779317, z: -73.726105}
+    hazardStrength01: 0
   - id: garden_grove_3
     plantId: dew_bulb
     localPosition: {x: -78.88743, y: 2.9779317, z: -68.9261}
+    hazardStrength01: 0
   - id: garden_grove_4
     plantId: rust_fern
     localPosition: {x: -75.68743, y: 2.9779317, z: -68.9261}
+    hazardStrength01: 0
   - id: garden_grove_5
     plantId: glass_reed
     localPosition: {x: -72.487434, y: 2.9779317, z: -68.9261}
+    hazardStrength01: 0
   sockets:
   - id: socket_works
     resourceId: mineral
@@ -102,8 +111,18 @@ MonoBehaviour:
     ratePerSecond: 0.05
     storageCap: 40
     localPosition: {x: 108.65401, y: 7.747499, z: 73.974396}
+  beltFloors:
+  - id: belt_pad_cistern_extractor
+    localPosition: {x: 107.15401, y: 7.067499, z: 72.7744}
+    width: 8
+    depth: 4
+    cellSize: 0.8
+    feedMineId: cistern_extractor
+    payoutResourceId: mineral
+    dispenser: 1
+    conductor: 1
+  audioProfile: {fileID: 11400000, guid: 1e7f0211414746a8a730d0e8d526042c, type: 2}
   deliberatelySilent: 0
-  audioProfile: {fileID: 11400000, guid: 6fbda911a1633ed4eac94eed037a0781, type: 2}
   flagsRequired:
   - toxiccity_complete
   flagsGranted:

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -61,6 +62,8 @@ namespace Ziptide.Gameplay
     [RequireComponent(typeof(UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable))]
     public class MeleeWeaponRuntime : MonoBehaviour
     {
+        public static event Action<MeleeWeaponRuntime> Initialized;
+
         private const string SemanticGripName = "HandGripAttach";
 
         private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable _grab;
@@ -69,6 +72,8 @@ namespace Ziptide.Gameplay
         private float _nextThrustAt;
         private float _nextWallHitAt;
         private readonly Dictionary<Transform, float> _nextHitAt = new Dictionary<Transform, float>();
+        private readonly Collider[] _overlapBuffer = new Collider[32];
+        private readonly RaycastHit[] _rayBuffer = new RaycastHit[32];
 
         private ArenaWeaponDefinition Def
         {
@@ -95,6 +100,7 @@ namespace Ziptide.Gameplay
             if (def == null || _grab == null) return;
             if (def.kind != ArenaWeaponKind.BreakerBlade && def.kind != ArenaWeaponKind.TidePike) return;
             InstallSemanticHandGrip(def.kind == ArenaWeaponKind.TidePike);
+            Initialized?.Invoke(this);
         }
 
         /// <summary>
@@ -177,11 +183,11 @@ namespace Ziptide.Gameplay
             if (tipVel.magnitude < (float)PvpRules.MeleeSwingSpeed) return;
             PvpNoise.Report(tipPos);
 
-            Collider[] hits = Physics.OverlapSphere(tipPos, (float)PvpRules.BladeReach,
-                ~0, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < hits.Length; i++)
+            int hitCount = Physics.OverlapSphereNonAlloc(tipPos, (float)PvpRules.BladeReach,
+                _overlapBuffer, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < hitCount; i++)
             {
-                Collider h = hits[i];
+                Collider h = _overlapBuffer[i];
                 if (h == null || h.transform.root == transform.root) continue;
 
                 BreakableWall wall = h.GetComponentInParent<BreakableWall>();
@@ -217,20 +223,20 @@ namespace Ziptide.Gameplay
                 * AugmentEffects.WeaponCooldownScale;
             PvpNoise.Report(tipPos);
 
-            RaycastHit[] rays = Physics.RaycastAll(tipPos, transform.forward, (float)PvpRules.PikeReach,
+            int rayCount = Physics.RaycastNonAlloc(tipPos, transform.forward, _rayBuffer, (float)PvpRules.PikeReach,
                 ~0, QueryTriggerInteraction.Ignore);
             float best = float.MaxValue;
             RaycastHit bestHit = default;
             IPvpDamageable bestPvp = null;
-            for (int i = 0; i < rays.Length; i++)
+            for (int i = 0; i < rayCount; i++)
             {
-                if (rays[i].transform.root == transform.root) continue;
-                IPvpDamageable pvp = rays[i].collider.GetComponentInParent<IPvpDamageable>();
+                if (_rayBuffer[i].transform.root == transform.root) continue;
+                IPvpDamageable pvp = _rayBuffer[i].collider.GetComponentInParent<IPvpDamageable>();
                 if (pvp == null || pvp.PlayerIndex == 0) continue;
-                if (rays[i].distance < best)
+                if (_rayBuffer[i].distance < best)
                 {
-                    best = rays[i].distance;
-                    bestHit = rays[i];
+                    best = _rayBuffer[i].distance;
+                    bestHit = _rayBuffer[i];
                     bestPvp = pvp;
                 }
             }

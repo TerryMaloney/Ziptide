@@ -8,6 +8,7 @@ namespace Ziptide.Ship
         public float Throttle;     // -1..1 — signed target speed fraction (negative = reverse)
         public float Strafe;       // -1..1 — lateral slide intent (FlightModel caps the speed)
         public float Pitch;        // -1..1 — slow world tilt
+        public float Yaw;
         public int YawSnap;        // -1 / 0 / +1 — at most one discrete snap per frame
     }
 
@@ -19,17 +20,47 @@ namespace Ziptide.Ship
     }
 
     /// <summary>
-    /// P4b — PURE stick shaping for flight (CONTROLS_AND_FLIGHT mapping, Xbox-parity pass v1.2):
-    /// left stick Y = throttle (push to fly, pull to reverse — FlightModel caps reverse), left
-    /// stick X = strafe (lateral slide, translation-only), right stick Y = pitch, right stick X =
-    /// snap yaw with a HOLD-TO-REPEAT latch — the first flick snaps immediately, holding the stick
-    /// repeats a snap every RepeatSeconds (matching how the walking XRI snap-turn behaves), and
-    /// returning near center re-arms the instant response. Snaps stay discrete: no code path can
-    /// smooth-yaw (comfort law). Boost and barrel-roll are buttons, read by the runtime directly.
-    /// Pinned by FlightInputCoreTests.
+    /// Analog steering by default. Shape retains the legacy comfort latch for explicit callers.
     /// </summary>
     public static class FlightInputCore
     {
+        public static FlightInputFrame ShapeAnalog(Vector2 left, Vector2 right)
+        {
+            float yaw = Rescale(right.x);
+            return new FlightInputFrame {
+                Throttle = Rescale(left.y), Strafe = Rescale(left.x), Pitch = Rescale(right.y),
+                Yaw = yaw * (.4f + .6f * Mathf.Abs(yaw))
+            };
+        }
+
+        /// <summary>Physical controls own only their held axes. Never sum duplicate inputs.</summary>
+        public static FlightInputFrame WithHelm(FlightInputFrame sticks, bool lever, float thrust,
+            bool yoke, float pitch, float yaw)
+        {
+            if (lever) sticks.Throttle = Mathf.Clamp(thrust,-1f,1f);
+            if (yoke)
+            {
+                sticks.YawSnap = 0;
+                sticks.Yaw = Mathf.Clamp(yaw,-1f,1f);
+                sticks.Pitch = Mathf.Clamp(pitch,-1f,1f);
+            }
+            return sticks;
+        }
+
+        /// <summary>Tap is inert. Fire once per deliberate hold, then require release.</summary>
+        public static bool HoldRoll(bool down, float dt, ref float held)
+        {
+            if (!down) { held = 0f; return false; }
+            if (held < 0f) return false;
+            held += Mathf.Clamp(dt, 0, .05f);
+            if (held < .55f) return false;
+            held = -1f;
+            return true;
+        }
+
+        public static float TurnDegrees(float yaw, float seconds)
+            => yaw * 65f * Mathf.Clamp(seconds, 0f, .05f);
+
         public const float Deadzone = 0.15f;
         public const float SnapThreshold = 0.6f;
         public const float RearmThreshold = 0.3f;

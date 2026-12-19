@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W012_MarasLastJump_Job
   m_EditorClassIdentifier: 
   jobId: w012_stabilize
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Stabilize the Failing Gate
   steps:
   - {fileID: 11400000, guid: ff9319628de818e45b0c087bf934451d, type: 2}

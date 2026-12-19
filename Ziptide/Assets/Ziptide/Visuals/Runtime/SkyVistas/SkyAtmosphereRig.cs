@@ -14,10 +14,12 @@ namespace Ziptide.Visuals
         private const int HazeSegments = 24;
         private const int GlowTextureSize = 128;
         private const float MoteFollowLag = 2.2f;
+        private const float MoteUpdateInterval = 1f / 36f;
 
         private AtmosphereSpec _spec;
         private SkyVistaDefinition _vista;
         private Transform _player;
+        private Camera _cachedCamera;
         private int _seed;
 
         private GameObject _hazeGo;
@@ -26,10 +28,12 @@ namespace Ziptide.Visuals
 
         private GameObject _moteGo;
         private Mesh _moteMesh;
+        private MeshRenderer _moteRenderer;
         private Material _moteMat;
         private Texture2D _moteTex;
         private Vector3[] _moteVerts;
         private Vector3 _moteCenter;
+        private float _nextMoteUpdateAt;
 
         private GameObject _glowGo;
         private Material _glowMat;
@@ -76,7 +80,11 @@ namespace Ziptide.Visuals
                     center,
                     Time.deltaTime * MoteFollowLag);
                 _moteGo.transform.position = _moteCenter;
-                UpdateMoteVertices();
+                if (Time.unscaledTime >= _nextMoteUpdateAt && (_moteRenderer == null || _moteRenderer.isVisible))
+                {
+                    _nextMoteUpdateAt = Time.unscaledTime + MoteUpdateInterval;
+                    UpdateMoteVertices();
+                }
             }
 
             if (_glowGo != null &&
@@ -212,14 +220,22 @@ namespace Ziptide.Visuals
                 _moteMesh,
                 _moteMat,
                 2901);
+            _moteRenderer = _moteGo.GetComponent<MeshRenderer>();
+            _nextMoteUpdateAt = 0f;
             UpdateMoteVertices();
+        }
+
+        private Transform ResolveEyeTransform()
+        {
+            if (_cachedCamera == null || !_cachedCamera.isActiveAndEnabled)
+                _cachedCamera = Camera.main;
+            return _cachedCamera != null ? _cachedCamera.transform : _player;
         }
 
         private void UpdateMoteVertices()
         {
             if (_moteMesh == null || _player == null) return;
-            var camera = Camera.main;
-            Transform eye = camera != null ? camera.transform : _player;
+            Transform eye = ResolveEyeTransform();
             Vector3 right = eye.right * (_spec.MoteSize * 0.5f);
             Vector3 up = eye.up * (_spec.MoteSize * 0.5f);
             float time = Time.time;
@@ -240,7 +256,7 @@ namespace Ziptide.Visuals
                 _moteVerts[vertex + 3] = position - right + up;
             }
 
-            _moteMesh.vertices = _moteVerts;
+            _moteMesh.SetVertices(_moteVerts);
         }
 
         private void BuildGlow(bool enabled)

@@ -31,7 +31,7 @@ namespace Ziptide.Gameplay
                 duelStatus=NewText("",new Vector3(0,1.72f,-.16f),.006f);
                 return;
             }
-            Tile("ONLINE",new Vector3(.95f,1.4f,-.48f),OpenPanel,color);
+            Tile("ONLINE\n2 HEADSETS",new Vector3(.95f,1.4f,-.48f),OpenPanel,color);
             keypad=new GameObject("ClaimsInvite").transform;
             keypad.SetParent(transform,false);
             roomText=NewText("",new Vector3(0,1.8f,-.3f),.009f,keypad);
@@ -63,7 +63,7 @@ namespace Ziptide.Gameplay
         void Prompt()
         {
             overwrite=false;
-            roomText.text="CLAIMS / HOST or enter six digits and JOIN\n"+digits.PadRight(6,'_')+
+            roomText.text="1   HOST  >  share code\n2   Enter code  >  JOIN\n"+digits.PadRight(6,'_')+
                 (SavedDuel==null ? "" : "    RESUME saved duel");
         }
         void ConnectDuel(bool host,bool resume)

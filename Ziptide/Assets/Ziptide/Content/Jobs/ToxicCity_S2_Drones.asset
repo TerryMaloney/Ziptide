@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c9bb52bb9e5a8f459de1a88c5c28122, type: 3}
   m_Name: ToxicCity_S2_Drones
   m_EditorClassIdentifier: 
+  stepId: clear_canal
   stepLabel: Clear the feral maintenance drones
   count: 5

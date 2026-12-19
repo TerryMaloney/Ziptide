@@ -1,0 +1,221 @@
+{
+  "version": 2,
+  "id": "W001",
+  "scene": "ToxicCity",
+  "pack": "toxic_city",
+  "job": "toxiccity_contract",
+  "completion": "toxiccity_complete",
+  "steps": [
+    "meet_dockmaster",
+    "clear_canal",
+    "reach_relay",
+    "restore_signal",
+    "survey_flats",
+    "report_berth"
+  ],
+  "plan": {
+    "identity": "Stranded ferries under the ringed sky; relight the relay and send one ferry home.",
+    "route": "Gold dispatch arch, canal cover, relay mast, breached wall, smoke stack, berth beacon.",
+    "exploration": "Market roofs and canal loop return to the relay; wreck log is optional.",
+    "scale": "Compare Scrapper and Tide skiff against their concept sheets and a suited human. Measure hull, clear decks, stair openings, ramp, helm reach and loaded skiff freeboard. Sweep both suits through boarding, turning, piloting, dismount and recovery under bridges. Repeat at berth and in flight. Pilot 25 rejected on device.",
+    "architecture": "Dispatch window looks onto stranded traffic; relay vault has a service hatch and roof exit.",
+    "art": "Patched metal skiff, bronze RILL, ducted drones, fractured survey cage against salt flats.",
+    "light": "Purple dusk, green canal, amber shelter and white flats glare; readable in both lenses.",
+    "sound": "Ferry horn, canal slap, directional rotor, pulser charge, wind at breach, two halves harmonize.",
+    "music": "Thin the beat on scanner sweep, release at berth, silence then chord on join.",
+    "traversal": "Climb a service ladder, zip to relay roof or walk the covered bridge; recover below.",
+    "vehicle": "Skiff run plus crawler through breach; beacon on foot if stranded, reset stuck vehicle.",
+    "flight": "SLV helm, rings, drifting salvage A, quiet docking; forgiving approach and return course.",
+    "encounter": "Show one scan behind cover; five drone disables; Quay evasion is not kill credit.",
+    "creature": "Wake, bright tail bars, shoulder, yield; two drone profiles have distinct sounds.",
+    "inscriptions": "Show relay_signature beside the unfamiliar relay, pulse three notes in order. Keep travel icons separate.",
+    "wearables": "Jet Kit on SOCKET_Back; verify Goliath and Apex at Quay, owner meter and no torso clipping. Release and reignite over a safe landing; disable boost on the cable.",
+    "abilities": "Cargo: Current Runner on foot between canal cover or Jet Kit up to a service ledge; walk the bridge without either. L3/A hold, timed, shared cooldown, no carry into flight.",
+    "weapons": "Practice on inert rotor, use pistol or tool stun; accessible reload and spare at Dispatch.",
+    "seeds": "Receive starter at berth; seed icon and journal; renew on ship rather than consume a quest item.",
+    "growth": "BloomWorks practice on ship, pour until soil changes, route pods to earn spores.",
+    "machines": "Repair relay cell with tool and blue socket; practice on ship module with return stand.",
+    "belts": "Follow a harvested pod through a corner to a lit receiver on ship.",
+    "craft": "Preview two spore slots at bench; show missing mineral source with mine icon.",
+    "progression": "Separate orbital A and wreck B; align both, seat key, require contract and restore berth halves.",
+    "feedback": "RILL looks at hatch then clears grip line. Shape and pulse distinguish hazard without color.",
+    "replay": "Alternate skiff lanes and clean run, wreck salvage hunt, no second half grant.",
+    "persistence": "Quit at dock, after either half, during join, after seating and after entry.",
+    "comfort": "Check cabin clearance, menu pause, vehicle exit, zip landing, no automatic roll.",
+    "performance": "Capture busy Quay with water, stalker, drone fire and moving skiff. Compare cold and warm.",
+    "social": "Solo story first. No shared scoring until CanalRide is per pilot. Keep personal key flags.",
+    "exit": "Confirm restored ferry, berth report, joined key and gate into Dry Cistern."
+  },
+  "evidence": {},
+  "sceneFiles": {
+    "ToxicCity": [
+      "Marker_flats_site",
+      "__FLATS_EXPEDITION_SITE",
+      "vehicleId: tide_skiff",
+      "vehicleId: cavern_crawler",
+      "ZiplineRuntime",
+      "SkiffWaterLockRuntime"
+    ],
+    "SpaceLane_Trial": [
+      "SpaceSalvageItemRuntime",
+      "itemId: artifact_half_a",
+      "DockPad"
+    ]
+  },
+  "requires": [],
+  "assets": {
+    "machines": [
+      {
+        "machineId": "signal_relay",
+        "partItemId": "relay_cell"
+      }
+    ],
+    "collectibles": [
+      {
+        "placementId": "flats_half",
+        "itemId": "artifact_half_b",
+        "flagOnCollect": "ARTIFACT_HALF_B"
+      },
+      {
+        "placementId": "flats_log",
+        "itemId": "waker_log_flats"
+      }
+    ]
+  },
+  "spec": "ToxicCity",
+  "route": [
+    [
+      "launch",
+      4,
+      [],
+      [
+        "helm"
+      ],
+      "Recover coupler, launch and brake at rings",
+      "Recall to berth"
+    ],
+    [
+      "orbit",
+      7,
+      [
+        "helm"
+      ],
+      [
+        "half_a"
+      ],
+      "Read debris glints and recover orbital half A",
+      "Revisit beacon; check cradle if already earned"
+    ],
+    [
+      "dispatch",
+      5,
+      [
+        "helm"
+      ],
+      [
+        "lead"
+      ],
+      "Dock, meet dockmaster, see stranded ferry",
+      "Return to lit dispatch arch"
+    ],
+    [
+      "canal",
+      8,
+      [
+        "lead"
+      ],
+      [
+        "clear"
+      ],
+      "Disable five drones from street or roof",
+      "Reload and rejoin at bridge"
+    ],
+    [
+      "relay",
+      5,
+      [
+        "clear"
+      ],
+      [
+        "signal"
+      ],
+      "Find relay cell and reconnect",
+      "Return dropped cell to stand"
+    ],
+    [
+      "flats",
+      10,
+      [
+        "signal"
+      ],
+      [
+        "half_b"
+      ],
+      "Breach, wreck, release both contacts or use the log, then grab B",
+      "Recover vehicle or approach by foot; honor early pickup; nearby release assist after 25 seconds"
+    ],
+    [
+      "report",
+      3,
+      [
+        "signal",
+        "half_b"
+      ],
+      [
+        "toxiccity_complete"
+      ],
+      "Report after survey at berth",
+      "Resume report without repeat payout"
+    ],
+    [
+      "gate",
+      4,
+      [
+        "half_a",
+        "half_b",
+        "toxiccity_complete"
+      ],
+      [
+        "seated"
+      ],
+      "Join recovered halves, seat key and depart",
+      "Restore earned halves or key; show missing source"
+    ]
+  ],
+  "extras": [
+    [
+      "quay",
+      "canal",
+      "relay",
+      4,
+      "Six gates, dodge charged patches, return at bridge"
+    ],
+    [
+      "pod",
+      "launch",
+      "orbit",
+      3,
+      "BloomWorks lesson at berth, no mandatory growth wait"
+    ]
+  ],
+  "bindings": {
+    "meet_dockmaster": {
+      "markerId": "dispatch_inside"
+    },
+    "clear_canal": {
+      "count": 5
+    },
+    "reach_relay": {
+      "markerId": "relay_node"
+    },
+    "restore_signal": {
+      "machineId": "signal_relay"
+    },
+    "survey_flats": {
+      "markerId": "flats_site"
+    },
+    "report_berth": {
+      "markerId": "shipyard_office"
+    }
+  }
+}

@@ -36,6 +36,25 @@ namespace Ziptide.Gameplay
         public event System.Action<PlayerProfile> Harvested;
         private TextMesh _readout;
         private float _refreshTimer;
+        private Transform _bud,_drop,_pick;
+        private float _pickedUntil;
+
+        private void BuildGlyphs()
+        {
+            var bud=FoundryShell.At(_readout.transform,new Vector3(0,-.115f,0));
+            bud.Drum(2,Vector3.down*.04f,Vector3.up*.026f,.008f);
+            for(int i=-1;i<=1;i+=2)
+                bud.Drum(2,new Vector3(0,.005f,0),new Vector3(i*.052f,.044f,0),.017f);
+            bud.Seal(); _bud=bud.transform;
+            var water=FoundryShell.At(_readout.transform,new Vector3(0,-.115f,0));
+            water.Lathe(2,Vector3.zero,Quaternion.identity,0,-.05f,.032f,-.036f,.042f,-.012f,.037f,.01f,0,.065f);
+            water.Seal(); _drop=water.transform;
+            var pick=FoundryShell.At(_readout.transform,new Vector3(0,-.115f,0));
+            pick.Drum(1,new Vector3(-.055f,0,0),new Vector3(-.013f,-.042f,0),.013f);
+            pick.Drum(1,new Vector3(-.013f,-.042f,0),new Vector3(.058f,.052f,0),.013f);
+            pick.Seal(); _pick=pick.transform;
+        }
+
 
         /// <summary>Build + bind. Called by JobDirector right after AddComponent (runtime only).</summary>
         public void Init(GardenSpawnDefinition def, string worldId)
@@ -53,11 +72,17 @@ namespace Ziptide.Gameplay
         private void Build()
         {
             // The interactive soil bed — selects drive the whole loop.
-            var soil = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var rim=FoundryShell.At(transform,Vector3.zero);
+            rim.transform.localScale=new Vector3(1,1,.8f);
+            rim.Lathe(0,Vector3.zero,Quaternion.identity,.28f,-.14f,.51f,-.06f,.54f,.055f,.49f,.065f);
+            rim.Lathe(1,Vector3.zero,Quaternion.identity,.54f,.035f,.55f,.05f,.545f,.075f,.49f,.075f);
+            rim.Lathe(2,Vector3.zero,Quaternion.identity,.535f,.02f,.542f,.025f,.542f,.033f);
+            rim.Seal();
+            var soil = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             soil.name = "Soil";
             soil.transform.SetParent(transform, false);
             soil.transform.localPosition = new Vector3(0f, 0.0f, 0f);
-            soil.transform.localScale = new Vector3(1.0f, 0.12f, 0.8f);
+            soil.transform.localScale = new Vector3(1.0f, 0.06f, 0.8f);
             _soilMaterial = Paint(soil, SoilColor);
             var interactable = soil.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
             var mgr = Object.FindObjectOfType<XRInteractionManager>();
@@ -68,13 +93,14 @@ namespace Ziptide.Gameplay
 
             var readoutGo = new GameObject("Readout");
             _readout = readoutGo.AddComponent<TextMesh>();
-            _readout.characterSize = 0.010f;
+            _readout.characterSize = .005f;
             _readout.fontSize = 48;
             _readout.anchor = TextAnchor.MiddleCenter;
             _readout.alignment = TextAlignment.Center;
             _readout.color = TextColor;
             readoutGo.transform.SetParent(transform, false);
             readoutGo.transform.localPosition = new Vector3(0f, 0.9f, 0f);
+            BuildGlyphs();
         }
 
         private void RebuildCanopy()
@@ -191,6 +217,7 @@ namespace Ziptide.Gameplay
                     // Keep the save lean: the harvested plot entry is done — remove it so replanting
                     // doesn't accumulate dead entries across sessions.
                     world.plots.Remove(plot);
+                    _pickedUntil=Time.time+2;
                     _refreshTimer = 0;
                     SeedJournal.Record(profile,_plant.id);
                     Harvested?.Invoke(profile);
@@ -217,12 +244,19 @@ namespace Ziptide.Gameplay
             long now = Now();
             _readout.transform.localPosition = Vector3.up * (plot == null ? 0.34f :
                 0.3f + 0.74f * GiantScale(plot) * Mathf.Lerp(0.18f, 1f, (float)plot.GrowthProgress(now)));
+            bool ready=plot!=null && plot.IsReady(now);
+            bool watered=plot?.appliedTendToolIds!=null && plot.appliedTendToolIds.Contains("watering_can");
+            _bud.gameObject.SetActive(plot==null && Time.time>=_pickedUntil);
+            _drop.gameObject.SetActive(plot!=null && !ready && !watered && _plant!=null &&
+                _plant.tendToolIds!=null && _plant.tendToolIds.Contains("watering_can"));
+            _pick.gameObject.SetActive(ready || (plot==null && Time.time<_pickedUntil));
+            _soilMaterial.color=watered?Color.Lerp(SoilColor,new Color(.025f,.085f,.115f),.7f):SoilColor;
             string plantName = _plant != null ? _plant.DisplayName.Replace('_', ' ') : _def.plantId;
 
             if (plot == null)
             {
                 if (_plantVisual != null) _plantVisual.SetActive(false);
-                SetReadout("[ " + plantName + " ]\n< select soil to plant >");
+                SetReadout(Time.time<_pickedUntil?"HARVEST STORED":"[ " + plantName + " ]\n1  TAP SOIL TO PLANT");
             }
             else if (!plot.IsReady(now))
             {
@@ -233,13 +267,13 @@ namespace Ziptide.Gameplay
                 SetReadout(plantName + "  " + Mathf.RoundToInt(t * 100f) + "%\n" + FormatTime(remain) + " to harvest" +
                     (plot.appliedTendToolIds != null && plot.appliedTendToolIds.Contains("watering_can")
                         ? "  /  WATERED" : _plant != null && _plant.tendToolIds != null &&
-                        _plant.tendToolIds.Contains("watering_can") ? "  /  Water to boost" : ""));
+                        _plant.tendToolIds.Contains("watering_can") ? "  /  2  POUR ON SOIL" : ""));
             }
             else
             {
                 bool giant = PlantGenetics.IsGiant(plot.genes);
                 ShowPlant(1f, true, GiantScale(plot));
-                SetReadout((giant ? "★ GIANT " : "") + plantName + "  READY\n< select soil to harvest >");
+                SetReadout((giant ? "★ GIANT " : "") + plantName + "  READY\n3  TAP TO PICK");
             }
 
             var cam = Camera.main;

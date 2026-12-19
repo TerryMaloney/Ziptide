@@ -146,11 +146,26 @@ namespace Ziptide.Editor.Patching
             GameObject label = new GameObject("Label");
             label.transform.SetParent(root, false);
             label.transform.localPosition = new Vector3(0f, 0f, -0.052f);
-            label.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            label.transform.localRotation = Quaternion.identity;
             TextMesh text = label.AddComponent<TextMesh>();
-            text.text = districtId.ToUpperInvariant();
+            string action=districtId=="Dispatch"?"CONTRACTS":districtId=="CanalRow"?"SKIFF":
+                districtId=="Shipyard"?"SALVAGE":districtId=="Quay"?"BERTH":
+                districtId=="Market"?"TRADE":"";
+            text.text = districtId.ToUpperInvariant()+(action==""?"":"  /  "+action);
+            if(action!="")
+            {
+                // Repeat the district stripe count on the approach and nameplate. Share lamp material.
+                int count=districtId=="Dispatch"?1:districtId=="CanalRow" || districtId=="Quay"?2:3;
+                Color signal=count==1?new Color(1,.65f,.1f):count==2?new Color(.12f,.84f,1):new Color(1,.34f,.13f);
+                for(int i=0;i<count;i++)
+                {
+                    Cube(root,"DistrictCode",new Vector3(-.71f+i*.13f,.223f,-.049f),new Vector3(.095f,.046f,.014f),signal,true,"Lamp");
+                    Cube(parent,"ApproachCode",position+new Vector3(0,-1.041f,-.45f-i*.21f),new Vector3(1.35f,.008f,.095f),signal,true,"Lamp");
+                }
+                accent=Color.Lerp(signal,Color.white,.52f);
+            }
             text.fontSize = 56;
-            text.characterSize = 0.023f;
+            text.characterSize = action==""?.023f:.018f;
             text.anchor = TextAnchor.MiddleCenter;
             text.alignment = TextAlignment.Center;
             text.color = accent;
@@ -207,6 +222,8 @@ namespace Ziptide.Editor.Patching
             Vector3 position, Vector3 scale, Vector3 euler, Color color, bool emissive, string slot)
         {
             GameObject go = GameObject.CreatePrimitive(primitive);
+            if(primitive==PrimitiveType.Sphere)
+                go.GetComponent<MeshFilter>().sharedMesh=Globe();
             go.name = name;
             go.transform.SetParent(parent, false);
             go.transform.localPosition = position;
@@ -223,6 +240,27 @@ namespace Ziptide.Editor.Patching
             bool moving = name.StartsWith("Steam_") || name.StartsWith("LampGlow_");
             if (!moving) GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
             return go;
+        }
+
+        // Shared 48-triangle lens replaces full Unity spheres on small distant lights and steam.
+        private static Mesh lens;
+        private static Mesh Globe()
+        {
+            if(lens)return lens;
+            var p=new List<Vector3>();var indices=new List<int>();
+            for(int j=0;j<=4;j++)
+            for(int i=0;i<8;i++)
+            {
+                float a=i*Mathf.PI/4,b=(j-2)*Mathf.PI/4;
+                p.Add(new Vector3(Mathf.Cos(a)*Mathf.Cos(b),Mathf.Sin(b),Mathf.Sin(a)*Mathf.Cos(b))*.5f);
+                if(j==4)continue;
+                int v=j*8+i,w=j*8+(i+1)%8;
+                if(j>0)indices.AddRange(new[]{v,v+8,w});
+                if(j<3)indices.AddRange(new[]{w,v+8,w+8});
+            }
+            lens=new Mesh{name="City light lens"};
+            lens.SetVertices(p);lens.SetTriangles(indices,0);lens.SetNormals(p.ConvertAll(x=>x.normalized));
+            return lens;
         }
 
         private static Material Mat(string slot, Color color, bool emissive)
@@ -275,7 +313,7 @@ namespace Ziptide.Editor.Patching
         {
             while (t != null)
             {
-                if (t.name == DistrictRootName || t.name == RootName) return true;
+                if (t.name.Contains("_CityStageB_") || t.name == DistrictRootName || t.name == RootName) return true;
                 t = t.parent;
             }
             return false;

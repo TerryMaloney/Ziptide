@@ -62,8 +62,10 @@ namespace Ziptide.Gameplay
         private Transform Part(PrimitiveType type,Material mat,float height)
         {
             var go=GameObject.CreatePrimitive(type);
-            go.GetComponent<Collider>().enabled=false;
-            Destroy(go.GetComponent<Collider>());
+            var col = go.GetComponent<Collider>();
+            col.enabled=false;
+            if (Application.isPlaying) Destroy(col);
+            else DestroyImmediate(col);
             go.transform.SetParent(transform,false);
             go.transform.localPosition=Vector3.up*height;
             go.GetComponent<Renderer>().sharedMaterial=mat;

@@ -56,13 +56,34 @@ namespace Ziptide.Ship
 
         private const float SeatStrayExit = 2.5f; // rig moved away (respawn etc.) → auto-dock
 
-        private bool _flying, _guide=true;
+        private bool _flying, _guide=false;
         private float _elapsed, _nextReadout;
         private int _best;
         private PlayerProfile _pilot;
         private FlightBoundLevel _warning;
         private TextMesh _instruments;
         private ApproachGauge _gauge;
+
+        private bool _leverHeld, _yokeHeld;
+        private float _extThrottle, _extPitch, _extYaw;
+        private bool _suppressBuiltInAirframe;
+
+        public bool IsFlying => _flying;
+        public void RequestEnterFlight() => EnterFlight();
+        public void RequestExitFlight() => ExitFlight();
+        public void SetUseCustomCockpit(bool custom) => _suppressBuiltInAirframe = custom;
+
+        public void SetExternalCockpitInput(float throttle, float pitch, float yaw, bool active)
+            => SetExternalCockpitInput(throttle, pitch, yaw, active, active);
+
+        public void SetExternalCockpitInput(float throttle, float pitch, float yaw, bool lever, bool yoke)
+        {
+            _leverHeld = lever;
+            _yokeHeld = yoke;
+            _extThrottle = Mathf.Clamp(throttle, -1f, 1f);
+            _extPitch = Mathf.Clamp(pitch, -1f, 1f);
+            _extYaw = Mathf.Clamp(yaw, -1f, 1f);
+        }
 
         private void OnEnable() => FlightSignals.DockRequested+=ExitFlight;
         private void OnDisable()
@@ -72,12 +93,17 @@ namespace Ziptide.Ship
         }
         private FlightState _state;
         private FlightParams _params;
-        private FlightYawLatch _yawLatch;
+        private bool _requireCenter;
+        private float _nextInputLog;
+        private float _leftRollHeld, _rightRollHeld;
+        [SerializeField] private bool physicalHelmEnabled = false;
+        private float _manualUntil, _nextSteerLog;
+        private void OnApplicationFocus(bool focused) { if (!focused) _requireCenter = true; }
         private FlightCourseCore _course;
         private ComfortVignette _vignette;
         private PlayerRigPersistence _rig;
 
-        private Vector3 _seatWorldPos;
+        private Vector3 _seatWorldPos, _boardingRigPosition;
         private Vector3 _laneHomePos;
         private Quaternion _laneHomeRot;
 
@@ -183,7 +209,7 @@ namespace Ziptide.Ship
         private void Start()
         {
             _params = ParamsFrom(shipDefinition);
-            _course = new FlightCourseCore(ringPositions.ToArray(), ringRadius);
+            _course = new FlightCourseCore(ringPositions.ToArray(), Mathf.Min(ringRadius, ringBoreRadius) - .6f, transform.position + Vector3.up * .1f);
             if (laneContent != null)
             {
                 _laneHomePos = laneContent.position;
@@ -208,8 +234,120 @@ namespace Ziptide.Ship
             BuildHelm();
         }
 
+        // One faceted airframe mesh. No physics on trim, and no moving the camera.
+        private GameObject _airframe;
+        private Mesh _skin;
+        private Material[] _finishes;
+        private Renderer _dockDeck;
+        private void Cabin(bool flying)
+        {
+            if (_suppressBuiltInAirframe)
+            {
+                if (_airframe) _airframe.SetActive(false);
+                if (_statusText) _statusText.gameObject.SetActive(true);
+                if (_dockDeck) _dockDeck.enabled = !flying;
+                return;
+            }
+            if (!_airframe && flying)
+            {
+                var deck = GameObject.Find("DockPad");
+                if (deck) _dockDeck = deck.GetComponent<Renderer>();
+                _airframe = new GameObject("Kestrel | pressure hull");
+                _airframe.transform.SetParent(transform,false);
+                var vertices = new List<Vector3>();
+                var faces = new List<int>[4];
+                for(int i=0;i<4;i++) faces[i]=new List<int>();
+                void Beam(int finish, Vector3 a, Vector3 b, float width, float height, float taper=1)
+                {
+                    int start=vertices.Count;
+                    var axis=(b-a).normalized;
+                    var rot=Quaternion.LookRotation(axis, Mathf.Abs(axis.y)>.98f ? Vector3.forward : Vector3.up);
+                    for(int end=0;end<2;end++)
+                    for(int k=0;k<8;k++)
+                    {
+                        float angle=(k+.5f)*Mathf.PI/4;
+                        vertices.Add((end==0?a:b)+rot*new Vector3(width*Mathf.Cos(angle),height*Mathf.Sin(angle),0)*(end==0?1:taper));
+                    }
+                    var t=faces[finish];
+                    void Tri(int x,int y,int z){ t.Add(start+x); t.Add(start+y); t.Add(start+z); }
+                    for(int k=0;k<8;k++)
+                    {
+                        int n=(k+1)%8;
+                        Tri(k,n,k+8); Tri(n,n+8,k+8);
+                        if(k>0 && k<7){Tri(0,k+1,k);Tri(8,k+8,k+9);}
+                    }
+                }
+                Beam(0,new Vector3(0,-.2f,-2),new Vector3(0,-.2f,2),1.65f,.19f);
+                Beam(0,new Vector3(0,.78f,-1.42f),new Vector3(0,.78f,-.97f),1.64f,1.94f);
+                Beam(0,new Vector3(0,2.53f,-1.4f),new Vector3(0,2.46f,.65f),1.54f,.18f,.78f);
+                Beam(1,new Vector3(0,.38f,1.36f),new Vector3(0,.32f,4.5f),1.25f,.42f,.14f);
+                Beam(2,new Vector3(0,.8f,1.4f),new Vector3(0,.39f,4.48f),.065f,.018f,.25f);
+                for(int s=-1;s<=1;s+=2)
+                {
+                    Vector3 V(float x,float y,float z)=>new Vector3(s*x,y,z);
+                    Beam(0,V(1.02f,.27f,-1.3f),V(1.01f,.38f,1.62f),.52f,.7f,.76f);
+                    Beam(1,V(.92f,.84f,-.94f),V(.84f,.86f,1.38f),.33f,.12f,.85f);
+                    Beam(2,V(.65f,.91f,-.72f),V(.62f,.93f,1.38f),.018f,.018f);
+                    Beam(0,V(1.21f,.9f,-.64f),V(1.04f,2.42f,-.95f),.13f,.115f);
+                    Beam(1,V(1.33f,1.02f,1.16f),V(.95f,2.4f,.55f),.065f,.082f);
+                    Beam(2,V(1.26f,1.03f,1.15f),V(.88f,2.39f,.55f),.012f,.014f);
+                    Beam(0,V(.35f,.23f,1.68f),V(3.8f,.31f,.27f),1.04f,.22f,.14f);
+                    Beam(1,V(2.12f,.48f,-1.4f),V(2.12f,.62f,2.7f),.52f,.51f,.48f);
+                    Beam(3,V(2.12f,.62f,2.68f),V(2.12f,.63f,2.92f),.26f,.26f,.65f);
+                    Beam(2,V(1.62f,.54f,-1.3f),V(1.9f,.68f,2.67f),.038f,.05f);
+                    for(int i=0;i<9;i++)
+                        Beam(i<6?2:3,V(.76f,.96f,.12f+i*.073f),V(.9f,.96f,.12f+i*.073f),.016f,.012f);
+                }
+                var dash=FoundryShell.At(_airframe.transform,Vector3.zero);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    Vector3 P(float x,float y,float z)=>new Vector3(x*side,y,z);
+                    Vector3 last=P(1.12f,.91f,1.32f);
+                    for(int i=1;i<=12;i++){
+                        float a=i*Mathf.PI/24f;
+                        var next=P(1.12f*Mathf.Cos(a),.91f+1.54f*Mathf.Sin(a),1.32f-.69f*Mathf.Sin(a));
+                        dash.Drum(0,last,next,.063f);
+                        if(i%3==0) dash.Drum(1,last,Vector3.Lerp(last,next,.25f),.07f);
+                        last=next;
+                    }
+                    dash.Drum(0,P(.38f,.75f,1.16f),P(.95f,.91f,1.1f),.18f);
+                    dash.Drum(1,P(.47f,.91f,1.05f),P(.47f,.99f,.965f),.134f);
+                    dash.Drum(0,P(.47f,.99f,.965f),P(.47f,1,.948f),.115f);
+                    for(int j=0;j<10;j++){
+                        float t=(j-4.5f)*.38f;
+                        var pt=P(.47f+.087f*Mathf.Sin(t),1.014f+.07f*Mathf.Cos(t),.934f+.043f*Mathf.Cos(t));
+                        dash.Drum(j<8?2:1,pt,pt+Vector3.up*.01f,.009f);
+                    }
+                    dash.Drum(0,P(.42f,.64f,.43f),P(.39f,.93f,.36f),.044f);
+                    dash.Drum(1,P(.39f,.93f,.36f),P(.39f,.96f,.36f),.05f);
+                }
+                dash.Seal();
+                _skin=new Mesh{name="Kestrel airframe"};
+                _skin.SetVertices(vertices);
+                _skin.subMeshCount=4;
+                for(int i=0;i<4;i++) _skin.SetTriangles(faces[i],i);
+                _skin.RecalculateNormals();
+                _airframe.AddComponent<MeshFilter>().sharedMesh=_skin;
+                var render=_airframe.AddComponent<MeshRenderer>();
+                render.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                var colors=new[]{new Color(.055f,.095f,.15f),new Color(.28f,.43f,.50f),new Color(.18f,.96f,.96f),new Color(1,.46f,.09f)};
+                _finishes=new Material[4];
+                for(int i=0;i<4;i++)
+                {
+                    var shader=Shader.Find(i<2?"Universal Render Pipeline/Lit":"Universal Render Pipeline/Unlit");
+                    _finishes[i]=new Material(shader ? shader : _dockDeck.sharedMaterial.shader);
+                    _finishes[i].color=colors[i];
+                }
+                render.sharedMaterials=_finishes;
+            }
+            if (_airframe) _airframe.SetActive(flying);
+            if (_statusText) _statusText.gameObject.SetActive(true);
+            if (_dockDeck) _dockDeck.enabled=!flying;
+        }
         private void OnDestroy()
         {
+            if (_skin) Destroy(_skin);
+            if (_finishes != null) foreach(var mat in _finishes) if(mat) Destroy(mat);
             _leftStick?.Dispose();
             _rightStick?.Dispose();
             _boostStickClick?.Dispose();
@@ -250,7 +388,7 @@ namespace Ziptide.Ship
             _returnPanel.transform.SetParent(console.transform, false);
             _returnPanel.transform.localPosition = new Vector3(0f, -0.18f, -0.6f);
             _returnPanel.transform.localScale = new Vector3(0.72f, 0.2f, 0.4f);
-            ItemFactory.ApplyURPColor(_returnPanel, new Color(0.25f, 0.45f, 0.8f));
+            ItemFactory.ApplyURPColor(_returnPanel, new Color(.06f,.20f,.29f));
             AddTileLabel(_returnPanel.transform, "RETURN");
             var ret = _returnPanel.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
             WireManager(ret);
@@ -271,11 +409,11 @@ namespace Ziptide.Ship
                 });
             var gauge=new GameObject("FlightPath");
             gauge.transform.SetParent(transform,false);
-            gauge.transform.localPosition=new Vector3(0,1.58f,1.2f);
+            gauge.transform.localPosition=new Vector3(0,1.33f,1.35f);
             _gauge=gauge.AddComponent<ApproachGauge>();
             var display=new GameObject("ApproachDirector");
             display.transform.SetParent(transform,false);
-            display.transform.localPosition=new Vector3(-.69f,1.45f,1.14f);
+            display.transform.localPosition=new Vector3(-.68f,1.22f,1.14f);
             display.transform.localRotation=Quaternion.Euler(0,-25,0);
             _instruments=display.AddComponent<TextMesh>();
             _instruments.anchor=TextAnchor.MiddleCenter;
@@ -283,8 +421,15 @@ namespace Ziptide.Ship
             _instruments.characterSize=.0045f;
             _instruments.fontSize=48;
             _instruments.color=Color.cyan;
-            _instruments.text="GUIDE ON\nToggle before departure";
+            _instruments.text="MANUAL\nLEFT speed / slide\nRIGHT turn / pitch";
             _statusText.characterSize=.009f;
+            if (physicalHelmEnabled && GameObject.Find("__SPACELANE_ROOT/SLV01_Scrapper/Contract"))
+            {
+                // Keep the flight commands beside the actual desk instead of covering the yoke.
+                console.transform.localPosition=new Vector3(-1.34f,.61f,.60f);
+                console.transform.localRotation=Quaternion.Euler(0,-56,0);
+                console.transform.localScale=new Vector3(.42f,1.1f,.26f);
+            }
             ObjectiveBeacon.Attach(console, new Color(0.3f, 0.8f, 0.9f), 6f);
         }
 
@@ -308,7 +453,8 @@ namespace Ziptide.Ship
             var label = new GameObject("Label");
             label.transform.SetParent(tile, false);
             label.transform.localPosition = new Vector3(0f, 0f, -0.55f);
-            label.transform.localScale = new Vector3(1f / 0.72f, 1f / 0.2f, 1f / 0.4f) * 0.3f;
+            // Compensate console and tile aspect, keeping text square in vessel space.
+            label.transform.localScale = new Vector3(1f/(.55f*.72f),1f/(1.1f*.2f),1f/(.3f*.4f))*.115f;
             var tm = label.AddComponent<TextMesh>();
             tm.text = text;
             tm.characterSize = 0.03f;
@@ -334,15 +480,19 @@ namespace Ziptide.Ship
 
             _seatWorldPos = transform.position + Vector3.up * 0.1f;
             TeleportRig(_rig, _seatWorldPos);
+            _boardingRigPosition=_rig.transform.position;
             SuspendLocomotion(_rig);
 
             // Lane space == world space while the content sits at home pose, so the ship state
             // starts AT the seat and the first rendered frame is exactly the parked view.
             laneContent.SetPositionAndRotation(_laneHomePos, _laneHomeRot);
             _state = new FlightState { position = _seatWorldPos };
-            _yawLatch = new FlightYawLatch { Armed = true };
-            _params = ResolveParams(out string chassisId); // hangar refit changes THIS flight
-            _course = new FlightCourseCore(ringPositions.ToArray(), ringRadius);
+            _requireCenter = true;
+            _leftRollHeld = _rightRollHeld = _nextInputLog = 0;
+            _params = ResolveParams(out string chassisId);
+            _params.maxSpeed *= .78f;
+            _params.yawSnapDeg = Mathf.Min(15f, _params.yawSnapDeg); // hangar refit changes THIS flight
+            _course = new FlightCourseCore(ringPositions.ToArray(), Mathf.Min(ringRadius, ringBoreRadius) - .6f, transform.position + Vector3.up * .1f);
             _vignette = Object.FindObjectOfType<ComfortVignette>();
 
             _leftStick.Enable();
@@ -358,7 +508,8 @@ namespace Ziptide.Ship
             _pilot=SaveSystem.Instance!=null ? SaveSystem.Instance.Profile : null;
             _best=FlightDirector.Best(_pilot,gameObject.scene.name,_guide);
             _elapsed=_nextReadout=0;
-            _flying = true;
+            Cabin(true);
+            _flying = FlightSignals.Piloting = true;
             UpdateStatus();
             Debug.Log("ZIPTIDE: FLIGHT_MODE on scene=" + gameObject.scene.name +
                       " rings=" + _course.RingCount + " maxSpeed=" + _params.maxSpeed +
@@ -369,7 +520,8 @@ namespace Ziptide.Ship
         private void ExitFlight()
         {
             if (!_flying) return;
-            _flying = false;
+            Cabin(false);
+            _flying = FlightSignals.Piloting = false;
             if(_gauge) _gauge.Hide();
             if(_instruments && !_course.IsComplete) _instruments.text="DOCKED\n"+(_guide?"GUIDE":"MANUAL");
             _leftStick.Disable();
@@ -381,6 +533,12 @@ namespace Ziptide.Ship
             _fireAction.Disable();
             if (laneContent != null)
                 laneContent.SetPositionAndRotation(_laneHomePos, _laneHomeRot);
+            if(_rig && Mathf.Abs(_rig.transform.position.y-_boardingRigPosition.y)<.05f)
+            {
+                var p=_rig.transform.position;
+                p.y=_seatWorldPos.y;
+                _rig.transform.position=p;
+            }
             ResumeLocomotion();
             Debug.Log("ZIPTIDE: FLIGHT_MODE off rings=" + _course.NextRing + "/" + _course.RingCount);
         }
@@ -389,35 +547,54 @@ namespace Ziptide.Ship
         {
             if (!_flying || laneContent == null) return;
 
-            if (_rig == null || (_rig.transform.position - _seatWorldPos).magnitude > SeatStrayExit)
+            if (_rig == null || (_rig.transform.position-_boardingRigPosition).magnitude > SeatStrayExit)
             {
                 ExitFlight(); // respawned / pulled off the seat — never fly a rig that walked away
                 return;
             }
 
-            Vector2 rawRight = _rightStick.ReadValue<Vector2>();
-            var frame = FlightInputCore.Shape(
-                _leftStick.ReadValue<Vector2>(), rawRight, ref _yawLatch, Time.time);
-            bool boost = _boostStickClick.IsPressed() || _boostButton.IsPressed();
-
-            if (frame.YawSnap != 0)
+            var menu = _rig.GetComponent<Ziptide.Gameplay.PlayerMenuRuntime>();
+            if (!Application.isFocused || (menu && menu.IsOpen))
             {
-                _state = FlightModel.SnapYaw(_state, _params, frame.YawSnap);
-                // DS-12 evidence (log-only): one line per emitted snap so a device capture can
-                // separate repeat-cadence, duplicate-input, and transform faults. dtMs flags frame
-                // spikes coinciding with a visual jump.
-                Debug.Log("ZIPTIDE: FLIGHT_TRACE snap=" + frame.YawSnap
-                    + " rawX=" + rawRight.x.ToString("F2")
-                    + " latchArmed=" + _yawLatch.Armed
-                    + " yaw=" + _state.yawDeg.ToString("F1")
-                    + " dtMs=" + (Time.deltaTime * 1000f).ToString("F1"));
+                _leftRollHeld = _rightRollHeld = 0;
+                _requireCenter = true;
+                return;
             }
-            if (_rollLeftButton.WasPressedThisFrame())
+            Vector2 left = _leftStick.ReadValue<Vector2>(), right = _rightStick.ReadValue<Vector2>();
+            var frame = FlightInputCore.ShapeAnalog(left, right);
+            if (Time.unscaledTime >= _nextInputLog)
+            {
+                _nextInputLog = Time.unscaledTime + 1f;
+                Debug.Log($"ZIPTIDE: PILOT_AXES left={left:F2} right={right:F2} wait={_requireCenter} physical={physicalHelmEnabled} speed={_state.speed:F1}");
+            }
+            if (_requireCenter)
+            {
+                if (frame.Throttle != 0 || frame.Strafe != 0 || frame.Pitch != 0 || frame.Yaw != 0 ||
+                    (physicalHelmEnabled && (_leverHeld || _yokeHeld)))
+                {
+                    if (_instruments) _instruments.text = "Center both sticks";
+                    return;
+                }
+                _requireCenter = false;
+            }
+            if (physicalHelmEnabled)
+                frame = FlightInputCore.WithHelm(frame, _leverHeld, _extThrottle, _yokeHeld, _extPitch, _extYaw);
+            bool boost = _boostStickClick.IsPressed() || _boostButton.IsPressed();
+            if (frame.Yaw != 0 || frame.Pitch != 0 || frame.Strafe != 0) _manualUntil = Time.time + .5f;
+            _state.yawDeg = Mathf.Repeat(_state.yawDeg + FlightInputCore.TurnDegrees(frame.Yaw, Time.deltaTime), 360f);
+            if(frame.Yaw!=0 && Time.unscaledTime>=_nextSteerLog)
+            {
+                _nextSteerLog=Time.unscaledTime+.5f;
+                Debug.Log("ZIPTIDE: FLIGHT_TRACE analog="+frame.Yaw.ToString("F2")+" yaw="+_state.yawDeg.ToString("F1")+" dtMs="+(Time.deltaTime*1000).ToString("F1"));
+            }
+            bool rollLeft = FlightInputCore.HoldRoll(_rollLeftButton.IsPressed(), Time.unscaledDeltaTime, ref _leftRollHeld);
+            bool rollRight = FlightInputCore.HoldRoll(_rollRightButton.IsPressed(), Time.unscaledDeltaTime, ref _rightRollHeld);
+            if (rollLeft && !_rollRightButton.IsPressed())
             {
                 _state = FlightModel.StartBarrelRoll(_state, -1);
                 Debug.Log("ZIPTIDE: FLIGHT_ROLL dir=left");
             }
-            else if (_rollRightButton.WasPressedThisFrame())
+            else if (rollRight && !_rollLeftButton.IsPressed())
             {
                 _state = FlightModel.StartBarrelRoll(_state, +1);
                 Debug.Log("ZIPTIDE: FLIGHT_ROLL dir=right");
@@ -426,7 +603,8 @@ namespace Ziptide.Ship
             if(!_course.IsComplete)
             {
                 _elapsed+=Time.deltaTime;
-                if(_guide) FlightDirector.Assist(_state,_params,ringPositions[_course.NextRing],ref frame);
+                frame.Pitch *= .55f + .45f * Mathf.Abs(frame.Pitch);
+                if(_guide && Time.time >= _manualUntil) FlightDirector.Assist(_state,_params,ringPositions[_course.NextRing],ref frame);
             }
             _state = FlightModel.Tick(_state, _params, frame.Throttle, frame.Pitch, frame.Strafe,
                 boost, Time.deltaTime);
@@ -441,7 +619,7 @@ namespace Ziptide.Ship
                 _vignette.ReportExternalMotion(
                     Mathf.Max(Mathf.Abs(_state.speed) / Mathf.Max(1f, _params.maxSpeed),
                         Mathf.Abs(frame.Strafe) * _params.strafeFraction),
-                    (frame.YawSnap != 0 ? 1f : 0f) + Mathf.Abs(frame.Pitch) * 0.4f
+                    Mathf.Abs(frame.Yaw) + Mathf.Abs(frame.Pitch) * 0.4f
                         + (_state.rollDirection != 0 ? 1f : 0f)); // barrel roll = full tunnel pulse
 
             if(!_course.IsComplete)
@@ -664,7 +842,7 @@ namespace Ziptide.Ship
                 ? "COURSE COMPLETE\ndock + return home" + targets
                 : "RINGS " + _course.NextRing + "/" + _course.RingCount
                   + "\nleft stick fly + slide (back = reverse)"
-                  + "\nright stick steer - L3/A boost - X/B barrel roll" + targets;
+                  + "\nright stick steer - L3/A boost - hold X/B to roll" + targets;
         }
 
         // ── Rig plumbing (ShipBoardingStation patterns — teleport, never parent) ───────────────────
@@ -673,7 +851,15 @@ namespace Ziptide.Ship
         {
             var cc = rig.GetComponent<CharacterController>();
             if (cc != null) cc.enabled = false;
-            rig.transform.position = worldPos;
+            var head=rig.GetComponentInChildren<Camera>(true);
+            if(head)
+            {
+                var facing=Vector3.ProjectOnPlane(head.transform.forward,Vector3.up);
+                if(facing.sqrMagnitude>.01f) rig.transform.rotation=Quaternion.AngleAxis(
+                    Vector3.SignedAngle(facing,Vector3.forward,Vector3.up),Vector3.up)*rig.transform.rotation;
+                rig.transform.position+=worldPos+Vector3.up*1.48f-head.transform.position;
+            }
+            else rig.transform.position = worldPos;
             if (cc != null) cc.enabled = true;
         }
 
@@ -699,7 +885,7 @@ namespace Ziptide.Ship
         private void ResumeLocomotion()
         {
             foreach (var b in _suspended)
-                if (b != null) b.enabled = true;
+                if (b != null && !(b is ActionBasedSnapTurnProvider)) b.enabled = true;
             _suspended.Clear();
         }
     }

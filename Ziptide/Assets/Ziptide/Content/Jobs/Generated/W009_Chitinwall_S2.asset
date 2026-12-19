@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c9bb52bb9e5a8f459de1a88c5c28122, type: 3}
   m_Name: W009_Chitinwall_S2
   m_EditorClassIdentifier: 
+  stepId: 
   stepLabel: Disable 6 drones
   count: 6

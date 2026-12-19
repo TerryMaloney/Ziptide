@@ -1,0 +1,162 @@
+{
+  "asset_id": "SLV01_Scrapper",
+  "archetype": "1970s Used-Future Heavy Industrial Salvage Tug (1784573179889.png Silhouette)",
+  "concept_references": [
+    "docs/ConceptArt/SLV-01/1784573179889.png (primary exterior silhouette)",
+    "docs/ConceptArt/Advanced Ship/Photos-1-001 (4)/1784719393182.png (left vessel)",
+    "docs/ConceptArt/SLV-01/1784590296105.png",
+    "docs/ConceptArt/SLV-01/1784641937722.png",
+    "docs/ConceptArt/SLV-01/1784642047268.png",
+    "docs/ConceptArt/SLV-01/1784646578146.png"
+  ],
+  "coordinate_system": {
+    "unity_forward": "+Z",
+    "unity_up": "+Y",
+    "unity_right": "+X",
+    "units": "meters",
+    "origin": [0.0, 0.0, 0.0],
+    "origin_note": "Ground contact center beneath the 4 splayed landing skids",
+    "blender_fbx_export": {
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "scale": 1.0,
+      "bake_space_transform": true,
+      "apply_scale_options": "FBX_SCALE_ALL"
+    }
+  },
+  "overall_dimensions_m": {
+    "length_z": 20.0,
+    "z_bounds": [-10.0, 10.0],
+    "hull_width_x": 6.4,
+    "skid_stance_width_x": 6.8,
+    "belly_bottom_y": 1.1,
+    "cab_crown_y": 6.95,
+    "turbine_diameter_m": 3.6,
+    "human_scale_reference_m": 1.8
+  },
+  "decks": {
+    "lower_deck": {
+      "floor_slab_y": [1.1, 1.4],
+      "walkable_floor_y": 1.4,
+      "ceiling_bottom_y": 4.0,
+      "interior_clearance_m": 2.6,
+      "interior_x_bounds": [-2.05, 2.05],
+      "interior_z_bounds": [-8.2, 7.6],
+      "zones": {
+        "forward_arm_machinery": {
+          "z_bounds": [5.2, 7.6],
+          "description": "Armored prow nose machinery feeding shoulder salvage arm"
+        },
+        "cargo_hold": {
+          "z_bounds": [-5.8, 5.2],
+          "central_walkway_x_bounds": [-0.9, 0.9],
+          "central_walkway_width_m": 1.8,
+          "cargo_sockets": [
+            {"name": "SOCKET_Cargo_01", "pos": [1.5, 1.4, 3.6], "footprint_m": [0.9, 1.1]},
+            {"name": "SOCKET_Cargo_02", "pos": [1.5, 1.4, 1.2], "footprint_m": [0.9, 1.1]},
+            {"name": "SOCKET_Cargo_03", "pos": [1.5, 1.4, -1.2], "footprint_m": [0.9, 1.1]},
+            {"name": "SOCKET_Cargo_04", "pos": [-1.5, 1.4, -1.2], "footprint_m": [0.9, 1.1]},
+            {"name": "SOCKET_Cargo_05", "pos": [-1.5, 1.4, -3.4], "footprint_m": [0.9, 1.1]},
+            {"name": "SOCKET_Cargo_06", "pos": [-1.5, 1.4, -5.4], "footprint_m": [0.9, 1.1]}
+          ]
+        },
+        "reactor_and_airlock": {
+          "z_bounds": [-8.3, -5.8],
+          "reactor_core_center": [0.0, 2.65, -7.35],
+          "ANCHOR_BoardingHatch": [0.0, 1.4, -8.3],
+          "deployed_ramp_start": [0.0, 1.4, -8.3],
+          "deployed_ramp_end": [0.0, 0.0, -11.4],
+          "ramp_width_m": 1.6,
+          "ramp_angle_deg": 24.3
+        }
+      }
+    },
+    "upper_deck": {
+      "floor_slab_y": [4.0, 4.3],
+      "walkable_floor_y": 4.3,
+      "ceiling_bottom_y": 6.8,
+      "interior_clearance_m": 2.5,
+      "interior_x_bounds": [-2.25, 2.25],
+      "zones": {
+        "forward_bridge": {
+          "z_bounds": [5.2, 9.0],
+          "interior_x_bounds": [-1.55, 1.55],
+          "exterior_cab_width_m": 3.5,
+          "facing": "+Z",
+          "anchors": {
+            "ANCHOR_PilotSeat": [0.0, 4.3, 7.35],
+            "ANCHOR_CockpitConsole": [0.0, 4.3, 7.95],
+            "ANCHOR_FlightYoke": [0.0, 5.18, 7.9],
+            "ANCHOR_ThrottleLever": [-0.38, 5.12, 7.8],
+            "ANCHOR_ArmControlLever": [0.38, 5.12, 7.8],
+            "ANCHOR_PortalSwitch": [0.22, 5.2, 7.94]
+          },
+          "reach_check_from_seated_shoulder": {
+            "reference_origin": [0.0, 5.25, 7.35],
+            "min_reach_m": 0.45,
+            "max_reach_m": 0.65
+          }
+        },
+        "living_quarters_and_galley": {
+          "z_bounds": [-0.5, 5.2],
+          "interior_x_bounds": [-2.15, 2.15],
+          "central_walkway_x_bounds": [-0.6, 0.95],
+          "central_walkway_width_m": 1.55,
+          "bunk_and_galley_x_bounds": [1.05, 2.1]
+        },
+        "hydroponics_bay": {
+          "z_bounds": [-5.2, -0.5],
+          "bulkhead_thickness_m": 0.16,
+          "clear_z_bounds": [-5.12, -0.58],
+          "clear_x_bounds": [-2.25, 2.25],
+          "central_aisle_x_bounds": [-0.84, 0.84],
+          "central_aisle_width_m": 1.68,
+          "min_perimeter_clearance_m": 0.8,
+          "planter_beds": [
+            {"name": "SOCKET_Planter_01", "center": [-1.12, 5.02, -1.9], "box_min": [-1.4, 4.3, -2.4], "box_max": [-0.85, 5.02, -1.4]},
+            {"name": "SOCKET_Planter_02", "center": [-1.12, 5.02, -3.8], "box_min": [-1.4, 4.3, -4.3], "box_max": [-0.85, 5.02, -3.3]},
+            {"name": "SOCKET_Planter_03", "center": [1.12, 5.02, -1.9], "box_min": [0.85, 4.3, -2.4], "box_max": [1.4, 5.02, -1.4]},
+            {"name": "SOCKET_Planter_04", "center": [1.12, 5.02, -3.8], "box_min": [0.85, 4.3, -4.3], "box_max": [1.4, 5.02, -3.3]}
+          ]
+        }
+      }
+    },
+    "stairwell": {
+      "width_m": 1.4,
+      "x_bounds": [-2.05, -0.65],
+      "cutout_z_bounds": [0.2, 5.0],
+      "ramp_z_start_bottom": 0.4,
+      "ramp_z_end_top": 5.0,
+      "rise_m": 2.9,
+      "run_m": 4.6,
+      "incline_deg": 32.23,
+      "min_head_clearance_m": 2.6
+    }
+  },
+  "articulation": {
+    "grabbing_arm": {
+      "RIG_GrabbingArm_Base": [-1.65, 3.25, 8.65],
+      "Shoulder": [-1.85, 3.45, 8.9],
+      "Elbow": [-2.35, 4.35, 10.25],
+      "Wrist": [-2.15, 2.35, 11.45],
+      "Claw_L": [-2.32, 2.05, 11.65],
+      "Claw_R": [-1.98, 2.05, 11.65]
+    }
+  },
+  "budget_and_materials": {
+    "target_tri_range": [18000, 32000],
+    "materials": [
+      "MAT_SLV01_Exterior",
+      "MAT_SLV01_Interior",
+      "MAT_SLV01_GlassEmissive"
+    ],
+    "atlas_resolution": 2048,
+    "textures_per_pbr_atlas": [
+      "BaseColor.png (sRGB)",
+      "Normal.png (OpenGL, Non-Color)",
+      "MetallicSmoothness.png (R=Metallic, A=Smoothness)",
+      "Occlusion.png (Non-Color)",
+      "Emission.png (sRGB)"
+    ]
+  }
+}

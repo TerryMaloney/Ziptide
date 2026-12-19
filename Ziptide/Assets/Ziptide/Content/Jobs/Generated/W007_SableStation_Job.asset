@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W007_SableStation_Job
   m_EditorClassIdentifier: 
   jobId: w007_fuelrig
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Repair Sable's Fuel Rig
   steps:
   - {fileID: 11400000, guid: e7879558f960eb2418f10a2fb0df95da, type: 2}

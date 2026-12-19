@@ -51,7 +51,8 @@ namespace Ziptide.Gameplay
         public GardenPlotRuntime Planter { get; private set; }
         public int Delivered { get; private set; }
         public BeltDispenserRuntime Dispenser { get; private set; }
-        TextMesh status;
+        TextMesh status, routeHint;
+        int lastGap = -1;
         float nextCheck, paidUntil, lastAdvance;
         int lastCell = -1;
 
@@ -90,6 +91,12 @@ namespace Ziptide.Gameplay
             line.AuthorSink(5,0,"");
             Dispenser=Child("Spare tiles",new Vector3(4.95f,-.68f,.28f)).AddComponent<BeltDispenserRuntime>();
             status=Child("Dispatch",new Vector3(2.9f,1.03f,-.6f)).AddComponent<TextMesh>();
+            routeHint=Child("Repair here",Vector3.zero).AddComponent<TextMesh>();
+            routeHint.anchor=TextAnchor.MiddleCenter;
+            routeHint.alignment=TextAlignment.Center;
+            routeHint.characterSize=.006f;
+            routeHint.fontSize=48;
+            routeHint.color=new Color(1,.73f,.16f);
             status.anchor=TextAnchor.MiddleCenter;
             status.alignment=TextAlignment.Center;
             status.characterSize=.009f; status.fontSize=56;
@@ -104,6 +111,20 @@ namespace Ziptide.Gameplay
             var p=SaveSystem.Instance!=null ? SaveSystem.Instance.Profile : null;
             if (p==null) return;
             var grid=line.Lattice;
+            int gap=FieldLesson.Gap(grid);
+            if(gap>0 && FieldLesson.ReachesDepot(grid)) gap=0;
+            if(lastGap!=gap)
+            {
+                lastGap=gap;
+                routeHint.gameObject.SetActive(gap>0);
+                Debug.Log("ZIPTIDE: BLOOM_ROUTE gap="+gap);
+            }
+            if(gap>0)
+            {
+                routeHint.transform.position=line.GridToWorld(gap,0)+Vector3.up*(.4f+.045f*Mathf.Sin(Time.time*4));
+                routeHint.text="ARROW TO GOLD\n  v  ";
+                if(Camera.main) routeHint.transform.rotation=Quaternion.LookRotation(routeHint.transform.position-Camera.main.transform.position);
+            }
             bool newGrower=!p.HasFlag(FieldRewards.FirstDelivery);
             if (BloomDelivery.Pump(p,grid))
             {
@@ -120,7 +141,7 @@ namespace Ziptide.Gameplay
             bool jam=pending>0 && Time.time-lastAdvance>2;
             status.color=jam ? new Color(1,.6f,.18f) : new Color(.48f,1,.86f);
             status.text="BLOOMWORKS   /   "+p.GetResource("spore").ToString("0.##")+" SPORES\n"+
-                (jam ? "Paused: reconnect blue port to gold bin\nGrip a tile, turn it and release" :
+                (gap>0 ? "Grab tile  >  turn arrow to GOLD\nRelease over the marker" : jam ? "Pod waiting / check blue to gold" :
                  Time.time<paidUntil ? (firstDelivery ? "+1 spore   /   Glass Reed\nHarvest Sense unlocked" : "Delivered  +1 spore") :
                  pending>0 ? "In transit   /   "+pending+" left" :
                  "Plant  >  Water  >  Harvest\nDeliver a pod for +1 spore");

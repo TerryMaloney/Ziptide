@@ -117,7 +117,7 @@ namespace Ziptide.Gameplay
             // The boardable ship builds CockpitDeck during Awake. Start runs after every Awake, so the
             // console can be placed on that walkable deck. Keep the old grounded berth position only as
             // a fail-safe for malformed/non-boardable test ships.
-            Transform deck = transform.Find("CockpitDeck");
+            Transform deck = transform.Find("CockpitDeck") ?? transform.Find("SLV01_Scrapper/Colliders/Col_CockpitDeckFloor");
             Vector3 pos;
             Vector3 readerStandsAt;
             Transform socket = transform.Find("CastOffConsole_Anchor")
@@ -230,6 +230,9 @@ namespace Ziptide.Gameplay
             return string.IsNullOrEmpty(scene) ? "-> NO DESTINATION" : "-> " + scene.ToUpperInvariant();
         }
 
+        /// <summary>Public entry point for cockpit controls (e.g. SLV-01 Scrapper launch switch).</summary>
+        public void RequestLaunch() => TryLaunch();
+
         private void TryLaunch()
         {
             if (_launching) return;
@@ -246,7 +249,7 @@ namespace Ziptide.Gameplay
                     return;
                 }
                 Debug.Log("ZIPTIDE: FLIGHT_BLOCKED reason=unarmed machine=" + armingMachineId);
-                ShowHint("COUPLER OFFLINE\nrepair the " + armingMachineId.Replace('_', ' '));
+                ShowHint(_armingMachine != null ? _armingMachine.NextRepairHint : "COUPLER OFFLINE");
                 return;
             }
             _launching = true;
@@ -256,6 +259,8 @@ namespace Ziptide.Gameplay
 
         private bool _lastArmedLogged = true; // logs the first evaluation too (starts opposite-able)
         private bool _armedLogPrimed;
+
+        internal bool ReadyToLaunch => IsArmed();
 
         private bool IsArmed()
         {
@@ -307,39 +312,33 @@ namespace Ziptide.Gameplay
         private IEnumerator LaunchSequence()
         {
             var cam = Camera.main;
-            Debug.Log("ZIPTIDE: FLIGHT_STREAKS seconds=" + streakSeconds);
-            float t = 0f;
-            var rng = new System.Random(12345);
-            while (t < streakSeconds)
+            // One fixed departure axis; head motion never steers the wake.
+            if(cam && suppressGateEffect)
             {
-                t += 0.06f;
-                if (cam != null)
+                Debug.Log("ZIPTIDE: FLIGHT_STREAKS seconds=" + streakSeconds);
+                var wake=FoundryShell.At(transform,Vector3.zero);
+                wake.transform.SetParent(null,true);
+                wake.transform.SetPositionAndRotation(cam.transform.position,cam.transform.rotation);
+                wake.transform.localScale=Vector3.one;
+                for(int j=0;j<32;j++)
                 {
-                    // Star streaks rushing PAST the player: spawn on a ring around the gaze,
-                    // racing backward — speed reads without moving the camera at all.
-                    for (int i = 0; i < 3; i++)
-                    {
-                        float ang = (float)rng.NextDouble() * Mathf.PI * 2f;
-                        float r = 1.5f + (float)rng.NextDouble() * 6f;
-                        Vector3 side = cam.transform.right * Mathf.Cos(ang) + cam.transform.up * Mathf.Sin(ang);
-                        Vector3 from = cam.transform.position + cam.transform.forward * (8f + (float)rng.NextDouble() * 15f) + side * r;
-                        float len = 2f + (t / streakSeconds) * 9f; // streaks lengthen as "speed" builds
-                        TracerFx.Spawn(from, from - cam.transform.forward * len,
-                            new Color(0.8f, 0.9f, 1f, 0.8f), 0.015f, 0.12f);
-                    }
+                    float a=j*Mathf.PI/16;
+                    var v=new Vector3(Mathf.Cos(a),Mathf.Sin(a),0);
+                    float z=5f+j%7*1.7f;
+                    wake.Drum(j%5==0?1:2,v*(2.3f+j%4*.5f)+Vector3.forward*z,
+                        v*(2.3f+j%4*.5f)+Vector3.forward*(z+1.1f+j%3),.011f);
                 }
-                yield return new WaitForSeconds(0.06f);
+                wake.Seal();
+                var origin=wake.transform.position;
+                float seconds=Mathf.Clamp(streakSeconds,.35f,1.65f);
+                for(float time=0; time<seconds;time+=Time.deltaTime)
+                {
+                    float u=time/seconds;
+                    wake.transform.position=origin-wake.transform.forward*(21f*u*u);
+                    yield return null;
+                }
+                Destroy(wake.gameObject);
             }
-            // TWO LAUNCHES, ONE EXIT. An ordinary cast-off is a FLIGHT: the atmosphere veil brackets
-            // the cut so leaving a planet reads as leaving a planet, and the destination's
-            // ReentryArrivalRuntime picks the same burn up on the far side. The keyed transit is not
-            // a flight at all — the tide erupts around the hull and takes the ship, anchored at the
-            // berth so it pours out of YOUR ship instead of ringing you wherever you stand, and with
-            // no veil on purpose: the gate IS the event, and a plasma burn over it would bury the
-            // beat this whole hour exists to earn.
-            //
-            // Both paths leave through the SAME call into travel. A second entry point here is how a
-            // parallel travel path gets born, and HomeHubFlowTests pins that there is only one.
             Vector3? gateAnchor = null;
             if (suppressGateEffect)
             {

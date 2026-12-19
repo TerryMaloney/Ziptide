@@ -1,0 +1,1191 @@
+{
+  "version": 1,
+  "art": "pending concept match",
+  "roots": [
+    "water",
+    "flow",
+    "pump",
+    "pressure",
+    "gate",
+    "power",
+    "lift",
+    "anchor",
+    "relay",
+    "signal",
+    "shard",
+    "memory",
+    "home",
+    "refuge",
+    "danger",
+    "safe",
+    "seed",
+    "light",
+    "heat",
+    "stone",
+    "air",
+    "fuel",
+    "repair",
+    "broken",
+    "open",
+    "close",
+    "return",
+    "source",
+    "destination",
+    "crew",
+    "machine",
+    "foundry"
+  ],
+  "forms": [
+    "base",
+    "dormant",
+    "active",
+    "blocked",
+    "request",
+    "restored",
+    "trace"
+  ],
+  "order": "left to right; root first, qualifier second; never mirror",
+  "atlas": "16x16 row-major from upper left; last 32 reserved; never reorder IDs",
+  "glyphs": [
+    {
+      "id": "F000",
+      "root": "water",
+      "form": "base"
+    },
+    {
+      "id": "F001",
+      "root": "flow",
+      "form": "base"
+    },
+    {
+      "id": "F002",
+      "root": "pump",
+      "form": "base"
+    },
+    {
+      "id": "F003",
+      "root": "pressure",
+      "form": "base"
+    },
+    {
+      "id": "F004",
+      "root": "gate",
+      "form": "base"
+    },
+    {
+      "id": "F005",
+      "root": "power",
+      "form": "base"
+    },
+    {
+      "id": "F006",
+      "root": "lift",
+      "form": "base"
+    },
+    {
+      "id": "F007",
+      "root": "anchor",
+      "form": "base"
+    },
+    {
+      "id": "F008",
+      "root": "relay",
+      "form": "base"
+    },
+    {
+      "id": "F009",
+      "root": "signal",
+      "form": "base"
+    },
+    {
+      "id": "F010",
+      "root": "shard",
+      "form": "base"
+    },
+    {
+      "id": "F011",
+      "root": "memory",
+      "form": "base"
+    },
+    {
+      "id": "F012",
+      "root": "home",
+      "form": "base"
+    },
+    {
+      "id": "F013",
+      "root": "refuge",
+      "form": "base"
+    },
+    {
+      "id": "F014",
+      "root": "danger",
+      "form": "base"
+    },
+    {
+      "id": "F015",
+      "root": "safe",
+      "form": "base"
+    },
+    {
+      "id": "F016",
+      "root": "seed",
+      "form": "base"
+    },
+    {
+      "id": "F017",
+      "root": "light",
+      "form": "base"
+    },
+    {
+      "id": "F018",
+      "root": "heat",
+      "form": "base"
+    },
+    {
+      "id": "F019",
+      "root": "stone",
+      "form": "base"
+    },
+    {
+      "id": "F020",
+      "root": "air",
+      "form": "base"
+    },
+    {
+      "id": "F021",
+      "root": "fuel",
+      "form": "base"
+    },
+    {
+      "id": "F022",
+      "root": "repair",
+      "form": "base"
+    },
+    {
+      "id": "F023",
+      "root": "broken",
+      "form": "base"
+    },
+    {
+      "id": "F024",
+      "root": "open",
+      "form": "base"
+    },
+    {
+      "id": "F025",
+      "root": "close",
+      "form": "base"
+    },
+    {
+      "id": "F026",
+      "root": "return",
+      "form": "base"
+    },
+    {
+      "id": "F027",
+      "root": "source",
+      "form": "base"
+    },
+    {
+      "id": "F028",
+      "root": "destination",
+      "form": "base"
+    },
+    {
+      "id": "F029",
+      "root": "crew",
+      "form": "base"
+    },
+    {
+      "id": "F030",
+      "root": "machine",
+      "form": "base"
+    },
+    {
+      "id": "F031",
+      "root": "foundry",
+      "form": "base"
+    },
+    {
+      "id": "F032",
+      "root": "water",
+      "form": "dormant"
+    },
+    {
+      "id": "F033",
+      "root": "flow",
+      "form": "dormant"
+    },
+    {
+      "id": "F034",
+      "root": "pump",
+      "form": "dormant"
+    },
+    {
+      "id": "F035",
+      "root": "pressure",
+      "form": "dormant"
+    },
+    {
+      "id": "F036",
+      "root": "gate",
+      "form": "dormant"
+    },
+    {
+      "id": "F037",
+      "root": "power",
+      "form": "dormant"
+    },
+    {
+      "id": "F038",
+      "root": "lift",
+      "form": "dormant"
+    },
+    {
+      "id": "F039",
+      "root": "anchor",
+      "form": "dormant"
+    },
+    {
+      "id": "F040",
+      "root": "relay",
+      "form": "dormant"
+    },
+    {
+      "id": "F041",
+      "root": "signal",
+      "form": "dormant"
+    },
+    {
+      "id": "F042",
+      "root": "shard",
+      "form": "dormant"
+    },
+    {
+      "id": "F043",
+      "root": "memory",
+      "form": "dormant"
+    },
+    {
+      "id": "F044",
+      "root": "home",
+      "form": "dormant"
+    },
+    {
+      "id": "F045",
+      "root": "refuge",
+      "form": "dormant"
+    },
+    {
+      "id": "F046",
+      "root": "danger",
+      "form": "dormant"
+    },
+    {
+      "id": "F047",
+      "root": "safe",
+      "form": "dormant"
+    },
+    {
+      "id": "F048",
+      "root": "seed",
+      "form": "dormant"
+    },
+    {
+      "id": "F049",
+      "root": "light",
+      "form": "dormant"
+    },
+    {
+      "id": "F050",
+      "root": "heat",
+      "form": "dormant"
+    },
+    {
+      "id": "F051",
+      "root": "stone",
+      "form": "dormant"
+    },
+    {
+      "id": "F052",
+      "root": "air",
+      "form": "dormant"
+    },
+    {
+      "id": "F053",
+      "root": "fuel",
+      "form": "dormant"
+    },
+    {
+      "id": "F054",
+      "root": "repair",
+      "form": "dormant"
+    },
+    {
+      "id": "F055",
+      "root": "broken",
+      "form": "dormant"
+    },
+    {
+      "id": "F056",
+      "root": "open",
+      "form": "dormant"
+    },
+    {
+      "id": "F057",
+      "root": "close",
+      "form": "dormant"
+    },
+    {
+      "id": "F058",
+      "root": "return",
+      "form": "dormant"
+    },
+    {
+      "id": "F059",
+      "root": "source",
+      "form": "dormant"
+    },
+    {
+      "id": "F060",
+      "root": "destination",
+      "form": "dormant"
+    },
+    {
+      "id": "F061",
+      "root": "crew",
+      "form": "dormant"
+    },
+    {
+      "id": "F062",
+      "root": "machine",
+      "form": "dormant"
+    },
+    {
+      "id": "F063",
+      "root": "foundry",
+      "form": "dormant"
+    },
+    {
+      "id": "F064",
+      "root": "water",
+      "form": "active"
+    },
+    {
+      "id": "F065",
+      "root": "flow",
+      "form": "active"
+    },
+    {
+      "id": "F066",
+      "root": "pump",
+      "form": "active"
+    },
+    {
+      "id": "F067",
+      "root": "pressure",
+      "form": "active"
+    },
+    {
+      "id": "F068",
+      "root": "gate",
+      "form": "active"
+    },
+    {
+      "id": "F069",
+      "root": "power",
+      "form": "active"
+    },
+    {
+      "id": "F070",
+      "root": "lift",
+      "form": "active"
+    },
+    {
+      "id": "F071",
+      "root": "anchor",
+      "form": "active"
+    },
+    {
+      "id": "F072",
+      "root": "relay",
+      "form": "active"
+    },
+    {
+      "id": "F073",
+      "root": "signal",
+      "form": "active"
+    },
+    {
+      "id": "F074",
+      "root": "shard",
+      "form": "active"
+    },
+    {
+      "id": "F075",
+      "root": "memory",
+      "form": "active"
+    },
+    {
+      "id": "F076",
+      "root": "home",
+      "form": "active"
+    },
+    {
+      "id": "F077",
+      "root": "refuge",
+      "form": "active"
+    },
+    {
+      "id": "F078",
+      "root": "danger",
+      "form": "active"
+    },
+    {
+      "id": "F079",
+      "root": "safe",
+      "form": "active"
+    },
+    {
+      "id": "F080",
+      "root": "seed",
+      "form": "active"
+    },
+    {
+      "id": "F081",
+      "root": "light",
+      "form": "active"
+    },
+    {
+      "id": "F082",
+      "root": "heat",
+      "form": "active"
+    },
+    {
+      "id": "F083",
+      "root": "stone",
+      "form": "active"
+    },
+    {
+      "id": "F084",
+      "root": "air",
+      "form": "active"
+    },
+    {
+      "id": "F085",
+      "root": "fuel",
+      "form": "active"
+    },
+    {
+      "id": "F086",
+      "root": "repair",
+      "form": "active"
+    },
+    {
+      "id": "F087",
+      "root": "broken",
+      "form": "active"
+    },
+    {
+      "id": "F088",
+      "root": "open",
+      "form": "active"
+    },
+    {
+      "id": "F089",
+      "root": "close",
+      "form": "active"
+    },
+    {
+      "id": "F090",
+      "root": "return",
+      "form": "active"
+    },
+    {
+      "id": "F091",
+      "root": "source",
+      "form": "active"
+    },
+    {
+      "id": "F092",
+      "root": "destination",
+      "form": "active"
+    },
+    {
+      "id": "F093",
+      "root": "crew",
+      "form": "active"
+    },
+    {
+      "id": "F094",
+      "root": "machine",
+      "form": "active"
+    },
+    {
+      "id": "F095",
+      "root": "foundry",
+      "form": "active"
+    },
+    {
+      "id": "F096",
+      "root": "water",
+      "form": "blocked"
+    },
+    {
+      "id": "F097",
+      "root": "flow",
+      "form": "blocked"
+    },
+    {
+      "id": "F098",
+      "root": "pump",
+      "form": "blocked"
+    },
+    {
+      "id": "F099",
+      "root": "pressure",
+      "form": "blocked"
+    },
+    {
+      "id": "F100",
+      "root": "gate",
+      "form": "blocked"
+    },
+    {
+      "id": "F101",
+      "root": "power",
+      "form": "blocked"
+    },
+    {
+      "id": "F102",
+      "root": "lift",
+      "form": "blocked"
+    },
+    {
+      "id": "F103",
+      "root": "anchor",
+      "form": "blocked"
+    },
+    {
+      "id": "F104",
+      "root": "relay",
+      "form": "blocked"
+    },
+    {
+      "id": "F105",
+      "root": "signal",
+      "form": "blocked"
+    },
+    {
+      "id": "F106",
+      "root": "shard",
+      "form": "blocked"
+    },
+    {
+      "id": "F107",
+      "root": "memory",
+      "form": "blocked"
+    },
+    {
+      "id": "F108",
+      "root": "home",
+      "form": "blocked"
+    },
+    {
+      "id": "F109",
+      "root": "refuge",
+      "form": "blocked"
+    },
+    {
+      "id": "F110",
+      "root": "danger",
+      "form": "blocked"
+    },
+    {
+      "id": "F111",
+      "root": "safe",
+      "form": "blocked"
+    },
+    {
+      "id": "F112",
+      "root": "seed",
+      "form": "blocked"
+    },
+    {
+      "id": "F113",
+      "root": "light",
+      "form": "blocked"
+    },
+    {
+      "id": "F114",
+      "root": "heat",
+      "form": "blocked"
+    },
+    {
+      "id": "F115",
+      "root": "stone",
+      "form": "blocked"
+    },
+    {
+      "id": "F116",
+      "root": "air",
+      "form": "blocked"
+    },
+    {
+      "id": "F117",
+      "root": "fuel",
+      "form": "blocked"
+    },
+    {
+      "id": "F118",
+      "root": "repair",
+      "form": "blocked"
+    },
+    {
+      "id": "F119",
+      "root": "broken",
+      "form": "blocked"
+    },
+    {
+      "id": "F120",
+      "root": "open",
+      "form": "blocked"
+    },
+    {
+      "id": "F121",
+      "root": "close",
+      "form": "blocked"
+    },
+    {
+      "id": "F122",
+      "root": "return",
+      "form": "blocked"
+    },
+    {
+      "id": "F123",
+      "root": "source",
+      "form": "blocked"
+    },
+    {
+      "id": "F124",
+      "root": "destination",
+      "form": "blocked"
+    },
+    {
+      "id": "F125",
+      "root": "crew",
+      "form": "blocked"
+    },
+    {
+      "id": "F126",
+      "root": "machine",
+      "form": "blocked"
+    },
+    {
+      "id": "F127",
+      "root": "foundry",
+      "form": "blocked"
+    },
+    {
+      "id": "F128",
+      "root": "water",
+      "form": "request"
+    },
+    {
+      "id": "F129",
+      "root": "flow",
+      "form": "request"
+    },
+    {
+      "id": "F130",
+      "root": "pump",
+      "form": "request"
+    },
+    {
+      "id": "F131",
+      "root": "pressure",
+      "form": "request"
+    },
+    {
+      "id": "F132",
+      "root": "gate",
+      "form": "request"
+    },
+    {
+      "id": "F133",
+      "root": "power",
+      "form": "request"
+    },
+    {
+      "id": "F134",
+      "root": "lift",
+      "form": "request"
+    },
+    {
+      "id": "F135",
+      "root": "anchor",
+      "form": "request"
+    },
+    {
+      "id": "F136",
+      "root": "relay",
+      "form": "request"
+    },
+    {
+      "id": "F137",
+      "root": "signal",
+      "form": "request"
+    },
+    {
+      "id": "F138",
+      "root": "shard",
+      "form": "request"
+    },
+    {
+      "id": "F139",
+      "root": "memory",
+      "form": "request"
+    },
+    {
+      "id": "F140",
+      "root": "home",
+      "form": "request"
+    },
+    {
+      "id": "F141",
+      "root": "refuge",
+      "form": "request"
+    },
+    {
+      "id": "F142",
+      "root": "danger",
+      "form": "request"
+    },
+    {
+      "id": "F143",
+      "root": "safe",
+      "form": "request"
+    },
+    {
+      "id": "F144",
+      "root": "seed",
+      "form": "request"
+    },
+    {
+      "id": "F145",
+      "root": "light",
+      "form": "request"
+    },
+    {
+      "id": "F146",
+      "root": "heat",
+      "form": "request"
+    },
+    {
+      "id": "F147",
+      "root": "stone",
+      "form": "request"
+    },
+    {
+      "id": "F148",
+      "root": "air",
+      "form": "request"
+    },
+    {
+      "id": "F149",
+      "root": "fuel",
+      "form": "request"
+    },
+    {
+      "id": "F150",
+      "root": "repair",
+      "form": "request"
+    },
+    {
+      "id": "F151",
+      "root": "broken",
+      "form": "request"
+    },
+    {
+      "id": "F152",
+      "root": "open",
+      "form": "request"
+    },
+    {
+      "id": "F153",
+      "root": "close",
+      "form": "request"
+    },
+    {
+      "id": "F154",
+      "root": "return",
+      "form": "request"
+    },
+    {
+      "id": "F155",
+      "root": "source",
+      "form": "request"
+    },
+    {
+      "id": "F156",
+      "root": "destination",
+      "form": "request"
+    },
+    {
+      "id": "F157",
+      "root": "crew",
+      "form": "request"
+    },
+    {
+      "id": "F158",
+      "root": "machine",
+      "form": "request"
+    },
+    {
+      "id": "F159",
+      "root": "foundry",
+      "form": "request"
+    },
+    {
+      "id": "F160",
+      "root": "water",
+      "form": "restored"
+    },
+    {
+      "id": "F161",
+      "root": "flow",
+      "form": "restored"
+    },
+    {
+      "id": "F162",
+      "root": "pump",
+      "form": "restored"
+    },
+    {
+      "id": "F163",
+      "root": "pressure",
+      "form": "restored"
+    },
+    {
+      "id": "F164",
+      "root": "gate",
+      "form": "restored"
+    },
+    {
+      "id": "F165",
+      "root": "power",
+      "form": "restored"
+    },
+    {
+      "id": "F166",
+      "root": "lift",
+      "form": "restored"
+    },
+    {
+      "id": "F167",
+      "root": "anchor",
+      "form": "restored"
+    },
+    {
+      "id": "F168",
+      "root": "relay",
+      "form": "restored"
+    },
+    {
+      "id": "F169",
+      "root": "signal",
+      "form": "restored"
+    },
+    {
+      "id": "F170",
+      "root": "shard",
+      "form": "restored"
+    },
+    {
+      "id": "F171",
+      "root": "memory",
+      "form": "restored"
+    },
+    {
+      "id": "F172",
+      "root": "home",
+      "form": "restored"
+    },
+    {
+      "id": "F173",
+      "root": "refuge",
+      "form": "restored"
+    },
+    {
+      "id": "F174",
+      "root": "danger",
+      "form": "restored"
+    },
+    {
+      "id": "F175",
+      "root": "safe",
+      "form": "restored"
+    },
+    {
+      "id": "F176",
+      "root": "seed",
+      "form": "restored"
+    },
+    {
+      "id": "F177",
+      "root": "light",
+      "form": "restored"
+    },
+    {
+      "id": "F178",
+      "root": "heat",
+      "form": "restored"
+    },
+    {
+      "id": "F179",
+      "root": "stone",
+      "form": "restored"
+    },
+    {
+      "id": "F180",
+      "root": "air",
+      "form": "restored"
+    },
+    {
+      "id": "F181",
+      "root": "fuel",
+      "form": "restored"
+    },
+    {
+      "id": "F182",
+      "root": "repair",
+      "form": "restored"
+    },
+    {
+      "id": "F183",
+      "root": "broken",
+      "form": "restored"
+    },
+    {
+      "id": "F184",
+      "root": "open",
+      "form": "restored"
+    },
+    {
+      "id": "F185",
+      "root": "close",
+      "form": "restored"
+    },
+    {
+      "id": "F186",
+      "root": "return",
+      "form": "restored"
+    },
+    {
+      "id": "F187",
+      "root": "source",
+      "form": "restored"
+    },
+    {
+      "id": "F188",
+      "root": "destination",
+      "form": "restored"
+    },
+    {
+      "id": "F189",
+      "root": "crew",
+      "form": "restored"
+    },
+    {
+      "id": "F190",
+      "root": "machine",
+      "form": "restored"
+    },
+    {
+      "id": "F191",
+      "root": "foundry",
+      "form": "restored"
+    },
+    {
+      "id": "F192",
+      "root": "water",
+      "form": "trace"
+    },
+    {
+      "id": "F193",
+      "root": "flow",
+      "form": "trace"
+    },
+    {
+      "id": "F194",
+      "root": "pump",
+      "form": "trace"
+    },
+    {
+      "id": "F195",
+      "root": "pressure",
+      "form": "trace"
+    },
+    {
+      "id": "F196",
+      "root": "gate",
+      "form": "trace"
+    },
+    {
+      "id": "F197",
+      "root": "power",
+      "form": "trace"
+    },
+    {
+      "id": "F198",
+      "root": "lift",
+      "form": "trace"
+    },
+    {
+      "id": "F199",
+      "root": "anchor",
+      "form": "trace"
+    },
+    {
+      "id": "F200",
+      "root": "relay",
+      "form": "trace"
+    },
+    {
+      "id": "F201",
+      "root": "signal",
+      "form": "trace"
+    },
+    {
+      "id": "F202",
+      "root": "shard",
+      "form": "trace"
+    },
+    {
+      "id": "F203",
+      "root": "memory",
+      "form": "trace"
+    },
+    {
+      "id": "F204",
+      "root": "home",
+      "form": "trace"
+    },
+    {
+      "id": "F205",
+      "root": "refuge",
+      "form": "trace"
+    },
+    {
+      "id": "F206",
+      "root": "danger",
+      "form": "trace"
+    },
+    {
+      "id": "F207",
+      "root": "safe",
+      "form": "trace"
+    },
+    {
+      "id": "F208",
+      "root": "seed",
+      "form": "trace"
+    },
+    {
+      "id": "F209",
+      "root": "light",
+      "form": "trace"
+    },
+    {
+      "id": "F210",
+      "root": "heat",
+      "form": "trace"
+    },
+    {
+      "id": "F211",
+      "root": "stone",
+      "form": "trace"
+    },
+    {
+      "id": "F212",
+      "root": "air",
+      "form": "trace"
+    },
+    {
+      "id": "F213",
+      "root": "fuel",
+      "form": "trace"
+    },
+    {
+      "id": "F214",
+      "root": "repair",
+      "form": "trace"
+    },
+    {
+      "id": "F215",
+      "root": "broken",
+      "form": "trace"
+    },
+    {
+      "id": "F216",
+      "root": "open",
+      "form": "trace"
+    },
+    {
+      "id": "F217",
+      "root": "close",
+      "form": "trace"
+    },
+    {
+      "id": "F218",
+      "root": "return",
+      "form": "trace"
+    },
+    {
+      "id": "F219",
+      "root": "source",
+      "form": "trace"
+    },
+    {
+      "id": "F220",
+      "root": "destination",
+      "form": "trace"
+    },
+    {
+      "id": "F221",
+      "root": "crew",
+      "form": "trace"
+    },
+    {
+      "id": "F222",
+      "root": "machine",
+      "form": "trace"
+    },
+    {
+      "id": "F223",
+      "root": "foundry",
+      "form": "trace"
+    }
+  ],
+  "phrases": {
+    "relay_signature": [
+      "F008",
+      "F009",
+      "F011"
+    ],
+    "water_off": [
+      "F034",
+      "F096"
+    ],
+    "water_on": [
+      "F162",
+      "F065"
+    ],
+    "safe_return": [
+      "F015",
+      "F026",
+      "F012"
+    ]
+  }
+}

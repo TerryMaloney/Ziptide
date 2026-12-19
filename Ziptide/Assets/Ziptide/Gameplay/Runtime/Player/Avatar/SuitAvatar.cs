@@ -53,6 +53,7 @@ namespace Ziptide.Gameplay
         public LayerMask floorMask = ~0;
 
         private SuitBodySolver _solver;
+        private System.Collections.Generic.List<Renderer> _hiddenForOwner;
         private Transform _bindHead, _bindLeft, _bindRight;
         private bool _hasPose;
         private float _lastPoseTime;
@@ -60,6 +61,56 @@ namespace Ziptide.Gameplay
         private Quaternion _headRot = Quaternion.identity, _lRot = Quaternion.identity, _rRot = Quaternion.identity;
         private Quaternion _headRotTarget = Quaternion.identity, _lRotTarget = Quaternion.identity, _rRotTarget = Quaternion.identity;
         private bool _lTracked, _rTracked;
+
+        private Transform backMount;
+        private GameObject backItem;
+        private string backId;
+
+        /// <summary>Common back attachment in torso space. X right, Y up, Z forward; dimensions in metres.</summary>
+        public Transform BackMount
+        {
+            get
+            {
+                if (!backMount && torso)
+                {
+                    backMount=new GameObject("SOCKET_Back").transform;
+                    backMount.SetParent(torso,false);
+                    backMount.localPosition=new Vector3(0,dims.torsoLength*.52f,lookId==LookApex ? -.194f : lookId==LookGoliath ? -.297f : -.217f);
+                }
+                return backMount;
+            }
+        }
+
+        public void DrivePack(Ziptide.Multiplayer.Augments.JetBurn jet)
+        {
+            if(backItem && backItem.activeSelf) JetPackView.Apply(backItem,jet);
+        }
+
+        public void ShowBack(string resource)
+        {
+            if (backItem && resource==backId)
+            {
+                if (!backItem.activeSelf) backItem.SetActive(true);
+                return;
+            }
+            if (backItem && backItem.activeSelf) backItem.SetActive(false);
+            if (string.IsNullOrEmpty(resource) || !BackMount) return;
+            var prefab=Resources.Load<GameObject>(resource);
+            if (!prefab) return;
+            if (backItem)
+            {
+                if (Application.isPlaying) Destroy(backItem);
+                else DestroyImmediate(backItem);
+            }
+            backItem=Instantiate(prefab,BackMount,false);
+            backId=resource;
+            if (IsLocal)
+                foreach (var renderer in backItem.GetComponentsInChildren<Renderer>())
+                {
+                    renderer.enabled=false;
+                    _hiddenForOwner.Add(renderer);
+                }
+        }
 
         public bool IsLocal => _bindHead != null;
 
@@ -105,14 +156,28 @@ namespace Ziptide.Gameplay
             _lastPoseTime = Time.time;
         }
 
-        /// <summary>LOCAL: follow these transforms directly every frame and hide the helmet.</summary>
+        /// <summary>LOCAL: render only glove descendants. Full pose remains available to the solver.</summary>
         public void BindLocal(Transform head, Transform leftHand, Transform rightHand)
         {
             _bindHead = head;
             _bindLeft = leftHand;
             _bindRight = rightHand;
-            foreach (var r in headRenderers)
-                if (r != null) r.enabled = head == null;
+            if (_hiddenForOwner != null)
+            {
+                foreach (var r in _hiddenForOwner) if (r) r.enabled = true;
+                _hiddenForOwner.Clear();
+            }
+            if (head)
+            {
+                _hiddenForOwner ??= new System.Collections.Generic.List<Renderer>();
+                foreach (var r in GetComponentsInChildren<Renderer>(true))
+                {
+                    if (!r.enabled || (handL && r.transform.IsChildOf(handL)) ||
+                        (handR && r.transform.IsChildOf(handR))) continue;
+                    _hiddenForOwner.Add(r);
+                    r.enabled = false;
+                }
+            }
             _solver?.Reset();
         }
 

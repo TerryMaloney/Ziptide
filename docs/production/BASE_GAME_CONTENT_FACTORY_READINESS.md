@@ -475,3 +475,5 @@ The base-game factory is ready when all of these are true:
 - a new operator can build a world from its packet without reconstructing project history.
 
 Until then, more isolated feature work is secondary to closing these preparation gaps.
+
+World work: [Game Forge V2](GAME_FORGE_V2.md). Run python tools/game_forge_gate.py --review after scene generation. New recurring requirements belong in docs/production/game_forge/baseline.json and all registered world cards.

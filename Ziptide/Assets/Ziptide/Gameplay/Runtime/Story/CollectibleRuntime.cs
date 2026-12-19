@@ -40,6 +40,9 @@ namespace Ziptide.Gameplay
                 : (_itemId ?? "sample").Replace('_', ' ');
 
             BuildBody(accent, label);
+            if (_placementId=="flats_half" && _itemId=="artifact_half_b")
+                gameObject.AddComponent<WreckLatchRuntime>().Attach(
+                    GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>());
         }
 
         private void BuildBody(Color accent, string label)

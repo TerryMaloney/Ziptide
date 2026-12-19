@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W010_TidalArray_Job
   m_EditorClassIdentifier: 
   jobId: w010_turbines
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Restart the Tidal Turbines
   steps:
   - {fileID: 11400000, guid: 05580bfd827b5144aa77e8ba8ba5628f, type: 2}

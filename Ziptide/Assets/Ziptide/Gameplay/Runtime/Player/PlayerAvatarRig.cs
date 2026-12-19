@@ -31,12 +31,51 @@ namespace Ziptide.Gameplay
                 if (n.Contains("left")) BuildGlove(c.transform, true);
                 else if (n.Contains("right")) BuildGlove(c.transform, false);
             }
+            motion=GetComponent<DashLocomotion>();
             BuildTorso();
+            string saved = PlayerPrefs.GetString("Ziptide.LocalSuit", "");
+            if (!string.IsNullOrEmpty(saved)) Wear(saved);
             Debug.Log("ZIPTIDE: AVATAR_READY gloves+torso");
+        }
+
+        private SuitAvatar _worn;
+        private DashLocomotion motion;
+        public const string PackPath="Avatars/JetKit";
+        public bool SkiffSeated {get; set;}
+        public void UpdatePack(SuitAvatar suit)
+        {
+            bool show=HasPack;
+            suit.ShowBack(show ? PackPath : null);
+            if(show) suit.DrivePack(motion.Loan.Jet);
+        }
+        public bool HasPack => !SkiffSeated && motion && motion.Loan.Active(Time.timeAsDouble)=="jet_kit";
+        public bool Wear(string look)
+        {
+            if (!_cam) return false;
+            Transform left=null, right=null;
+            foreach (var node in GetComponentsInChildren<Transform>(true))
+            {
+                if (node.name == "Left Controller") left=node;
+                if (node.name == "Right Controller") right=node;
+            }
+            if (!left || !right) return false;
+            var suit = SuitAvatar.Spawn(look, transform);
+            if (!suit) return false;
+            suit.BindLocal(_cam, left, right);
+            if (_worn) { _worn.gameObject.SetActive(false); Destroy(_worn.gameObject); }
+            _worn = suit;
+            if (_torso) _torso.gameObject.SetActive(false);
+            left.Find("__Glove")?.gameObject.SetActive(false);
+            right.Find("__Glove")?.gameObject.SetActive(false);
+            suit.Tick(0f);
+            PlayerPrefs.SetString("Ziptide.LocalSuit", look);
+            Debug.Log("ZIPTIDE: SUIT_WORN look=" + look);
+            return true;
         }
 
         private void LateUpdate()
         {
+            if (_worn) UpdatePack(_worn);
             // Chest follows the head yaw-only at chest height — never pitches/rolls with the head.
             if (_torso == null || _cam == null) return;
             _torso.position = _cam.position + Vector3.up * -0.42f

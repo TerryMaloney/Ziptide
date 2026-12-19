@@ -1,0 +1,101 @@
+﻿path,line,evidence
+Ziptide/Assets/Ziptide/Core/Runtime/DebugHUD.cs,22,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Core/Runtime/DebugHUD.cs,29,Object.DontDestroyOnLoad(s_Root);
+Ziptide/Assets/Ziptide/Core/Runtime/EnsureXRCameraActive.cs,11,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Core/Runtime/GamePool.cs,50,"SceneManager.sceneLoaded += (_, __) => ResetForNewScene();"
+Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryRuntimeGate.cs,23,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+Ziptide/Assets/Ziptide/Core/Runtime/Recovery/RecoveryRuntimeGate.cs,31,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+Ziptide/Assets/Ziptide/Core/Runtime/RuntimeHealthMonitor.cs,33,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Core/Runtime/RuntimeHealthMonitor.cs,39,DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Core/Runtime/RuntimeHealthMonitor.cs,49,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Core/Runtime/RuntimeInputEnabler.cs,15,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Core/Runtime/RuntimeMaterialFixer.cs,14,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Core/Runtime/VRBootDiagnostics.cs,14,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Audio/AmbienceDirector.cs,42,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Audio/AmbienceDirector.cs,48,DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Audio/AmbienceDirector.cs,58,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Audio/AudioDirector.cs,32,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Audio/AudioDirector.cs,40,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarp.cs,78,Object.DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarpBoard.cs,60,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarpBoard.cs,66,DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/DevTools/DevWarpBoard.cs,79,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Diagnostics/SingletonValidator.cs,30,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Diagnostics/SingletonValidator.cs,31,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/EcologyDirector.cs,40,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Enemies/EcologyDirector.cs,44,"SceneManager.sceneLoaded += (scene, mode) => Ensure(scene);"
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.Checkpoints.cs,32,_missionSaveOwner.BeforeSave += PrepareMissionForSave;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Persistence/SaveSystem.cs,55,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Persistence/SaveSystem.cs,73,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Photo/QuartersCameraFeature.cs,12,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Photo/QuartersCameraFeature.cs,17,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/ComfortVignette.cs,31,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/InputMutationRepairDriver.cs,56,SceneManager.sceneLoaded += OnSceneLoadedSweep;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/LevelStateContract.cs,41,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerInputSessionGuard.cs,29,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerInputSessionGuard.cs,36,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerInputSessionGuard.cs,41,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerMenuRuntime.cs,36,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerMenuRuntime.cs,166,DontDestroyOnLoad(_menuRoot);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs,158,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs,159,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs,449,DontDestroyOnLoad(_xriManager.gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs,459,DontDestroyOnLoad(_xriManager.gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerRigPersistence.cs,467,DontDestroyOnLoad(_xriManager.gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerSafetyRuntime.cs,159,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/QuestDeviceCorrectionsRuntime.cs,45,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/SystemFocusLifecycle.cs,84,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/SystemFocusLifecycle.cs,89,Object.DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/PvpProgressionRuntime.cs,26,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/PvpProgressionRuntime.cs,33,DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Pvp/PvpProgressionRuntime.cs,49,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs,47,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs,52,DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/ArtifactJoinRuntime.cs,60,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RepairPartSafetyInstallerRuntime.cs,12,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RepairPartSafetyInstallerRuntime.cs,18,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RepairPartSafetyInstallerRuntime.cs,23,Object.DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Story/RillCompanion.cs,56,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs,58,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs,63,DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs,71,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs,150,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourObservationAdapter.cs,45,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourObservationAdapter.cs,51,DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourObservationAdapter.cs,64,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs,52,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs,57,DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs,65,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourW001Orchestrator.cs,66,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubAnchorLockInstallerRuntime.cs,11,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubAnchorLockInstallerRuntime.cs,17,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/HomeHubAnchorLockInstallerRuntime.cs,22,Object.DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestMissionRuntime.cs,39,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ConquestMissionRuntime.cs,45,SceneManager.sceneLoaded += OnSceneLoaded;
+Ziptide/Assets/Ziptide/Gameplay/Runtime/World/ReentryArrivalRuntime.cs,62,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs,49,DontDestroyOnLoad(gameObject);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs,99,/// Primary travel API. Falls back to direct SceneManager.LoadScene if no coordinator.
+Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs,136,SceneManager.LoadScene(sceneName);
+Ziptide/Assets/Ziptide/Gameplay/Runtime/World/TravelCoordinator.cs,210,"AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);"
+Ziptide/Assets/Ziptide/Ship/Runtime/VehicleSafetyRuntime.cs,35,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+Ziptide/Assets/Ziptide/Ship/Runtime/VehicleSafetyRuntime.cs,42,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+Ziptide/Assets/Ziptide/Ship/Runtime/VehicleSafetyRuntime.cs,47,SceneManager.sceneLoaded += OnSceneLoadedStatic;
+Ziptide/Assets/Ziptide/Tests/EditMode/AudioDirectorLifecycleTests.cs,58,"Assert.AreEqual(1, Count(source, ""SceneManager.sceneLoaded += OnSceneLoaded;""));"
+Ziptide/Assets/Ziptide/Tests/EditMode/DevToolsSingletonTests.cs,17,"private const string BootstrapMarker = ""[RuntimeInitializeOnLoadMethod"";"
+Ziptide/Assets/Ziptide/Tests/EditMode/EventHygieneTests.cs,26,"""Gameplay/Runtime/World/ConquestMissionRuntime.cs"",  // [RuntimeInitializeOnLoadMethod] static hook"
+Ziptide/Assets/Ziptide/Tests/EditMode/FieldCameraCompletionTests.cs,82,"StringAssert.Contains(""SceneManager.sceneLoaded += OnSceneLoaded"", feature);"
+Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs,118,"Assert.AreEqual(1, Count(source, ""SceneManager.LoadScene(sceneName);""),"
+Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs,121,"""SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);""),"
+Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourTravelSignalTests.cs,134,"int asyncLoad = source.IndexOf(""SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);"");"
+Ziptide/Assets/Ziptide/Tests/EditMode/RecoveryPlayabilityDeviceTests.cs,27,"StringAssert.DoesNotContain(""SceneManager.LoadScene"", source);"
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryActualSceneSnapshotTests.cs,63,SceneManager.sceneLoaded += OnBootSceneLoadedBeforeStart;
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryActualSceneSnapshotTests.cs,64,AsyncOperation bootLoad = SceneManager.LoadSceneAsync(
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryBootSceneSmokeTests.cs,67,AsyncOperation load = SceneManager.LoadSceneAsync(
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGateBypassTests.cs,61,"var marker = new Regex(@""(?m)^\s*\[RuntimeInitializeOnLoadMethod(?:\s*\(|\s*\])"");"
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenPerformanceRouteTests.cs,145,AsyncOperation load = SceneManager.LoadSceneAsync(
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryGoldenTravelVisualCapture.cs,36,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryRenderSnapshotTests.cs,166,Object.DontDestroyOnLoad(go);
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryRuntimeCensus.cs,231,"dontDestroyOnLoad = IsDontDestroyOnLoad(go),"
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryRuntimeCensus.cs,461,private static bool IsDontDestroyOnLoad(GameObject go)
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryTravelSaveRoundTripTests.cs,185,AsyncOperation load = SceneManager.LoadSceneAsync(
+Ziptide/Assets/Ziptide/Tests/PlayMode/RecoveryVirtualXrLayoutBootstrap.cs,53,[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

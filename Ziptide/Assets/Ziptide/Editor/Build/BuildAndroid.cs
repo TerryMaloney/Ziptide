@@ -78,6 +78,8 @@ namespace Ziptide.Build
                 Ziptide.Editor.Patching.GardenAuthor.EnsureAuthored);
             RunRequired("VehicleAuthor.EnsureAuthored",
                 Ziptide.Editor.Patching.VehicleAuthor.EnsureAuthored);
+            RunRequired("ScrapperPrefabBuilder.BuildAll",
+                () => Ziptide.Editor.Art.ScrapperPrefabBuilder.BuildAll());
             RunRequired("EconomyAuthor.EnsureAuthored",
                 Ziptide.Editor.Patching.EconomyAuthor.EnsureAuthored);
             RunRequired("WorldLayoutLibrary.EnsureAllAuthored",
@@ -268,7 +270,33 @@ namespace Ziptide.Build
                 target = BuildTarget.Android,
                 options = BuildOptions.Development | BuildOptions.AllowDebugging
             };
-            var report = BuildPipeline.BuildPlayer(options);
+            // Opt-in standalone test install beside another profile's differently signed copy.
+            var androidTarget = UnityEditor.Build.NamedBuildTarget.Android;
+            string originalId = PlayerSettings.GetApplicationIdentifier(androidTarget);
+            bool familyQA = System.Environment.GetEnvironmentVariable("ZIPTIDE_FAMILY_QA") == "1";
+            const string stamp = "Assets/Ziptide/Resources/Pilot26Fingerprint.txt";
+            bool created = false;
+            UnityEditor.Build.Reporting.BuildReport report;
+            try
+            {
+                if (familyQA)
+                {
+                    PlayerSettings.SetApplicationIdentifier(androidTarget, "com.terrymaloney.ziptest");
+                    AssetDatabase.SaveAssets();
+                    if (File.Exists(stamp) || File.Exists(stamp+".meta")) throw new Exception("Existing QA stamp needs review");
+                    string fingerprint=PilotFingerprint.Capture();
+                    File.WriteAllText(stamp, fingerprint);
+                    created=true;
+                    AssetDatabase.ImportAsset(stamp,ImportAssetOptions.ForceSynchronousImport);
+                }
+                report = BuildPipeline.BuildPlayer(options);
+            }
+            finally
+            {
+                if (familyQA)
+                    PlayerSettings.SetApplicationIdentifier(androidTarget, originalId);
+                if (created) AssetDatabase.DeleteAsset(stamp);
+            }
             if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
                 throw new Exception("Android build failed: " + report.summary.result);
             Debug.Log("ZIPTIDE: BUILD_PROFILE profile=FullDevelopment");

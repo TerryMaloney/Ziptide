@@ -46,6 +46,27 @@ namespace Ziptide.Tests.EditMode
         }
 
         [Test]
+        public void SplitCostsCannotPartiallyPayOrConsumeTheOtherIngredient()
+        {
+            var recipe = Recipe(("mineral", 2), ("spore", 1), ("mineral", 3));
+            try
+            {
+                var p = new PlayerProfile();
+                p.AddResource("mineral", 4);
+                p.AddResource("spore", 1);
+                Assert.False(RecipeService.CanAfford(p, recipe));
+                Assert.False(RecipeService.TrySpend(p, recipe));
+                Assert.AreEqual(4, p.GetResource("mineral"));
+                Assert.AreEqual(1, p.GetResource("spore"));
+                p.AddResource("mineral", 1);
+                Assert.True(RecipeService.TrySpend(p, recipe));
+                Assert.AreEqual(0, p.GetResource("mineral"));
+                Assert.AreEqual(0, p.GetResource("spore"));
+            }
+            finally { Destroy(recipe); }
+        }
+
+        [Test]
         public void RecipeService_CanAfford_RespectsBalanceAndFreeRecipes()
         {
             var recipe = Recipe(("scrap", 4), ("gear", 2));

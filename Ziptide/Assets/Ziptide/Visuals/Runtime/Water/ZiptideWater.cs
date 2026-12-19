@@ -35,10 +35,19 @@ namespace Ziptide.Visuals
         public float foamBand = 0.5f;
         public Color foamColor = Color.white;
 
+        private const float BobUpdateInterval = 1f / 24f;
+        private const float ActiveMarginMeters = 55f;
+
         private Mesh _mesh;
+        private MeshRenderer _waterRenderer;
         private Vector3[] _baseVerts, _workVerts;
         private Material _waterMat;
         private Material _foamMat;
+        private Texture2D _runtimeNormalTex;
+        private Texture2D _foamTex;
+        private Camera _cachedCamera;
+        private float _nextBobAt;
+        private float _activeRangeSqr;
         private static readonly int BumpMapId = Shader.PropertyToID("_BumpMap");
 
         private void Awake() => Assemble();
@@ -61,6 +70,9 @@ namespace Ziptide.Visuals
             var mr = GetComponent<MeshRenderer>();
             if (mr == null) mr = gameObject.AddComponent<MeshRenderer>();
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            _waterRenderer = mr;
+            float halfExtent = Mathf.Max(sizeX, sizeZ) * 0.5f + ActiveMarginMeters;
+            _activeRangeSqr = halfExtent * halfExtent;
 
             _waterMat = new Material(lit) { name = "ZiptideWater" };
             _waterMat.SetColor("_BaseColor", deepColor);
@@ -73,18 +85,28 @@ namespace Ziptide.Visuals
             if (foam) BuildFoam(lit);
         }
 
+        private bool IsWithinActiveRange()
+        {
+            if (_waterRenderer != null && !_waterRenderer.isVisible) return false;
+            if (_cachedCamera == null || !_cachedCamera.isActiveAndEnabled)
+                _cachedCamera = Camera.main;
+            if (_cachedCamera == null) return true;
+            return (_cachedCamera.transform.position - transform.position).sqrMagnitude <= _activeRangeSqr;
+        }
+
         private void LateUpdate()
         {
-            if (_waterMat == null) return;
-            _waterMat.SetTextureOffset(BumpMapId, WaterMotion.ScrollOffset(scrollDir, scrollSpeed, Time.time));
+            if (_waterMat == null || !IsWithinActiveRange()) return;
+            float t = Time.time;
+            _waterMat.SetTextureOffset(BumpMapId, WaterMotion.ScrollOffset(scrollDir, scrollSpeed, t));
 
-            if (_baseVerts != null && bobAmp > 0f)
+            if (_baseVerts != null && bobAmp > 0f && Time.unscaledTime >= _nextBobAt)
             {
-                float t = Time.time;
+                _nextBobAt = Time.unscaledTime + BobUpdateInterval;
                 for (int i = 0; i < _baseVerts.Length; i++)
                 {
                     var b = _baseVerts[i];
-                    _workVerts[i] = new Vector3(b.x, WaterMotion.BobHeight(b.x, b.z, t, bobAmp, bobFreq), b.z);
+                    _workVerts[i].y = WaterMotion.BobHeight(b.x, b.z, t, bobAmp, bobFreq);
                 }
                 _mesh.SetVertices(_workVerts);
             }
@@ -109,6 +131,7 @@ namespace Ziptide.Visuals
                 }
             var tex = new Texture2D(fs, fs, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat };
             tex.SetPixels32(px); tex.Apply(false, false);
+            _foamTex = tex;
 
             _foamMat = new Material(lit) { name = "ZiptideWaterFoam" };
             _foamMat.SetColor("_BaseColor", foamColor);
@@ -134,6 +157,7 @@ namespace Ziptide.Visuals
             for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, px[i].g, 255, px[i].r);
             var tex = new Texture2D(n, n, TextureFormat.RGBA32, false, true) { wrapMode = TextureWrapMode.Repeat };
             tex.SetPixels32(px); tex.Apply(false, false);
+            _runtimeNormalTex = tex;
             return tex;
         }
 
@@ -142,6 +166,8 @@ namespace Ziptide.Visuals
             if (!Application.isPlaying) return; // edit-mode test cleanup is DestroyImmediate(go); Destroy is illegal here
             if (_waterMat != null) Destroy(_waterMat);
             if (_foamMat != null) Destroy(_foamMat);
+            if (_runtimeNormalTex != null) Destroy(_runtimeNormalTex);
+            if (_foamTex != null) Destroy(_foamTex);
             if (_mesh != null) Destroy(_mesh);
         }
     }

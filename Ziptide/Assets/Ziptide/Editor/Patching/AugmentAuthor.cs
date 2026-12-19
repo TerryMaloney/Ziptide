@@ -20,6 +20,10 @@ namespace Ziptide.Editor.Patching
         public static void EnsureAllAuthored()
         {
             int made = 0;
+            made += Ensure("augment_current_runner", AugmentKind.Active, "current_runner",
+                24f, 12f, 1.35f, new Color(.12f,.94f,.75f));
+            made += Ensure("augment_jet_kit", AugmentKind.Active, "jet_kit",
+                24f, 15f, 3f, new Color(1f,.64f,.18f));
             // Actives (the spec's numbers: dash 8s cd · bubble 2s/20s · overclock 4s/30s).
             made += Ensure("augment_surge_dash", AugmentKind.Active, "surge_dash",
                 cooldown: 8f, duration: 0f, magnitude: 4.5f,          // 4.5m burst

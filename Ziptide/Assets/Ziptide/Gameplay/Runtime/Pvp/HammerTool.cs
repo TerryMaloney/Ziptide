@@ -17,20 +17,22 @@ namespace Ziptide.Gameplay
         public float breakDebounce = 0.4f;
 
         private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable _grab;
+        private Rigidbody _rb;
         private Transform _head;
         private Vector3 _lastHeadPos;
         private Vector3 _home;
         private Quaternion _homeRot;
         private float _releasedAt = -1f;
         private float _lastBreakAt;
+        private readonly Collider[] _hitBuffer = new Collider[16];
 
         private void Awake()
         {
             BuildVisual();
             _grab = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
-            var rb = GetComponent<Rigidbody>();
-            if (rb == null) rb = gameObject.AddComponent<Rigidbody>();
-            rb.useGravity = true;
+            _rb = GetComponent<Rigidbody>();
+            if (_rb == null) _rb = gameObject.AddComponent<Rigidbody>();
+            _rb.useGravity = true;
             _home = transform.position;
             _homeRot = transform.rotation;
             if (_head != null) _lastHeadPos = _head.position;
@@ -96,7 +98,11 @@ namespace Ziptide.Gameplay
         private static void DestroyCollider(GameObject go)
         {
             var c = go.GetComponent<Collider>();
-            if (c != null) Destroy(c);
+            if (c != null)
+            {
+                c.enabled = false;
+                Destroy(c);
+            }
         }
 
         private void Update()
@@ -109,9 +115,11 @@ namespace Ziptide.Gameplay
                 _lastHeadPos = _head.position;
                 if (held && speed > swingSpeed && Time.time - _lastBreakAt > breakDebounce)
                 {
-                    var hits = Physics.OverlapSphere(_head.position, headRadius);
-                    foreach (var h in hits)
+                    int hitCount = Physics.OverlapSphereNonAlloc(_head.position, headRadius, _hitBuffer);
+                    for (int i = 0; i < hitCount; i++)
                     {
+                        Collider h = _hitBuffer[i];
+                        if (h == null) continue;
                         var wall = h.GetComponentInParent<BreakableWall>();
                         // Pass the hammer head's world position so the wall damages the brick we actually
                         // struck (localized break at the hit point), not the whole panel.
@@ -125,8 +133,7 @@ namespace Ziptide.Gameplay
             {
                 transform.position = _home;
                 transform.rotation = _homeRot;
-                var rb = GetComponent<Rigidbody>();
-                if (rb != null) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
+                if (_rb != null) { _rb.linearVelocity = Vector3.zero; _rb.angularVelocity = Vector3.zero; }
                 _releasedAt = -1f;
                 Debug.Log("ZIPTIDE: PVP_HAMMER_AUTORETURN");
             }

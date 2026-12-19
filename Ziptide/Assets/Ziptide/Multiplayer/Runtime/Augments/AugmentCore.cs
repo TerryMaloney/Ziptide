@@ -46,6 +46,97 @@ namespace Ziptide.Multiplayer.Augments
         }
     }
 
+    /// <summary>Common HUD projection: available capacity and lock state, independent of armor.</summary>
+    public readonly struct AbilityMeter
+    {
+        public readonly float Available;
+        public readonly bool Locked, Warning;
+        public AbilityMeter(float fraction, bool locked, bool warning=false)
+        {
+            Available=Math.Clamp(fraction,0,1);
+            Locked=locked;
+            Warning=warning && !locked;
+        }
+        public static AbilityMeter Charges(WeaponCharge pool,double now)
+        {
+            pool.Tick(now);
+            return pool.Charges==0 ? new AbilityMeter((float)pool.RechargeProgress(now),true)
+                : new AbilityMeter((float)pool.Charges/pool.MaxCharges,false,pool.Charges==1);
+        }
+    }
+
+    /// <summary>Heat survives landing and feathering. A lock requires a fresh release before relighting.</summary>
+    public sealed class JetBurn
+    {
+        public float Heat { get; private set; }
+        public bool Locked { get; private set; }
+        public bool Burning { get; private set; }
+        public AbilityMeter Meter => new AbilityMeter(1-Heat,Locked,Heat>=.72f);
+        float spool;
+        bool release;
+        public void Reset() { Heat=spool=0; Locked=Burning=release=false; }
+        public void Cut() { Burning=false; spool=0; }
+        public void Interrupt() { Cut(); release=true; }
+
+        public float Step(float velocity,float gravity,float limit,bool held,float dt)
+        {
+            if (!held) release=false;
+            Burning=held && !release && !Locked && limit>0;
+            if (!Burning)
+            {
+                Cut();
+                Heat=Math.Max(0,Heat-dt/(Locked?3.2f:2.1f));
+                if (Heat<=0) Locked=false;
+                return velocity-gravity*dt;
+            }
+            // A cold turbine takes 180ms to reach full output. Keep momentum on re-ignition.
+            spool=Math.Min(1,spool+dt/.18f);
+            Heat=Math.Min(1,Heat+dt/2.25f);
+            if (Heat>=1) { Locked=true; Interrupt(); }
+            float acceleration=(gravity+14f)*spool-gravity;
+            return velocity>limit ? Math.Max(limit,velocity-gravity*dt)
+                                  : Math.Min(limit,velocity+acceleration*dt);
+        }
+    }
+
+    /// <summary>One temporary field loan, separate from equipped gear. Cooldown shared by both choices.</summary>
+    public sealed class FieldLoan
+    {
+        public readonly JetBurn Jet = new JetBurn();
+        public AbilityMeter TimeMeter(double now)
+        {
+            if (clock==null || clock.IsReady(now)) return new AbilityMeter(1,false);
+            if (!clock.IsActive(now)) return new AbilityMeter(clock.ReadyProgress(now),true);
+            return new AbilityMeter((float)((end-now)/clock.DurationSeconds),false,end-now<=3);
+        }
+        AugmentClock clock;
+        double end, ready;
+        string effect;
+        float strength;
+        public static bool Supported(string scene) =>
+            scene == "ToxicCity" || scene == "W002_DryCistern" || scene == "SandboxTestLab";
+        public static bool Known(string id) => id == "current_runner" || id == "jet_kit";
+        public bool Start(string id, float magnitude, float duration, float cooldown, double now)
+        {
+            if (!Known(id) || (clock != null && !clock.IsReady(now)) ||
+                !(duration > 0 && duration <= 60 && cooldown >= 0 && cooldown <= 120 &&
+                  magnitude > 0 && magnitude <= 10)) return false;
+            Jet.Reset();
+            clock = new AugmentClock(cooldown, duration);
+            clock.TryActivate(now);
+            effect = id;
+            strength = magnitude;
+            end = now + duration;
+            ready = end + cooldown;
+            return true;
+        }
+        public string Active(double now) => clock != null && clock.IsActive(now) ? effect : null;
+        public int Seconds(double now) => (int)Math.Ceiling(Math.Max(0, (Active(now)!=null ? end : ready)-now));
+        public float Sprint(double now) => Active(now)=="current_runner" ? Math.Clamp(strength,1f,1.5f) : 1f;
+        public float Lift(double now) => Active(now)=="jet_kit" ? Math.Min(strength,3.5f) : 0f;
+        public void Clear() { Jet.Reset(); clock=null; end=ready=0; effect=null; }
+    }
+
     public enum AugmentKind { Active, Passive }
 
     /// <summary>

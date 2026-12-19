@@ -99,7 +99,12 @@ namespace Ziptide.Visuals
             _skyRoot.transform.localRotation = Quaternion.identity;
             _skyRoot.transform.localScale = new Vector3(-SkySphereRadius * 2f, -SkySphereRadius * 2f, -SkySphereRadius * 2f);
 
-            Object.Destroy(_skyRoot.GetComponent<Collider>());
+            var skyCol = _skyRoot.GetComponent<Collider>();
+            if (skyCol != null)
+            {
+                skyCol.enabled = false;
+                Object.Destroy(skyCol);
+            }
 
             Shader unlit = Shader.Find(URPUnlitShaderName);
             if (unlit == null) return;
@@ -124,7 +129,12 @@ namespace Ziptide.Visuals
             _planetRoot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             _planetRoot.name = "PlanetSphere";
             _planetRoot.transform.SetParent(transform);
-            Object.Destroy(_planetRoot.GetComponent<Collider>());
+            var planetCol = _planetRoot.GetComponent<Collider>();
+            if (planetCol != null)
+            {
+                planetCol.enabled = false;
+                Object.Destroy(planetCol);
+            }
 
             Shader unlit = Shader.Find(URPUnlitShaderName);
             if (unlit == null) return;

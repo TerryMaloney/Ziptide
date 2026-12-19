@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEditor;
 using Ziptide.Content;
 using Ziptide.Core;
 
@@ -82,6 +83,8 @@ namespace Ziptide.Editor.Patching
                     facadeCount++;
                 }
 
+                if (System.Environment.GetEnvironmentVariable("ZIPTIDE_FAMILY_QA")=="1")
+                    BatchDistrict(district);
                 int objects = CountObjects(district);
                 int renderers = CountRenderers(district);
                 int materials = CountMaterials(district);
@@ -141,6 +144,9 @@ namespace Ziptide.Editor.Patching
                 new Vector3(0f, totalHeight - capHeight - 0.05f, 0f),
                 new Vector3(footprint.x * 1.02f, 0.12f, footprint.z * 1.02f), palette.rail);
 
+            // Both edges used to face the same way, so half the doors faced out of town.
+            bool flip=isXEdge ? legacyCenter.z<0 : legacyCenter.x<0;
+            if(flip) root.transform.localRotation=Quaternion.Euler(0,180,0);
             AddWindows(root.transform, footprint, baseHeight, middleHeight, isXEdge, seed, palette, factory);
             AddStorefront(root.transform, footprint, baseHeight, isXEdge, seed, palette, factory);
             AddRoof(root.transform, footprint, totalHeight, seed, palette, factory);
@@ -152,7 +158,9 @@ namespace Ziptide.Editor.Patching
         {
             int rows = Mathf.Clamp(Mathf.RoundToInt(middleHeight / 2.35f), 1, 4);
             float width = isXEdge ? footprint.x : footprint.z;
-            float spacing = width * 0.27f;
+            bool quay=root.parent.name.Contains("Quay") || root.parent.name.Contains("Shipyard");
+            bool homes=root.parent.name.Contains("CanalRow") || root.parent.name.Contains("Market");
+            float spacing = width * (quay?.20f:.255f);
             float face = isXEdge ? -(footprint.z * 0.5f + WindowDepth)
                 : -(footprint.x * 0.5f + WindowDepth);
 
@@ -164,11 +172,20 @@ namespace Ziptide.Editor.Patching
                     float across = column == 0 ? -spacing : spacing;
                     CityWindowLight mode = CityBuildingPresentationCore.WindowFor(
                         seed, row, isXEdge ? 0 : 1, column, 0.62f);
+                    // Shop bays and warm inhabited upper floors along the canal. Slit ports at the yards.
+                    if(homes && mode!=CityWindowLight.Dark)
+                        mode=row==0 && column==0 ? CityWindowLight.ShopCool : CityWindowLight.HomeWarm;
+                    if(quay && mode!=CityWindowLight.Dark) mode=CityWindowLight.IndustrialNeutral;
                     Vector3 position = isXEdge ? new Vector3(across, y, face)
                         : new Vector3(face, y, across);
                     Vector3 size = isXEdge
                         ? new Vector3(Mathf.Min(0.95f, width * 0.22f), 0.78f, WindowDepth)
                         : new Vector3(WindowDepth, 0.78f, Mathf.Min(0.95f, width * 0.22f));
+                    if(quay) {
+                        size.y=.36f;
+                        if(isXEdge) size.x=width*.36f; else size.z=width*.36f;
+                    }
+                    else if(homes) size.y=Mathf.Min(1.22f,middleHeight/rows*.70f);
                     factory.Cube(root, "Window_" + row + "_" + column + "_" + mode,
                         position, size, factory.WindowColor(mode, palette), false,
                         mode != CityWindowLight.Dark);
@@ -190,7 +207,7 @@ namespace Ziptide.Editor.Patching
             factory.Cube(root, "DoorVisual", doorPosition, doorSize,
                 Color.Lerp(palette.facadeWindow, palette.metal, 0.35f));
 
-            Vector3 awningPosition = doorPosition + Vector3.up * (baseHeight * 0.48f);
+            Vector3 awningPosition = doorPosition + Vector3.up * Mathf.Max(1.38f,baseHeight*.48f);
             Vector3 awningSize = isXEdge ? new Vector3(1.65f, 0.16f, 0.62f)
                 : new Vector3(0.62f, 0.16f, 1.65f);
             if (isXEdge) awningPosition.z -= 0.26f; else awningPosition.x -= 0.26f;
@@ -206,7 +223,8 @@ namespace Ziptide.Editor.Patching
             {
                 float x = CityBuildingPresentationCore.SignedOffset(seed, 20 + i) * footprint.x * 0.24f;
                 float z = CityBuildingPresentationCore.SignedOffset(seed, 40 + i) * footprint.z * 0.24f;
-                float h = 0.30f + 0.18f * (i + 1);
+                bool stacks=root.parent.name.Contains("Shipyard") || root.parent.name.Contains("Quay");
+                float h = stacks ? 1.8f+i*.82f : .30f+.18f*(i+1);
                 factory.Cube(root, "RoofUnit_" + i,
                     new Vector3(x, totalHeight + h * 0.5f, z),
                     new Vector3(0.48f + i * 0.08f, h, 0.42f + i * 0.06f),
@@ -239,6 +257,42 @@ namespace Ziptide.Editor.Patching
                 new Vector3(width, height, bounds.y), color);
             factory.Cube(root.transform, "Curb_W", new Vector3(-x + 0.12f, walkwayHeight + height * 0.5f, 0f),
                 new Vector3(width, height, bounds.y), color);
+        }
+
+        // Only the two static city factories own these renderers. Keep all transform,
+        // collision, script and interaction identities. Moving lamp and steam meshes stay independent.
+        private static void BatchDistrict(Transform district)
+        {
+            var groups=new Dictionary<Material,List<MeshRenderer>>();
+            foreach(var r in district.GetComponentsInChildren<MeshRenderer>())
+            {
+                var mat=r.sharedMaterial;
+                if(!r.enabled || !mat || r.sharedMaterials.Length!=1 ||
+                    !(mat.name.StartsWith("CityStageA_") || mat.name.StartsWith("CityStageB_")) ||
+                    !GameObjectUtility.AreStaticEditorFlagsSet(r.gameObject,StaticEditorFlags.BatchingStatic) ||
+                    r.GetComponent<MonoBehaviour>() || r.HasPropertyBlock() || mat.renderQueue>2500)continue;
+                var filter=r.GetComponent<MeshFilter>();
+                if(!filter || !filter.sharedMesh || !filter.sharedMesh.isReadable || filter.sharedMesh.subMeshCount!=1)continue;
+                if(!groups.TryGetValue(mat,out var set))groups.Add(mat,set=new List<MeshRenderer>());
+                set.Add(r);
+            }
+            foreach(var pair in groups)
+            {
+                if(pair.Value.Count<2)continue;
+                var pieces=pair.Value.ConvertAll(r=>new CombineInstance {
+                    mesh=r.GetComponent<MeshFilter>().sharedMesh,
+                    transform=district.worldToLocalMatrix*r.localToWorldMatrix });
+                var mesh=new Mesh {name=district.name+"_"+pair.Key.name};
+                mesh.CombineMeshes(pieces.ToArray(),true,true);
+                if(mesh.vertexCount==0)throw new System.InvalidOperationException("Empty city batch");
+                var go=new GameObject("Batch_"+mesh.name);
+                go.transform.SetParent(district,false);
+                go.AddComponent<MeshFilter>().sharedMesh=mesh;
+                var renderer=go.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial=pair.Key;
+                renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                foreach(var r in pair.Value)Object.DestroyImmediate(r);
+            }
         }
 
         private static Summary Measure(Transform root)
@@ -289,7 +343,7 @@ namespace Ziptide.Editor.Patching
         {
             while (t != null)
             {
-                if (t.name.StartsWith("Facade_") || t.name == "__CITY_STAGE_A_CURBS") return true;
+                if (t.name.Contains("_CityStageA_") || t.name.StartsWith("Facade_") || t.name == "__CITY_STAGE_A_CURBS") return true;
                 t = t.parent;
             }
             return false;

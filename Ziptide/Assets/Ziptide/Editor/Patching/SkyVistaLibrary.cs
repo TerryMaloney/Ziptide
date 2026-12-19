@@ -132,6 +132,36 @@ namespace Ziptide.Editor.Patching
         }
 
         /// <summary>Create any missing vista assets. Returns how many were created.</summary>
+        [MenuItem("Ziptide/Art/Bake opening skies")]
+        public static void BakeOpening()
+        {
+            const string dir="Assets/Ziptide/Resources/Orbit/";
+            Directory.CreateDirectory(dir);
+            void Save(string key,Color32[] pixels)
+            {
+                var bytes=new byte[4*pixels.Length];
+                for(int i=0;i<pixels.Length;i++){
+                    bytes[4*i]=pixels[i].r; bytes[4*i+1]=pixels[i].g;
+                    bytes[4*i+2]=pixels[i].b; bytes[4*i+3]=pixels[i].a;
+                }
+                File.WriteAllBytes(dir+key+".bytes",bytes);
+            }
+            foreach(string scene in new[]{"SpaceLane_Trial","ToxicCity"})
+            {
+                var vista=AssetDatabase.LoadAssetAtPath<SkyVistaDefinition>(AssetPathFor(scene));
+                if(!vista) throw new System.InvalidOperationException(scene);
+                var sky=new Color32[1024*512];
+                SkyVistaTexture.BakeDome(vista,1024,512,sky);
+                Save(vista.vistaId+"_sky",sky);
+                for(int i=0;i<vista.bodies.Count;i++){
+                    var pixels=new Color32[512*256];
+                    SkyVistaTexture.BakeBody(vista.bodies[i],512,256,pixels);
+                    Save(vista.vistaId+"_"+i,pixels);
+                }
+            }
+            AssetDatabase.Refresh();
+        }
+
         public static int EnsureAllAuthored()
         {
             int made = 0;

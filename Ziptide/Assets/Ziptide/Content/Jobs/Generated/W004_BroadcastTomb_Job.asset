@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W004_BroadcastTomb_Job
   m_EditorClassIdentifier: 
   jobId: w004_broadcast
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Restore the Broadcast Spine
   steps:
   - {fileID: 11400000, guid: 3e5233fd8b60aa04cbe8a4349130e7c5, type: 2}

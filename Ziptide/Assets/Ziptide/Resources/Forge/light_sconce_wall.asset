@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ced9f85ce2c5966e612be06a27474e1, type: 3}
+  m_Name: light_sconce_wall
+  m_EditorClassIdentifier: Ziptide.Visuals::Ziptide.Visuals.ForgeRecipeDefinition
+  recipeId: light_sconce_wall
+  schemaVersion: 2
+  surfaceFamily: ToxicIndustrial
+  storyTags:
+  - prop
+  - practical
+  palette:
+  - {r: 0.22, g: 0.21, b: 0.24, a: 1}
+  - {r: 0.45, g: 0.45, b: 0.5, a: 1}
+  - {r: 1, g: 0.76, b: 0.44, a: 1}
+  slotStyles:
+  - style: 2
+    wear: 0.45
+    grime: 0.5
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 1
+    wear: 0.6
+    grime: 0.3
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 0, g: 0, b: 0, a: 1}
+    emissiveIntensity: 2
+  - style: 8
+    wear: 0.35
+    grime: 0.35
+    panelDensity: 0
+    cellSize: 0.25
+    emissive: {r: 1, g: 0.76, b: 0.44, a: 1}
+    emissiveIntensity: 1.6
+  budgetTris: 400
+  parts:
+  - name: Plate
+    op: 0
+    size: {x: 0.16, y: 0.3, z: 0.03}
+    bevel: 0.01
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.3, z: 0.015}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Bracket
+    op: 0
+    size: {x: 0.05, y: 0.05, z: 0.14}
+    bevel: 0.008
+    segments: 8
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.38, z: -0.07}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 1
+    smooth: 0
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: Glass
+    op: 4
+    size: {x: 0.15, y: 0.13, z: 0.15}
+    bevel: 0.75
+    segments: 12
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.33, z: -0.14}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 2
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  - name: DripGuard
+    op: 8
+    size: {x: 0.19, y: 0.04, z: 0.1}
+    bevel: 0
+    segments: 10
+    wallThickness: 0.01
+    profile: []
+    position: {x: 0, y: 0.43, z: -0.14}
+    eulerRotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    mirrorX: 0
+    paletteSlot: 0
+    smooth: 1
+    noiseAmplitude: 0
+    noiseFrequency: 8
+    noiseSeed: 0
+    taper: 0
+    bendDegrees: 0
+    spline: []
+  sockets: []
+  qualityState: 0
+  lockedContentHash: 
+  storyRole: "Doorway wall sconce \u2014 F3.1b practical fixture."
+  storyRefs:
+  - practical_lights
+  worldRuleRefs:
+  - W002_DryCistern
+  - ToxicCity
+  tokenRefs:
+  - lamplight_amber

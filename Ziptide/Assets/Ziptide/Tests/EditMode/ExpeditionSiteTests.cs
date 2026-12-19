@@ -15,6 +15,32 @@ namespace Ziptide.Tests.EditMode
     /// </summary>
     public sealed class ExpeditionSiteTests
     {
+        [Test]
+        public void SurveyHalfIsReachableBesideActualHullWithinSurveyRadius()
+        {
+            var pack=UnityEditor.AssetDatabase.LoadAssetAtPath<WorldPackDefinition>(
+                "Assets/Ziptide/Content/Worlds/Packs/ToxicCity_WorldPack.asset");
+            var half=pack.collectibles.Find(c=>c.placementId=="flats_half");
+            var point=Ziptide.Gameplay.JobDirector.PickupPosition(half);
+            Assert.That(point.y,Is.InRange(.85f,1.2f));
+            var root=new GameObject("Flats reach test");
+            try
+            {
+                FlatsSiteAuthor.Build(root.transform,null);
+                var site=root.transform.Find(FlatsSiteAuthor.RootName);
+                Assert.Less(Vector3.Distance(point,site.Find("Marker_flats_site").position),6f);
+                var wreck=site.Find("SurveySkiffWreck");
+                Assert.Less(Vector3.Distance(point,wreck.Find("CargoCage").position),4f);
+                foreach(var mesh in wreck.GetComponentsInChildren<MeshFilter>())
+                {
+                    var local=mesh.transform.InverseTransformPoint(point);
+                    var nearest=mesh.transform.TransformPoint(mesh.sharedMesh.bounds.ClosestPoint(local));
+                    Assert.Greater(Vector3.Distance(nearest,point),.35f,mesh.name);
+                }
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         private static RingCityDef Rings()
         {
             // The committed ToxicCity ring values.

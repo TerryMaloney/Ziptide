@@ -26,7 +26,8 @@ namespace Ziptide.Editor.Patching
         private const string PackFolder = "Assets/Ziptide/Content/Worlds/Packs";
 
         private static readonly Vector3 HelmPos = new Vector3(0f, 0.05f, 0f);
-        private static readonly Vector3 PlayerSpawn = new Vector3(0f, 0.1f, -2.5f);
+        private static bool FullHull => System.Environment.GetEnvironmentVariable("ZIPTIDE_FAMILY_QA")=="1";
+        private static Vector3 PlayerSpawn => FullHull ? new Vector3(-1.2f,.15f,-.95f) : new Vector3(0f, 0.1f, -2.5f);
 
         // Lane-space ring course: gentle climb + two turns, all reachable inside the pitch clamp
         // and snap-yaw comfort rails. Pass radius on the runtime is forgiving on purpose.
@@ -105,8 +106,11 @@ namespace Ziptide.Editor.Patching
             Debug.Log("[Ziptide] Space lane built: " + ScenePath + " (" + Rings.Length + " rings)");
         }
 
+        private static readonly Dictionary<Color32, Material> MaterialCache = new Dictionary<Color32, Material>();
+
         private static void Populate()
         {
+            MaterialCache.Clear();
             var old = GameObject.Find("__SPACELANE_ROOT");
             if (old != null) Object.DestroyImmediate(old);
             var root = new GameObject("__SPACELANE_ROOT").transform;
@@ -145,19 +149,84 @@ namespace Ziptide.Editor.Patching
         // ── Dock: a small pad + open cockpit frame around the helm (interior stays static) ─────────
         private static void BuildDock(Transform root)
         {
-            Cube(root, "DockPad", new Vector3(0f, -0.25f, 0f), new Vector3(8f, 0.5f, 10f),
+            if(!FullHull) Cube(root, "DockPad", new Vector3(0f, -0.25f, 0f), new Vector3(8f, 0.5f, 10f),
                 new Color(0.16f, 0.18f, 0.22f));
 
             // Open cockpit silhouette: floor rails + two side struts + a canopy bar. No walls —
             // the view of the moving lane IS the game; geometry just anchors the "inside" feel.
             var frame = new GameObject("CockpitFrame").transform;
             frame.SetParent(root, false);
-            Cube(frame, "Strut_L", new Vector3(-1.4f, 1.1f, 1.2f), new Vector3(0.15f, 2.2f, 0.15f),
-                new Color(0.25f, 0.28f, 0.34f));
-            Cube(frame, "Strut_R", new Vector3(1.4f, 1.1f, 1.2f), new Vector3(0.15f, 2.2f, 0.15f),
-                new Color(0.25f, 0.28f, 0.34f));
-            Cube(frame, "CanopyBar", new Vector3(0f, 2.2f, 1.2f), new Vector3(3f, 0.15f, 0.15f),
-                new Color(0.25f, 0.28f, 0.34f));
+
+            var scrapperPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                Ziptide.Editor.Art.ScrapperPrefabBuilder.PrefabPath);
+            if (FullHull && scrapperPrefab)
+            {
+                var hull=Pilot26Yard.Model(root,"Scrapper04",Vector3.zero,0);
+                hull.name="SLV01_Scrapper";
+                Transform Need(string id) {
+                    foreach(var t in hull.GetComponentsInChildren<Transform>(true)) if(t.name==id)return t;
+                    throw new System.InvalidOperationException("Missing v04 anchor "+id);
+                }
+                var stand=Need("CockpitStandAnchor");
+                hull.position+=root.TransformPoint(HelmPos)-stand.position;
+                Need("HelmSeat_Rail").localPosition-=Vector3.forward*.8f;
+                foreach(string id in new[]{"FlightYoke_Pivot","ThrottleLever_Pivot","ArmSwingLever_Pivot","ArmExtendLever_Pivot","LaunchSwitch","ClawToggle_Button"})
+                {
+                    var t=Need(id);
+                    var box=t.gameObject.AddComponent<BoxCollider>();
+                    box.size=id=="FlightYoke_Pivot" ? new Vector3(.28f,.13f,.12f) : Vector3.one*.095f;
+                    t.gameObject.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
+                }
+                var ramp=Need("BoardingRamp_Pivot");
+                Need("BoardingRampToe_Pivot").localRotation=Quaternion.Euler(180,0,0);
+                ramp.localRotation=Quaternion.Euler(90,0,0);
+                var barrier=ramp.gameObject.AddComponent<BoxCollider>();
+                barrier.center=new Vector3(0,-.055f,-1.7f);
+                barrier.size=new Vector3(3,.11f,3.4f);
+                // Retain the articulated tool while the review hull has only a crane socket.
+                foreach(var t in scrapperPrefab.GetComponentsInChildren<Transform>(true))
+                    if(t.name=="ClawArm_Shoulder")
+                    {
+                        var tool=Object.Instantiate(t.gameObject,Need("Crane_Slew"),false);
+                        tool.name=t.name;
+                        tool.transform.localPosition=Vector3.zero;
+                        break;
+                    }
+                Need("ClawArm_Wrist");
+                hull.gameObject.AddComponent<ScrapperGrabbingArmRuntime>();
+                hull.gameObject.AddComponent<ScrapperBoardingAndHelmRuntime>().ConfigureOrbitalHull();
+                Physics.SyncTransforms();
+                foreach (var at in new[]{stand.position,root.TransformPoint(PlayerSpawn)})
+                {
+                    if (!Physics.Raycast(at+Vector3.up*.22f,Vector3.down,out var floor,.45f) ||
+                        !floor.transform.IsChildOf(hull) || floor.normal.y<.9f)
+                        throw new System.InvalidOperationException("Unproven orbital footing "+at);
+                    foreach(var col in Physics.OverlapCapsule(at+Vector3.up*.32f,at+Vector3.up*1.76f,.25f))
+                        if(col.transform.IsChildOf(hull))throw new System.InvalidOperationException("Orbital clearance "+at+" "+col.name);
+                }
+                Debug.Log("P27_ORBIT stand="+stand.position+" spawn="+PlayerSpawn+" wrist="+Need("ClawArm_Wrist").position);
+            }
+            else if (scrapperPrefab != null)
+            {
+                var vessel = (GameObject)PrefabUtility.InstantiatePrefab(scrapperPrefab);
+                vessel.name = "SLV01_Scrapper";
+                vessel.transform.SetParent(root, false);
+                // Anchor the actual imported pilot position, never a stale second offset.
+                var stand=vessel.transform.Find("CockpitStandAnchor");
+                if (!stand) throw new System.InvalidOperationException("Missing SLV-01 helm anchor");
+                vessel.transform.localPosition += HelmPos-root.InverseTransformPoint(stand.position);
+                var helmRt = vessel.GetComponent<Ziptide.Ship.ScrapperBoardingAndHelmRuntime>();
+                if (helmRt != null) helmRt.SetHatchOpen(false);
+            }
+            else
+            {
+                Cube(frame, "Strut_L", new Vector3(-1.4f, 1.1f, 1.2f), new Vector3(0.15f, 2.2f, 0.15f),
+                    new Color(0.25f, 0.28f, 0.34f));
+                Cube(frame, "Strut_R", new Vector3(1.4f, 1.1f, 1.2f), new Vector3(0.15f, 2.2f, 0.15f),
+                    new Color(0.25f, 0.28f, 0.34f));
+                Cube(frame, "CanopyBar", new Vector3(0f, 2.2f, 1.2f), new Vector3(3f, 0.15f, 0.15f),
+                    new Color(0.25f, 0.28f, 0.34f));
+            }
 
             // THE COMPASS RIBBON on the canopy bar: open space has no landmarks, so without this a
             // pilot who turns away from the course has nothing to steer back by. An instrument
@@ -534,11 +603,11 @@ namespace Ziptide.Editor.Patching
                 new Vector3(3.4f, 1.5f, 0.14f), new Color(0.52f, 0.50f, 0.46f));
             var label = new GameObject("CatchNumber");
             label.transform.SetParent(collar.transform, false);
-            label.transform.localPosition = new Vector3(0f, 0f, -0.12f);
+            label.transform.localPosition = new Vector3(0f, 0f, -0.65f);
             label.transform.localScale = new Vector3(1f / 3.4f, 1f / 1.5f, 1f) * 2.2f;
             var text = label.AddComponent<TextMesh>();
-            text.text = "CATCH " + (index + 1);
-            text.characterSize = 0.5f;
+            text.text = (index + 1).ToString("00");
+            text.characterSize = 0.075f;
             text.fontSize = 64;
             text.anchor = TextAnchor.MiddleCenter;
             text.alignment = TextAlignment.Center;
@@ -595,6 +664,7 @@ namespace Ziptide.Editor.Patching
             // Orbit has no floor: the bounds ladder's Ground class stays off here, and the corridor,
             // hulls, gates and the outer sphere do the talking instead.
             PatcherUtil.SetBool(so, "boundsHasGround", false);
+            PatcherUtil.SetBool(so,"physicalHelmEnabled",FullHull);
             PatcherUtil.SetFloat(so, "boundsGroundY", 0f);
             var list = so.FindProperty("ringPositions");
             list.arraySize = Rings.Length;
@@ -720,7 +790,7 @@ namespace Ziptide.Editor.Patching
             }
 
             var go = PatcherUtil.EnsureRootObject(ZiptideConstants.GoWorldTravelStation,
-                new Vector3(2.6f, 0.1f, -1.4f));
+                FullHull ? new Vector3(1.75f,.1f,-.5f) : new Vector3(2.6f, 0.1f, -1.4f));
             var station = PatcherUtil.EnsureComponent<WorldTravelStation>(go);
             var so = new SerializedObject(station);
             var list = so.FindProperty("destinationPacks");
@@ -754,7 +824,7 @@ namespace Ziptide.Editor.Patching
             light.type = LightType.Directional;
             light.color = new Color(1f, 0.95f, 0.86f);   // one warm star
             light.intensity = 1.1f;                       // hard key — vacuum has no fill
-            light.shadows = LightShadows.Soft;            // "maybe a little bit of shadow"
+            light.shadows = LightShadows.Hard;            // Quest 3S perf: hard shadows avoid soft-PCF pass
 
             // Light TRAVELS opposite the direction the sun sits in. SunBearing is the same constant
             // the Moss-orbit vista uses, so sky and lighting are one decision.
@@ -808,6 +878,8 @@ namespace Ziptide.Editor.Patching
             pack.packId = "spacelane_trial";
             pack.displayName = "Flight Trial";
             pack.sceneName = SceneName;
+            if (pack.sceneName == "SpaceLane_Trial" && !pack.audioProfile)
+                pack.audioProfile = AssetDatabase.LoadAssetAtPath<Ziptide.Content.AudioProfile>("Assets/Ziptide/Content/Audio/DefaultCityAudioProfile.asset");
             var player = pack.spawnMarkers.Find(m => m != null && m.markerId == "player");
             if (player == null)
                 pack.spawnMarkers.Add(new SpawnMarkerDefinition { markerId = "player", localPosition = PlayerSpawn });
@@ -839,12 +911,17 @@ namespace Ziptide.Editor.Patching
         {
             var r = go.GetComponent<Renderer>();
             if (r == null) return;
-            var shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) shader = Shader.Find("Standard");
-            if (shader == null) return;
-            var mat = new Material(shader);
-            if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
-            else if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
+            Color32 key = color;
+            if (!MaterialCache.TryGetValue(key, out Material mat) || mat == null)
+            {
+                var shader = Shader.Find("Universal Render Pipeline/Lit");
+                if (shader == null) shader = Shader.Find("Standard");
+                if (shader == null) return;
+                mat = new Material(shader) { enableInstancing = true };
+                if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
+                else if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
+                MaterialCache[key] = mat;
+            }
             r.sharedMaterial = mat;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }

@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W002_DryCistern_Job
   m_EditorClassIdentifier: 
   jobId: w002_pumps
+  checkpointRevision: 1
+  replayPolicy: 1
+  grantsWorldCompletion: 1
   title: Restart the Cistern Pumps
   steps:
   - {fileID: 11400000, guid: f824c5aff24c35a48b3ac6418fb41ebe, type: 2}

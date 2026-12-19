@@ -36,6 +36,42 @@ namespace Ziptide.Tests.EditMode
             return j;
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void MossFleet_OnlyRunsAfterCreditedRelayOrPriorCompletion(bool early)
+        {
+            var go = Go("relay_node");
+            var fix = Repair("test_relay");
+            var back = Go("shipyard_office");
+            var job = Job(go,fix,back);
+            job.jobId = "toxiccity_contract";
+            try
+            {
+                var run = new JobRuntime();
+                if (early) run.ReportRepair("test_relay");
+                run.StartJob(job);
+                Assert.IsFalse(FirstHourW001Orchestrator.SignalOnline(run,false));
+                run.ReportGoToArrived("relay_node");
+                run.ReportRepair("unrelated");
+                Assert.AreEqual(early,FirstHourW001Orchestrator.SignalOnline(run,false));
+                if (!early) run.ReportRepair("test_relay");
+                Assert.IsTrue(FirstHourW001Orchestrator.SignalOnline(run,false));
+                Assert.IsFalse(run.IsComplete);
+                run.ReportGoToArrived("shipyard_office");
+                Assert.IsTrue(FirstHourW001Orchestrator.SignalOnline(run,false));
+                job.jobId = "another_world";
+                Assert.IsFalse(FirstHourW001Orchestrator.SignalOnline(run,false));
+                Assert.IsTrue(FirstHourW001Orchestrator.SignalOnline(null,true));
+            }
+            finally
+            {
+                Object.DestroyImmediate(job);
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(fix);
+                Object.DestroyImmediate(back);
+            }
+        }
+
         [Test]
         public void Repair_InOrder_CompletesTheStep()
         {

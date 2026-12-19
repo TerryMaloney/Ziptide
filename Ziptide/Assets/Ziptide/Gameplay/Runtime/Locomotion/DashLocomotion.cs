@@ -24,6 +24,15 @@ namespace Ziptide.Gameplay
         private const float CrouchTurnDeadzone = 0.22f;
         private const float SlideForwardThreshold = 0.55f;
 
+        public readonly Ziptide.Multiplayer.Augments.FieldLoan Loan = new Ziptide.Multiplayer.Augments.FieldLoan();
+        private bool jetFlight, savedGravity;
+
+        private void EndJetFlight()
+        {
+            if (jetFlight && _moveProvider) _moveProvider.useGravity=savedGravity;
+            jetFlight=false;
+            Loan.Jet.Cut();
+        }
         private float _jumpHeight = 1.1f;
         private float _gravity = 16f;
         private float _jumpCooldown = 0.2f;
@@ -146,6 +155,8 @@ namespace Ziptide.Gameplay
             if (_crouched) SetCrouch(false);
             RestoreCrouchCameraImmediate();
             EndSprint();
+            if (jetFlight) EndJetFlight();
+            Loan.Jet.Interrupt();
             _jumpAction?.Disable();
             _sprintAction?.Disable();
             _crouchAction?.Disable();
@@ -248,6 +259,8 @@ namespace Ziptide.Gameplay
             else if (_crouched) speed = baseSpeed * _crouchSpeedFactor;
             else if (_sprinting || _autoRun) speed = baseSpeed * _sprintMultiplier;
             else speed = baseSpeed;
+            if (_sprinting && !_autoRun && !_crouched && !ClimbCoordinator.Holding && !ZiplineRuntime.Riding)
+                speed *= Loan.Sprint(Time.timeAsDouble);
             _moveProvider.moveSpeed = speed;
 
             // Auto-run pushes the body forward along the flattened gaze (additive with the
@@ -372,22 +385,56 @@ namespace Ziptide.Gameplay
 
         private void HandleJump()
         {
-            bool grounded = _cc.isGrounded;
-
-            if (!_jumping && grounded && _cooldownTimer <= 0f
-                && _jumpAction != null && _jumpAction.WasPressedThisFrame())
+            float dt=Time.deltaTime;
+            float lift=Loan.Lift(Time.timeAsDouble);
+            bool held=_jumpAction!=null && _jumpAction.IsPressed();
+            bool pressed=_jumpAction!=null && _jumpAction.WasPressedThisFrame();
+            if (ClimbCoordinator.Holding || ZiplineRuntime.Riding || TravelCoordinator.IsTravelling)
             {
-                _verticalVelocity = Mathf.Sqrt(2f * _gravity * _jumpHeight);
-                _jumping = true;
-                _cooldownTimer = _jumpCooldown;
+                if (jetFlight) EndJetFlight();
+                _jumping=false;
+                _verticalVelocity=0;
+                Loan.Jet.Interrupt();
+                return;
+            }
+            bool grounded=_cc.isGrounded;
+            if (_jumping && !jetFlight && lift>0 && !grounded && held && !Loan.Jet.Locked)
+            {
+                jetFlight=true;
+                if (_moveProvider) { savedGravity=_moveProvider.useGravity; _moveProvider.useGravity=false; }
+            }
+            if (!_jumping && pressed && _cooldownTimer<=0f && (grounded || (lift>0 && !Loan.Jet.Locked)))
+            {
+                _verticalVelocity=grounded ? Mathf.Sqrt(2f*_gravity*_jumpHeight) : 0;
+                _jumping=true;
+                _cooldownTimer=_jumpCooldown;
+                if (lift>0)
+                {
+                    jetFlight=true;
+                    if (_moveProvider)
+                    {
+                        savedGravity=_moveProvider.useGravity;
+                        _moveProvider.useGravity=false;
+                    }
+                }
             }
 
-            if (_jumping)
+            if (!_jumping)
             {
-                _verticalVelocity -= _gravity * Time.deltaTime;
-                _cc.Move(Vector3.up * (_verticalVelocity * Time.deltaTime));
-                if (_verticalVelocity <= 0f && _cc.isGrounded)
-                    _jumping = false;
+                Loan.Jet.Step(0,_gravity,0,held,dt);
+                return;
+            }
+            _verticalVelocity=Loan.Jet.Step(_verticalVelocity,_gravity,jetFlight?lift:0,held,dt);
+            var flags=_cc.Move(Vector3.up*(_verticalVelocity*dt));
+            if ((flags & CollisionFlags.Above)!=0 && _verticalVelocity>0)
+            {
+                _verticalVelocity=0;
+                Loan.Jet.Interrupt();
+            }
+            if (_verticalVelocity<=0 && (flags & CollisionFlags.Below)!=0)
+            {
+                _jumping=false;
+                EndJetFlight();
             }
         }
     }

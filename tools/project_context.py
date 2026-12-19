@@ -76,9 +76,18 @@ def main():
     parser.add_argument("--all", action="store_true", help="also inspect local sibling checkouts")
     parser.add_argument("--check", action="store_true", help="validate routes in the guide checkout")
     parser.add_argument("--base", default="HEAD", help="local commit for cumulative drift checks")
+    parser.add_argument("--category", action="append", help="scope lessons by Game Forge baseline category")
     args = parser.parse_args()
     files = sources(ROOT)
     rows = list(routes((ROOT / MAP).read_text(encoding="utf-8")))
+    import json
+    lessons=json.loads((ROOT/"docs/production/game_forge/lessons.json").read_text(encoding="utf-8-sig"))
+    seen=set()
+    for row in lessons:
+        if (not all(row.get(k) for k in ("id","tags","status","question","lesson","evidence"))
+            or row["id"] in seen or row["status"] not in ("verified","reported","hypothesis","retired")):
+            raise ValueError("Invalid or duplicate lesson: "+str(row.get("id")))
+        seen.add(row["id"])
     if args.check:
         errors = check(ROOT, files)
         paths, additions = changed(ROOT, args.base, files)
@@ -90,6 +99,19 @@ def main():
         return int(bool(errors))
 
     term = (args.term or "").casefold()
+    if args.category:
+        from forge_lessons import core
+        contract=core.load_contract()
+        valid=json.loads((ROOT/"docs/production/game_forge/baseline.json").read_text(encoding="utf8"))["checks"]
+        if set(args.category)-set(valid):
+            parser.error("Choose from "+", ".join(valid))
+        scoped=core.applicable([core.normalise_lesson(r,contract) for r in lessons],{"categories":args.category})
+        lessons=[r.raw for r in scoped]
+    if term or args.category:
+        matches=[row for row in lessons if row["status"]!="retired" and
+                 term in " ".join(row["tags"]+[row["question"],row["lesson"],row["evidence"]]).casefold()]
+        for row in matches[-5:]:
+            print("LESSON",row["id"],row["status"],row["question"],row["lesson"],"See",row["evidence"])
     related = set()
     for area, stems, note in rows:
         if term and term in " ".join([area, *stems, note]).casefold():

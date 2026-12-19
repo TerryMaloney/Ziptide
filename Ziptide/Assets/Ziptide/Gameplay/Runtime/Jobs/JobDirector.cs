@@ -261,6 +261,9 @@ namespace Ziptide.Gameplay
 
         // Materialize the pack's collectible pickups at runtime (same pure-data pattern as the
         // spawn markers — no scene objects, survives world regeneration).
+        public static Vector3 PickupPosition(CollectibleSpawnDefinition placement)
+            => placement.localPosition + Vector3.up * .9f;
+
         private void CreateCollectibles()
         {
             if (worldPack.collectibles == null || worldPack.collectibles.Count == 0) return;
@@ -273,7 +276,7 @@ namespace Ziptide.Gameplay
                 {
                     var go = new GameObject("Collectible_" + c.itemId);
                     go.transform.SetParent(root.transform);
-                    go.transform.localPosition = c.localPosition + Vector3.up * 0.9f; // hover at grab height
+                    go.transform.localPosition = PickupPosition(c);
                     go.AddComponent<CollectibleRuntime>().Init(c, this);
                 }
 

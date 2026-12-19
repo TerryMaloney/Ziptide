@@ -34,7 +34,7 @@ namespace Ziptide.Gameplay
         }
 
         private static readonly Color HideColor = new Color(0.18f, 0.26f, 0.20f);
-        private static readonly Color StripeColor = new Color(0.85f, 0.72f, 0.18f);
+        private static readonly Color StripeColor = new Color(0.76f, 0.96f, 0.21f);
 
         private Transform _boat;
         private StalkerStage _stage = StalkerStage.Absent;
@@ -43,43 +43,48 @@ namespace Ziptide.Gameplay
         private bool _stunned;
         private float _stunUntil;
 
-        // How many separate trips the player has taken through this stretch. Static because the
-        // creature can respawn between rides and the escalation is about the PLAYER's history with
-        // it, not about one instance's lifetime.
-        private static int _rideCount;
-        private static bool _rideOpen;
+        private int _rideCount;
+        private Transform _tail;
+        private Transform _head;
 
         protected override void BuildVisuals()
         {
-            // Low and long: what you see is a back and a wake, not a face. The hazard stripes are
-            // the only bright thing on it, so the water reads as "something is under there".
-            MakePart("Back", PrimitiveType.Capsule, Vector3.zero,
-                new Vector3(0.34f, 0.62f, 0.34f), HideColor, keepCollider: true);
-            MakePart("Head", PrimitiveType.Capsule, new Vector3(0f, 0f, 0.75f),
-                new Vector3(0.24f, 0.28f, 0.24f), HideColor * 0.85f);
-            MakePart("Stripe_L", PrimitiveType.Cube, new Vector3(-0.16f, 0.08f, 0.1f),
-                new Vector3(0.05f, 0.04f, 0.9f), StripeColor);
-            MakePart("Stripe_R", PrimitiveType.Cube, new Vector3(0.16f, 0.08f, 0.1f),
-                new Vector3(0.05f, 0.04f, 0.9f), StripeColor);
-            MakePart("Tail", PrimitiveType.Cube, new Vector3(0f, 0f, -0.85f),
-                new Vector3(0.12f, 0.10f, 0.7f), HideColor * 0.7f);
+            var back=MakePart("Back",PrimitiveType.Capsule,Vector3.zero,
+                new Vector3(.72f,.88f,.56f),HideColor,true);
+            back.transform.localRotation=Quaternion.Euler(90,0,0);
+            _head=MakePart("Head",PrimitiveType.Sphere,new Vector3(0,.04f,.83f),
+                new Vector3(.78f,.39f,.91f),HideColor*1.16f).transform;
+            _tail=MakePart("Tail",PrimitiveType.Capsule,new Vector3(0,0,-1.06f),
+                new Vector3(.36f,.78f,.29f),HideColor*.8f).transform;
+            foreach(int side in new[]{-1,1})
+            {
+                var stripe=MakePart(side<0?"Stripe_L":"Stripe_R",PrimitiveType.Capsule,
+                    new Vector3(side*.215f,.205f,0),new Vector3(.055f,.53f,.05f),StripeColor);
+                stripe.transform.localRotation=Quaternion.Euler(90,0,0);
+            }
         }
 
         protected override void Tick(float dt, float dist)
         {
             if (_stunned && Time.time >= _stunUntil) _stunned = false;
 
-            _boat = FindBoat();
+            _boat = CanalRide.Hull;
+            if (_boat && (_boat.position-Runtime.HomePos).sqrMagnitude > leashRadius*leashRadius)
+                _boat = null;
             bool present = _boat != null;
 
             if (present)
             {
-                if (!_rideOpen) { _rideOpen = true; _rideCount++; }
+                if (_rideCount!=CanalRide.Trip)
+                {
+                    _rideCount=CanalRide.Trip;
+                    _linger=0;
+                    _stage=StalkerStage.Absent;
+                }
                 _linger += dt;
             }
             else
             {
-                _rideOpen = false;
                 _linger = 0f;
             }
 
@@ -92,6 +97,16 @@ namespace Ziptide.Gameplay
                     + " linger=" + _linger.ToString("F0"));
             }
 
+            bool closing=(_stage==StalkerStage.Bump && CanalRide.RemainingYaw>0)
+                || (_stage==StalkerStage.Block && Time.time-_blockStarted<CanalStalkerCore.BlockYieldSeconds);
+            if (_head && _tail)
+            {
+                float wave=Mathf.Sin(Time.time*(closing?9f:4f));
+                _tail.localRotation=Quaternion.Euler(90,wave*(closing?24f:12f),0);
+                _tail.localPosition=new Vector3(-.22f*wave,0,-1.06f);
+                _head.localPosition=Vector3.MoveTowards(_head.localPosition,
+                    new Vector3(0,closing ? .42f:.04f,.83f),dt*.9f);
+            }
             switch (_stage)
             {
                 case StalkerStage.Absent: Patrol(dt); break;
@@ -128,6 +143,7 @@ namespace Ziptide.Gameplay
         private void Shoulder(float dt)
         {
             if (_boat == null) { Patrol(dt); return; }
+            if (CanalRide.RemainingYaw<=0) { Escort(dt); return; }
             Vector3 target = _boat.position;
             target.y = Runtime.HomePos.y + waterLevel;
             CollideMove(Leashed(Vector3.MoveTowards(transform.position, target, swimSpeed * 1.25f * dt)));
@@ -137,7 +153,7 @@ namespace Ziptide.Gameplay
 
             // The nudge itself: a small yaw the vehicle's assist recovers from. Deliberately not a
             // shove — throwing the player's ride would be a comfort event, not a warning.
-            _boat.rotation *= Quaternion.Euler(0f, CanalStalkerCore.BumpYawDegrees * dt * 2f, 0f);
+            CanalRide.ConsumeYaw(dt); // applied once by the pilot controller
         }
 
         /// <summary>THE BLOCK: sit across the channel ahead, then yield. It never traps you.</summary>
@@ -165,32 +181,6 @@ namespace Ziptide.Gameplay
             Debug.Log("ZIPTIDE: STALKER stunned=" + seconds.ToString("F1"));
         }
 
-        /// <summary>
-        /// The boat, if the player is actually aboard one nearby. Found by component so this file
-        /// stays out of the Ship assembly; a moored skiff with nobody in it is not a target — the
-        /// stalker plays against a PILOT, not against parked furniture.
-        /// </summary>
-        private Transform FindBoat()
-        {
-            if (Player == null) return null;
-            foreach (var behaviour in FindObjectsOfType<MonoBehaviour>())
-            {
-                if (behaviour == null) continue;
-                if (behaviour.GetType().Name != "SkiffWaterLockRuntime") continue;
-                float toPlayer = Vector3.Distance(behaviour.transform.position, Player.position);
-                if (toPlayer > 3f) continue;                    // player is not aboard
-                if (Vector3.Distance(behaviour.transform.position, transform.position) > leashRadius * 2f)
-                    continue;                                   // not in this stalker's stretch
-                return behaviour.transform;
-            }
-            return null;
-        }
-
-        /// <summary>Test seam: forget the player's ride history (the escalation is session-scoped).</summary>
-        public static void ResetRideHistory()
-        {
-            _rideCount = 0;
-            _rideOpen = false;
-        }
+        public static void ResetRideHistory() => CanalRide.Reset();
     }
 }

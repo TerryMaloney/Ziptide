@@ -23,6 +23,9 @@ namespace Ziptide.Gameplay
         private AugmentDefinition _activeDef;
         private AugmentDefinition _passiveDef;
         private AugmentClock _clock;
+        private readonly System.Collections.Generic.Dictionary<string,AugmentClock> clocks =
+            new System.Collections.Generic.Dictionary<string,AugmentClock>();
+        public AugmentClock ActiveClock => _clock;
 
         private Transform _rig;
         private Transform _cam;
@@ -50,14 +53,23 @@ namespace Ziptide.Gameplay
             string displaced = _loadout.Equip(def.augmentKind, def.effectId);
             if (def.augmentKind == AugmentKind.Active)
             {
+                if (_activeDef != null && _activeDef.effectId != def.effectId)
+                {
+                    _dashT=-1f;
+                    _overclockUntil=-1f;
+                    if (_bubble) { _bubble.SetActive(false); Destroy(_bubble); _bubble=null; }
+                }
                 _activeDef = def;
-                _clock = new AugmentClock(def.cooldownSeconds, def.durationSeconds);
+                if (!clocks.TryGetValue(def.effectId,out _clock))
+                    clocks.Add(def.effectId,_clock=new AugmentClock(def.cooldownSeconds,def.durationSeconds));
             }
             else _passiveDef = def;
 
             // No stale hooks: wipe, then republish whatever is CURRENTLY equipped.
             AugmentEffects.ResetAll();
             ApplyPassiveHooks(_passiveDef);
+            if (_overclockUntil>Time.time && _activeDef)
+                AugmentEffects.WeaponCooldownScale=Mathf.Clamp(_activeDef.magnitude,.1f,1f);
             Debug.Log("ZIPTIDE: AUGMENT_EQUIP id=" + def.effectId + " kind=" + def.augmentKind +
                       (displaced != null ? " displaced=" + displaced : ""));
             return displaced;

@@ -142,3 +142,7 @@ only one Unity editor may have a given folder open.
 - `docs/ZIPTIDE_MASTER_BUILD_PLAN.md` — long-term 80-world vision.
 - `docs/systems/SKYSCAPE_DESIGN.md` — **the Prospect bar.** Terry named the skyscape as one of the
   biggest things that drove him to make this game — read before touching any sky/vista/atmosphere work.
+
+Hero assets and level work: [read the workflow and W001 intake before editing](docs/project_art_plan/HERO_AND_LEVEL_WORKFLOW.md).
+
+World work: [Game Forge V2](docs/production/GAME_FORGE_V2.md). Run python tools/game_forge_gate.py --review after scene generation. New recurring requirements belong in docs/production/game_forge/baseline.json and all registered world cards.

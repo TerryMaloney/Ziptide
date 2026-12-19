@@ -37,3 +37,7 @@ Save findings as JSON in `C:\Ziptide-review\Ziptide\Builds\review\findings\<yyyy
 timestamp, problem, evidence, suggested_fix, acceptance, confidence. Every finding needs an
 `acceptance` check the builder can run: an EditMode test, a `ZIPTIDE:` log tag, or a headset check.
 Then tell Terry the file name; he passes it to Claude.
+
+Hero assets and level work: [read the workflow and W001 intake before editing](docs/project_art_plan/HERO_AND_LEVEL_WORKFLOW.md).
+
+World work: [Game Forge V2](docs/production/GAME_FORGE_V2.md). Run python tools/game_forge_gate.py --review after scene generation. New recurring requirements belong in docs/production/game_forge/baseline.json and all registered world cards.

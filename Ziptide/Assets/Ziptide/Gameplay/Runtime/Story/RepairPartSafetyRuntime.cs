@@ -70,9 +70,14 @@ namespace Ziptide.Gameplay
 
             float distance = Vector3.Distance(transform.position, _machine.transform.position);
             float relativeY = transform.position.y - _machine.transform.position.y;
-            if (distance <= MaximumPartDistance && relativeY >= MinimumRelativeY) return;
+            // Some authored trays are further from the machine than the normal escape radius.
+            // Returning a part to its own tray must be a stable terminal state.
+            if (IsSafePlacement(distance, relativeY, (transform.position-_homePosition).sqrMagnitude)) return;
             ResetPart("escaped distance=" + distance.ToString("F2") + " relativeY=" + relativeY.ToString("F2"));
         }
+
+        public static bool IsSafePlacement(float distance, float relativeY, float homeDistanceSquared)
+            => homeDistanceSquared <= .04f || (distance <= MaximumPartDistance && relativeY >= MinimumRelativeY);
 
         private void OnSelected(SelectEnterEventArgs args)
         {

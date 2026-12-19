@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd3a0febc2594cf48cf42284b6dff3bd, type: 3}
   m_Name: W000_DriftIn_S3
   m_EditorClassIdentifier: 
+  stepId: repair_coupler
   stepLabel: Repair the gate coupler
   machineId: gate_coupler
   count: 1

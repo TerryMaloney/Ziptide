@@ -191,7 +191,7 @@ namespace Ziptide.Editor.Patching
                 ItemFactory.ApplyURPColor(post, new Color(0.28f, 0.29f, 0.31f));
             }
 
-            // ── The designated job zipline: Plaza (high) down to the CanalRow relay ──────────────
+            // ── The designated job zipline: Plaza apron to CanalRow ──────────────
             // It runs along the actual contract route, so the traversal beat is on the way to the work
             // rather than a detour the player has no reason to take.
             const string ZipName = "__FIRST_HOUR_JOB_ZIPLINE";
@@ -203,13 +203,35 @@ namespace Ziptide.Editor.Patching
 
             var zip = new GameObject(ZipName);
             zip.transform.SetParent(root, true);
-            // ⚠ The start anchor carries the GRABBABLE HANDLE, so it has to be inside hand reach.
-            // The first placement strung it 7 m up -- a perfectly good zipline nobody could ever
-            // ride, because ToxicCity is flat and there is nothing to climb. Generated worlds get
-            // away with +5.5 m because their terrain gives you the climb; a flat city does not.
-            zip.AddComponent<ZiplineRuntime>().Init(
-                new Vector3(plaza.anchor.x, kit.walkwayHeight + 2.2f, plaza.anchor.z),
-                new Vector3(canal.anchor.x, kit.walkwayHeight + 1.0f, canal.anchor.z + 6f));
+            // The grip hangs at 1.22 m. Keep the first four metres clear of the market wall
+            // even with a 20 cm physical step to one side and the larger suit equipped.
+            var start = new Vector3(plaza.anchor.x, kit.walkwayHeight + 2.6f,
+                plaza.anchor.z + plaza.bounds.y * .5f + 1.5f);
+            var end = new Vector3(canal.anchor.x, kit.walkwayHeight + 2.6f, canal.anchor.z + 10f);
+            zip.AddComponent<ZiplineRuntime>().Init(start, end, 4.2f);
+
+            void Part(string label, Vector3 center, Vector3 size, Color color, bool solid = false)
+            {
+                var block = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                block.name = label;
+                block.transform.SetParent(zip.transform, true);
+                block.transform.position = center;
+                block.transform.localScale = size;
+                var renderer = block.GetComponent<Renderer>();
+                renderer.sharedMaterial = PatchMaterials.Get(color);
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                if (!solid) UnityEngine.Object.DestroyImmediate(block.GetComponent<Collider>());
+            }
+
+            Part("PlazaShuttleApron", start - Vector3.up * 2.75f, new Vector3(4.8f,.30f,3f), kit.palette.catwalk, true);
+            var side = Vector3.Cross(Vector3.up, end - start).normalized;
+            foreach (var anchor in new[] { start, end })
+            {
+                var mast = anchor + side * .86f;
+                Part("ShuttleFoot", mast - Vector3.up * 2.37f, new Vector3(.28f,.46f,.28f), kit.palette.rail);
+                Part("ShuttleBracket", (mast + anchor) * .5f, new Vector3(.20f,.12f,1.05f), kit.palette.rail);
+                Part("ShuttleBeacon", mast + Vector3.up * .14f, new Vector3(.16f,.18f,.16f), new Color(.95f,.66f,.13f));
+            }
         }
 
         // A taser + gravity gun by the spawn so you can actually fight the drones without hauling one in.

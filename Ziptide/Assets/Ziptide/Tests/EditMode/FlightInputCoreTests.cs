@@ -9,10 +9,22 @@ namespace Ziptide.Tests.EditMode
     /// (both rescaled past the deadzone — FlightModel owns the speed caps), pitch deadzone, and
     /// the snap-yaw HOLD-TO-REPEAT latch — the first flick snaps immediately, holding repeats on a
     /// fixed cadence (never faster), and returning near center re-arms the instant response. Snaps
-    /// stay discrete: there is still no smooth-yaw path. Pure, headless.
+    /// stay discrete: analog flight is tested separately. Pure, headless.
     /// </summary>
     public class FlightInputCoreTests
     {
+        [Test]
+        public void AnalogPilot_HasFineControlAndConsistentTravel()
+        {
+            float Y(float x) => FlightInputCore.ShapeAnalog(Vector2.up, new Vector2(x,0)).Yaw;
+            Assert.AreEqual(0f, Y(.14f));
+            Assert.That(Y(.5f), Is.InRange(.1f,.4f));
+            Assert.AreEqual(-Y(.5f), Y(-.5f));
+            foreach (var hz in new[]{72,90})
+                Assert.AreEqual(65f, FlightInputCore.TurnDegrees(Y(1),1f/hz)*hz,.001f);
+            Assert.Less(FlightInputCore.TurnDegrees(Y(1),.5f),4f);
+        }
+
         [Test]
         public void Throttle_IsSigned_AndSymmetricallyRescaledPastDeadzone()
         {
@@ -77,6 +89,31 @@ namespace Ziptide.Tests.EditMode
             var second = FlightInputCore.Shape(Vector2.zero, new Vector2(-0.9f, 0f), ref latch, 20.15f);
             Assert.AreEqual(-1, second.YawSnap,
                 "After re-arming near center a new flick snaps the other way immediately, no cadence wait.");
+        }
+        [Test]
+        public void HelmOverridesOnlyGrabbedAxesAndReleasesImmediately()
+        {
+            var sticks = new FlightInputFrame { Throttle=.7f, Strafe=.3f, Pitch=.8f, Yaw=-.9f };
+            var y = FlightInputCore.WithHelm(sticks,false,1,true,-.2f,.25f);
+            Assert.AreEqual(.25f,y.Yaw);
+            Assert.AreEqual(-.2f,y.Pitch);
+            Assert.AreEqual(.7f,y.Throttle);
+            Assert.AreEqual(.3f,y.Strafe);
+            var t = FlightInputCore.WithHelm(sticks,true,0,false,1,1);
+            Assert.AreEqual(0f,t.Throttle);
+            Assert.AreEqual(sticks.Yaw,t.Yaw);
+            Assert.AreEqual(sticks,FlightInputCore.WithHelm(sticks,false,1,false,1,1));
+        }
+        [Test]
+        public void RollIgnoresTapsAndDoesNotRepeat()
+        {
+            float held=0;
+            for(int n=0;n<12;n++)
+                Assert.IsFalse(FlightInputCore.HoldRoll(n%3!=2,.05f,ref held));
+            int count=0;
+            for(int n=0;n<144;n++)
+                if(FlightInputCore.HoldRoll(true,1f/72,ref held)) count++;
+            Assert.AreEqual(1,count);
         }
     }
 }

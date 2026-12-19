@@ -33,11 +33,14 @@ namespace Ziptide.Gameplay
                 _toggleAction.AddBinding("<XRController>{LeftHand}/secondaryButton");
             }
             _toggleAction.Enable();
+            SceneManager.activeSceneChanged += ClearLoan;
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
         private void OnDisable()
         {
+            SceneManager.activeSceneChanged -= ClearLoan;
+            GetComponent<DashLocomotion>()?.Loan.Clear();
             SceneManager.sceneLoaded -= OnSceneLoaded;
             _toggleAction?.Disable();
             ClearPending();
@@ -161,7 +164,7 @@ namespace Ziptide.Gameplay
             for (int i = 0; i < _suspended.Count; i++)
             {
                 Behaviour behaviour = _suspended[i];
-                if (behaviour != null) behaviour.enabled = true;
+                if (behaviour != null && !(behaviour is ActionBasedSnapTurnProvider)) behaviour.enabled = true;
             }
             _suspended.Clear();
         }

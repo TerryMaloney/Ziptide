@@ -153,6 +153,48 @@ MonoBehaviour:
     voClip: {fileID: 0}
     speaker: RILL
     crossingsDelay: 6
+  - id: enter_the_catch
+    trigger: 0
+    key: SpaceLane_Trial
+    text: Catch corridor's still lit. Nobody has thrown a pod up here in years and
+      the lamps are still running.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: CATCH_DEAD_RING
+    trigger: 4
+    key: CATCH_DEAD_RING
+    text: Catch Three is dark. That has been dark a while.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: CATCH_OVERRUN
+    trigger: 4
+    key: CATCH_OVERRUN
+    text: Everything that missed the catch ends up out here. Us too, if you get careless.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: CATCH_THE_FIND
+    trigger: 4
+    key: CATCH_THE_FIND
+    text: That is not cargo.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: ARTIFACT_JOIN_HINT
+    trigger: 4
+    key: ARTIFACT_JOIN_HINT
+    text: "Both of them out. One in each hand \u2014 I want to see what they do when
+      they can reach."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
   - id: enter_w003
     trigger: 0
     key: W003_GlassShelf
@@ -230,6 +272,15 @@ MonoBehaviour:
     voClip: {fileID: 0}
     speaker: RILL
     crossingsDelay: 6
+  - id: enter_w011b
+    trigger: 0
+    key: W011_Undercroft
+    text: "The Hum is louder down here. It is not an echo. Echoes answer you \u2014
+      this is leading."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
   - id: enter_w012
     trigger: 0
     key: W012_MarasLastJump
@@ -293,6 +344,32 @@ MonoBehaviour:
     trigger: 1
     key: QUARTERS_FIRST_VISIT
     text: Your quarters. The Guild manifest calls this compartment 'storage.' I disagree.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_ship_refit
+    trigger: 1
+    key: SHIP_REFIT
+    text: You changed the ship. I noticed before you finished. I notice everything
+      about the ship.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_conquest
+    trigger: 1
+    key: CONQUEST_ATTACKED
+    text: The Wardens will notice this.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_conquest_mission
+    trigger: 1
+    key: CONQUEST_MISSION_FLOWN
+    text: You could have let the dice decide. You went yourself instead. I'm noting
+      a pattern.
     once: 1
     voClip: {fileID: 0}
     speaker: RILL
@@ -361,6 +438,647 @@ MonoBehaviour:
     voClip: {fileID: 0}
     speaker: RILL
     crossingsDelay: 6
+  - id: TUT_LOOK_RILL
+    trigger: 4
+    key: TUT_LOOK_RILL
+    text: "Over here. Small, floating, opinionated \u2014 that is me."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_COMFORT_CONSOLE
+    trigger: 4
+    key: TUT_COMFORT_CONSOLE
+    text: The console by the bunk sets how you move. Pick what your stomach likes;
+      you can change it whenever.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_MOVE_QUARTERS
+    trigger: 4
+    key: TUT_MOVE_QUARTERS
+    text: Walk it off. The compartment is small and nothing in it bites.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_GRAB_BUNK_OBJECT
+    trigger: 4
+    key: TUT_GRAB_BUNK_OBJECT
+    text: "Your papers are on the bunk. Reach out and take them \u2014 properly,
+      with your hand."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_HOLSTER_ITEM
+    trigger: 4
+    key: TUT_HOLSTER_ITEM
+    text: Put it on your hip. Anything holstered comes with us; anything loose stays
+      where the world left it.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_INTERACT_HELM
+    trigger: 4
+    key: TUT_INTERACT_HELM
+    text: The helm is lit. Tell it where we are going.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: SPINE_RELAY_DONE
+    trigger: 4
+    key: SPINE_RELAY_DONE
+    text: Good. That's one more piece of it working.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: SPINE_HALVES_JOINED
+    trigger: 4
+    key: SPINE_HALVES_JOINED
+    text: Two pieces. Somebody went to trouble to make sure it took two.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: ARM_YOURSELF
+    trigger: 4
+    key: ARM_YOURSELF
+    text: "Rack by the hatch. Take something before the ramp opens \u2014 out there
+      is not a place you go empty-handed."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BELT_IT
+    trigger: 4
+    key: BELT_IT
+    text: In your fist does you no good on a ladder. Put it on your hip, then the
+      ramp is yours.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_PUNCH_IT
+    trigger: 4
+    key: TUT_PUNCH_IT
+    text: "Coupler is green. When you are ready \u2014 punch it."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_ACCEPT_FIRST_JOB
+    trigger: 4
+    key: TUT_ACCEPT_FIRST_JOB
+    text: The kiosk has our contract. Take it and we are working.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_SCAN_FAULT
+    trigger: 4
+    key: TUT_SCAN_FAULT
+    text: Scan it. Your wrist will show you what is wrong faster than I can describe
+      it.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_REPAIR_ACCESS
+    trigger: 4
+    key: TUT_REPAIR_ACCESS
+    text: Panel first. Nothing inside is live until you open it.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_SHOOT_PRACTICE
+    trigger: 4
+    key: TUT_SHOOT_PRACTICE
+    text: That target is there to be discharged. Better here than somewhere it matters.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_OBSERVE_CREATURE
+    trigger: 4
+    key: TUT_OBSERVE_CREATURE
+    text: "Do not close. Watch it \u2014 everything out here tells you what it is
+      about to do, if you let it."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_COUNTER_CREATURE
+    trigger: 4
+    key: TUT_COUNTER_CREATURE
+    text: You saw its tell. Answer it. We disable; we do not kill.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_ZIPLINE
+    trigger: 4
+    key: TUT_ZIPLINE
+    text: Take the line. It is quicker than the long way round, and the long way
+      round is flooded.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: TUT_RETURN_HOME
+    trigger: 4
+    key: TUT_RETURN_HOME
+    text: That is the contract closed. The ship is where we left it.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_CORRIDOR_ADV_0
+    trigger: 4
+    key: BOUNDS_CORRIDOR_ADV_0
+    text: You are outside the swept lane. Nothing wrong with that. Nothing swept
+      out here either.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_CORRIDOR_ADV_1
+    trigger: 4
+    key: BOUNDS_CORRIDOR_ADV_1
+    text: Off the corridor. The rings are behind your shoulder when you want them
+      again.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_CORRIDOR_ADV_2
+    trigger: 4
+    key: BOUNDS_CORRIDOR_ADV_2
+    text: Open water. The tenders do not clear this side, so whatever you hit, you
+      found yourself.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_CORRIDOR_ADV_3
+    trigger: 4
+    key: BOUNDS_CORRIDOR_ADV_3
+    text: Wander if you like. I will keep the line lit for when you are done.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_STRUCTURE_ADV_0
+    trigger: 4
+    key: BOUNDS_STRUCTURE_ADV_0
+    text: "Close on the hull. It will not move for you \u2014 it stopped being able
+      to some time ago."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_STRUCTURE_ADV_1
+    trigger: 4
+    key: BOUNDS_STRUCTURE_ADV_1
+    text: That is somebody's cargo. Was. Give it a metre.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_STRUCTURE_ADV_2
+    trigger: 4
+    key: BOUNDS_STRUCTURE_ADV_2
+    text: You are inside its tumble. Wait for the far side of the roll before you
+      commit.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_STRUCTURE_ADV_3
+    trigger: 4
+    key: BOUNDS_STRUCTURE_ADV_3
+    text: Traffic. Dead traffic, but it still has corners.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_STRUCTURE_COR_0
+    trigger: 4
+    key: BOUNDS_STRUCTURE_COR_0
+    text: "Too close. Taking a metre back \u2014 you can have it again in a moment."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_STRUCTURE_COR_1
+    trigger: 4
+    key: BOUNDS_STRUCTURE_COR_1
+    text: I am walking us off that. Do not fight me for two seconds.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_STRUCTURE_COR_2
+    trigger: 4
+    key: BOUNDS_STRUCTURE_COR_2
+    text: That was going to be paint. Correcting.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_STRUCTURE_COR_3
+    trigger: 4
+    key: BOUNDS_STRUCTURE_COR_3
+    text: Easing us out. Whatever is on the other side of it will still be there.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GATE_ADV_0
+    trigger: 4
+    key: BOUNDS_GATE_ADV_0
+    text: You are off centre in the bore. Twelve metres is generous until it is not.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GATE_ADV_1
+    trigger: 4
+    key: BOUNDS_GATE_ADV_1
+    text: Mind the rim. That coil housing is live even when the lamps are not.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GATE_ADV_2
+    trigger: 4
+    key: BOUNDS_GATE_ADV_2
+    text: Left of the throat. The ring does not care, but the truss will.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GATE_ADV_3
+    trigger: 4
+    key: BOUNDS_GATE_ADV_3
+    text: Centre it. A gate you clip is a gate that gets logged, and I get the letter.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GATE_COR_0
+    trigger: 4
+    key: BOUNDS_GATE_COR_0
+    text: Centring us. You were going to wear the rim.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GATE_COR_1
+    trigger: 4
+    key: BOUNDS_GATE_COR_1
+    text: "Nudging to the throat \u2014 hold the stick where it is."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GATE_COR_2
+    trigger: 4
+    key: BOUNDS_GATE_COR_2
+    text: That line clips. Fixed. Fly the middle of the hole.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GATE_COR_3
+    trigger: 4
+    key: BOUNDS_GATE_COR_3
+    text: Taking the bore. This one I am not asking about.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GROUND_ADV_0
+    trigger: 4
+    key: BOUNDS_GROUND_ADV_0
+    text: You are low. The ground out here is mostly rust and it is not soft rust.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GROUND_ADV_1
+    trigger: 4
+    key: BOUNDS_GROUND_ADV_1
+    text: Losing height. I would like some of it back before the roofs start.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GROUND_ADV_2
+    trigger: 4
+    key: BOUNDS_GROUND_ADV_2
+    text: That is close to the deck. Anything down there that matters is already
+      on my list.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GROUND_ADV_3
+    trigger: 4
+    key: BOUNDS_GROUND_ADV_3
+    text: Low. Not dangerous yet. Say the word and it will be.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GROUND_COR_0
+    trigger: 4
+    key: BOUNDS_GROUND_COR_0
+    text: Lifting us. Whatever you were looking at, look at it from higher.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GROUND_COR_1
+    trigger: 4
+    key: BOUNDS_GROUND_COR_1
+    text: "Too low. Buying altitude with the throttle \u2014 you will feel it."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GROUND_COR_2
+    trigger: 4
+    key: BOUNDS_GROUND_COR_2
+    text: I am pulling us up. This is the part where you thank me later.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_GROUND_COR_3
+    trigger: 4
+    key: BOUNDS_GROUND_COR_3
+    text: Deck alarm. Climbing. We can discuss it at height.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_DEEP_ADV_0
+    trigger: 4
+    key: BOUNDS_DEEP_ADV_0
+    text: "You are a long way out. There is nothing further \u2014 I mean that literally."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_DEEP_ADV_1
+    trigger: 4
+    key: BOUNDS_DEEP_ADV_1
+    text: The charts stop about here. Not out of caution. Out of content.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_DEEP_ADV_2
+    trigger: 4
+    key: BOUNDS_DEEP_ADV_2
+    text: Deep. Turn whenever you like; I will not say it twice for a while.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_DEEP_ADV_3
+    trigger: 4
+    key: BOUNDS_DEEP_ADV_3
+    text: Far side of everything. The Moss is that way, behind you, still throwing.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_DEEP_COR_0
+    trigger: 4
+    key: BOUNDS_DEEP_COR_0
+    text: "That is the edge. Bringing us round \u2014 there is nothing out there
+      to reach."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_DEEP_COR_1
+    trigger: 4
+    key: BOUNDS_DEEP_COR_1
+    text: Turning us back. I would rather do it gently than have you find the wall.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_DEEP_COR_2
+    trigger: 4
+    key: BOUNDS_DEEP_COR_2
+    text: Far enough. Coming about.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: BOUNDS_DEEP_COR_3
+    trigger: 4
+    key: BOUNDS_DEEP_COR_3
+    text: Holding here. Out is not a direction any more.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: artifact_find
+    trigger: 1
+    key: ARTIFACT_HALF_A
+    text: "Scrap... scrap... hull plate... wait. That one's not scrap. That's not
+      supposed to be \u2014 anywhere."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: cal_artifact_find
+    trigger: 1
+    key: ARTIFACT_HALF_A
+    text: So what are you supposed to be?
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: artifact_second
+    trigger: 1
+    key: ARTIFACT_HALF_B
+    text: "The Dockmaster called that a paperweight. It has a fracture face. Cal
+      \u2014 it has the SAME fracture face."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: cal_artifact_second
+    trigger: 1
+    key: ARTIFACT_HALF_B
+    text: Two contracts. One signer. I'm choosing not to think about that yet.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: artifact_joined
+    trigger: 1
+    key: ARTIFACT_JOINED
+    text: That's a heading. It goes... back the way we came.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: cal_artifact_joined
+    trigger: 1
+    key: ARTIFACT_JOINED
+    text: That's OUR berth.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: artifact_key_seated
+    trigger: 1
+    key: KEY_SEATED
+    text: "It's not a beacon. It's a key. And it already knows the lock \u2014 it
+      rewrote its own fitting. To OURS."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: artifact_first_ziptide
+    trigger: 1
+    key: FIRST_ZIPTIDE_RIDDEN
+    text: I have no chart for where we just went. I have a depth reading. That is
+      all I have.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: cal_first_ziptide
+    trigger: 1
+    key: FIRST_ZIPTIDE_RIDDEN
+    text: Then we're the first ones to write one. Come on.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: vex_noticed
+    trigger: 1
+    key: VEX_NOTICED
+    text: "Two contracts. Two halves. One signer. Cal \u2014 who is Vex Bootstrapper?"
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: cal_vex_noticed
+    trigger: 1
+    key: VEX_NOTICED
+    text: Somebody with terrible taste in paperweights.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: react_tutorial_complete
+    trigger: 1
+    key: TUTORIAL_COMPLETE
+    text: Coupler holds. Ship answers. Whatever we were before this morning, we are
+      a working crew now.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_first_travel
+    trigger: 1
+    key: FIRST_TRAVEL
+    text: "First crossing logged. However that felt \u2014 it does not stop feeling
+      like that."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_w001_arrived
+    trigger: 1
+    key: C1_W001_ARRIVED
+    text: "Toxic Venice. Do not drink anything, do not fall in anything, and mind
+      the tower \u2014 it leans on purpose."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_w001_job
+    trigger: 1
+    key: C1_W001_JOB_COMPLETE
+    text: Relay is up. Half this district gets light back tonight because you opened
+      a panel.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_first_holster
+    trigger: 1
+    key: FIRST_HOLSTER
+    text: Good. That comes with us now.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_first_drone
+    trigger: 1
+    key: FIRST_DRONE_DOWN
+    text: Down, not destroyed. It will be somebody's spare parts and nobody's grave.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: react_first_job
+    trigger: 1
+    key: FIRST_JOB_COMPLETE
+    text: Paid. I have logged it. I have also logged that you did it in the correct
+      order, which I did not expect.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: gate_toxiccity
+    trigger: 2
+    key: ToxicCity
+    text: "First one. Eyes open \u2014 the tide does not ask twice."
+    once: 1
+    voClip: {fileID: 0}
+    speaker: RILL
+    crossingsDelay: 6
+  - id: cal_gate_toxiccity
+    trigger: 2
+    key: ToxicCity
+    text: Eyes open. Right. Sure. Absolutely.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: cal_react_tutorial_complete
+    trigger: 1
+    key: TUTORIAL_COMPLETE
+    text: A working crew. One of us has a ship and the other one has opinions. Let's
+      see how far that gets us.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: cal_w001_arrival
+    trigger: 0
+    key: ToxicCity
+    text: It leans ON PURPOSE. Great. Love that. Really settling in already.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
   - id: cal_w000
     trigger: 0
     key: W000_DriftIn
@@ -423,6 +1141,14 @@ MonoBehaviour:
     trigger: 0
     key: W011_TheHum
     text: First before what, RILL?
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: cal_w011b
+    trigger: 0
+    key: W011_Undercroft
+    text: Leading where? ...You know what, keep that one. I'd rather find out.
     once: 1
     voClip: {fileID: 0}
     speaker: CAL
@@ -497,6 +1223,14 @@ MonoBehaviour:
     trigger: 1
     key: C8_W062_REVELATION
     text: Out. Not in. Say that again, slower.
+    once: 1
+    voClip: {fileID: 0}
+    speaker: CAL
+    crossingsDelay: 6
+  - id: cal_react_refit
+    trigger: 1
+    key: SHIP_REFIT
+    text: New wings, same us. Try to keep up.
     once: 1
     voClip: {fileID: 0}
     speaker: CAL

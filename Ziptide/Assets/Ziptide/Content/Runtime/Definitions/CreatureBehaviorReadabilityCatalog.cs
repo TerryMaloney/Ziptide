@@ -200,9 +200,9 @@ namespace Ziptide.Content
                 "cooldown_vulnerable",
                 "stunned_down"),
 
-            // ⚖ The canal stalker plays against the BOAT, so its readable states are the three
+            // âš– The canal stalker plays against the BOAT, so its readable states are the three
             // stages of that escalation rather than an approach/attack loop: it escorts, it warns
-            // by shouldering the hull, and only then does it stand in the channel — and it yields.
+            // by shouldering the hull, and only then does it stand in the channel â€” and it yields.
             // Telegraph = the shadow (you always get one free ride), counter = the stun, which drops
             // it straight back to shadowing at any stage.
             Profile(
@@ -219,6 +219,22 @@ namespace Ziptide.Content
                 "shadow_escort",
                 "hull_bump",
                 "stunned_sink"),
+
+            Profile(
+                "spike_stalker",
+                CreatureArchetype.Bruiser,
+                "SpikeStalkerCombatRuntime",
+                "Assets/Ziptide/Resources/Enemies/SpikeStalker_Bot.prefab",
+                new[]
+                {
+                    State("track", "FaceToward(Player.position,dt);"),
+                    State("approach", "if(dist>5f)"),
+                    State("windup", "aim=Mathf.MoveTowards(aim,1,dt*2);"),
+                    State("launch", "pool[i].gameObject.SetActive(true);"),
+                },
+                "windup",
+                "approach",
+                "stunned"),
 
             Profile(
                 "warden",

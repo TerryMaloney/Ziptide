@@ -13,7 +13,7 @@ namespace Ziptide.Gameplay
     ///
     /// Grab the handle and the RIG is delta-translated along the cable — never parented (the locked
     /// law) — so the ComfortVignette engages automatically from rig motion and fall-safety sees
-    /// continuous movement. Release mid-ride to drop out; the handle glides home for the next rider.
+    /// continuous movement. Select again to drop out; the handle glides home for the next rider.
     /// </summary>
     public class ZiplineRuntime : MonoBehaviour
     {
@@ -30,16 +30,21 @@ namespace Ziptide.Gameplay
         /// <summary>Neutral notification after the existing ride owner ends and records its progress.</summary>
         public event System.Action<string, float> RideEnded;
 
+        public bool CityShuttle => name=="__FIRST_HOUR_JOB_ZIPLINE";
         private const int CableSegments = 14;
         private const float SagFraction = 0.04f; // visual dip: 4% of span at mid-cable
 
         private Transform _handle;
         private Transform _rig;      // cached per ride — no per-frame finds
+        private static ZiplineRuntime rider;
+        public static bool Riding => rider && rider._ride != null;
+        private void OnDisable() => EndRide("disabled");
         private ZiplineRide _ride;   // pure kinematics; null when idle
         private float _sag;
         private float _idleT;        // handle's glide-home progress while unheld
         private Vector3 _lastHandlePos;
         private bool _built;
+        private float _releaseAfter;
 
         /// <summary>Author/patcher entry point (public Init — the no-reflection law).</summary>
         public void Init(Vector3 start, Vector3 end, float comfortCap = 0f)
@@ -64,6 +69,14 @@ namespace Ziptide.Gameplay
                    string.Equals(reason, "arrived", System.StringComparison.Ordinal);
         }
 
+        public void ConfigureTower()
+        {
+            // Stay above the deck until the rider's back clears the lip.
+            InitDeck(new Vector3(11.1f,7.45f,-8),new Vector3(0,2.45f,0),
+                new Vector3(12.65f,5.05f,-9),new Vector3(0,.05f,0));
+            SetOutboardGuide(new Vector3(11.7f,5.12f,-8.52f),new Vector3(10.8f,5.12f,-7.95f));
+        }
+
         private void Start()
         {
             if (_built) return;
@@ -73,6 +86,7 @@ namespace Ziptide.Gameplay
                 enabled = false;
                 return;
             }
+            if (name=="SandboxZipline") ConfigureTower();
             Build();
         }
 
@@ -87,73 +101,152 @@ namespace Ziptide.Gameplay
         private void Build()
         {
             _built = true;
-            _sag = Vector3.Distance(startAnchor, endAnchor) * SagFraction;
+            _sag = CityShuttle ? .19f : Vector3.Distance(startAnchor, endAnchor) * SagFraction;
 
-            // Cable: thin stretched cubes between successive sag samples (primitive-style, no
+            // Cable: thin cylinders between successive sag samples (primitive-style, no
             // LineRenderer material dependency). No colliders — the HANDLE is the interactable.
             var dark = new Color(0.16f, 0.17f, 0.18f);
             Vector3 prev = SagSample(startAnchor, endAnchor, _sag, 0f);
             for (int i = 1; i <= CableSegments; i++)
             {
                 Vector3 next = SagSample(startAnchor, endAnchor, _sag, i / (float)CableSegments);
-                var seg = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                var seg = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
                 seg.name = "Cable" + i;
                 Object.Destroy(seg.GetComponent<Collider>());
                 seg.transform.SetParent(transform, true);
                 seg.transform.position = (prev + next) * 0.5f;
-                seg.transform.rotation = Quaternion.LookRotation(next - prev);
-                seg.transform.localScale = new Vector3(0.04f, 0.04f, Vector3.Distance(prev, next) * 1.02f);
+                seg.transform.up = next - prev;
+                seg.transform.localScale = new Vector3(0.04f, Vector3.Distance(prev, next) * .51f, .04f);
                 ItemFactory.ApplyURPColor(seg, dark);
                 prev = next;
             }
-            Post(startAnchor); Post(endAnchor);
+            Vector3 side = Vector3.Cross(Vector3.up, endAnchor - startAnchor).normalized;
+            if (side.sqrMagnitude < .5f) side = Vector3.right;
+            if(!deckRide){Post(startAnchor + side * (CityShuttle?.86f:.48f)); Post(endAnchor + side * (CityShuttle?.86f:.48f));}
 
             // The grab handle: a bar hanging just under the cable at the start.
             var handleGo = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             handleGo.name = "ZipHandle";
             handleGo.transform.SetParent(transform, true);
-            handleGo.transform.localScale = new Vector3(0.06f, 0.22f, 0.06f);
+            handleGo.transform.localScale = new Vector3(.076f, .30f, .076f);
+            handleGo.transform.up = side;
             var col = handleGo.GetComponent<Collider>();
-            if (col != null) col.isTrigger = true;
+            if (col != null) { col.enabled = false; Destroy(col); }
+            var hit = handleGo.AddComponent<BoxCollider>();
+            hit.size = new Vector3(3.6f, 2.25f, 3.6f);
             ItemFactory.ApplyURPColor(handleGo, new Color(0.95f, 0.75f, 0.25f)); // signal yellow
+            if (CityShuttle)
+            {
+                var strap = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                strap.name = "Shuttle strap";
+                var strapCollider = strap.GetComponent<Collider>();
+                strapCollider.enabled = false;
+                Destroy(strapCollider);
+                strap.transform.SetParent(transform, true);
+                ItemFactory.ApplyURPColor(strap, dark);
+                _strap = strap.transform;
+            }
             _handle = handleGo.transform;
             PlaceHandle(0f);
 
             var grab = handleGo.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
-            grab.selectEntered.AddListener(_ => BeginRide());
-            grab.selectExited.AddListener(_ => EndRide("released"));
+            grab.colliders.Clear();
+            grab.colliders.Add(hit);
+            grab.selectEntered.AddListener(_ => SelectHandle());
             Debug.Log("ZIPTIDE: ZIPLINE_READY len=" +
                 Vector3.Distance(startAnchor, endAnchor).ToString("F0") + "m");
         }
 
         private void Post(Vector3 at)
         {
-            var post = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var post = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             post.name = "ZipPost";
             post.transform.SetParent(transform, true);
             post.transform.position = at - new Vector3(0f, 1.1f, 0f);
-            post.transform.localScale = new Vector3(0.18f, 2.2f, 0.18f);
+            post.transform.localScale = new Vector3(0.14f, 1.1f, 0.14f);
             ItemFactory.ApplyURPColor(post, new Color(0.22f, 0.23f, 0.24f));
         }
 
+        private bool deckRide;
+        private Vector3 board, correction;
+
+        /// <summary>Separate reachable launch and touchdown from high cable attachments.</summary>
+        public void InitDeck(Vector3 top, Vector3 cableEnd, Vector3 stand, Vector3 landing)
+        {
+            Init(top,cableEnd,3.15f);
+            deckRide=true;
+            board=stand;
+            touchdown=landing;
+        }
+        private Vector3 touchdown, inboard, outboard;
+        private bool hasOutboard;
+        public void SetOutboardGuide(Vector3 first,Vector3 guide){hasOutboard=true;inboard=first;outboard=guide;}
+        public Vector3 DeckPath(float t)
+        {
+            var davit=startAnchor-Vector3.up*2.4f;
+            if(hasOutboard)
+            {
+                if(t<.11f) return Vector3.Lerp(board,inboard,t/.11f);
+                if(t<.24f) return Vector3.Lerp(inboard,outboard,(t-.11f)/.13f);
+                return Vector3.Lerp(outboard,touchdown,(t-.24f)/.76f);
+            }
+            return t<.2f ? Vector3.Lerp(board,davit,t*5f)
+                         : Vector3.Lerp(davit,touchdown,(t-.2f)*1.25f);
+        }
+
+        private Transform _strap;
         private void PlaceHandle(float t)
         {
             Vector3 onCable = SagSample(startAnchor, endAnchor, _sag, t);
-            _handle.position = onCable - new Vector3(0f, 0.28f, 0f); // hangs under the cable
+            if(CityShuttle)
+            {
+                _handle.position = Vector3.Lerp(startAnchor,endAnchor,t)-Vector3.up*1.38f;
+                if (_strap)
+                {
+                    _strap.position = (onCable + _handle.position) * .5f;
+                    _strap.localScale = new Vector3(.024f, onCable.y - _handle.position.y, .024f);
+                }
+                _lastHandlePos=_handle.position;
+                return;
+            }
+            _handle.position = deckRide ? DeckPath(t)+Vector3.up*1.1f : onCable - new Vector3(0f, 0.28f, 0f); // hangs under the cable
             _lastHandlePos = _handle.position;
         }
 
         private static TVec3 ToT(Vector3 v) => new TVec3(v.x, v.y, v.z);
 
+        private void SelectHandle()
+        {
+            if (_ride != null)
+            {
+                if (Time.time >= _releaseAfter) EndRide("released");
+                return;
+            }
+            if (Object.FindObjectOfType<PlayerRigPersistence>()) BeginRide();
+        }
+
         private void BeginRide()
         {
-            if (_ride != null) return;
+            if (Riding || _ride != null || _idleT > 0f) return;
             var rig = Object.FindObjectOfType<PlayerRigPersistence>();
             _rig = rig != null ? rig.transform : null;
+            if(CityShuttle)
+            {
+                var pad=startAnchor-Vector3.up*2.6f;
+                if(!_rig || Vector3.Distance(pad,_rig.position)>.90f) return;
+                correction=pad-_rig.position;
+            }
+            if(deckRide)
+            {
+                if(!_rig || Vector3.Distance(_rig.position,board)>.95f) return;
+                correction=board-_rig.position;
+            }
+            _releaseAfter = Time.time + .4f;
             _ride = maxSpeed > 0f
                 ? new ZiplineRide(ToT(startAnchor), ToT(endAnchor), maxSpeed)
                 : new ZiplineRide(ToT(startAnchor), ToT(endAnchor));
             Debug.Log("ZIPTIDE: ZIPLINE_RIDE_START");
+            rider=this;
             PublishRideStarted();
         }
 
@@ -165,6 +258,7 @@ namespace Ziptide.Gameplay
             Debug.Log("ZIPTIDE: ZIPLINE_RIDE_END reason=" + reason +
                 " t=" + progress.ToString("F2"));
             _ride = null;
+            if (rider==this) rider=null;
             PublishRideEnded(reason, progress);
         }
 
@@ -210,10 +304,12 @@ namespace Ziptide.Gameplay
 
             if (_ride != null)
             {
+                float previous=_ride.Progress;
                 _ride.Step(Time.deltaTime);
                 Vector3 before = _lastHandlePos;
                 PlaceHandle(_ride.Progress);
                 Vector3 delta = _handle.position - before;
+                if(deckRide || CityShuttle) delta+=correction*(Mathf.Clamp01(_ride.Progress*10)-Mathf.Clamp01(previous*10));
                 if (_rig != null) _rig.position += delta; // delta-translate — NEVER parent the rig
                 if (_ride.Arrived) EndRide("arrived");
             }
