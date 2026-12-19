@@ -93,9 +93,14 @@ def declick(audio, sr: int, ms: float = 15.0):
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
 
+    import warnings
+
     import numpy as np
     import soundfile as sf
     import torch
+
+    warnings.filterwarnings("ignore", category=FutureWarning)
+    warnings.filterwarnings("ignore", message="Should have t")  # torchsde float-edge noise
 
     if not torch.cuda.is_available():
         print("ZIPTIDE: AUDIOGEN_FAIL reason=no_cuda (install the CUDA build of torch)", file=sys.stderr)
@@ -122,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     base_seed = args.seed if args.seed is not None else int(torch.randint(0, 2**31 - 1, (1,)).item())
 
     t_load = time.time()
-    pipe = StableAudioPipeline.from_pretrained(MODEL_ID, torch_dtype=torch.float16)
+    pipe = StableAudioPipeline.from_pretrained(MODEL_ID, dtype=torch.float16)
     pipe = pipe.to("cuda")
     pipe.set_progress_bar_config(disable=True)
     sr = int(pipe.vae.sampling_rate)

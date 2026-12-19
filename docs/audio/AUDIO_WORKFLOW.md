@@ -92,7 +92,7 @@ It was trained on Freesound and the Free Music Archive. What follows from that:
 
 ## 5. VRAM rules (12 GB RTX 3060, shared with everything)
 
-- The fp16 pipeline loads about 4 GB and peaks around 5 GB on a 47 s take. The script refuses to start
+- Measured 2026-12-19: model load 46 s, a 15 s take at 100 steps in 27 s, peak 5.5 GB VRAM, back to 0.01 GB allocated after unload. The script refuses to start
   with under 6 GB free (`AUDIOGEN_FAIL reason=low_vram`), empties the CUDA cache after every take
   and unloads the model at the end (`AUDIOGEN_RELEASED`).
 - **Never** run it during a headless build (`dev_build_install.ps1`), a Hunyuan/Blender bake, or a
