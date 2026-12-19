@@ -1,3 +1,11 @@
+## Family arena + Spike bots | 2026-12-19 | Claude local session
+
+- Base: `claude/gpt-wip-snapshot-20261219` = GPT's C:/Ziptide-gpt working tree (gpt/family-night-1212 ac29cfd2 + uncommitted) captured with a temporary index; GPT's folder untouched. Branches: `claude/arena-multiplayer` (PvP online + Spike bots + music), `claude/arena-coop` (TEAM vs SPIKES on top). Worktrees D:/Ziptide-arena, D:/Ziptide-coop.
+- Spike: arena bots wear SpikeStalker v04 (`PvpBotSpikeVisual`), capsule kept as the hitbox. Online: 2-4 headsets, seats P1-P4 (`NetSlots`), target-authoritative hits, one room per arena, per-seat HUD, held weapons, tag callouts. Co-op: host-run Spike waves mirrored to every headset. Guide: docs/FAMILY_ARENA.md.
+- Music wired for testing (licences HOLD): Toxic City, Sandbox, W000, five arenas + PvP arena.
+- Proof: EditMode 1752/1752; PlayMode FamilyArenaTests + ArenaPanelTests 3/3 (co-op tests: see the commit after compile). Family-QA APK built from arena-multiplayer (see FAMILY_ARENA.md). No headset or two-device evidence yet.
+- Next: Terry's family session. tools/family_quest_install.ps1 -Launch puts one build on every connected Quest. Then logcat NET_SEAT / NET_HIT_* / NET_KILL / PVP_BOT_SPIKE.
+- Heads-up: Fast Preflight is red only on the 3 pre-existing SpaceLane_Trial / W011_Undercroft level findings. GPT: please rebase family-night onto these branches, or cherry-pick them, rather than rebuilding from ac29cfd2, or the APK loses this work.
 ## Pilot 27C | 2026-12-18 | local editor checkpoint
 
 - W000_DriftIn exported from saved scene with 51 boxes including BerthBay. Verified identical copy in Ziptide/Builds/sessions/20261218-130309-313-dbad2d/editor-W000_DriftIn.json beside editor-ToxicCity.json.

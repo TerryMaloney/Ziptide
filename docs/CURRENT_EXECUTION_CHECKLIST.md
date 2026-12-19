@@ -338,6 +338,9 @@ Do not take:
 - [ ] Expand ship/space-combat enemy and mission variety.
 - [ ] Finish vehicle garage/catalog and garden/ecology breadth.
 - [ ] Complete Photon combat sync, room-code UX, avatars/voice when hardware is available.
+  - [x] Code: 2-4 headset family arena (seats, hits, kills, shots, held weapons) + TEAM vs SPIKES co-op, 2026-12-19 (docs/FAMILY_ARENA.md). PlayMode-proven over a fake transport.
+  - [ ] Device: two or more real headsets in one room (Terry's family session).
+  - [ ] Voice chat; room-code picker.
 - [ ] Hazard stingers, music stems, RILL/Transmission VO pipeline.
 - [ ] Continue WorldSpec-driven W013+ authoring only after system hooks and quality gates are stable.
 
