@@ -1,3 +1,15 @@
+## 2026-12-19 - Local music/SFX generation (Claude, local session)
+
+- Did: `tools/audio_gen/` runs Stable Audio Open 1.0 (fp16) on Terry's RTX 3060 (12 GB) from a venv at
+  `C:\ZiptideAI\audio_gen` (outside the repo). Terry logged in to Hugging Face. 15 s test generated on
+  the GPU in 27 s, peak 5.5 GB, memory freed after. Docs: `docs/audio/AUDIO_WORKFLOW.md` (how to run, prompts,
+  VRAM rules, import path), `docs/audio/PROMPTS_LOG.md` (every direction tried).
+- Next: Terry picks one of five cyberpunk × Prospect directions (PROMPTS_LOG); then W000/W001 beds.
+  Title theme / Tide motif stay on the Suno Pro / AIVA route (this model is weak at melody).
+- Heads-up: never run it during a headless build or bake. Only the local session can run it (GPU).
+  No generated audio is in `Assets/` or the licence manifest yet. No runtime code changed.
+- Branch: `claude/audio-gen`.
+
 ## 2026-09-29 - Quest recovery tooling (Codex)
 
 - Goal authorized by Terry: clean up and prepare a repeatable Quest build/install path; preserve artistic direction and local work.

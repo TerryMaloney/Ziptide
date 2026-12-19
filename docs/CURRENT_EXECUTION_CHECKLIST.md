@@ -332,6 +332,10 @@ Do not take:
 - [ ] Finish vehicle garage/catalog and garden/ecology breadth.
 - [ ] Complete Photon combat sync, room-code UX, avatars/voice when hardware is available.
 - [ ] Hazard stingers, music stems, RILL/Transmission VO pipeline.
+  - [x] Local music/SFX generator (Stable Audio Open on the RTX 3060, 2026-12-19):
+    `docs/audio/AUDIO_WORKFLOW.md`. 15 s test verified on GPU (peak 5.5 GB, memory freed after).
+  - [ ] Terry picks a direction from the cyberpunk × Prospect sketches (`docs/audio/PROMPTS_LOG.md`),
+    then W000/W001 beds, then boss/stinger cues. No generated clip is in `Assets/` yet.
 - [ ] Continue WorldSpec-driven W013+ authoring only after system hooks and quality gates are stable.
 
 ## 9. Long-term checklist
