@@ -104,7 +104,12 @@ namespace Ziptide.Editor.WorldImprovement
         }
 
         public bool TryGround(Vector3 candidate, out Vector3 grounded)
+            => TryGround(candidate, out grounded, out _);
+
+        /// <summary>As TryGround, also reporting the collider the point landed on.</summary>
+        public bool TryGround(Vector3 candidate, out Vector3 grounded, out Collider surface)
         {
+            surface = null;
             RaycastHit[] hits = Physics.RaycastAll(candidate + Vector3.up * 20f, Vector3.down, 60f,
                 ~0, QueryTriggerInteraction.Ignore);
             Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
@@ -115,6 +120,7 @@ namespace Ziptide.Editor.WorldImprovement
                 if (collider.transform.IsChildOf(Root)) continue;
                 if (hits[i].normal.y < 0.35f) continue;
                 grounded = new Vector3(candidate.x, hits[i].point.y, candidate.z);
+                surface = collider;
                 return true;
             }
             grounded = candidate;

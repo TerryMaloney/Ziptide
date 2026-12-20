@@ -29,6 +29,7 @@ namespace Ziptide.Editor.Patching
         public static void Build(Transform root, CityLayoutDefinition kit)
         {
             if (root == null || kit == null) return;
+            kit = W000FullHullBerth.Prepare(kit);   // Pilot 28 family QA: full-size W000 berth (copy; asset untouched)
             // One cache for the whole scene bake. Reset here, NOT at the end: the authors that run
             // after CityBuilder (wayfinding, berths, the approach) share it, and clearing on the way
             // out would hand them a fresh set of duplicates of everything this method just made.
@@ -808,7 +809,9 @@ namespace Ziptide.Editor.Patching
 
             var scrapperPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
                 Ziptide.Editor.Art.ScrapperPrefabBuilder.PrefabPath);
-            if (scrapperPrefab != null)
+            if (W000FullHullBerth.Active(kit))
+                W000FullHullBerth.BuildHull(ship);
+            else if (scrapperPrefab != null)
             {
                 foreach (Renderer primR in ship.GetComponentsInChildren<Renderer>(true))
                     primR.enabled = false;
@@ -877,6 +880,12 @@ namespace Ziptide.Editor.Patching
             // ship costume. Destinations = every authored world pack whose scene ships in the build
             // (skip Exit return-packs and this world's own pack); story-gating happens at runtime.
             var station = ship.gameObject.AddComponent<ShipBoardingStation>();
+            if (W000FullHullBerth.Active(kit))
+            {
+                station.Configure(CollectDestinationPacks(kit.sceneName), W000FullHullBerth.CockpitLocal, W000FullHullBerth.DoorLocal);
+                station.ConfigureRooms(W000FullHullBerth.QuartersOffset, W000FullHullBerth.HangarOffset);
+                return;
+            }
             bool hasSlv01 = ship.Find("SLV01_Scrapper") != null;
             Vector3 cockpitPos = hasSlv01
                 ? new Vector3(0f, 2.52f, 3.45f)

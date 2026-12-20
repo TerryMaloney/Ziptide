@@ -173,20 +173,8 @@ namespace Ziptide.Ship
 
         private bool TryGroundY(Vector3 position, out float groundY)
         {
-            RaycastHit[] hits = Physics.RaycastAll(position + Vector3.up * 4f, Vector3.down, 34f,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
-            PlayerRigPersistence rig = Object.FindObjectOfType<PlayerRigPersistence>();
-            for (int i = 0; i < hits.Length; i++)
-            {
-                Collider col = hits[i].collider;
-                if (col == null || col.transform.IsChildOf(transform)) continue;
-                if (rig != null && col.transform.IsChildOf(rig.transform)) continue;
-                groundY = hits[i].point.y;
-                return true;
-            }
-            groundY = 0f;
-            return false;
+            // Recovery must never seed its last safe pose from the bridge above the rider.
+            return _vehicle.TryGroundYAt(position, out groundY);
         }
     }
 }

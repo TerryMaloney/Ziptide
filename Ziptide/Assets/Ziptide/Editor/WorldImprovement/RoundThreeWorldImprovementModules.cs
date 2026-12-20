@@ -106,7 +106,9 @@ namespace Ziptide.Editor.WorldImprovement
                 Vector3 lateral = away.sqrMagnitude > 0.1f
                     ? Vector3.Cross(Vector3.up, away.normalized) : Vector3.right;
                 Vector3 candidate = anchor.position + lateral * (1.15f + 0.15f * (nodeIndex % 2));
-                if (!context.TryGround(candidate, out Vector3 grounded)) continue;
+                if (!context.TryGround(candidate, out Vector3 grounded, out Collider surface)) continue;
+                // Never on a boardable ship: its decks, stairs and roof are not world ground.
+                if (surface != null && surface.GetComponentInParent<ShipBoardingStation>(true) != null) continue;
                 count += BuildNode(context, moduleRoot, grounded, nodeIndex);
                 nodeIndex++;
             }

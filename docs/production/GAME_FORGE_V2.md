@@ -139,3 +139,12 @@ Every room needs an entry path and a reason to visit. Check each dead end for a 
 ### Outdoor layout targets for new districts
 
 Use 6 m clear streets with 4.5 m headroom, 3 m pedestrian routes with 2.6 m headroom, and 1.5 m service paths with 2.2 m headroom. Keep 3 m behind the 0.8 m quay edge band, 2 m square ladder landings and 1.1 m guards at exposed drops. Reserve 1.2 m boarding openings for crate routes. Keep crane sweeps outside occupied berths with an interlock and 0.5 m margin. These are design targets pending in-headset evaluation. See C:/ZiptideAI/FamilyQA/Pilot27_Claude_handoff.md for the full table.
+
+## Pilot 28 | Quest playability and physical coherence
+
+Use [Terry's headset register](../pilot28/QUEST_28B.md) for applicable design, interaction and regression checks on every world. Use [flight and HUD trials](../pilot28/FLIGHT_AND_HUD.md) for controllers, collisions, ship styles and feedback. Record the applicable IDs in each build handoff and carry open failures forward. Test geometry in motion, both controller hands, re-entry and headset legibility. A passing static walk does not accept the art or the gameplay.
+
+- Prove physical support for both zip ends, climb holds, walls, articulated tools and landing pads. Test empty-space rejection, crest recovery and moving pivots.
+- Use one height authority per vehicle mode and one owner per interaction. Check underpasses, voids, mounted hazards, exit and independent aiming.
+- Gate crossing presentation separately from scene loading. Zones keep hands, worlds keep belts. No automatic change to campaign start.
+- Require distinct arena goals, real per-weapon damage, species-specific decisions and recovery from obstruction. Check all returning-scene interactions and audio.

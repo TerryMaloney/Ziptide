@@ -105,7 +105,7 @@ namespace Ziptide.Gameplay
             if (!_hasVisibleBounds) RefreshVisibleBounds();
 
             Vector3 sample = _rig.transform.position + Vector3.up * FootSampleHeight;
-            bool inside = IsInsideHazard(sample);
+            bool inside = !FlightSignals.Driving && !FlightSignals.Piloting && IsInsideHazard(sample);
             ToxicExposureStep step = _exposure.Tick(inside, Time.deltaTime);
 
             if (step.Entered)

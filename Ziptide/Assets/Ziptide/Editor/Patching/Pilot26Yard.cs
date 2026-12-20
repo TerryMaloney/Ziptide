@@ -63,6 +63,8 @@ namespace Ziptide.Editor.Patching
                 }
                 r.sharedMaterials=list;
                 r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                // The FBX carries its collision proxy as a visible magenta mesh; the Contract boxes below are the real collision.
+                if(r.name.StartsWith("COLLISION",StringComparison.Ordinal)) r.enabled=false;
             }
             var shapes=JsonUtility.FromJson<Shapes>(AssetDatabase.LoadAssetAtPath<TextAsset>(Folder+key+".json").text);
             var colliders=Node(model,"Contract",Vector3.zero);

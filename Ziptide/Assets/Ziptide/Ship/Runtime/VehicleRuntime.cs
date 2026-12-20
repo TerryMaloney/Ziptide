@@ -475,7 +475,7 @@ namespace Ziptide.Ship
             _riding = true;
             if(_rig.TryGetComponent<PlayerAvatarRig>(out var avatar)) avatar.SkiffSeated=Archetype==VehicleArchetype.Skiff;
             if (_mountAffordance != null) _mountAffordance.SetActive(false);
-            if (_label != null) _label.text = "X STEP OFF\nL DRIVE  R STEER  A/L3 BOOST";
+            if (_label != null) _label.text = "";
             Debug.Log("ZIPTIDE: VEHICLE_MOUNT id=" + vehicleId + " maxSpeed=" + _params.maxSpeed
                 + " yaw=" + _state.yawDeg.ToString("F1") + " steering=smooth");
             FollowSeat();
@@ -485,7 +485,7 @@ namespace Ziptide.Ship
         {
             if (!_riding) return;
             Vector3 dismountPosition = transform.position;
-            if (_rig != null && !TryFindSafeDismount(out dismountPosition) && !RecallSkiff(out dismountPosition))
+            if (_rig != null && !TryFindSafeDismount(out dismountPosition) && !TryReturnRider(out dismountPosition))
             {
                 if (_label != null) _label.text = "REACH SOLID GROUND\nBEFORE STEPPING OFF";
                 Debug.Log("ZIPTIDE: VEHICLE_DISMOUNT_BLOCKED id=" + vehicleId + " reason=no_safe_ground");
@@ -499,8 +499,7 @@ namespace Ziptide.Ship
             if (_rig != null)
             {
                 CharacterController cc = _rig.GetComponent<CharacterController>();
-                if (water) Ziptide.Gameplay.ShipBoardingStation.PlaceTrackedRig(_rig.transform, dismountPosition);
-                else _rig.transform.position = dismountPosition;
+                Ziptide.Gameplay.ShipBoardingStation.PlaceTrackedRig(_rig.transform, dismountPosition);
                 if (cc != null) cc.enabled = true;
             }
             ResumeLocomotion();
@@ -514,7 +513,12 @@ namespace Ziptide.Ship
         {
             if (!_riding) return;
             if (_rig == null) { ForceDismount(); return; }
-            if (_dismountX.WasPressedThisFrame()) { Dismount(); return; }
+            if (_dismountX.WasPressedThisFrame())
+            {
+                Debug.Log("ZIPTIDE: EXIT_REQUEST id=" + vehicleId);
+                Dismount();
+                return;
+            }
 
             // Y remains a guaranteed escape path while mounted. The menu owns its own locomotion pause;
             // the vehicle simply stops consuming steering/throttle while the panel is open.
@@ -561,7 +565,8 @@ namespace Ziptide.Ship
             }
             else if (TryGroundYAt(proposed.position, out float groundY))
             {
-                proposed.position.y = groundY + (_def != null ? _def.hoverHeight : .6f);
+                float targetY = groundY + (_def != null ? _def.hoverHeight : .6f);
+                proposed.position.y = Mathf.MoveTowards(transform.position.y, targetY, 3f * Time.deltaTime);
                 _state = proposed;
             }
             else
@@ -638,7 +643,7 @@ namespace Ziptide.Ship
             return _def != null ? _def.seatLocalPos : V(0, .55f, -.2f);
         }
 
-        private bool TryGroundYAt(Vector3 pos, out float groundY)
+        internal bool TryGroundYAt(Vector3 pos, out float groundY)
         {
             RaycastHit[] hits = Physics.RaycastAll(pos + Vector3.up * GroundRayUp, Vector3.down,
                 GroundRayUp + GroundRayDown, ~0, QueryTriggerInteraction.Ignore);
@@ -648,13 +653,24 @@ namespace Ziptide.Ship
                 Collider col = hit.collider;
                 if (col == null || col.transform.IsChildOf(transform)) continue;
                 if (_rig != null && col.transform.IsChildOf(_rig.transform)) continue;
+                if (col.GetComponentInParent<PlayerRigPersistence>()) continue;
+                if (hit.normal.y < .75f || col.attachedRigidbody || col.GetComponentInParent<VehicleRuntime>()) continue;
+                // Ignore overpasses and high props. A high ray origin is not a licence
+                // to climb the highest collider on every frame.
+                float hover = _def != null ? _def.hoverHeight : .6f;
+                if (hit.point.y + hover > transform.position.y + .45f) continue;
                 ToxicRiverRuntime river = col.GetComponentInParent<ToxicRiverRuntime>();
                 if (river != null)
                 {
                     VehicleArchetype type = _def != null ? _def.archetype : VehicleArchetype.Skiff;
                     if (type != VehicleArchetype.Skiff && type != VehicleArchetype.Hoverbike) continue;
                     Transform surface = river.transform.Find("ToxicSurface");
-                    if (surface != null) { groundY = surface.position.y; return true; }
+                    if (surface != null)
+                    {
+                        if (surface.position.y + hover > transform.position.y + .45f) continue;
+                        groundY = surface.position.y;
+                        return true;
+                    }
                 }
                 groundY = hit.point.y;
                 return true;
@@ -663,10 +679,33 @@ namespace Ziptide.Ship
             return false;
         }
 
-        private bool RecallSkiff(out Vector3 point)
+        private bool TryReturnRider(out Vector3 point)
         {
             point=transform.position;
-            if (!water || !hasBoardingPoint || !_rig) return false;
+            if (!hasBoardingPoint || !_rig) return false;
+            if (!water)
+            {
+                // The player may be over a channel with no legal step-off. Verify the
+                // original boarding spot again before returning the rider there.
+                var hits = Physics.RaycastAll(boardingPoint + Vector3.up * .45f, Vector3.down,
+                    1.2f, ~0, QueryTriggerInteraction.Ignore);
+                System.Array.Sort(hits, (a,b) => a.distance.CompareTo(b.distance));
+                foreach (var hit in hits)
+                {
+                    var c = hit.collider;
+                    if (c.transform.IsChildOf(_rig.transform) || c.transform.IsChildOf(transform)) continue;
+                    if (hit.normal.y < .82f || c.attachedRigidbody || c.GetComponentInParent<ToxicRiverRuntime>()
+                        || c.GetComponentInParent<VehicleRuntime>()) return false;
+                    var feet = hit.point + Vector3.up * .1f;
+                    if (Physics.CheckCapsule(feet + Vector3.up*.29f, feet + Vector3.up*1.74f,
+                        .28f, ~0, QueryTriggerInteraction.Ignore)) return false;
+                    point = feet;
+                    _rig.transform.rotation = boardingRotation;
+                    Debug.Log("ZIPTIDE: RIDER_RETURN id=" + vehicleId);
+                    return true;
+                }
+                return false;
+            }
             transform.SetPositionAndRotation(dock,dockRotation);
             _state.position=dock;
             _state.speed=0;
@@ -701,10 +740,10 @@ namespace Ziptide.Ship
                     if (col == null || col.transform.IsChildOf(transform)) continue;
                     if (_rig != null && col.transform.IsChildOf(_rig.transform)) continue;
                     if (col.GetComponentInParent<ToxicRiverRuntime>() != null) continue;
-                    if(!water){position=hit.point+Vector3.up*.10f;return true;}
+                    if (col.GetComponentInParent<VehicleRuntime>()) continue;
                     // Reject the continuous mudflat beneath the visible water, even when its
                     // collider is close enough to look like an ordinary step down.
-                    if (water.HasChannel && water.Accepts(hit.point) && hit.point.y < dock.y - .45f) continue;
+                    if (water && water.HasChannel && water.Accepts(hit.point) && hit.point.y < dock.y - .45f) continue;
                     if(hit.normal.y<.82f || hit.point.y>transform.position.y+1f ||
                        hit.point.y<transform.position.y-1.2f || col.attachedRigidbody) continue;
                     var feet=hit.point + Vector3.up*.10f;

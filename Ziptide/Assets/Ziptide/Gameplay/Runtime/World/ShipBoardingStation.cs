@@ -28,6 +28,9 @@ namespace Ziptide.Gameplay
 
         [Tooltip("Boarding panel position, local to the hull root (outside, by the door).")]
         [SerializeField] private Vector3 doorLocalPos = new Vector3(-3.2f, 0.2f, 0f);
+        // Teleport-only rooms, relative to the cockpit. Defaults are the original placement.
+        [SerializeField] private Vector3 quartersLocalOffset = new Vector3(0f, 0f, -5.4f);
+        [SerializeField] private Vector3 hangarLocalOffset = new Vector3(3.4f, 0f, -5.4f);
 
         private static readonly Color PanelColor = new Color(0.16f, 0.40f, 0.50f);
         private static readonly Color PanelHot = new Color(0.25f, 0.62f, 0.75f);
@@ -45,6 +48,13 @@ namespace Ziptide.Gameplay
             doorLocalPos = doorPos;
         }
 
+        /// <summary>Edit-time wiring for hulls whose interior has no room for the quarters/hangar beside the cockpit.</summary>
+        public void ConfigureRooms(Vector3 quartersOffset, Vector3 hangarOffset)
+        {
+            quartersLocalOffset = quartersOffset;
+            hangarLocalOffset = hangarOffset;
+        }
+
         private void Awake()
         {
             BuildBoardingPanel();
@@ -57,7 +67,7 @@ namespace Ziptide.Gameplay
             ShipRefit.Apply(gameObject);
             var hangar = new GameObject("HangarBay");
             hangar.transform.SetParent(transform, false);
-            hangar.transform.localPosition = cockpitLocalPos + new Vector3(3.4f, 0f, -5.4f);
+            hangar.transform.localPosition = cockpitLocalPos + hangarLocalOffset;
             hangar.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
             hangar.AddComponent<HangarBayRuntime>().shipRoot = gameObject;
         }
@@ -68,7 +78,7 @@ namespace Ziptide.Gameplay
         {
             // The room itself is host-agnostic (QuartersRoom) — the ship just parks one aft and adds
             // the two teleports. The PvP pre-round locker reuses the same component (architect's seam).
-            Vector3 roomLocal = cockpitLocalPos + new Vector3(0f, 0f, -5.4f);
+            Vector3 roomLocal = cockpitLocalPos + quartersLocalOffset;
             var room = new GameObject("Quarters");
             room.transform.SetParent(transform, false);
             room.transform.localPosition = roomLocal;

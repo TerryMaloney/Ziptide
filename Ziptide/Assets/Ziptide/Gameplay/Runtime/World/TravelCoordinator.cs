@@ -158,6 +158,10 @@ namespace Ziptide.Gameplay
         private IEnumerator TravelCoroutine(string sceneName, Vector3? gatePos, bool skipGate)
         {
             _travelling = true;
+            // The seated key unlocks the presentation. Never gate the load or inventory restore.
+            var travelProfile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
+            if (travelProfile == null || !travelProfile.HasFlag(Ziptide.Core.ZiptideFlags.KEY_SEATED))
+                skipGate = true;
             // Lane descent already has an atmosphere arrival. Only one visual owner per crossing.
             if (SceneManager.GetActiveScene().name==Ziptide.Core.ZiptideConstants.SceneSpaceLane &&
                 sceneName==Ziptide.Core.ZiptideConstants.SceneToxicCity) skipGate=true;

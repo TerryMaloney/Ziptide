@@ -1,3 +1,7 @@
+## Pilot 28C | 20 December 2026
+
+Start from b5885e8f. 28B tested on Quest, see docs/pilot28/QUEST_28B.md. Ported Claude's seven files from the read-only handoff, retaining W000 family QA gating and redirecting probe captures to Library. Confirmed default boarding offsets, collision proxy renderer filter and discovery collider exclusion in source. Regress other scenes before release. Ground support and safety now share one query, vehicle exits check dry clearance and recover to validated boarding position for non-boats, mounted river exposure is suppressed and the travel crest requires a seated key. W000 and synthetic overhead support checks passed in editor. No headset acceptance for 28C. Inspect C:/ZiptideAI/FamilyQA/Pilot28C for build evidence. Remaining work and ship design in docs/pilot28. No auto-install.
+
 ## Pilot 27C | 2026-12-18 | local editor checkpoint
 
 - W000_DriftIn exported from saved scene with 51 boxes including BerthBay. Verified identical copy in Ziptide/Builds/sessions/20261218-130309-313-dbad2d/editor-W000_DriftIn.json beside editor-ToxicCity.json.
