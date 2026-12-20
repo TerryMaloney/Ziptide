@@ -21,17 +21,14 @@ def main():
     # pass can therefore disagree with the exact files about to be committed.
     paths = subprocess.check_output(
         ["git", "ls-files", "-z", "--", GATE, ASSETS + "Content/City",
-         ASSETS + "Content/Worlds/Packs", ASSETS + "Scenes"], cwd=ROOT)
-    selected = [p for p in paths.split(b"\0") if p.endswith((b".asset", b".unity")) or p == GATE.encode()]
+         ASSETS + "Content/Worlds/Packs", ASSETS + "Scenes", "Ziptide/Assets/Scenes",
+         "Ziptide/ProjectSettings/EditorBuildSettings.asset"], cwd=ROOT)
+    # Transfer routes depend on serialized components and destination GUIDs.
+    # Check out actual index blobs so uncommitted local changes cannot supply proof.
+    files = [p for p in paths.split(b"\0")
+             if p.endswith((b".asset", b".asset.meta", b".unity")) or p == GATE.encode()]
     with tempfile.TemporaryDirectory(prefix="ziptide-levels-") as tmp:
         stage = Path(tmp)
-        # The gate only uses scene names, never their contents.
-        for path in selected:
-            if path.endswith(b".unity"):
-                scene = stage / path.decode()
-                scene.parent.mkdir(parents=True, exist_ok=True)
-                scene.touch()
-        files = [p for p in selected if not p.endswith(b".unity")]
         subprocess.run(["git", "checkout-index", "--prefix=" + stage.as_posix() + "/",
                         "-z", "--stdin"], input=b"\0".join(files) + b"\0", cwd=ROOT, check=True)
         staged = check(stage, "index")

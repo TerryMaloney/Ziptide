@@ -129,9 +129,8 @@ namespace Ziptide.Gameplay
         private string ResumeLocomotion()
         {
             int repaired = 0;
-            repaired += Resume(GetComponentsInChildren<ActionBasedContinuousMoveProvider>(true));
-            repaired += Resume(GetComponentsInChildren<ActionBasedContinuousTurnProvider>(true));
-            repaired += Resume(GetComponentsInChildren<ActionBasedSnapTurnProvider>(true));
+            if (!Ziptide.Core.FlightSignals.Piloting && !Ziptide.Core.FlightSignals.Driving) repaired += Resume(GetComponentsInChildren<ActionBasedContinuousMoveProvider>(true));
+            TurnModeCore.ApplySmoothOnlyWhenReady(transform);
             return repaired > 0 ? "locomotion(" + repaired + ") " : string.Empty;
         }
 

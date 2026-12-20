@@ -17,10 +17,8 @@ namespace Ziptide.Tests.EditMode
         {
             Vector3 blade = MeleeGripCore.BladeDirectionInHandSpace(MeleeGripCore.BladeRakeDegrees);
 
-            Assert.Greater(blade.y, 0.5f,
-                "the tip must rise clearly above the hand - a blade along the grip axis is an aimed barrel");
-            Assert.Greater(blade.z, 0.5f,
-                "it still points forward; this is a raised sword, not a raised flag");
+            Assert.AreEqual(20f, Mathf.Atan2(blade.y, blade.z) * Mathf.Rad2Deg, .01f);
+            Assert.Greater(blade.z, .93f, "Tip must lead the hand");
             Assert.AreEqual(0f, blade.x, 1e-5f, "no sideways lean - the rake is pitch only");
         }
 

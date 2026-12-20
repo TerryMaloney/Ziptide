@@ -36,6 +36,7 @@ namespace Ziptide.Gameplay
             var chassis = ShipChassisPreset.Find(chassisId);
 
             ApplyProportions(shipRoot.transform, chassis);
+            ShapeHull(shipRoot.transform);
             ApplyLivery(shipRoot, profile);
             ApplyDecals(shipRoot.transform, profile);
             ApplyNameplate(shipRoot.transform, profile, chassis);
@@ -44,6 +45,68 @@ namespace Ziptide.Gameplay
         }
 
         // ── Chassis proportions (six silhouettes on one skeleton) ────────────
+        // Reuse the existing paint, fittings and collision volumes. The mesh is shared
+        // by all ships of one profile and released with the last scene using it.
+        private static readonly Mesh[] Sections = new Mesh[4];
+        private static void ShapeHull(Transform root)
+        {
+            if (root.Find("HeroLook")) return;
+            int count=0;
+            foreach (Transform part in root)
+            {
+                var id=part.name;
+                int kind=id=="Nose_Tip" || id=="Fuselage_Bow" ? 1 :
+                    id=="Cab" || id=="Cab_Roof" || id.StartsWith("Cab_Glass") ? 2 :
+                    id.StartsWith("Fuselage_") || id=="DorsalSpine" ? 0 :
+                    id.StartsWith("RoofMachinery_") || id.StartsWith("Radiator_") ||
+                    id.StartsWith("NoseCheek_") || id.StartsWith("Hatch_") ? 3 : -1;
+                if (kind<0 || !part.TryGetComponent<MeshFilter>(out var filter)) continue;
+                if (!Sections[kind]) Sections[kind]=MakeSection(kind);
+                filter.sharedMesh=Sections[kind];
+                count++;
+            }
+            Debug.Log("ZIPTIDE: HULL_PANELS count="+count);
+        }
+
+        private static Mesh MakeSection(int kind)
+        {
+            var v=new System.Collections.Generic.List<Vector3>();
+            var t=new System.Collections.Generic.List<int>();
+            Vector3 Point(int level,int k)
+            {
+                float z=level==0?-.5f:level==1?-.38f:level==2?.35f:.5f;
+                float w=level==0?.87f:level==3?.9f:1f;
+                float top=kind==2?.32f:.4f;
+                float x=k==0||k==7?.5f:k==1?top:k==2?-top:k==3||k==4?-.5f:k==5?-.34f:.34f;
+                float y=k==0||k==3?.28f:k==1||k==2?.5f:k==4||k==7?-.3f:-.5f;
+                if(kind==1 && level>=2){ w*=level==2?.87f:.76f; y-=.065f; }
+                if(kind==2 && level==3 && y>0) z-=.08f;
+                return new Vector3(x*w,y*w,z);
+            }
+            void Tri(Vector3 a, Vector3 b, Vector3 c)
+            {
+                int i=v.Count; v.Add(a);v.Add(b);v.Add(c);
+                t.Add(i);t.Add(i+1);t.Add(i+2);
+            }
+            for(int k=0;k<8;k++)
+            {
+                int n=(k+1)%8;
+                for(int j=0;j<3;j++)
+                {
+                    Tri(Point(j,k),Point(j,n),Point(j+1,k));
+                    Tri(Point(j,n),Point(j+1,n),Point(j+1,k));
+                }
+                if(k>0 && k<7)
+                {
+                    Tri(Point(0,0),Point(0,n),Point(0,k));
+                    Tri(Point(3,0),Point(3,k),Point(3,n));
+                }
+            }
+            var mesh=new Mesh{name="Salvage section "+kind};
+            mesh.SetVertices(v); mesh.SetTriangles(t,0); mesh.RecalculateNormals();
+            return mesh;
+        }
+
         private static void ApplyProportions(Transform root, ShipChassisPreset c)
         {
             foreach (var name in FuselageParts)

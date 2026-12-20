@@ -15,7 +15,7 @@ MonoBehaviour:
   id: witness_mite
   displayName: 
   archetype: 0
-  maxHealth: 10
+  maxHealth: 4
   moveSpeed: 3.5
   damage: 2
   biomeId: mirror_flats
@@ -23,3 +23,4 @@ MonoBehaviour:
   - resourceId: prism
     amount: 1
   shockable: 1
+  statScaleVersion: 1

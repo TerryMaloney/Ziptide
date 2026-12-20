@@ -33,6 +33,38 @@ namespace Ziptide.Ship
         private FlightYawLatch _yawLatch;
         private bool _riding;
         private float _restY;
+        private SkiffWaterLockRuntime water;
+        [SerializeField] private Transform workboat;
+        public void UseWorkboat(Transform hull) { workboat=hull; }
+        public bool IsWorkboat => workboat && water;
+        internal bool OnCanal => water && water.HasChannel;
+        internal float RestY => _restY;
+        internal void RestoreSupportedPose(Vector3 point,Quaternion rotation)
+        {
+            if(OnCanal) point.y=_restY;
+            transform.SetPositionAndRotation(point,rotation);
+            _state.position=point;
+            _state.yawDeg=rotation.eulerAngles.y;
+            _state.speed=0;
+            if(_riding && _rig) FollowSeat();
+        }
+        private Vector3 RiderEye => IsWorkboat ? workboat.localPosition+V(0,1.32f,-.95f)
+                                                : SeatLocalPosition()+Vector3.up*.86f;
+
+        // Sample the complete footprint, including the stern step. A failed turn must
+        // still allow reversing and a failed translation must still allow steering.
+        public bool HullFits(Vector3 center,float yaw)
+        {
+            if (!water || !water.HasChannel) return false;
+            var q=Quaternion.Euler(0,yaw,0);
+            for(int x=-1;x<=1;x++)
+                for(int z=-4;z<=4;z++)
+                    if(!water.ContainsHullPoint(center+q*V(1.62f*x,0,1.0625f*z)))return false;
+            return true;
+        }
+        private Vector3 dock, boardingPoint;
+        private Quaternion dockRotation, boardingRotation;
+        private bool hasBoardingPoint;
         private float _nextEdgeLog;
         private float _steerSmoothed;
         private float _lastVehicleYaw;
@@ -47,6 +79,7 @@ namespace Ziptide.Ship
         public string VehicleId => vehicleId;
         public VehicleArchetype Archetype => _def != null ? _def.archetype : VehicleArchetype.Skiff;
         public bool IsRiding => _riding;
+        public bool RidePaused => _playerMenu != null && _playerMenu.IsOpen;
 
         public void Configure(string id)
         {
@@ -88,6 +121,9 @@ namespace Ziptide.Ship
             if (_def == null) Debug.LogWarning("ZIPTIDE: VEHICLE_DEF_MISSING id=" + vehicleId);
             _params = ParamsFrom(_def);
             _restY = transform.position.y;
+            dock = transform.position;
+            dockRotation = transform.rotation;
+            if (vehicleId=="tide_skiff") water=GetComponent<SkiffWaterLockRuntime>();
             CreateActions();
             BuildVisualAndPanels();
         }
@@ -151,20 +187,20 @@ namespace Ziptide.Ship
         private void BuildVisualAndPanels()
         {
             Transform existing = transform.Find(VisualRootName);
-            if (existing != null) Destroy(existing.gameObject);
-            Transform visual = new GameObject(VisualRootName).transform;
+            if (!IsWorkboat && existing != null) Destroy(existing.gameObject);
+            Transform visual = IsWorkboat ? existing : new GameObject(VisualRootName).transform;
             visual.SetParent(transform, false);
 
             VehicleArchetype archetype = _def != null ? _def.archetype : VehicleArchetype.Skiff;
             VehicleVisualProfile profile = VehiclePresentationCore.Resolve(archetype);
-            switch (archetype)
+            if (!IsWorkboat) switch (archetype)
             {
                 case VehicleArchetype.Hoverbike: BuildHoverbike(visual, profile); break;
                 case VehicleArchetype.DrillCrawler: BuildCrawler(visual, profile); break;
                 case VehicleArchetype.Skiff: BuildSkiff(visual, profile); break;
                 default: BuildUtility(visual, profile); break;
             }
-            BuildSeatAndControls(visual, profile, archetype);
+            if (!IsWorkboat) BuildSeatAndControls(visual, profile, archetype);
             BuildMountAffordance(profile);
 
             GameObject labelGo = new GameObject("RideLabel");
@@ -185,24 +221,84 @@ namespace Ziptide.Ship
                 + " mount=seat_affordance steer=smooth dismount=X");
         }
 
-        private static void BuildSkiff(Transform root, VehicleVisualProfile p)
+        // Unit hull; keep the existing primitive collision and helm frame. Shared across rides.
+        private static Mesh _salvageHull;
+        public static Mesh SalvageHull()
         {
-            Part(root, "SkiffHull", PrimitiveType.Cube, V(0, .34f, 0), V(1.25f, .34f, 2.35f), V0, p.Body, true);
+            if (_salvageHull) return _salvageHull;
+            var points=new System.Collections.Generic.List<Vector3>();
+            var indices=new System.Collections.Generic.List<int>();
+            Vector3[] Ring(float z,float w,float lip)
+            {
+                return new[]{V(-w,lip,z),V(w,lip,z),V(w*.91f,-.17f,z),
+                    V(w*.58f,-.5f,z),V(-w*.58f,-.5f,z),V(-w*.91f,-.17f,z)};
+            }
+            var rings=new[]{Ring(-.55f,.42f,.52f),Ring(-.36f,.5f,.51f),
+                Ring(.18f,.5f,.51f),Ring(.42f,.41f,.72f),Ring(.61f,.12f,.99f)};
+            void Tri(Vector3 a,Vector3 b,Vector3 c)
+            {
+                int n=points.Count;
+                points.Add(a); points.Add(b); points.Add(c);
+                indices.Add(n); indices.Add(n+1); indices.Add(n+2);
+            }
+            for(int k=0;k<6;k++)
+            {
+                int next=(k+1)%6;
+                for(int j=1;j<rings.Length;j++)
+                {
+                    var a=rings[j-1]; var b=rings[j];
+                    Tri(a[k],b[k],a[next]); Tri(a[next],b[k],b[next]);
+                }
+                if(k>0 && k<5)
+                {
+                    Tri(rings[0][0],rings[0][k],rings[0][next]);
+                    Tri(rings[4][0],rings[4][next],rings[4][k]);
+                }
+            }
+            _salvageHull=new Mesh{name="Quay salvage / hard chine"};
+            _salvageHull.SetVertices(points);
+            _salvageHull.SetTriangles(indices,0);
+            _salvageHull.RecalculateNormals();
+            return _salvageHull;
+        }
+
+        private Animation _crane;
+        internal void CelebrateQuayRun()
+        {
+            if (_crane && _crane.clip) _crane.Play(_crane.clip.name);
+        }
+
+        private void BuildSkiff(Transform root, VehicleVisualProfile p)
+        {
+            var model=Resources.Load<GameObject>("Vehicles/SalvageSkiffView");
+            if (model && vehicleId=="tide_skiff")
+            {
+                var view=Instantiate(model,root,false);
+                _crane=view.GetComponentInChildren<Animation>();
+                var body=new GameObject("SkiffHull");
+                body.transform.SetParent(root,false);
+                var box=body.AddComponent<BoxCollider>();
+                box.center=V(0,.34f,0);
+                box.size=V(1.25f,.34f,2.35f);
+                return;
+            }
+            var hull=Part(root, "SkiffHull", PrimitiveType.Cube, V(0, .34f, 0), V(1.25f, .34f, 2.35f), V0, p.Body, true);
+            hull.GetComponent<MeshFilter>().sharedMesh=SalvageHull();
             Part(root, "Deck", PrimitiveType.Cube, V(0, .57f, -.05f), V(1.02f, .12f, 1.72f), V0, Darken(p.Body), false);
             for (int side = -1; side <= 1; side += 2)
             {
                 string tag = side < 0 ? "L" : "R";
-                Part(root, "Pontoon_" + tag, PrimitiveType.Cube, V(side * .82f, .20f, -.05f),
-                    V(.28f, .25f, 2.62f), V(0, side * -2f, 0), p.Body, false);
-                Part(root, "ProwBlade_" + tag, PrimitiveType.Cube, V(side * .55f, .37f, 1.25f),
-                    V(.42f, .22f, .72f), V(-12f, side * -12f, side * 4f), p.Accent, false);
+                Part(root, "Pontoon_" + tag, PrimitiveType.Cube, V(side * .618f, .24f, -.05f),
+                    V(.12f, .17f, 2.14f), V(0, side * -2f, side*36f), new Color(.08f,.84f,.85f), false);
+                Part(root, "ProwBlade_" + tag, PrimitiveType.Cube, V(side * .34f, .51f, 1.12f),
+                    V(.09f, .22f, .72f), V(-12f, side * -32f, side * 4f), new Color(.85f,.43f,.12f), false);
                 Part(root, "Rail_" + tag, PrimitiveType.Cube, V(side * .57f, .86f, 0),
                     V(.06f, .38f, 1.45f), V0, p.Accent, false);
             }
             Part(root, "EngineBlock", PrimitiveType.Cube, V(0, .62f, -1.02f), V(.78f, .52f, .55f), V0, Darken(p.Body), false);
             Part(root, "FanRing", PrimitiveType.Cylinder, V(0, .72f, -1.35f), V(.48f, .12f, .48f), V(90, 0, 0), p.Accent, false);
             Part(root, "FanHub", PrimitiveType.Cylinder, V(0, .72f, -1.43f), V(.18f, .10f, .18f), V(90, 0, 0), p.Glow, false);
-            Part(root, "BowLamp", PrimitiveType.Sphere, V(0, .48f, 1.42f), Vector3.one * .13f, V0, p.Glow, false);
+            Part(root, "BowLamp", PrimitiveType.Sphere, V(-.42f, .65f, .92f), Vector3.one * .13f, V0, new Color(1f,.65f,.21f), false);
             Part(root, "CargoRack", PrimitiveType.Cube, V(0, .83f, -.62f), V(.82f, .08f, .52f), V0, p.Accent, false);
         }
 
@@ -279,9 +375,27 @@ namespace Ziptide.Ship
         private void BuildSeatAndControls(Transform root, VehicleVisualProfile p, VehicleArchetype archetype)
         {
             Vector3 seat = SeatLocalPosition();
-            Part(root, "Seat", PrimitiveType.Cube, seat, V(.52f, .16f, .56f), V(-5, 0, 0), Darken(p.Body), false);
-            Part(root, "SeatBack", PrimitiveType.Cube, seat + V(0, .35f, -.24f), V(.52f, .62f, .12f), V(-8, 0, 0), Darken(p.Body), false);
+            var kit=FoundryShell.At(root,seat);
+            for(int side=-1;side<=1;side+=2)
+            {
+                Vector3 P(float x,float y,float z)=>new Vector3(x*side,y,z);
+                kit.Drum(0,P(.39f,.03f,-.24f),P(.43f,.25f,.71f),.078f);
+                kit.Drum(1,P(.43f,.25f,.71f),P(.19f,.38f,.76f),.058f);
+                kit.Drum(2,P(.37f,.31f,.66f),P(.21f,.397f,.69f),.013f);
+                kit.Drum(0,P(.32f,.18f,.47f),P(.27f,.45f,.44f),.027f);
+                kit.Drum(1,P(.29f,.33f,.45f),P(.27f,.45f,.44f),.036f);
+            }
+            kit.Drum(0,V(0,.30f,.78f),V(0,.415f,.62f),.155f);
+            kit.Drum(1,V(0,.415f,.62f),V(0,.425f,.605f),.132f);
+            kit.Drum(0,V(0,.425f,.605f),V(0,.434f,.592f),.116f);
+            kit.Drum(2,V(0,.434f,.592f),V(0,.44f,.58f),.062f);
+            kit.Seal();
+            if (!_crane)
+            {
+            Part(root, "Seat", PrimitiveType.Sphere, seat, V(.52f, .16f, .56f), V(-5, 0, 0), Darken(p.Body), false);
+            Part(root, "SeatBack", PrimitiveType.Sphere, seat + V(0, .35f, -.24f), V(.52f, .62f, .12f), V(-8, 0, 0), Darken(p.Body), false);
 
+            }
             if (archetype == VehicleArchetype.Hoverbike)
             {
                 // Split grips leave the central forward view open instead of one large blue crossbar.
@@ -302,9 +416,10 @@ namespace Ziptide.Ship
             _mountAffordance = GameObject.CreatePrimitive(PrimitiveType.Cube);
             _mountAffordance.name = "MountGrip";
             _mountAffordance.transform.SetParent(transform, false);
-            _mountAffordance.transform.localPosition = seat + V(-.46f, .20f, .04f);
+            _mountAffordance.transform.localPosition = IsWorkboat ? workboat.localPosition+V(-.78f,.95f,-.95f) : seat + V(-.46f, .20f, .04f);
             _mountAffordance.transform.localScale = V(.16f, .12f, .22f);
-            Paint(_mountAffordance, p.Glow);
+            if (_crane) _mountAffordance.GetComponent<MeshRenderer>().enabled=false;
+            else Paint(_mountAffordance, p.Glow);
 
             UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable interactable = _mountAffordance.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>();
             XRInteractionManager manager = Object.FindObjectOfType<XRInteractionManager>();
@@ -327,6 +442,7 @@ namespace Ziptide.Ship
             return go;
         }
 
+        private Vector3 _eyeOffset;
         private void Mount()
         {
             if (_riding) return;
@@ -341,6 +457,11 @@ namespace Ziptide.Ship
             };
             _yawLatch = new FlightYawLatch { Armed = true };
             _steerSmoothed = 0f;
+            boardingPoint = _rig.transform.position;
+            var trackedEye = _rig.GetComponentInChildren<Camera>(true);
+            if (trackedEye) boardingPoint += Vector3.ProjectOnPlane(trackedEye.transform.position - boardingPoint, Vector3.up);
+            boardingRotation=_rig.transform.rotation;
+            hasBoardingPoint=true;
             SuspendLocomotion(_rig);
             CharacterController cc = _rig.GetComponent<CharacterController>();
             if (cc != null) cc.enabled = false;
@@ -348,7 +469,11 @@ namespace Ziptide.Ship
             AlignHeadToVehicleForward();
             _lastVehicleYaw = transform.eulerAngles.y;
             SetActionsEnabled(true);
+            var eyes=_rig.GetComponentInChildren<Camera>(true);
+            _eyeOffset=eyes ? transform.InverseTransformVector(eyes.transform.position-_rig.transform.position) : Vector3.up;
+            Ziptide.Core.FlightSignals.Driving=true;
             _riding = true;
+            if(_rig.TryGetComponent<PlayerAvatarRig>(out var avatar)) avatar.SkiffSeated=Archetype==VehicleArchetype.Skiff;
             if (_mountAffordance != null) _mountAffordance.SetActive(false);
             if (_label != null) _label.text = "X STEP OFF\nL DRIVE  R STEER  A/L3 BOOST";
             Debug.Log("ZIPTIDE: VEHICLE_MOUNT id=" + vehicleId + " maxSpeed=" + _params.maxSpeed
@@ -360,19 +485,22 @@ namespace Ziptide.Ship
         {
             if (!_riding) return;
             Vector3 dismountPosition = transform.position;
-            if (_rig != null && !TryFindSafeDismount(out dismountPosition))
+            if (_rig != null && !TryFindSafeDismount(out dismountPosition) && !RecallSkiff(out dismountPosition))
             {
                 if (_label != null) _label.text = "REACH SOLID GROUND\nBEFORE STEPPING OFF";
                 Debug.Log("ZIPTIDE: VEHICLE_DISMOUNT_BLOCKED id=" + vehicleId + " reason=no_safe_ground");
                 return;
             }
 
+            if(_riding && _rig && _rig.TryGetComponent<PlayerAvatarRig>(out var avatar)) avatar.SkiffSeated=false;
+            if(_riding) Ziptide.Core.FlightSignals.Driving=false;
             _riding = false;
             SetActionsEnabled(false);
             if (_rig != null)
             {
                 CharacterController cc = _rig.GetComponent<CharacterController>();
-                _rig.transform.position = dismountPosition;
+                if (water) Ziptide.Gameplay.ShipBoardingStation.PlaceTrackedRig(_rig.transform, dismountPosition);
+                else _rig.transform.position = dismountPosition;
                 if (cc != null) cc.enabled = true;
             }
             ResumeLocomotion();
@@ -398,6 +526,13 @@ namespace Ziptide.Ship
                 return;
             }
 
+            // The water lock nudges the real hull in FixedUpdate. Preserve that correction
+            // and consume contact steering exactly once before integrating the next frame.
+            if (Ziptide.Core.CanalRide.Hull==transform)
+            {
+                _state.position=transform.position;
+                _state.yawDeg+=Ziptide.Core.CanalRide.TakeYaw(transform);
+            }
             Vector2 left = _leftStick.ReadValue<Vector2>();
             Vector2 right = _rightStick.ReadValue<Vector2>();
             // The shared input shaper still owns throttle/strafe/deadzones. Vehicle yaw is deliberately
@@ -411,7 +546,20 @@ namespace Ziptide.Ship
             bool boost = _boostL3.IsPressed() || _boostA.IsPressed();
             FlightState proposed = FlightModel.Tick(_state, _params, frame.Throttle, 0f, frame.Strafe, boost, Time.deltaTime);
 
-            if (TryGroundYAt(proposed.position, out float groundY))
+            // Canal boats use the authored afloat datum. An overpass is never a support surface.
+            if (water && water.HasChannel)
+            {
+                if (IsWorkboat && !HullFits(proposed.position,proposed.yawDeg))
+                {
+                    if(!HullFits(transform.position,proposed.yawDeg)) proposed.yawDeg=transform.eulerAngles.y;
+                    proposed.position=transform.position;
+                    proposed.speed=0f;
+                }
+                if (!water.ConstrainStep(transform.position, ref proposed.position, _restY))
+                    proposed.speed = 0f;
+                _state=proposed;
+            }
+            else if (TryGroundYAt(proposed.position, out float groundY))
             {
                 proposed.position.y = groundY + (_def != null ? _def.hoverHeight : .6f);
                 _state = proposed;
@@ -446,6 +594,8 @@ namespace Ziptide.Ship
 
         private void ForceDismount()
         {
+            if(_riding && _rig && _rig.TryGetComponent<PlayerAvatarRig>(out var avatar)) avatar.SkiffSeated=false;
+            if(_riding) Ziptide.Core.FlightSignals.Driving=false;
             _riding = false;
             SetActionsEnabled(false);
             if (_rig != null)
@@ -479,11 +629,12 @@ namespace Ziptide.Ship
             float currentVehicleYaw = transform.eulerAngles.y;
             _rig.transform.rotation = CarryRigYaw(_rig.transform.rotation, _lastVehicleYaw, currentVehicleYaw);
             _lastVehicleYaw = currentVehicleYaw;
-            _rig.transform.position = transform.TransformPoint(SeatLocalPosition());
+            _rig.transform.position = transform.TransformPoint(RiderEye-_eyeOffset);
         }
 
         private Vector3 SeatLocalPosition()
         {
+            if (IsWorkboat) return workboat.localPosition + V(0,.48f,-1.05f);
             return _def != null ? _def.seatLocalPos : V(0, .55f, -.2f);
         }
 
@@ -512,9 +663,29 @@ namespace Ziptide.Ship
             return false;
         }
 
+        private bool RecallSkiff(out Vector3 point)
+        {
+            point=transform.position;
+            if (!water || !hasBoardingPoint || !_rig) return false;
+            transform.SetPositionAndRotation(dock,dockRotation);
+            _state.position=dock;
+            _state.speed=0;
+            _rig.transform.rotation=boardingRotation;
+            point = boardingPoint;
+            var landing = transform.parent ? transform.parent.Find("SkiffLanding") : null;
+            if (landing)
+            {
+                Vector3 at = landing.TransformPoint(new Vector3(0, .5f, 0)) + Vector3.up * .06f;
+                if (!Physics.CheckCapsule(at + Vector3.up*.31f, at + Vector3.up*1.76f,
+                    .30f, ~0, QueryTriggerInteraction.Ignore)) point = at;
+            }
+            Debug.Log("ZIPTIDE: SKIFF_RECALL dock="+dock+" rider="+point);
+            return true;
+        }
+
         private bool TryFindSafeDismount(out Vector3 position)
         {
-            Vector3[] offsets =
+            Vector3[] offsets = IsWorkboat ? new[]{-transform.right*2.85f,transform.right*2.85f} : new Vector3[]
             {
                 -transform.right * 1.6f, transform.right * 1.6f,
                 -transform.forward * 1.8f, transform.forward * 1.8f,
@@ -530,7 +701,16 @@ namespace Ziptide.Ship
                     if (col == null || col.transform.IsChildOf(transform)) continue;
                     if (_rig != null && col.transform.IsChildOf(_rig.transform)) continue;
                     if (col.GetComponentInParent<ToxicRiverRuntime>() != null) continue;
-                    position = hit.point + Vector3.up * .10f;
+                    if(!water){position=hit.point+Vector3.up*.10f;return true;}
+                    // Reject the continuous mudflat beneath the visible water, even when its
+                    // collider is close enough to look like an ordinary step down.
+                    if (water.HasChannel && water.Accepts(hit.point) && hit.point.y < dock.y - .45f) continue;
+                    if(hit.normal.y<.82f || hit.point.y>transform.position.y+1f ||
+                       hit.point.y<transform.position.y-1.2f || col.attachedRigidbody) continue;
+                    var feet=hit.point + Vector3.up*.10f;
+                    if(Physics.CheckCapsule(feet+Vector3.up*.29f,feet+Vector3.up*1.74f,.28f,
+                        ~0,QueryTriggerInteraction.Ignore)) continue;
+                    position = feet;
                     return true;
                 }
             }

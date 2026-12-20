@@ -1,0 +1,201 @@
+{
+  "schema": "ziptide.forge_lesson_batch/1",
+  "description": "Lessons from Claude's Pilot 27 quality engineering and simulation assignment (Terry's request, 2026-12-18). Proposed for GPT to add to lessons.json; inbox batch, not a lesson store.",
+  "attempts": [
+    {
+      "id": "claude-pilot27-quality-20261218",
+      "startedAt": "2026-12-18",
+      "scope": {
+        "areas": [
+          "verification",
+          "evidence",
+          "gameplay",
+          "performance",
+          "preflight"
+        ],
+        "paths": [
+          "tools/**",
+          "docs/pilot27/**"
+        ]
+      },
+      "consulted": [],
+      "consultedNote": "Checked against the Pilot 26 batch and the inbox batch on claude/forge-lessons. Untracked local inputs are left to P26-05 rather than repeated. GPT's L001 to L008 are not on GitHub, so GPT should check these four against them before adding. External proposal IDs only, not promoted to local canon: CLD-20261218-P26-01, CLD-20261218-P26-02, CLD-20261218-P26-03, CLD-20261218-P26-04, CLD-20261218-P26-05, CLD-20261218-01, CLD-20261218-02, CLD-20261218-03, CLD-20261218-04",
+      "defects": [
+        "checker-roots-narrower-than-writers",
+        "relabelled-evidence",
+        "unreconciled-inventory-ranking",
+        "unsaved-story-item"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "CLD-20261218-P27-01",
+      "attemptId": "claude-pilot27-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "A validator that looks for generated content must search every place the generators save to (and the build list), taken from the writers' code; a narrower search root turns every new location into a false missing-content finding.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "level_invariants_gate searched only Assets/Ziptide/Scenes while ScenePatcherCavern saves W011_Undercroft under Assets/Scenes; reconstruction reproduced D3 exactly (docs/pilot27/PREFLIGHT_FINDINGS.md)",
+          "provenance": {
+            "commit": "a78bd4ea",
+            "branch": "claude/pilot27-quality",
+            "note": "GitHub copy; GPT's local checkout may differ, confirm locally"
+          }
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "verification",
+          "preflight",
+          "scene-generation"
+        ],
+        "paths": [
+          "tools/level_invariants_gate.py",
+          "Ziptide/Assets/Ziptide/Editor/**"
+        ]
+      },
+      "exceptions": [
+        "Vendor and sample folders stay excluded even when they hold a scene of the same name."
+      ],
+      "recommendation": {
+        "action": "derive_search_roots_from_writers",
+        "polarity": "do"
+      },
+      "defectSignature": "checker-roots-narrower-than-writers",
+      "automatedCheck": {
+        "type": "python_test",
+        "ref": "tools/tests/test_level_invariants_gate.py::LevelInvariantsSceneRootTests.test_legacy_scene_root_reproduces_the_five_findings"
+      }
+    },
+    {
+      "id": "CLD-20261218-P27-02",
+      "attemptId": "claude-pilot27-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Every report must state what kind of input it read and be capped by it, so a fixture, an export or telemetry replayed on fixture geometry can never be relabelled as a stronger class of evidence; only a named person's acceptance record, for a named build and named complaints, closes a headset complaint.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "measured_tool",
+          "ref": "Synthetic fixtures only. C:/ZiptideAI/FamilyQA/fixtures27b.log. docs/pilot27/fixtures/evidence/: 10 broken envelopes (fixture claiming headset, telemetry on fixture geometry, acceptance for another build) all rejected",
+          "provenance": {
+            "commit": "a78bd4ea",
+            "branch": "claude/pilot27-quality",
+            "note": "GitHub copy; GPT's local checkout may differ, confirm locally"
+          }
+        },
+        {
+          "kind": "reported",
+          "ref": "Terry's Pilot 27 assignment, 2026-12-18: do not mark any headset complaint accepted through simulation or editor tests"
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "verification",
+          "evidence"
+        ],
+        "paths": [
+          "tools/forge_quality/**",
+          "tools/forge_provenance/**"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "cap_method_by_input_kind",
+        "polarity": "do"
+      },
+      "defectSignature": "relabelled-evidence",
+      "automatedCheck": {
+        "type": "python_test",
+        "ref": "tools/tests/test_forge_quality_gate.py::EvidenceFixtureTests.test_each_broken_envelope_is_rejected_and_each_valid_one_accepted"
+      }
+    },
+    {
+      "id": "CLD-20261218-P27-03",
+      "attemptId": "claude-pilot27-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Before ranking performance fixes, reconcile the inventory to the reported totals; a ranking built on an inventory that explains only part of the cost points the work at the visible part.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "Committed ToxicCity.unity explains 27% of the 1,736 reported renderers and 11,580 of 202,718 triangles; the rest is generated locally (docs/pilot27/PERFORMANCE.md)",
+          "provenance": {
+            "commit": "a78bd4ea",
+            "branch": "claude/pilot27-quality",
+            "note": "GitHub copy; GPT's local checkout may differ, confirm locally"
+          }
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "performance",
+          "verification"
+        ],
+        "paths": [
+          "tools/forge_quality/performance.py",
+          "Ziptide/Assets/Ziptide/Scenes/**"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "reconcile_before_ranking",
+        "polarity": "do"
+      },
+      "defectSignature": "unreconciled-inventory-ranking",
+      "automatedCheck": {
+        "type": "python_test",
+        "ref": "tools/tests/test_forge_quality_gate.py::PerformanceTests.test_inventory_that_does_not_add_up_is_reported"
+      }
+    },
+    {
+      "id": "CLD-20261218-P27-04",
+      "attemptId": "claude-pilot27-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "A story-critical item must be a saved inventory item that survives travel, reload and being dropped; check every accident path, then the autosave that would make the loss permanent.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "InventoryState is in-memory only and SaveBeforeTravel keeps only part of what is carried; the second artifact half cannot be joined (docs/pilot27/JOURNEY.md, items 1 to 3)",
+          "provenance": {
+            "commit": "a78bd4ea",
+            "branch": "claude/pilot27-quality",
+            "note": "GitHub copy; GPT's local checkout may differ, confirm locally"
+          }
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "gameplay",
+          "save",
+          "journey"
+        ],
+        "paths": [
+          "Ziptide/Assets/Ziptide/Gameplay/Runtime/**",
+          "tools/forge_quality/journey.py"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "save_story_items_and_test_accident_paths",
+        "polarity": "do"
+      },
+      "defectSignature": "unsaved-story-item",
+      "automatedCheck": {
+        "type": "python_test",
+        "ref": "tools/tests/test_forge_quality_gate.py::JourneyTests.test_autosave_after_an_accident_is_reported_as_item_loss"
+      }
+    }
+  ]
+}

@@ -131,10 +131,13 @@ namespace Ziptide.Visuals
             int sy = cy * cell + (int)(Hash01(cx, cy, s.seed + 2) * (cell - 1));
             int dx = x - sx, dy = y - sy;
             int d2 = dx * dx + dy * dy;
-            if (d2 > 1) return c;
+            if (d2 > 5) return c;
 
             float brightness = 0.35f + 0.65f * Hash01(cx, cy, s.seed + 3);
-            if (d2 == 1) brightness *= 0.35f; // soft 1px halo
+            float hot=brightness;
+            brightness*=brightness;
+            if(d2>0) brightness*=d2==1?.29f:hot>.84f?.10f/d2:0f;
+            c+=new Color(.06f,.10f,.19f,0)*brightness; // soft 1px halo
             float fade = Mathf.Clamp01((v - s.horizonFade * 0.5f) / Mathf.Max(0.0001f, s.horizonFade));
             return Color.Lerp(c, c + s.tint * brightness, fade);
         }
@@ -172,6 +175,11 @@ namespace Ziptide.Visuals
             float band = Mathf.Sin((v + warp) * Mathf.PI * b.bandCount) * 0.5f + 0.5f;
             band = Smooth01(0.15f, 0.85f, band);
             Color c = Color.Lerp(b.baseColor, b.accentColor, band);
+            float filament=Fbm(u*29f+warp*2f,v*83f+warp*9f,b.seed+17,4);
+            float wisps=Smooth01(.46f,.72f,filament*.75f+band*.25f);
+            c=Color.Lerp(c*.84f,new Color(.92f,.89f,.8f),wisps*.65f);
+            float latitude=Mathf.Abs(v*2-1);
+            c=Color.Lerp(c,new Color(.67f,.84f,1f),.37f*Mathf.Pow(latitude,5));
             float storm = Fbm(u * 9f + 53f, v * 9f + 29f, b.seed + 2, 2);
             if (storm > 0.82f) c = Color.Lerp(c, b.accentColor * 1.25f, (storm - 0.82f) / 0.18f * 0.5f);
             return c;

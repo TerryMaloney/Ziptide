@@ -114,7 +114,7 @@ namespace Ziptide.Gameplay
 
         private static bool _resourcesPreloaded;
 
-        private static ItemDefinition FindDefinition(string itemId)
+        internal static ItemDefinition FindDefinition(string itemId)
         {
             if (_cache.TryGetValue(itemId, out var cached) && cached != null)
                 return cached;
@@ -494,7 +494,38 @@ namespace Ziptide.Gameplay
             var itemRt = go.AddComponent<ItemRuntime>();
             itemRt.Init(def);
 
+            if (Application.isPlaying) DressRelic(go, def.itemId);
             return go;
+        }
+
+        // The grab volume stays unchanged. The two nested rings reappear together in the key.
+        private static void DressRelic(GameObject go, string id)
+        {
+            bool full = id == ArtifactJoinRuntime.KeyItemId;
+            bool outer = full || id == ArtifactJoinRuntime.HalfAItemId;
+            bool inner = full || id == ArtifactJoinRuntime.HalfBItemId;
+            if (!outer && !inner) return;
+            var shell = FoundryShell.At(go.transform, Vector3.zero);
+            var face = Quaternion.Euler(90, 0, 0);
+            var c = Vector3.zero;
+            if (outer)
+            {
+                shell.Lathe(0,c,face,.31f,-.34f,.43f,-.34f,.5f,-.21f,.5f,.21f,.43f,.34f,.31f,.34f);
+                shell.Lathe(1,c,face,.33f,.34f,.293f,.25f,.293f,-.25f,.33f,-.34f);
+                for (int n=0;n<8;n++)
+                {
+                    var v = Quaternion.Euler(0,0,n*45)*Vector3.up*.39f;
+                    shell.Drum(n%2==0?2:1,v-Vector3.forward*.39f,v+Vector3.forward*.39f,.036f);
+                }
+            }
+            if (inner)
+            {
+                if (!full) shell.transform.localScale = Vector3.one*1.5f;
+                shell.Lathe(1,c,face,0,-.27f,.21f,-.27f,.28f,-.16f,.28f,.16f,.21f,.27f,0,.27f);
+                shell.Lathe(2,c,face,0,-.31f,.15f,-.31f,.19f,-.26f,.19f,.26f,.15f,.31f,0,.31f);
+            }
+            shell.Seal();
+            if (shell.GetComponent<MeshRenderer>()) go.GetComponent<MeshRenderer>().enabled = false;
         }
 
         /// <summary>

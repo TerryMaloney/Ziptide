@@ -33,6 +33,11 @@ namespace Ziptide.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void EnsureExists()
         {
+            if (!Application.isEditor && Application.identifier=="com.terrymaloney.ziptest")
+            {
+                var stamp=Resources.Load<TextAsset>("Pilot26Fingerprint");
+                Debug.Log("ZIPTIDE: QA_INPUTS sha256="+(stamp ? stamp.text : "missing")+" guid="+Application.buildGUID);
+            }
             if (!RecoveryRuntimeGate.Allows(RecoveryFeatureId.RuntimeHealthMonitor)) return;
             if (_instance != null) return;
             var go = new GameObject("__RuntimeHealth");
@@ -45,19 +50,79 @@ namespace Ziptide.Core
             if (_instance != null && _instance != this) { Destroy(gameObject); return; }
             _instance = this;
             _stats = new FrameStats(720);
+            OpenFrameTrace();
             _nextReportAt = Time.unscaledTime + ReportEverySeconds;
             SceneManager.sceneLoaded += OnSceneLoaded;
             Debug.Log("ZIPTIDE: HEALTH_READY budgetMs=" + BudgetMs.ToString("F1"));
         }
 
+        // Only in the private QA player. Aggregate every frame without retaining head or hand poses.
+        private System.IO.StreamWriter trace;
+        private string traceWorld;
+        private int frames, misses, lines;
+        private float elapsed, worst;
+
+        private void OpenFrameTrace()
+        {
+            if (Application.identifier != "com.terrymaloney.ziptest" || Application.isEditor ||
+                !ReferenceEquals(RecoveryRuntimeGate.ActiveProfile, RecoveryExposureProfiles.FullDevelopment)) return;
+            try
+            {
+                traceWorld = SceneManager.GetActiveScene().name;
+                string file = "frames-" + System.DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fff") + ".csv";
+                trace = new System.IO.StreamWriter(System.IO.Path.Combine(Application.persistentDataPath, file));
+                trace.WriteLine("buildGuid,world,event,endSec,frameCount,elapsedSec,peakMs,overBudget,budgetMs");
+                Debug.Log("ZIPTIDE: FRAME_TRACE guid=" + Application.buildGUID + " file=" + file);
+            }
+            catch (System.Exception) { CloseTrace(); }
+        }
+
+        private void SampleFrameTrace()
+        {
+            if (trace == null) return;
+            float dt = Time.unscaledDeltaTime;
+            frames++;
+            elapsed += dt;
+            worst = Mathf.Max(worst, dt * 1000f);
+            if (dt * 1000f > BudgetMs) misses++;
+            if (elapsed >= 1f) FlushFrameTrace("sample");
+        }
+
+        private void FlushFrameTrace(string reason)
+        {
+            if (trace == null) return;
+            try
+            {
+                trace.WriteLine(System.FormattableString.Invariant(
+                    $"{Application.buildGUID},{traceWorld},{reason},{Time.unscaledTime:F3},{frames},{elapsed:F4},{worst:F2},{misses},{BudgetMs:F3}"));
+                if (++lines % 5 == 0 || reason != "sample") trace.Flush();
+                frames = misses = 0;
+                elapsed = worst = 0;
+                if (lines >= 43200) CloseTrace();
+            }
+            catch (System.Exception) { CloseTrace(); }
+        }
+
+        private void CloseTrace()
+        {
+            try { trace?.Dispose(); }
+            catch (System.Exception) { }
+            trace = null;
+        }
+
+        private void OnApplicationPause(bool paused) => FlushFrameTrace(paused ? "pause" : "resume");
+
         private void OnDestroy()
         {
+            FlushFrameTrace("end");
+            CloseTrace();
             if (_instance == this) { SceneManager.sceneLoaded -= OnSceneLoaded; _instance = null; }
         }
 
         private void Update()
         {
             _stats.Push(Time.unscaledDeltaTime * 1000f);
+            SampleFrameTrace();
             if (Time.unscaledTime < _nextReportAt) return;
             _nextReportAt = Time.unscaledTime + ReportEverySeconds;
             Report();
@@ -67,13 +132,17 @@ namespace Ziptide.Core
         {
             var census = Census.Take();
             float low1 = _stats.OnePercentLowFps;
+            Debug.Log("ZIPTIDE: PERF_SCENE world="+SceneManager.GetActiveScene().name+" hz="+Screen.currentResolution.refreshRateRatio.value.ToString("F1")+" source=unity_frame_delta");
             Debug.Log("ZIPTIDE: HEALTH fps=" + _stats.AverageFps.ToString("F1") +
                       " low1=" + low1.ToString("F1") +
                       " dropped=" + _stats.DroppedFrames(BudgetMs) + "/" + _stats.Count +
                       " mats=" + census.Materials + " tex=" + census.Textures +
                       " mesh=" + census.Meshes + " clips=" + census.Clips +
                       " memMB=" + census.AllocatedMB);
-            if (low1 > 0f && low1 < SlowOnePercentLowFps)
+            // Keep the loading hitch in HEALTH, but two frames cannot establish a sustained low.
+            if (_stats.Count < 100)
+                Debug.Log("ZIPTIDE: HEALTH_WARMUP frames=" + _stats.Count);
+            else if (low1 > 0f && low1 < SlowOnePercentLowFps)
                 Debug.Log("ZIPTIDE: HEALTH_SLOW low1=" + low1.ToString("F1") +
                           " — sustained budget misses (investigate the current world)");
         }
@@ -81,6 +150,8 @@ namespace Ziptide.Core
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (scene.name == ZiptideConstants.SceneBoot) return;
+            FlushFrameTrace("change");
+            traceWorld = scene.name;
             _stats.Reset();
             StartCoroutine(SweepAfterLoad(scene.name));
         }

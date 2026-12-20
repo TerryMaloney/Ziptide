@@ -33,21 +33,19 @@ namespace Ziptide.Core
     /// pure axis-aligned basis, every single spawn. The authored intent never survived to the
     /// headset once. Hence "this is like the tenth time".
     ///
-    /// THE NUMBER. 70 degrees is too far — that is a blade held like a flag. The working range
-    /// across VR melee is roughly 25-55 degrees off the grip axis; 40 is the middle of it and the
-    /// angle at which the blade reads as continuing the forearm. The pike is a committed two-handed
-    /// thrust weapon, so it stays much flatter: the tip has to LEAD.
+    /// Pilot 26: with a level, neutral grip, point the blade forward and 20 degrees up.
+    /// Track the hand through the swing. The two-handed pike keeps its shallower thrust angle.
     /// </summary>
     public static class MeleeGripCore
     {
         /// <summary>Blade rake above the controller's grip axis, in degrees.</summary>
-        public const float BladeRakeDegrees = 40f;
+        public const float BladeRakeDegrees = 20f;
 
         /// <summary>Thrust weapons stay near the grip line so the point leads the motion.</summary>
         public const float ThrustRakeDegrees = 12f;
 
         /// <summary>Below this the weapon reads as an aimed barrel.</summary>
-        public const float MinUsefulRake = 25f;
+        public const float MinUsefulRake = 18f;
 
         /// <summary>Above this the weapon reads as a flagpole and the tip leaves your view.</summary>
         public const float MaxUsefulRake = 55f;

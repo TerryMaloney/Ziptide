@@ -77,11 +77,23 @@ namespace Ziptide.Gameplay
         private void BuildVisual()
         {
             // A stub drill over the port — enough to read "this is where the ore comes from".
-            var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var shell=FoundryShell.At(transform,Vector3.zero);
+            shell.Lathe(1,Vector3.zero,Quaternion.identity,.39f,0,.4f,.08f,.29f,.18f,.29f,.35f,.26f,.38f);
+            shell.Lathe(0,Vector3.zero,Quaternion.identity,.29f,.68f,.32f,.78f,.3f,.99f,.18f,1.1f,0,1.1f);
+            for(int j=0;j<3;j++){
+                float y=.72f+j*.075f;
+                shell.Lathe(2,Vector3.zero,Quaternion.identity,.29f,y,.327f,y+.01f,.327f,y+.03f,.3f,y+.04f);
+            }
+            for(int side=-1;side<=1;side+=2){
+                shell.Drum(1,new Vector3(side*.27f,.24f,0),new Vector3(side*.36f,.61f,0),.064f);
+                shell.Drum(0,new Vector3(side*.36f,.61f,0),new Vector3(side*.26f,.8f,0),.052f);
+            }
+            shell.Seal();
+            var body = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             body.name = "PortRig";
             body.transform.SetParent(transform, false);
             body.transform.localPosition = new Vector3(0f, 0.55f, 0f);
-            body.transform.localScale = new Vector3(0.5f, 0.9f, 0.5f);
+            body.transform.localScale = new Vector3(0.5f, 0.45f, 0.5f);
             ItemFactory.ApplyURPColor(body, new Color(0.20f, 0.22f, 0.26f));
 
             var drill = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -96,13 +108,13 @@ namespace Ziptide.Gameplay
             _drill = drill.transform;
 
             // 4.1j: a counterweight piston riding the body — the rig breathes while it accrues.
-            var piston = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var piston = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             piston.name = "PortPiston";
             var pc = piston.GetComponent<Collider>();
             if (pc != null) Destroy(pc);
             piston.transform.SetParent(transform, false);
             piston.transform.localPosition = new Vector3(0f, 0.85f, -0.22f);
-            piston.transform.localScale = new Vector3(0.16f, 0.28f, 0.10f);
+            piston.transform.localScale = new Vector3(0.16f, 0.14f, 0.10f);
             ItemFactory.ApplyURPColor(piston, new Color(0.55f, 0.60f, 0.65f));
             _piston = piston.transform;
 

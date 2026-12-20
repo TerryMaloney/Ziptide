@@ -39,6 +39,11 @@ try {
     Write-Host 'Project context: routes and new mechanisms'
     Invoke-Python @('tools/project_context.py', '--check')
 
+    Write-Host 'Game Forge V2: required design coverage and route dependencies'
+    Invoke-Python @('tools/game_forge_gate.py', '--design')
+
+    Invoke-Python @('tools/forge_lessons_gate.py', 'contract-check')
+    Invoke-Python @('tools/forge_lessons_gate.py', 'check')
     Write-Host '[1/3] Factory governance gate'
     Invoke-Python @('tools/factory_governance_gate.py')
 

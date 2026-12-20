@@ -1,0 +1,706 @@
+{
+  "schema": "ziptide.acceptance_matrix.v1",
+  "pilot": "Pilot 26",
+  "about": "Every Pilot 25 complaint, tracked from report to Terry's acceptance. Validate with: python3 tools/forge_provenance_gate.py matrix-check docs/pilot26/acceptance_matrix.json",
+  "baseline_build": {
+    "build_session": "20261217-191134-930-75fe88",
+    "apk_sha256": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1"
+  },
+  "rows": [
+    {
+      "defect_id": "P25-01",
+      "title": "Toxic City boat launches player to map height",
+      "severity": "critical",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "W001_ToxicCity (ring city canal)",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Skiff mounted at its dock; Toxic City layout ring radius 74 m",
+      "action": "Drive the skiff along the canal and steer onto the canal-side bank toward the inner shanty row",
+      "expected_result": "Skiff stays on water, is stopped at the bank, and the player can always dismount or recover to the dock",
+      "actual_result": "Player launched vertically to roof or map height and cannot recover",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 1",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "real_headset",
+      "automated_checks": [
+        {
+          "id": "vehicle.cumulative_climb",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "vehicle.overhead_ground_hazard",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "vehicle.authority_desync",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "vehicle.stranded_height",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "vehicle.recovery_route",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "VehicleRuntime.TryGroundYAt",
+        "VehicleSafetyRuntime",
+        "Resources/Vehicles/tide_skiff.asset",
+        "ToxicCityLayout.asset"
+      ],
+      "headset_evidence_needed": "Logcat tags VEHICLE_VERTICAL_ESCAPE_RECOVER, VEHICLE_EYE_HEIGHT_REPAIRED, VEHICLE_DISMOUNT_BLOCKED during a bank approach"
+    },
+    {
+      "defect_id": "P25-02",
+      "title": "Ziplines intersect buildings",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "W001_ToxicCity (first-hour job zipline)",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "First-hour job zipline reachable",
+      "action": "Ride the job zipline from the plaza to the canal row",
+      "expected_result": "Rider at all four player heights passes clear of every building with 5 cm margin; lands on a floor at least 1.5 m deep",
+      "actual_result": "Cable and rider pass through buildings",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 2",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "real_headset",
+      "automated_checks": [
+        {
+          "id": "traversal.rider_clearance",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "traversal.cable_intersection",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "traversal.landing_depth",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "traversal.fallback_route",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Which zipline Terry rode",
+        "ScenePatcherToxicCity anchor placement"
+      ],
+      "headset_evidence_needed": "A capture of one ride"
+    },
+    {
+      "defect_id": "P25-03",
+      "title": "Climbing wall top-out easy to fall from",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Wall Terry used (to confirm)",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Player at the base of a climbable wall",
+      "action": "Climb to the top and let go",
+      "expected_result": "Player ends standing on the top at least 0.9 m in from the edge without a fall",
+      "actual_result": "Player falls easily at the top",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 3",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "real_headset",
+      "automated_checks": [
+        {
+          "id": "traversal.crest_stability",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "traversal.crest_grip",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "traversal.crest_headroom",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Which wall",
+        "Any local top-out assist"
+      ],
+      "headset_evidence_needed": "Feel of the top-out on headset"
+    },
+    {
+      "defect_id": "P25-04",
+      "title": "SpikeStalker shoots without obvious consequence",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Scene with SpikeStalker (to confirm)",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "SpikeStalker aggroed on the player",
+      "action": "Stand in the line of fire",
+      "expected_result": "A hit produces a visible, audible and haptic consequence within 100 ms and a log line",
+      "actual_result": "Shots land without an obvious consequence",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 4",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "real_headset",
+      "automated_checks": [],
+      "confirm_locally": [
+        "SpikeStalker attack code (not on GitHub)",
+        "What it calls on hit",
+        "Aim target"
+      ],
+      "headset_evidence_needed": "Capture of a hit with audio; ENEMY_HIT_PLAYER log line"
+    },
+    {
+      "defect_id": "P25-05",
+      "title": "Sword orientation regressed",
+      "severity": "critical",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Any scene with the sword",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Sword in reach",
+      "action": "Grab the sword twice, once looking forward and once looking down",
+      "expected_result": "Blade points the same way out of the fist both times, along the forearm",
+      "actual_result": "Sword held at a wrong angle (regressed)",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 5",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "human_visual",
+      "automated_checks": [
+        {
+          "id": "interaction.grip_orientation",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interaction.grip_floating",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Sword item id and kind",
+        "Muzzle child on the mesh",
+        "Which grip writers run"
+      ],
+      "headset_evidence_needed": "MELEE_GRIP_SEMANTIC and BREAKER_BLADE_LIVE_CALIBRATED lines; Terry's eye"
+    },
+    {
+      "defect_id": "P25-06",
+      "title": "Flight controls disappear after interaction",
+      "severity": "critical",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Ship cockpit",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Seated in the cockpit",
+      "action": "Take the helm, then use the controls",
+      "expected_result": "Controls stay visible, in reach and selectable before, during and after flight",
+      "actual_result": "Controls disappear after interaction",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 6",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "real_headset",
+      "automated_checks": [
+        {
+          "id": "interaction.control_disappears",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interaction.lost_reference",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interaction.manager_lost",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interaction.detached",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Pilot 25 cockpit controls (not on GitHub)",
+        "What runs on select"
+      ],
+      "headset_evidence_needed": "Capture at the moment of pressing; spatial snapshot export to tell hidden from out of view"
+    },
+    {
+      "defect_id": "P25-07",
+      "title": "Cockpit ramp intersects floor",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Ship MK2 interior",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Inside the ship",
+      "action": "Walk from the lower deck up the ramp to the cockpit",
+      "expected_result": "Ramp meets both floors with no dip below the lower floor and slope at most 35 degrees",
+      "actual_result": "Ramp passes through the floor",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 7",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT+Claude",
+      "required_tier": "human_visual",
+      "automated_checks": [
+        {
+          "id": "interior.ramp_floor_intersection",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interior.ramp_connectivity",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interior.ramp_slope",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Cockpit ramp builder or prefab"
+      ],
+      "headset_evidence_needed": "Terry's look"
+    },
+    {
+      "defect_id": "P25-08",
+      "title": "Ship interior overlaps itself",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Ship MK2 interior",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Inside the ship",
+      "action": "Walk every room",
+      "expected_result": "No room or module intersects another by more than 5 cm",
+      "actual_result": "Interior geometry overlaps itself",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 8",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT+Claude",
+      "required_tier": "human_visual",
+      "automated_checks": [
+        {
+          "id": "interior.self_overlap",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interior.collision_vs_visual",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "MK2 interior assembly"
+      ],
+      "headset_evidence_needed": "Terry's look"
+    },
+    {
+      "defect_id": "P25-09",
+      "title": "Upper cockpit too small",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Ship MK2 upper cockpit",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Inside the ship",
+      "action": "Stand, then sit, in the upper cockpit and reach for each control",
+      "expected_result": "Clear height 2.1 to 2.5 m standing, seated headroom, controls within 0.55 to 0.95 m",
+      "actual_result": "Upper cockpit feels too small",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 9",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT+Claude",
+      "required_tier": "human_visual",
+      "automated_checks": [
+        {
+          "id": "interior.headroom",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interior.seated_headroom",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interior.control_reach",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interior.walkable_area",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Measured cockpit dimensions in the Pilot 25 build"
+      ],
+      "headset_evidence_needed": "Terry's judgement of size"
+    },
+    {
+      "defect_id": "P25-10",
+      "title": "Ship and boat scale inconsistent with concepts",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Toxic City skiff; ship exterior",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Approved concept dimensions recorded",
+      "action": "Stand beside the skiff and the ship",
+      "expected_result": "Within 10 percent of the concept's design dimensions",
+      "actual_result": "Scale does not match the concepts",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 10",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "Claude",
+      "required_tier": "human_visual",
+      "automated_checks": [
+        {
+          "id": "interior.scale_vs_design",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Imported bounds of skiff, hoverbike and MK2"
+      ],
+      "headset_evidence_needed": "Side-by-side capture with concept"
+    },
+    {
+      "defect_id": "P25-11",
+      "title": "World-space buttons and fonts poorly oriented and styled",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "All world-space UI",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Approach each world button from its intended side",
+      "action": "Read each label",
+      "expected_result": "Every label faces its approach point within 30 degrees, is unoccluded and uses the shared style",
+      "actual_result": "Labels face the wrong way and are inconsistently styled",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 11",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "human_visual",
+      "automated_checks": [
+        {
+          "id": "interaction.ui_backward",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interaction.ui_angle",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interaction.ui_occluded",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Local world-UI changes"
+      ],
+      "headset_evidence_needed": "Legibility at distance"
+    },
+    {
+      "defect_id": "P25-12",
+      "title": "Wrist HUD activation unreliable and visually weak",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Any scene",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Hands or controllers tracked",
+      "action": "Turn the wrist to open the HUD, hold, then turn away",
+      "expected_result": "Opens every time past the threshold, never flickers, closes on turning away",
+      "actual_result": "Activation unreliable, visuals weak",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 12",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "real_headset",
+      "automated_checks": [
+        {
+          "id": "interaction.hud_activation",
+          "tier": "editor_execution"
+        },
+        {
+          "id": "interaction.hud_flicker",
+          "tier": "editor_execution"
+        }
+      ],
+      "confirm_locally": [
+        "Wrist HUD code and thresholds (not on GitHub)"
+      ],
+      "headset_evidence_needed": "Recorded wrist motion samples; Terry's look"
+    },
+    {
+      "defect_id": "P25-13",
+      "title": "Two Ziptide crossing presentations",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Travel from ship and from gates",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Travel available",
+      "action": "Travel once by ship and once by gate",
+      "expected_result": "Exactly one crossing presentation per travel, the one Terry picks",
+      "actual_result": "Two presentations; the current one is worse than the earlier one",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 13",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "human_visual",
+      "automated_checks": [],
+      "confirm_locally": [
+        "Which presentation Terry means as earlier"
+      ],
+      "headset_evidence_needed": "Captures of each for Terry to choose"
+    },
+    {
+      "defect_id": "P25-14",
+      "title": "Dry Cistern progression hard to discover",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "W002_DryCistern",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "toxiccity_complete set; W002 layout asset regenerated",
+      "action": "Start W002 and follow the job",
+      "expected_result": "Next objective visible or marked within 10 s of reaching each leg",
+      "actual_result": "Progression is hard to discover",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 14",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "human_visual",
+      "automated_checks": [],
+      "confirm_locally": [
+        "W002 layout asset in use",
+        "Job definition"
+      ],
+      "headset_evidence_needed": "Terry's first-time run"
+    },
+    {
+      "defect_id": "P25-15",
+      "title": "Quest frame-budget misses",
+      "severity": "major",
+      "source_revision": {
+        "base_commit": "",
+        "content_fingerprint": "",
+        "worktree_dirty": null,
+        "note": "Pilot 25 built from GPT's local checkout (build session 20261217-191134-930-75fe88); fingerprint not recorded"
+      },
+      "scene": "Full route (see PERFORMANCE_EVIDENCE.md)",
+      "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+      "preconditions": "Development build with VrApi logcat captured",
+      "action": "Play the fixed route",
+      "expected_result": "Stale frames at most 1 per minute in steady play; no frame over 100 ms at transitions",
+      "actual_result": "Average 66 to 69 FPS with 1 percent lows of 37 to 43 FPS",
+      "evidence_type": "human_visual",
+      "evidence_location": "Terry's Pilot 25 report (Dec 17); analysis in docs/pilot26/PILOT25_FAILURE_ANALYSIS.md section 15",
+      "status": "analysed",
+      "regression_history": [
+        {
+          "date": "2026-12-17",
+          "build_hash": "8d4518a45824d2ac9e6717ba7d09a2af5aee16d1c040563a5405dfa9e09584a1",
+          "status": "failed",
+          "by": "Terry",
+          "tier": "human_visual"
+        }
+      ],
+      "owner": "GPT",
+      "required_tier": "real_headset",
+      "automated_checks": [],
+      "confirm_locally": [
+        "Requested refresh rate",
+        "Local changes to RuntimeHealthMonitor"
+      ],
+      "headset_evidence_needed": "VrApi logcat or OVR Metrics capture per segment"
+    }
+  ]
+}

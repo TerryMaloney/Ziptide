@@ -38,6 +38,16 @@ namespace Ziptide.Tests.EditMode
         }
 
         [Test]
+        public void GrazingBackingUpAndTouchingTheRimAreNotPasses()
+        {
+            var c = new FlightCourseCore(new[] { Vector3.zero }, 6f, Vector3.back * 10);
+            Assert.False(c.Advance(Vector3.back * 8, Vector3.back));
+            Assert.False(c.Advance(Vector3.forward, Vector3.back));
+            Assert.False(c.Advance(new Vector3(6,0,-1), new Vector3(6,0,1)));
+            Assert.True(c.Advance(Vector3.back * 20, Vector3.forward * 20));
+        }
+
+        [Test]
         public void EmptyCourse_IsBornComplete()
         {
             Assert.IsTrue(new FlightCourseCore(null, 8f).IsComplete);

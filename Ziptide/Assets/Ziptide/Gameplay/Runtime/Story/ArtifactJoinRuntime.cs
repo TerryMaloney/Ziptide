@@ -42,6 +42,7 @@ namespace Ziptide.Gameplay
 
         private float _nextScanAt;
         private bool _joined;
+        private PlayerProfile _owner;
         private RillCompanion _spineRill;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -71,7 +72,16 @@ namespace Ziptide.Gameplay
 
         private void Update()
         {
-            if (_joined || Time.unscaledTime < _nextScanAt) return;
+            if (Time.unscaledTime < _nextScanAt) return;
+            var current=SaveSystem.Instance!=null ? SaveSystem.Instance.Profile : null;
+            if (!ReferenceEquals(current,_owner))
+            {
+                _owner=current;
+                _joined=current!=null && current.HasFlag(ZiptideFlags.ARTIFACT_JOINED);
+                _hinted=false;
+                _hintDeadline=0;
+            }
+            if (_joined) return;
             _nextScanAt = Time.unscaledTime + ScanIntervalSeconds;
 
             // Cheap gate first. Until the player actually HAS both halves this can never fire, and
@@ -182,18 +192,20 @@ namespace Ziptide.Gameplay
 
         private void Join(ItemRuntime halfA, ItemRuntime halfB, Vector3 where)
         {
-            _joined = true;
-
+            GameObject key = ItemFactory.Create(KeyItemId, where);
+            if (!key || !key.GetComponent<ItemRuntime>() ||
+                !key.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>())
+            {
+                if (key) Destroy(key);
+                _nextScanAt=Time.unscaledTime+2;
+                Debug.LogWarning("ZIPTIDE: ARTIFACT_JOIN_NO_KEY halves preserved");
+                return;
+            }
+            _joined=true;
             Haptics(halfA);
             Haptics(halfB);
-
             Destroy(halfA.gameObject);
             Destroy(halfB.gameObject);
-
-            GameObject key = ItemFactory.Create(KeyItemId, where);
-            if (key == null)
-                Debug.LogWarning("ZIPTIDE: ARTIFACT_JOIN_NO_KEY id=" + KeyItemId
-                    + " — the halves were consumed but no key item exists. Check the item registry.");
 
             PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
             profile?.SetFlag(ZiptideFlags.ARTIFACT_JOINED);

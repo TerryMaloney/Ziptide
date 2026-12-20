@@ -106,7 +106,7 @@ namespace Ziptide.Gameplay
             AdoptLooseShipPanel("BoardPanel");
 
             Transform[] all = GetComponentsInChildren<Transform>(true);
-            _cockpitDeck = FindByName(all, "CockpitDeck");
+            _cockpitDeck = FindByName(all, "CockpitDeck") ?? FindByName(all, "Col_CockpitDeckFloor");
             _quarters = FindByName(all, "Quarters");
             _helmRows = FindByName(all, "HelmRows");
             _disembarkPanel = FindByName(all, "DisembarkPanel");

@@ -53,6 +53,13 @@ namespace Ziptide.Core
         }
 
         /// <summary>Record a hand placement: upsert by (x,z) — re-placing a cell replaces it.</summary>
+        public static void RecordTurn(BeltFloorState floor, BeltCellRecord cell, bool authored)
+        {
+            if(floor==null || cell==null) return;
+            RecordRemove(floor,cell.x,cell.z,authored);
+            RecordPlace(floor,cell);
+        }
+
         public static void RecordPlace(BeltFloorState floor, BeltCellRecord cell)
         {
             if (floor == null || cell == null) return;

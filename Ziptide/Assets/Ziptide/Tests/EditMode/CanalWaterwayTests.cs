@@ -14,6 +14,113 @@ namespace Ziptide.Tests.EditMode
     /// </summary>
     public sealed class CanalWaterwayTests
     {
+        [Test,Category("Canal.Ride")]
+        public void ParkedHullCannotStartRideAndContactCannotSpinPilot()
+        {
+            var boat=new GameObject("boat");
+            CanalRide.Reset();
+            try
+            {
+                CanalRide.Report(boat.transform,false);
+                Assert.IsNull(CanalRide.Hull);
+                float yaw=0;
+                for(int i=0;i<720;i++)
+                {
+                    CanalRide.Report(boat.transform,true);
+                    yaw+=CanalRide.ConsumeYaw(1f/72);
+                }
+                Assert.AreEqual(yaw,CanalRide.TakeYaw(boat.transform),.01f);
+                Assert.Zero(CanalRide.TakeYaw(boat.transform));
+                Assert.AreEqual(1,CanalRide.Trip);
+                Assert.AreEqual(CanalStalkerCore.BumpYawDegrees,yaw,.01f);
+                CanalRide.Report(boat.transform,false);
+                CanalRide.Report(boat.transform,true);
+                Assert.AreEqual(2,CanalRide.Trip);
+                Assert.Greater(CanalRide.RemainingYaw,0);
+            }
+            finally { CanalRide.Reset(); Object.DestroyImmediate(boat); }
+        }
+
+        [Test,Category("Skiff.Import")]
+        public void HullHasRaisedNarrowBowAndOutwardFaces()
+        {
+            var mesh=Ziptide.Ship.VehicleRuntime.SalvageHull();
+            var vertices=mesh.vertices;
+            var t=mesh.triangles;
+            Assert.Greater(mesh.bounds.max.z,.55f);
+            for(int i=0;i<t.Length;i+=3)
+            {
+                var a=vertices[t[i]];
+                var normal=Vector3.Cross(vertices[t[i+1]]-a,vertices[t[i+2]]-a);
+                Assert.Greater(Vector3.Dot(normal,a),0,"inward or degenerate face "+i/3);
+                if(a.z>.55f) Assert.Less(Mathf.Abs(a.x),.2f);
+            }
+        }
+
+        [TestCase(1)]
+        [TestCase(-1)]
+        [Category("Canal.Ride")]
+        public void QuayRunSupportsEitherDirectionAndRecovery(int direction)
+        {
+            var run=new QuayRun();
+            var dock=Vector3.forward*74;
+            Assert.False(run.Begin(Vector3.zero,74,9,1));
+            Assert.True(run.Begin(dock,74,9,1));
+            Assert.False(run.Visit(dock));
+            Assert.False(run.Started);
+            run.Visit(dock+Vector3.right*direction*2);
+            Assert.Greater(run.Target.x*direction,0);
+            for(int i=0;i<QuayRun.Count;i++)
+            {
+                var gate=run.Target;
+                Assert.True(CanalWaterCore.InRingCanal(gate,74,9));
+                Assert.False(run.Visit(gate+gate.normalized*3));
+                Assert.AreEqual(i,run.Cleared);
+                Assert.True(run.Visit(gate));
+                Assert.False(run.Visit(gate));
+            }
+            Assert.True(run.Finished);
+            Assert.True(run.Begin(dock,74,9,2));
+            Assert.False(run.Finished);
+            Assert.False(run.Started);
+        }
+
+        [TestCase(1)]
+        [TestCase(-1)]
+        [Category("Canal.Ride")]
+        public void PatrolWarnsThenScoresOnlyAtCrossing(int direction)
+        {
+            var run=new QuayRun();
+            var dock=Vector3.forward*74;
+            run.Begin(dock,74,9,1);
+            run.Visit(dock+Vector3.right*direction*3);
+            Assert.True(run.Visit(run.Target));
+            Assert.True(run.Recon);
+            Assert.True(run.Visit(run.Target));
+            Assert.True(run.Guarded);
+            run.Advance(5,true);
+            Assert.Zero(run.Flight,"a hitch must not skip the warning");
+            for(int i=0;i<20;i++) run.Advance(.1f,true);
+            Assert.AreEqual(1,run.Flight);
+            Assert.False(run.Visit(dock));
+            Assert.Zero(run.Tags);
+            var forward=direction*Vector3.Cross(Vector3.up,run.Target.normalized);
+            Assert.False(run.Visit(run.Strike-forward*1.9f),"approach is not a crossing");
+            Assert.True(run.Visit(run.Strike+forward*1.9f),"sweep must catch a skipped frame");
+            Assert.AreEqual(1,run.Tags);
+            run.Visit(run.Target);
+            for(int i=0;i<20;i++) run.Advance(.1f,true);
+            var safe=run.Target+(run.Target-run.Strike).normalized*1.7f;
+            Assert.True(CanalWaterCore.InRingCanal(safe,74,9));
+            Assert.True(run.Visit(safe));
+            Assert.AreEqual(1,run.Dodges);
+            Assert.True(run.Visit(run.Target));
+            Assert.True(run.Finished);
+            run.Begin(dock,74,9,2);
+            Assert.Zero(run.Dodges+run.Tags);
+            Assert.False(run.Guarded);
+        }
+
         private const float RingRadius = 74f;
         private const float RingWidth = 9f;
 

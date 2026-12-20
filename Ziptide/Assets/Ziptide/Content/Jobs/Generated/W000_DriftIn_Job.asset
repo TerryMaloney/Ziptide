@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W000_DriftIn_Job
   m_EditorClassIdentifier: 
   jobId: w000_onboard
+  checkpointRevision: 1
+  replayPolicy: 1
+  grantsWorldCompletion: 1
   title: Cast Off
   steps:
   - {fileID: 11400000, guid: 1ac481bae748e884fbc1f70b1c3c24fc, type: 2}

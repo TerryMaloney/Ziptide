@@ -9,6 +9,23 @@ namespace Ziptide.Tests.EditMode
     {
         // ── Zipline ──────────────────────────────────────────────────────────
         [Test]
+        public void Zipline_PauseDoesNotTeleportOrChangeMomentum()
+        {
+            var ride=new ZiplineRide(new TVec3(0,9,0),new TVec3(14,2,0));
+            ride.Step(.2f);
+            float p=ride.Progress, v=ride.Speed;
+            foreach(float dt in new[]{0f,-1f,float.NaN,float.PositiveInfinity})
+            {
+                ride.Step(dt);
+                Assert.AreEqual(p,ride.Progress);
+                Assert.AreEqual(v,ride.Speed);
+            }
+            ride.Step(.01f);
+            Assert.Greater(ride.Progress,p);
+            Assert.IsFalse(ride.Arrived);
+        }
+
+        [Test]
         public void Zipline_DownhillRide_ArrivesAtB()
         {
             var ride = new ZiplineRide(new TVec3(0, 10, 0), new TVec3(10, 0, 0));

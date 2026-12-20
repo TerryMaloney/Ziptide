@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W003_GlassShelf_Job
   m_EditorClassIdentifier: 
   jobId: w003_baffles
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Raise the Wind Baffles
   steps:
   - {fileID: 11400000, guid: 6b4a1f97dbe7e8c48b82c253ae67273f, type: 2}

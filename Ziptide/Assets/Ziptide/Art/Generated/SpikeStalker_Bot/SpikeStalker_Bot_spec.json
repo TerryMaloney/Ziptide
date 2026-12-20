@@ -1,0 +1,103 @@
+{
+  "asset_name": "SpikeStalker_Bot",
+  "category": "Enemy_Creature_Bot",
+  "concept_reference": "docs/ConceptArt/SpikeStalker_Concept/Gemini_Generated_Image_avl2g4avl2g4avl2.jpeg",
+  "coordinate_system": "+Z_Forward +Y_Up +X_Right origin=(0,0,0) ground_center",
+  "dimensions_m": {
+    "head_crest_height": 2.15,
+    "dorsal_spike_tip_height": 2.65,
+    "shoulder_width": 1.25,
+    "stance_depth": 1.35,
+    "projectile_length": 0.38
+  },
+  "budgets": {
+    "bot_tris_min": 11000,
+    "bot_tris_max": 14500,
+    "projectile_tris_max": 400,
+    "shared_materials_exact": 1,
+    "material_name": "Mat_SpikeStalker_Bot",
+    "atlas_resolution": 2048
+  },
+  "bones": [
+    "Root",
+    "Pelvis",
+    "Spine_01",
+    "Spine_02",
+    "Chest",
+    "Neck",
+    "Head",
+    "DorsalSpike",
+    "Clavicle_L",
+    "UpperArm_L",
+    "Forearm_L",
+    "Hand_L",
+    "Clavicle_R",
+    "UpperArm_R",
+    "Forearm_R",
+    "Hand_R",
+    "Thigh_L",
+    "Shin_L",
+    "Ankle_L",
+    "Toe_L",
+    "Thigh_R",
+    "Shin_R",
+    "Ankle_R",
+    "Toe_R"
+  ],
+  "anchors": {
+    "ANCHOR_MuzzleRightHand": {
+      "parent_bone": "Hand_R",
+      "world_pos_rest": [0.648, 1.205, 0.595],
+      "forward": [0.08, -0.18, 0.98],
+      "note": "Aligned +Z forward when right arm is in pointing/firing pose"
+    },
+    "ANCHOR_HeadLook": {
+      "parent_bone": "Head",
+      "world_pos_rest": [0.0, 1.995, 0.275],
+      "forward": [0.0, 0.0, 1.0]
+    },
+    "ANCHOR_WeakpointDorsal": {
+      "parent_bone": "DorsalSpike",
+      "world_pos_rest": [0.0, 1.92, -0.16],
+      "forward": [0.0, 0.77, -0.64]
+    }
+  },
+  "colliders": {
+    "COL_BodyCapsule": {
+      "type": "Capsule",
+      "center": [0.0, 1.12, 0.02],
+      "radius": 0.42,
+      "height": 2.15
+    },
+    "COL_Hitbox_Chest": {
+      "type": "Box",
+      "parent_bone": "Chest",
+      "center": [0.0, 1.66, 0.04],
+      "size": [0.78, 0.54, 0.56]
+    },
+    "COL_Hitbox_DorsalSpike": {
+      "type": "Capsule",
+      "parent_bone": "DorsalSpike",
+      "center": [0.0, 2.24, -0.44],
+      "radius": 0.16,
+      "height": 0.96
+    }
+  },
+  "urp_hit_reaction": {
+    "shader": "Universal Render Pipeline/Lit",
+    "render_mode": "Opaque",
+    "material_property_block_params": {
+      "_BaseColor": "Lerp olive-neutral (1,1,1,1) -> molten hit (1.85, 0.42, 0.12, 1) OR swap _BaseMap to SpikeStalker_Bot_BaseColor_Overheated.png",
+      "_EmissionColor": "Default subtle HDR (1.1, 0.45, 0.10) -> kinetic impact surge HDR (4.5, 0.95, 0.18) using SpikeStalker_Bot_Emission.png",
+      "_Smoothness": "Optional +0.15 heat sheen boost while cooling down"
+    },
+    "textures": {
+      "BaseColor": "SpikeStalker_Bot_BaseColor.png",
+      "BaseColor_Overheated": "SpikeStalker_Bot_BaseColor_Overheated.png",
+      "Normal": "SpikeStalker_Bot_Normal.png",
+      "MetallicSmoothness": "SpikeStalker_Bot_MetallicSmoothness.png",
+      "Occlusion": "SpikeStalker_Bot_Occlusion.png",
+      "Emission": "SpikeStalker_Bot_Emission.png"
+    }
+  }
+}

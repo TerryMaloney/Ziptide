@@ -1,0 +1,286 @@
+{
+  "schema": "ziptide.forge_lesson_batch/1",
+  "description": "Lessons from Claude's Pilot 26 quality engineering assignment (Terry's request, 2026-12-17). Proposed for GPT to add to lessons.json; inbox batch, not a lesson store.",
+  "attempts": [
+    {
+      "id": "claude-pilot26-quality-20261218",
+      "startedAt": "2026-12-17",
+      "scope": {
+        "areas": [
+          "verification",
+          "gameplay",
+          "traversal",
+          "evidence"
+        ],
+        "paths": [
+          "tools/**",
+          "docs/pilot26/**"
+        ]
+      },
+      "consulted": [],
+      "consultedNote": "GPT's lesson index L001 to L008 is not on GitHub, so it could not be searched; recorded as none rather than guessed. Also read the proposed inbox batch on claude/forge-lessons (CLD-20261218-01 to 04); CLD-20261218-01 (stamp results with run identity) is related to P26-05 but does not cover dirty trees or untracked inputs. GPT should check these five against L001 to L008 for duplicates before adding them.",
+      "defects": [
+        "string-test-as-behaviour-proof",
+        "multi-writer-runtime-state",
+        "rig-origin-not-camera-teleport",
+        "unchecked-generated-geometry",
+        "invisible-local-build-input"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "CLD-20261218-P26-01",
+      "attemptId": "claude-pilot26-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "A test that asserts text exists in a source file proves only that the text exists; record it at static tier and never let it close a gameplay or visual claim.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "VehiclePlayabilityTests use StringAssert.Contains on source files; all passed while P25-01 launched the player",
+          "provenance": {
+            "commit": "cceb56792a60",
+            "branch": "main",
+            "note": "GitHub main; Pilot 25 ran from GPT's local checkout, confirm locally"
+          }
+        },
+        {
+          "kind": "reported",
+          "ref": "Terry's Pilot 25 headset report, 2026-12-17 (build 8d4518a4...84a1, session 20261217-191134-930-75fe88)"
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "verification",
+          "tests"
+        ],
+        "paths": [
+          "Ziptide/Assets/Ziptide/Tests/**",
+          "tools/**"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "tier_label_every_check",
+        "polarity": "do"
+      },
+      "defectSignature": "string-test-as-behaviour-proof",
+      "automatedCheck": {
+        "type": "python_test",
+        "ref": "tools/tests/test_forge_provenance_gate.py::MatrixTests.test_pass_on_editor_evidence_is_refused"
+      }
+    },
+    {
+      "id": "CLD-20261218-P26-02",
+      "attemptId": "claude-pilot26-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Give every runtime value one writer: a second script that corrects a position or grip pose after the owner hides the owner's bug and makes the result depend on script order or head direction.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "VehicleSafetyRuntime and SkiffWaterLockRuntime write the transform while VehicleRuntime keeps its own position; ItemFactory.PoseGrip, MeleeWeaponRuntime.InstallSemanticHandGrip and BreakerBladeHandPoseRuntime all write the sword grip",
+          "provenance": {
+            "commit": "cceb56792a60",
+            "branch": "main",
+            "note": "GitHub main; Pilot 25 ran from GPT's local checkout, confirm locally"
+          }
+        },
+        {
+          "kind": "measured_tool",
+          "ref": "tools/forge_spatial simulation of main's loop: transform 0.25 m, internal state 16.4 m, 17.97 m apart",
+          "provenance": {
+            "branch": "claude/pilot26-quality"
+          }
+        },
+        {
+          "kind": "reported",
+          "ref": "Terry's Pilot 25 headset report, 2026-12-17 (build 8d4518a4...84a1, session 20261217-191134-930-75fe88)"
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "gameplay",
+          "vehicles",
+          "items"
+        ],
+        "paths": [
+          "Ziptide/Assets/Ziptide/Scripts/**"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "single_position_authority",
+        "polarity": "do"
+      },
+      "defectSignature": "multi-writer-runtime-state",
+      "automatedCheck": {
+        "type": "python_test",
+        "ref": "tools/tests/test_forge_spatial_gate.py::VehicleLaunchTests.test_safety_snap_leaves_two_position_authorities"
+      }
+    },
+    {
+      "id": "CLD-20261218-P26-03",
+      "attemptId": "claude-pilot26-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Seat, helm and boarding moves must place the player's head at the eye point, not the rig origin at the seat; the room-scale offset carries over and can put controls behind or inside the head.",
+      "confidence": "low",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "ShipFlightRuntime.TeleportRig, ShipBoardingStation.TeleportRig and VehicleRuntime.FollowSeat set the XR origin to the seat",
+          "provenance": {
+            "commit": "cceb56792a60",
+            "branch": "main",
+            "note": "GitHub main; Pilot 25 ran from GPT's local checkout, confirm locally"
+          }
+        },
+        {
+          "kind": "reported",
+          "ref": "Terry's Pilot 25 headset report, 2026-12-17 (build 8d4518a4...84a1, session 20261217-191134-930-75fe88)"
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "gameplay",
+          "xr_rig"
+        ],
+        "paths": [
+          "Ziptide/Assets/Ziptide/Scripts/**"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "move_camera_to_eye_point",
+        "polarity": "do"
+      },
+      "defectSignature": "rig-origin-not-camera-teleport",
+      "automatedCheck": {
+        "type": "python_test",
+        "ref": "tools/tests/test_forge_spatial_gate.py::InteractionTests.test_control_disappearing_after_use_is_caught"
+      }
+    },
+    {
+      "id": "CLD-20261218-P26-04",
+      "attemptId": "claude-pilot26-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Generated traversal geometry (zipline cables, climb crests, ramps, vehicle routes) needs a spatial check on the exported scene; a reachability graph edge is not proof that a body fits along it.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "ScenePatcherToxicCity strings the job zipline across the ring city with no obstacle test; WorldReachabilityAuditRules adds it as an edge",
+          "provenance": {
+            "commit": "cceb56792a60",
+            "branch": "main",
+            "note": "GitHub main; Pilot 25 ran from GPT's local checkout, confirm locally"
+          }
+        },
+        {
+          "kind": "measured_tool",
+          "ref": "tools/forge_spatial fixtures: zipline rider clearance and climb crest depth findings",
+          "provenance": {
+            "branch": "claude/pilot26-quality"
+          }
+        },
+        {
+          "kind": "reported",
+          "ref": "Terry's Pilot 25 headset report, 2026-12-17 (build 8d4518a4...84a1, session 20261217-191134-930-75fe88)"
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "level_generation",
+          "traversal"
+        ],
+        "paths": [
+          "Ziptide/Assets/Ziptide/Editor/**",
+          "Ziptide/Assets/Ziptide/Scripts/World/**"
+        ]
+      },
+      "exceptions": [],
+      "recommendation": {
+        "action": "spatial_gate_on_export",
+        "polarity": "do"
+      },
+      "defectSignature": "unchecked-generated-geometry",
+      "automatedCheck": {
+        "type": "gate",
+        "ref": "tools/forge_spatial_gate.py"
+      }
+    },
+    {
+      "id": "CLD-20261218-P26-05",
+      "attemptId": "claude-pilot26-quality-20261218",
+      "recordedAt": "2026-12-18",
+      "recordedBy": "claude",
+      "status": "proposed",
+      "statement": "Fingerprint build inputs by content, untracked files included; create-only local assets change gameplay but are invisible to commit-based provenance and to GitHub.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "static_analysis",
+          "ref": "Resources/Vehicles/*.asset and Content/City/Generated/W002_DryCistern_Layout.asset are created once on the PC and not in git",
+          "provenance": {
+            "commit": "cceb56792a60",
+            "branch": "main",
+            "note": "GitHub main; Pilot 25 ran from GPT's local checkout, confirm locally"
+          }
+        },
+        {
+          "kind": "measured_tool",
+          "ref": "tools/tests/test_forge_provenance_gate.py: untracked asset changes the fingerprint; committing keeps it",
+          "provenance": {
+            "branch": "claude/pilot26-quality"
+          }
+        },
+        {
+          "kind": "reported",
+          "ref": "Terry's Pilot 25 headset report, 2026-12-17 (build 8d4518a4...84a1, session 20261217-191134-930-75fe88)"
+        }
+      ],
+      "applicability": {
+        "areas": [
+          "verification",
+          "evidence",
+          "build"
+        ],
+        "paths": [
+          "Ziptide/Assets/**",
+          "tools/**"
+        ]
+      },
+      "exceptions": [
+        {
+          "when": {
+            "areas": [
+              "design_review"
+            ]
+          },
+          "why": "nothing is built, so nothing to fingerprint"
+        }
+      ],
+      "recommendation": {
+        "action": "content_fingerprint_builds",
+        "polarity": "do"
+      },
+      "defectSignature": "invisible-local-build-input",
+      "automatedCheck": {
+        "type": "python_test",
+        "ref": "tools/tests/test_forge_provenance_gate.py::FingerprintTests.test_untracked_create_only_asset_counts"
+      },
+      "related": [
+        "CLD-20261218-01"
+      ]
+    }
+  ]
+}

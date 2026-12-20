@@ -1,0 +1,178 @@
+{
+  "schema": "ziptide.pilot27_coverage.v1",
+  "about": "Which Pilot 27 validator signatures detect the class of each Pilot 25 complaint (rows in docs/pilot26/acceptance_matrix.json), the strongest evidence reached on GitHub, and the input needed next. No row closes a complaint: closure needs the matrix's required tier and Terry's acceptance. Every signature listed is detected by a committed failing fixture.",
+  "source_commit_note": "Evidence reached on TerryMaloney/Ziptide branch claude/pilot27-quality; GPT's local checkout may differ.",
+  "rows": [
+    {
+      "defect_id": "P25-01",
+      "pilot27_signatures": [
+        "SK_VERTICAL_JUMP",
+        "SK_LEFT_WATER",
+        "SK_OVERHEAD_CAPTURE",
+        "SK_INVALID_EXIT",
+        "SK_DOCK_RECOVERY_FAILED"
+      ],
+      "highest_evidence_reached": "static_source_analysis",
+      "note": "Dismount source finding (VehicleRuntime.TryFindSafeDismount) plus skiff fixtures.",
+      "next_input_needed": "QTICK telemetry from a bank approach on the headset, replayed against exported canal geometry",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-02",
+      "pilot27_signatures": [],
+      "highest_evidence_reached": "none",
+      "note": "Covered by the Pilot 26 spatial checks, not by a Pilot 27 validator.",
+      "next_input_needed": "Exported zipline cables and buildings (Pilot 26 schema)",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-03",
+      "pilot27_signatures": [
+        "HS_CLIMB_TOPOUT_SHALLOW",
+        "HS_CLIMB_CREST_LOW",
+        "HS_CLIMB_CREST_BLOCKED"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Top-out depth and crest clearance against the default body profiles.",
+      "next_input_needed": "Exported climb walls and crests",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-04",
+      "pilot27_signatures": [],
+      "highest_evidence_reached": "none",
+      "note": "Not covered: combat feedback is outside Pilot 27's validators.",
+      "next_input_needed": "Combat event telemetry (not specified)",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-05",
+      "pilot27_signatures": [],
+      "highest_evidence_reached": "none",
+      "note": "Not covered: held-item orientation is outside Pilot 27's validators.",
+      "next_input_needed": "Grip pose export (not specified)",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-06",
+      "pilot27_signatures": [
+        "UI_STUCK_DISABLED",
+        "SH_HELM_DROPPED"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Controls left disabled after an interaction, and the helm released mid-flight.",
+      "next_input_needed": "UIEVT and QTICK telemetry from a flight session",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-07",
+      "pilot27_signatures": [
+        "SH_RAMP_FOOT_UNSUPPORTED",
+        "SH_RAMP_SWEEP_CLIP",
+        "HS_RAMP_ABRUPT_TRANSITION",
+        "HS_RAMP_NO_LANDING"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Ramp sweep against the floor and the foot path up the ramp.",
+      "next_input_needed": "Exported ship ramp, hinge and floor colliders",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-08",
+      "pilot27_signatures": [
+        "HS_BODY_BLOCKED",
+        "HS_DOOR_SWEEP_CLIP"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Body and door-sweep clearance only; self-overlap of art meshes is Pilot 26's spatial check.",
+      "next_input_needed": "Exported ship interior colliders",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-09",
+      "pilot27_signatures": [
+        "HS_HEADROOM_LOW",
+        "HS_HEAD_STRIKE",
+        "HS_TURNING_TIGHT",
+        "SH_SEAT_BLOCKED"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Headroom, turning space and reach for the default body profiles; whether it feels cramped stays Terry's call.",
+      "next_input_needed": "Exported cockpit colliders, seat eye points and controls",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-10",
+      "pilot27_signatures": [
+        "HS_OPENING_NARROW",
+        "HS_OPENING_LOW"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Opening sizes against the rule sets only; match to the concept art is human acceptance.",
+      "next_input_needed": "Exported doors and gates with their classification",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-11",
+      "pilot27_signatures": [
+        "UI_TEXT_MIRRORED",
+        "UI_TEXT_UPSIDE_DOWN",
+        "UI_TARGET_TOO_SMALL"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Text facing and size from each approach point; styling and readability are human acceptance.",
+      "next_input_needed": "Exported world-space text and panels with approach points",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-12",
+      "pilot27_signatures": [
+        "HUD_MISSED_ACTIVATION",
+        "HUD_FALSE_ACTIVATION",
+        "HUD_FLICKER",
+        "HUD_DROPS_WHILE_READING",
+        "HUD_SLOW_ACTIVATION"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Activation model against parametric arm poses; the right-arm HUD itself is not on GitHub.",
+      "next_input_needed": "HUDPOSE telemetry at 30 Hz with the real activation configuration",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-13",
+      "pilot27_signatures": [
+        "JR_DUPLICATE_REWARD",
+        "UI_DUPLICATE_OWNER"
+      ],
+      "highest_evidence_reached": "synthetic_fixture",
+      "note": "Partial: two steps or two owners for one outcome. Whether two presentations feel like one crossing is human acceptance.",
+      "next_input_needed": "Journey export naming each step's owner",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-14",
+      "pilot27_signatures": [
+        "JR_MISSING_GUIDANCE",
+        "JR_OUT_OF_ORDER",
+        "RM_NO_PURPOSE",
+        "RM_DEAD_END_NO_PAYOFF"
+      ],
+      "highest_evidence_reached": "static_source_analysis",
+      "note": "Journey model written from the GitHub copy found the W002 exit and ordering problems.",
+      "next_input_needed": "Journey and room export from the local world packs",
+      "closes_complaint": false
+    },
+    {
+      "defect_id": "P25-15",
+      "pilot27_signatures": [
+        "PF_OVER_TRIS",
+        "PF_OVER_MATERIALS",
+        "PF_OVER_RENDERERS"
+      ],
+      "highest_evidence_reached": "static_source_analysis",
+      "note": "Committed ToxicCity.unity explains 27% of reported renderers; the rest is generated locally.",
+      "next_input_needed": "performance_inventory export after the bake, with the audit's totals",
+      "closes_complaint": false
+    }
+  ]
+}

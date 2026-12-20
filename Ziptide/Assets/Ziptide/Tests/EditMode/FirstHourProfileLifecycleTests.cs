@@ -42,6 +42,26 @@ namespace Ziptide.Tests.EditMode
             Call("RefreshProfile");
         }
 
+        [Test]
+        public void LateObserver_OnlyCurrentAdapterCanCompleteLook()
+        {
+            Static(typeof(FirstHourObservationAdapter), "Instance", null);
+            Profile(CompletedThrough(1));
+            Call("RefreshProfile");
+            Static(typeof(FirstHourObservationAdapter), "Instance", _observation);
+            Call("Update");
+            Assert.AreEqual(FirstHourObservationAdapter.LookBeatId, _observation.ActiveBeatId);
+            var replacement = Component<FirstHourObservationAdapter>();
+            Static(typeof(FirstHourObservationAdapter), "Instance", replacement);
+            Call("Update");
+            var emit = typeof(FirstHourObservationAdapter).GetMethod("EmitComplete",
+                BindingFlags.NonPublic | BindingFlags.Instance);
+            emit.Invoke(_observation, new object[] { 1d });
+            Assert.AreEqual(FirstHourObservationAdapter.LookBeatId, Core.CurrentBeatId);
+            emit.Invoke(replacement, new object[] { 1d });
+            Assert.AreEqual("outbound", Core.CurrentBeatId);
+        }
+
         [TearDown]
         public void Cleanup()
         {

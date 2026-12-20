@@ -91,12 +91,19 @@ namespace Ziptide.Gameplay
     public sealed partial class PlayerMenuRuntime
     {
         readonly WristHold hold=new WristHold();
+        float wristGrace,practiceUntil;
+        GameObject practice;
+        public static bool WristVisible(float palm,float distance,float aim,bool held)
+        {
+            return distance>=(held?.14f:.19f) && distance<=(held?1.12f:.99f)
+                && aim>=(held?.29f:.46f) && palm>=(held?.02f:.32f);
+        }
         readonly List<string> rows=new List<string>();
         readonly List<GameObject> lessons=new List<GameObject>();
         readonly List<GameObject> tabs=new List<GameObject>();
         readonly List<Material> kitMaterials=new List<Material>();
-        static readonly Color Ink=new Color(.095f,.19f,.26f);
-        static readonly Color Teal=new Color(.07f,.43f,.42f);
+        static readonly Color Ink=new Color(.042f,.095f,.137f);
+        static readonly Color Teal=new Color(.045f,.32f,.34f);
         static readonly Color Mint=new Color(.45f,1,.79f);
         TextMesh readout, pageInfo, guideText;
         GameObject wrist, badge, guide, prev, next, cycle;
@@ -131,7 +138,9 @@ namespace Ziptide.Gameplay
             text.transform.localPosition=at;
             text.anchor=TextAnchor.MiddleCenter;
             text.alignment=TextAlignment.Center;
-            text.fontSize=56;
+            text.fontSize=64;
+            text.color=new Color(.87f,.96f,1f);
+            size*=.875f;
             text.characterSize=size;
             text.text=label;
             return text;
@@ -166,7 +175,23 @@ namespace Ziptide.Gameplay
             root.transform.SetParent(_menuRoot.transform,false);
             root.transform.localPosition=new Vector3(x,y,-.055f);
             var tile=Block(root.transform,label,Vector3.zero,new Vector3(width,.105f,.032f),Ink,true);
-            tile.AddComponent<Selectable>().selectEntered.AddListener(_=>{if(_open && root.activeInHierarchy) action();});
+            var target=tile.AddComponent<Selectable>();
+            var accent=Block(root.transform,"Focus",new Vector3(0,-.044f,-.017f),
+                new Vector3(width*.78f,.004f,.002f),Teal).GetComponent<Renderer>();
+            var surface=tile.GetComponent<Renderer>();
+            var focus=Block(root.transform,"Selection rail",new Vector3(-width*.465f,0,-.017f),
+                new Vector3(.006f,.069f,.002f),Teal).GetComponent<Renderer>();
+            void PaintKey(bool aimed,bool selected)
+            {
+                surface.sharedMaterial=Shade(selected ? Teal : aimed ? new Color(.068f,.19f,.24f) : Ink);
+                accent.sharedMaterial=focus.sharedMaterial=Shade(selected ? new Color(1,.68f,.19f) : aimed ? Mint : Teal);
+                accent.transform.localScale=new Vector3(width*(selected?.94f:aimed?.86f:.68f),.005f,.002f);
+            }
+            target.hoverEntered.AddListener(_=>PaintKey(true,target.isSelected));
+            target.hoverExited.AddListener(_=>PaintKey(false,false));
+            target.selectExited.AddListener(_=>PaintKey(target.isHovered,false));
+            target.selectEntered.AddListener(_=>PaintKey(true,true));
+            target.selectEntered.AddListener(_=>{if(_open && root.activeInHierarchy) action();});
             Caption(root.transform,label,new Vector3(0,0,-.02f),.0054f);
             return root;
         }
@@ -202,8 +227,92 @@ namespace Ziptide.Gameplay
             ShowPage(0);
         }
 
+        GameObject runnerKey, jetKey, jetPreview, meter;
+        Transform timeBar, heatBar;
+        TextMesh meterLabel;
+        DashLocomotion meterOwner;
+        bool warned;
+        Material meterReady, meterWarn, meterLock;
+
+        void TickMeter()
+        {
+            if(!meterOwner) meterOwner=GetComponent<DashLocomotion>();
+            var loan=meterOwner?.Loan;
+            double now=Time.timeAsDouble;
+            if(!meterOwner || !meterOwner.enabled || _open || loan.Seconds(now)==0)
+            {
+                if(meter && meter.activeSelf) meter.SetActive(false);
+                warned=false;
+                return;
+            }
+            if(!meter)
+            {
+                meterReady=Shade(Mint);
+                meterWarn=Shade(new Color(1,.42f,.08f));
+                meterLock=Shade(new Color(.5f,.71f,1));
+                meter=new GameObject("Field reserve");
+                meter.transform.SetParent(view.transform,false);
+                meter.transform.localPosition=new Vector3(.19f,-.245f,.78f);
+                Block(meter.transform,"Backing",Vector3.zero,new Vector3(.165f,.052f,.003f),Ink);
+                timeBar=Block(meter.transform,"Time",Vector3.zero,Vector3.one,Mint).transform;
+                heatBar=Block(meter.transform,"Cool reserve",Vector3.zero,Vector3.one,Mint).transform;
+                meterLabel=Caption(meter.transform,"",new Vector3(0,.012f,-.004f),.0034f);
+            }
+            if(!meter.activeSelf) meter.SetActive(true);
+            var timer=loan.TimeMeter(now);
+            var reserve=loan.Jet.Meter;
+            bool jet=loan.Active(now)=="jet_kit";
+            bool alarm=jet && (reserve.Warning || reserve.Locked);
+            if(alarm && !warned)
+                InputDevices.GetDeviceAtXRNode(XRNode.RightHand).SendHapticImpulse(0,.34f,.12f);
+            warned=alarm;
+            string label=timer.Locked ? "CHARGE" : !jet ? ">> RUN" :
+                reserve.Locked ? "COOL" : reserve.Warning ? "! HOT" :
+                loan.Jet.Burning ? "^^ LIFT" : "JET";
+            if(meterLabel.text!=label) meterLabel.text=label;
+            Bar(timeBar,timer,-.002f);
+            if(heatBar.gameObject.activeSelf!=jet) heatBar.gameObject.SetActive(jet);
+            if(jet) Bar(heatBar,reserve,-.016f);
+        }
+
+        void Bar(Transform bar,Ziptide.Multiplayer.Augments.AbilityMeter data,float y)
+        {
+            float width=.148f*data.Available;
+            bar.localScale=new Vector3(width,.008f,.002f);
+            bar.localPosition=new Vector3((width-.148f)*.5f,y,-.003f);
+            var mat=data.Locked ? meterLock : data.Warning ? meterWarn : meterReady;
+            var renderer=bar.GetComponent<Renderer>();
+            if(renderer.sharedMaterial!=mat) renderer.sharedMaterial=mat;
+        }
+        void ClearLoan(UnityEngine.SceneManagement.Scene oldScene, UnityEngine.SceneManagement.Scene newScene)
+            => GetComponent<DashLocomotion>()?.Loan.Clear();
+
+        void Borrow(string id)
+        {
+            var dash=GetComponent<DashLocomotion>();
+            if(!dash || !_suspended.Contains(dash) || TravelCoordinator.IsTravelling ||
+                !Ziptide.Multiplayer.Augments.FieldLoan.Supported(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name)) return;
+            var def=ItemFactory.FindDefinition(id) as Ziptide.Content.AugmentDefinition;
+            if(!def || !dash.Loan.Start(def.effectId,def.magnitude,def.durationSeconds,def.cooldownSeconds,Time.timeAsDouble)) return;
+            Debug.Log("ZIPTIDE: FIELD_LOAN id="+def.effectId);
+            CloseMenu("field_loan");
+        }
+
         void BuildFieldKit()
         {
+            if(CanVisitLab && Application.identifier=="com.terrymaloney.ziptest")
+                practice=Key("Cinder QA",0,-.122f,.31f,PracticeCinder);
+            var pack=Resources.Load<GameObject>(PlayerAvatarRig.PackPath);
+            if(pack)
+            {
+                jetPreview=Instantiate(pack,_menuRoot.transform,false);
+                jetPreview.transform.localPosition=new Vector3(.29f,-.115f,-.08f);
+                jetPreview.transform.localRotation=Quaternion.Euler(0,25,0);
+                jetPreview.transform.localScale=Vector3.one*.24f;
+                jetPreview.SetActive(false);
+            }
+            runnerKey=Key(">> Run  L3",-.268f,-.119f,.29f,()=>Borrow("augment_current_runner"));
+            jetKey=Key("^^ Jet  A",.268f,-.119f,.29f,()=>Borrow("augment_jet_kit"));
             string[] labels={"Cargo","Garden","Factory","RILL","Play"};
             int count=PlayEnabled ? 5 : 4;
             if(PlayEnabled) BuildPlay();
@@ -249,7 +358,7 @@ namespace Ziptide.Gameplay
 
         void ShowPage(int id)
         {
-            page=id; armed=-1; menuOwner=Profile; offset=0; noticeUntil=0; confirmLesson=0;
+            practiceUntil=0; page=id; armed=-1; menuOwner=Profile; offset=0; noticeUntil=0; confirmLesson=0;
             for(int i=0;i<tabs.Count;i++)
                 tabs[i].transform.GetChild(0).GetComponent<Renderer>().sharedMaterial=Shade(i==page?Teal:Ink);
             RefreshPage();
@@ -259,7 +368,14 @@ namespace Ziptide.Gameplay
         {
             refresh=Time.unscaledTime+.5f;
             var p=Profile;
+            var dash=GetComponent<DashLocomotion>();
+            bool powers=page==0 && dash && Ziptide.Multiplayer.Augments.FieldLoan.Supported(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            if(jetPreview) jetPreview.SetActive(powers && dash.Loan.Active(Time.timeAsDouble)=="jet_kit");
+            if(jetPreview && jetPreview.activeSelf) JetPackView.Apply(jetPreview,dash.Loan.Jet);
+            if(!powers) runnerKey.SetActive(false);
+            if(!powers) jetKey.SetActive(false);
             bool help=page==3;
+            if(practice) practice.SetActive(help && InLab && CanVisitLab && lesson==0 && !TravelCoordinator.IsTravelling);
             orderOwner=p;
             shownOrder=help ? WorkOrders.Next(p) : null;
             bool choosing=shownOrder!=null;
@@ -275,10 +391,10 @@ namespace Ziptide.Gameplay
                 PaintPlay();
                 return;
             }
-            readout.transform.localPosition=new Vector3(0,help ? .105f : .025f,-.04f);
+            readout.transform.localPosition=new Vector3(0,help ? .105f : powers ? .052f : .025f,-.04f);
             rows.Clear();
             if(choosing) rows.Add(WorkOrders.Advice(shownOrder));
-            else if(help) rows.Add("RILL   /   Show me");
+            else if(help) rows.Add(InLab ? "RILL   /   Show me" : NextAction(p));
             else if(p==null) rows.Add("Waiting for profile");
             else if(page==0)
             {
@@ -328,8 +444,18 @@ namespace Ziptide.Gameplay
             offset=Mathf.Clamp(offset,0,(rows.Count-1)/4*4);
             prev.SetActive(offset>0); next.SetActive(offset+4<rows.Count);
             readout.text=string.Join("\n",rows.GetRange(offset,Mathf.Min(4,rows.Count-offset)));
-            pageInfo.text=choosing ? NameOf(shownOrder.Split('/')[0])+"  /  Both pay equally" : help?(InLab ? "Choose a guide" : "Lessons in Sandbox Test Lab"):
+            pageInfo.text=SaveSystem.Instance && SaveSystem.Instance.Practice ? "TEST SAVE  /  Restart to leave" : choosing ? NameOf(shownOrder.Split('/')[0])+"  /  Both pay equally" : help?(InLab ? "Choose a guide" : "Lessons in Sandbox Test Lab"):
                 (rows.Count>4?(offset/4+1)+" / "+((rows.Count+3)/4)+"    ":"")+"Y  CLOSE";
+            if(powers)
+            {
+                var now=Time.timeAsDouble;
+                int left=dash.Loan.Seconds(now);
+                var active=dash.Loan.Active(now);
+                bool onFoot=_suspended.Contains(dash) && !ClimbCoordinator.Holding && !ZiplineRuntime.Riding;
+                pageInfo.text=!onFoot ? "On foot only" : left==0 ? "Hold" : (active=="jet_kit" ? "Jet " : active!=null ? "Run " : "Wait ")+left+"s";
+                runnerKey.SetActive(left==0 && onFoot);
+                jetKey.SetActive(left==0 && onFoot);
+            }
         }
 
         static string NameOf(string id)
@@ -346,7 +472,15 @@ namespace Ziptide.Gameplay
             badge.AddComponent<Selectable>().selectEntered.AddListener(_=>{
                 if(!isActiveAndEnabled || _open || TravelCoordinator.IsTravelling) return;
                 OpenMenu();
-                if(_open) ShowPage(3);
+                if(!_open) return;
+                ShowPage(3);
+                // A deliberate selection on the orb is stronger evidence than passive gaze.
+                // Do not grant this for a wrist-menu shortcut or an unrelated tutorial beat.
+                var observer = Tutorial.FirstHourObservationAdapter.Instance;
+                if (observer && observer.IsTracking &&
+                    observer.ActiveBeatId == Tutorial.FirstHourObservationAdapter.LookBeatId &&
+                    FirstHourDirector.Instance)
+                    FirstHourDirector.Instance.Accept(Tutorial.FirstHourObservationAdapter.LookSignalId);
             });
         }
 
@@ -356,11 +490,13 @@ namespace Ziptide.Gameplay
 
             if(!view || !Application.isFocused || suspended || TravelCoordinator.IsTravelling || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name==ZiptideConstants.SceneBoot)
             {
+                if(meter) meter.SetActive(false);
                 HideWrist();
                 if(guide) guide.SetActive(false);
                 if(badge) badge.SetActive(false);
                 return;
             }
+            TickMeter();
             if(pendingLesson!=0)
             {
                 if(Time.unscaledTime>=pendingUntil || !ReferenceEquals(Profile,pendingOwner))
@@ -401,14 +537,21 @@ namespace Ziptide.Gameplay
             var localToWorld=view.transform.rotation*Quaternion.Inverse(gaze);
             var delta=localToWorld*(pos-eyes);
             var grip=localToWorld*rot;
-            float palm=Vector3.Dot(grip*Vector3.left,Vector3.up);
-            if(palm<(pressed ? .24f : .54f) || delta.magnitude<.22f || delta.magnitude>.95f ||
-                Vector3.Dot(delta.normalized,view.transform.forward)<.54f)
-            { HideWrist(); return; }
+            // Compare in tracking space transformed to the actual viewing frame.
+            var normal=grip*Vector3.left;
+            float palm=Mathf.Max(Vector3.Dot(normal,Vector3.up),
+                Vector3.Dot(normal,-delta.normalized)*.85f);
+            bool showing=wrist && wrist.activeSelf;
+            if(WristVisible(palm,delta.magnitude,Vector3.Dot(delta.normalized,view.transform.forward),showing))
+                wristGrace=Time.unscaledTime+.18f;
+            else if(!showing || Time.unscaledTime>wristGrace){ HideWrist(); return; }
             if(!wrist)
             {
-                wrist=Block(transform,"Hold HUD",Vector3.zero,new Vector3(.125f,.068f,.028f),Teal,true);
-                Caption(wrist.transform,"HUD",new Vector3(0,.06f,-.57f),.076f);
+                wrist=Block(transform,"Hold HUD",Vector3.zero,new Vector3(.178f,.089f,.016f),Ink,true);
+                var title=Caption(wrist.transform,"HOLD",new Vector3(0,.06f,-.57f),.065f);
+                title.transform.localScale=new Vector3(.52f,1,1);
+                title.color=Mint;
+                Block(wrist.transform,"Rail",new Vector3(-.47f,0,-.54f),new Vector3(.024f,.82f,.08f),Teal);
                 fill=Block(wrist.transform,"Hold progress",new Vector3(0,-.37f,-.6f),new Vector3(.01f,.09f,.04f),Mint).transform;
                 sprout=new GameObject("Harvest Sense");
                 sprout.transform.SetParent(wrist.transform,false);
@@ -422,7 +565,7 @@ namespace Ziptide.Gameplay
                 key.selectEntered.AddListener(_=>pressed=true);
                 key.selectExited.AddListener(_=>pressed=false);
             }
-            wrist.SetActive(true);
+            if(!showing) wrist.SetActive(true);
             if(Time.unscaledTime>=nextSense || !ReferenceEquals(Profile,senseOwner))
             {
                 senseOwner=Profile;
@@ -430,7 +573,12 @@ namespace Ziptide.Gameplay
                 sprout.SetActive(FieldRewards.Ready(senseOwner,System.DateTimeOffset.UtcNow.ToUnixTimeSeconds()));
             }
             var at=view.transform.position+delta-grip*Vector3.forward*.105f+Vector3.up*.065f;
-            wrist.transform.SetPositionAndRotation(at,Quaternion.LookRotation(at-view.transform.position));
+            var toPanel=at-view.transform.position;
+            if(toPanel.sqrMagnitude<.01f){HideWrist();return;}
+            var face=Quaternion.LookRotation(toPanel,Mathf.Abs(toPanel.normalized.y)>.96f ? view.transform.up : Vector3.up);
+            float k=showing ? 1-Mathf.Exp(-24*Time.unscaledDeltaTime) : 1;
+            wrist.transform.SetPositionAndRotation(Vector3.Lerp(wrist.transform.position,at,k),
+                Quaternion.Slerp(wrist.transform.rotation,face,k));
             bool open=hold.Tick(true,pressed,Time.unscaledDeltaTime);
             fill.localScale=new Vector3(.02f+.89f*hold.Progress,.09f,.04f);
             if(open)
@@ -468,6 +616,49 @@ namespace Ziptide.Gameplay
             }
             station=FindFirstObjectByType<BloomWorks>();
             return station && station.Line && station.Line.Lattice!=null;
+        }
+
+        static string NextAction(PlayerProfile p)
+        {
+            if(p==null) return "RILL   /   Show me";
+            var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if(scene=="W000_DriftIn" && !p.HasFlag(ZiptideFlags.ARTIFACT_HALF_A))
+                {
+                var launch=UnityEngine.Object.FindFirstObjectByType<ShipCastOffRuntime>();
+                return launch && launch.ReadyToLaunch ? "Ship  /  PUNCH IT for orbital salvage" : "Repair the ship coupler";
+            }
+            if(scene==ZiptideConstants.SceneToxicCity || scene==ZiptideConstants.SceneW002)
+            {
+                var director=UnityEngine.Object.FindFirstObjectByType<JobDirector>();
+                var job=director ? director.Runtime : null;
+                if(job!=null && !job.IsComplete && !string.IsNullOrWhiteSpace(job.StepText))
+                    return job.StepText;
+            }
+            if(scene==ZiptideConstants.SceneW002) return p.HasFlag(ZiptideFlags.W002_COMPLETE) ?
+                "Basin read  /  Return to ship" : "Blue gallery  >  Valve  >  Pump  >  Basin";
+            if(!p.HasFlag(ZiptideFlags.ARTIFACT_HALF_A)) return "Flight lane  /  Take the glint in the debris";
+            if(scene!=ZiptideConstants.SceneToxicCity) return "Dock in Toxic City  /  Find the gold arch";
+            if(!p.HasFlag(ZiptideFlags.ARTIFACT_HALF_B)) return "Flats wreck  /  Take the glowing half";
+            if(!p.HasFlag("toxiccity_complete")) return "Finish city contract  /  Report at berth";
+            if(!p.HasFlag(ZiptideFlags.ARTIFACT_JOINED)) return "One half in each hand  /  Bring together";
+            if(!p.HasFlag(ZiptideFlags.KEY_SEATED)) return "Place key in ring beside PUNCH IT";
+            return "PUNCH IT  /  Fly to Dry Cistern";
+        }
+
+        void PracticeCinder()
+        {
+            if(!InLab || !CanVisitLab || lesson!=0 || !SaveSystem.Instance ||
+               Application.identifier!="com.terrymaloney.ziptest" || TravelCoordinator.IsTravelling ||
+               !Application.CanStreamedLevelBeLoaded(ZiptideConstants.SceneW002)) return;
+            if(Time.unscaledTime>=practiceUntil){
+                notice="Tap again: test save until restart";
+                noticeUntil=practiceUntil=Time.unscaledTime+5;
+                RefreshPage();
+                return;
+            }
+            if(!SaveSystem.Instance.BeginCinderPractice()) return;
+            CloseMenu("cinder_qa");
+            TravelCoordinator.TravelTo(ZiptideConstants.SceneW002);
         }
 
         void Teach(int id)
@@ -682,6 +873,7 @@ namespace Ziptide.Gameplay
         void DisposeFieldKit()
         {
             if(guide) Destroy(guide);
+            if(meter) Destroy(meter);
             if(wrist) Destroy(wrist);
             if(badge) Destroy(badge);
             foreach(var m in kitMaterials) if(m) Destroy(m);

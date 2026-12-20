@@ -28,7 +28,22 @@ namespace Ziptide.Gameplay
         public event System.Action BeforeSave;
         private bool _saving;
 
-        public static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
+        public bool Practice { get; private set; }
+        public static string SavePath => Path.Combine(Application.persistentDataPath,
+            Instance && Instance.Practice ? "cinder-practice.json" : FileName);
+        public bool BeginCinderPractice()
+        {
+            if(Practice) return true;
+            if(Application.identifier!="com.terrymaloney.ziptest" || Profile==null ||
+               UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!=ZiptideConstants.SceneSandbox ||
+               !ReferenceEquals(RecoveryRuntimeGate.ActiveProfile,RecoveryExposureProfiles.FullDevelopment) ||
+               !RecoveryRuntimeGate.Allows(RecoveryFeatureId.DevWarpBoard) || !TrySave()) return false;
+            if(!ProfileSerializer.TryDeserialize(ProfileSerializer.Serialize(Profile),out var copy)) return false;
+            Practice=true;
+            Profile=copy;
+            Debug.Log("ZIPTIDE: CINDER_PRACTICE isolated="+SavePath);
+            return true;
+        }
 
         /// <summary>
         /// True only when the atomic save store can supply a valid main or backup profile. Merely

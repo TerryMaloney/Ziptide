@@ -38,6 +38,12 @@ namespace Ziptide.Gameplay
         private void Build()
         {
             // The slab visual — reads as a belt segment in miniature.
+            var shell=FoundryShell.At(transform,Vector3.zero);
+            for(int i=-2;i<=2;i++)
+                shell.Drum(0,new Vector3(-.136f,.014f,i*.054f),new Vector3(.136f,.014f,i*.054f),.024f);
+            for(int i=-1;i<=1;i+=2)
+                shell.Drum(1,new Vector3(.14f*i,.01f,-.14f),new Vector3(.14f*i,.01f,.14f),.019f);
+            shell.Seal();
             var slab = GameObject.CreatePrimitive(PrimitiveType.Cube);
             slab.name = "Slab";
             Object.Destroy(slab.GetComponent<Collider>());
@@ -48,7 +54,7 @@ namespace Ziptide.Gameplay
             stripe.name = "Stripe";
             Object.Destroy(stripe.GetComponent<Collider>());
             stripe.transform.SetParent(transform, false);
-            stripe.transform.localPosition = new Vector3(0f, 0.035f, 0f);
+            stripe.transform.localPosition = new Vector3(0f, 0.046f, 0f);
             stripe.transform.localScale = new Vector3(0.08f, 0.02f, 0.22f);
             ItemFactory.ApplyURPColor(stripe, new Color(0.35f, 0.95f, 0.75f)); // points along +z = flow
             if (kind == Ziptide.Content.Automation.CellKind.Splitter)
@@ -58,7 +64,7 @@ namespace Ziptide.Gameplay
                 fork.name = "ForkStripe";
                 Object.Destroy(fork.GetComponent<Collider>());
                 fork.transform.SetParent(transform, false);
-                fork.transform.localPosition = new Vector3(0.06f, 0.035f, 0f);
+                fork.transform.localPosition = new Vector3(0.06f, 0.046f, 0f);
                 fork.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
                 fork.transform.localScale = new Vector3(0.08f, 0.02f, 0.16f);
                 ItemFactory.ApplyURPColor(fork, new Color(0.35f, 0.95f, 0.75f));

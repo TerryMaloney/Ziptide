@@ -130,7 +130,7 @@ namespace Ziptide.Tests.EditMode
         public void RuntimeSource_HoldsAsyncActivationUntilReadyAndHasTimeoutEscape()
         {
             string source = ReadTravelSource();
-            int leadWait = source.IndexOf("if (lead > 0f) yield return new WaitForSeconds(lead);");
+            int leadWait = source.IndexOf("if (lead > 0f) yield return new WaitForSecondsRealtime(lead);");
             int asyncLoad = source.IndexOf("SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);");
             int hold = source.IndexOf("loadOperation.allowSceneActivation = false;", asyncLoad);
             int threshold = source.IndexOf("loadOperation.progress < 0.9f", hold);

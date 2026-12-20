@@ -51,6 +51,9 @@ namespace Ziptide.Editor.Patching
             Vector3 skiffDock = SkiffDockPosition(kit);
             Transform skiffBay = Spawn(root, "tide_skiff", skiffDock, ColorFor("tide_skiff"));
             AttachWaterLock(skiffBay, kit);
+            // The bay marker is paint. Give the player a separate physical landing on the outer bank.
+            if (kit.rings != null && kit.rings.enabled && kit.rings.buildCanalRing)
+                BuildSkiffLanding(skiffBay);
             Spawn(root, "dune_hoverbike",
                 (dispatch != null ? dispatch.anchor : new Vector3(0f, 0f, -8f)) + new Vector3(-5f, 0.82f, 4f),
                 ColorFor("dune_hoverbike"));
@@ -63,6 +66,26 @@ namespace Ziptide.Editor.Patching
             Debug.Log("ZIPTIDE: TOXIC_CITY_VEHICLES vehicles=" + summary.Vehicles
                 + " pads=" + summary.Pads);
             return summary;
+        }
+
+        private static void BuildSkiffLanding(Transform bay)
+        {
+            var outward = Vector3.ProjectOnPlane(bay.localPosition, Vector3.up).normalized;
+            if (outward.sqrMagnitude < .5f) return;
+            var pier = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            pier.name = "SkiffLanding";
+            pier.transform.SetParent(bay, false);
+            pier.transform.localRotation = Quaternion.LookRotation(outward);
+            pier.transform.localPosition = outward * 4.15f - Vector3.up * .43f;
+            pier.transform.localScale = new Vector3(3.5f, .22f, 3.6f);
+            pier.GetComponent<Renderer>().sharedMaterial = Mat(new Color(.15f, .23f, .26f));
+            var edge = bay.Find("ParkingPad_tide_skiff");
+            if (edge)
+            {
+                edge.localRotation = pier.transform.localRotation;
+                edge.localPosition = outward * 2.57f - Vector3.up * .31f;
+                edge.localScale = new Vector3(3.4f, .022f, .16f);
+            }
         }
 
         private static Transform Spawn(Transform parent, string id, Vector3 position, Color color)
@@ -149,6 +172,18 @@ namespace Ziptide.Editor.Patching
             var waterLock = runtime.gameObject.AddComponent<SkiffWaterLockRuntime>();
             waterLock.Configure(ringWater ? rings.canalRingRadius : 0f,
                 ringWater ? rings.canalWidth : 0f, rects);
+            if (!ringWater || System.Environment.GetEnvironmentVariable("ZIPTIDE_FAMILY_QA")!="1") return;
+            var hull = runtime.transform;
+            var view = hull.Find(PreviewRootName);
+            Object.DestroyImmediate(view.gameObject);
+            view = new GameObject(PreviewRootName).transform;
+            view.SetParent(hull,false);
+            // Port toward the landing. Root at +0.35, surface -0.25, freeboard 0.55.
+            hull.rotation=Quaternion.LookRotation(Vector3.Cross(Vector3.up,Vector3.ProjectOnPlane(bay.position,Vector3.up)));
+            var boat=Pilot26Yard.Model(view,"Skiff",new Vector3(0,-.05f,0),0);
+            boat.name="CanalSkiff02";
+            runtime.UseWorkboat(boat);
+            Debug.Log("P27_SKIFF deck="+boat.position+" forward="+boat.forward);
         }
 
         private static void EnsureSavedPreviews(Transform root)

@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W008_SealedArchive_Job
   m_EditorClassIdentifier: 
   jobId: w008_archive
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Restore the Archive
   steps:
   - {fileID: 11400000, guid: 7e75d082267508642927a1c04b44eb27, type: 2}

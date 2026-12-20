@@ -36,6 +36,70 @@ namespace Ziptide.Gameplay
         public bool ScanActive => _stage != RepairStage.Running;
 
         private GameObject _panel;
+        private bool IsCistern => MachineId == "cistern_pump";
+        private Transform _wheel, _flow;
+        private Vector3 _valveHome;
+        private Rigidbody _valveBody;
+        private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable _valveGrab;
+        private float _recallAt;
+
+        private void DressPump()
+        {
+            var shell = FoundryShell.At(transform, Vector3.zero);
+            shell.name = "Cinder | pressure manifold";
+            var home = transform.InverseTransformPoint(_valveHome);
+            shell.Lathe(0, new Vector3(home.x,0,home.z), Quaternion.identity,
+                0,0,.25f,0,.17f,.12f,.08f,.64f,.18f,.7f,0,.7f);
+            shell.Drum(1, home-Vector3.up*.21f, home-Vector3.up*.17f,.18f);
+            for(int side=-1;side<=1;side+=2)
+            {
+                var foot = new Vector3(side*.57f,0,.17f);
+                shell.Lathe(0, foot, Quaternion.identity,0,0,.23f,0,.18f,.23f,.18f,1.6f,.12f,1.75f,0,1.75f);
+                shell.Drum(1,foot+Vector3.up*1.22f,foot+Vector3.up*1.36f,.21f);
+                shell.Drum(1,foot+Vector3.up*1.58f,new Vector3(0,2.05f,.17f),.12f);
+            }
+            shell.Seal();
+            var wheel = FoundryShell.At(transform,new Vector3(0,2.07f,-.03f));
+            _wheel=wheel.transform;
+            wheel.Drum(0,Vector3.back*.09f,Vector3.forward*.2f,.17f);
+            for(int i=0;i<6;i++)
+            {
+                var spin = Quaternion.Euler(0,0,60*i);
+                wheel.Drum(1,spin*Vector3.right*.12f,spin*new Vector3(.42f,.12f,0),.069f);
+            }
+            wheel.Seal();
+            var flow=FoundryShell.At(transform,new Vector3(-.6f,0,-.04f));
+            flow.Drum(2,Vector3.up*.19f,Vector3.up*1.22f,.063f);
+            flow.Drum(2,new Vector3(1.2f,.19f,0),new Vector3(1.2f,1.22f,0),.063f);
+            flow.Seal();
+            _flow=flow.transform;
+            _flow.localScale=new Vector3(1,0.001f,1);
+            _flow.gameObject.SetActive(false);
+        }
+
+        private void TickPump()
+        {
+            if (IsRepaired && _wheel && _flow)
+            {
+                _wheel.Rotate(0,0,-60*Time.deltaTime);
+                if (!_flow.gameObject.activeSelf) _flow.gameObject.SetActive(true);
+                if (_flow.localScale.y<1)
+                    _flow.localScale=Vector3.MoveTowards(_flow.localScale,Vector3.one,Time.deltaTime*.55f);
+            }
+            if (!_part || !_valveGrab || !_valveBody || _valveGrab.isSelected ||
+                _recallAt<=0 || Time.time<_recallAt) return;
+            _recallAt=0;
+            _valveBody.useGravity=false;
+            _valveBody.constraints=RigidbodyConstraints.FreezeAll;
+            _valveBody.position=_valveHome;
+            _valveBody.rotation=Quaternion.identity;
+            Debug.Log("ZIPTIDE: CINDER_VALVE_RETURN");
+        }
+
+        private bool IsGateCoupler => MachineId == "gate_coupler";
+        public string NextRepairHint => _stage == RepairStage.Panel ? "1   GRAB GOLD CELL" :
+            _stage == RepairStage.Part ? "2   BRING CELL TO CYAN SLOT" :
+            _stage == RepairStage.Power ? "3   PRESS AMBER POWER" : "READY   >   PUNCH IT";
         private Transform _part;
         private Transform _socket;
         private Renderer _socketRenderer;
@@ -145,9 +209,9 @@ namespace Ziptide.Gameplay
             socket.name = "Socket";
             StripCollider(socket);
             socket.transform.SetParent(transform, false);
-            socket.transform.localPosition = new Vector3(0f, 0.85f, -0.30f);
+            socket.transform.localPosition = new Vector3(0f, 0.85f, (IsGateCoupler || IsCistern) ? -0.405f : -0.30f);
             socket.transform.localScale = new Vector3(0.24f, 0.24f, 0.12f);
-            Paint(socket, SocketEmpty);
+            Paint(socket, (IsGateCoupler || IsCistern) ? Color.cyan : SocketEmpty);
             _socket = socket.transform;
             _socketRenderer = socket.GetComponent<Renderer>();
             socket.SetActive(false);
@@ -173,7 +237,7 @@ namespace Ziptide.Gameplay
             StripCollider(panelVisual);
             panelVisual.transform.SetParent(panel.transform, false);
             panelVisual.transform.localScale = new Vector3(0.5f, 0.5f, 0.05f);
-            Paint(panelVisual, PanelColor);
+            Paint(panelVisual, IsGateCoupler ? new Color(.05f,.38f,.44f) : PanelColor);
 
             var sw = GameObject.CreatePrimitive(PrimitiveType.Cube);
             sw.name = "PowerSwitch_PRESS";
@@ -219,11 +283,27 @@ namespace Ziptide.Gameplay
             partRb.useGravity = false;
             partRb.constraints = RigidbodyConstraints.FreezeAll;
             var partGrab = part.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+            if (IsCistern && Application.isPlaying)
+            {
+                _valveHome=partPos;
+                _valveBody=partRb;
+                _valveGrab=partGrab;
+                if(ExpeditionKit.Fit(this)) body.GetComponent<Renderer>().enabled=false;
+                else DressPump();
+            }
             partGrab.throwOnDetach = false;
             WireManager(partGrab);
             partGrab.selectEntered.AddListener(args =>
             {
+                _recallAt=0;
                 _lastPartHand = SelectingController(args);
+                // Let a first-time player start with the loose cell. Keep the ordinary
+                // repair events and power step; never remove a panel held by another hand.
+                if (IsGateCoupler && _stage == RepairStage.Panel && panel && !panelGrab.isSelected)
+                {
+                    OnPanelPulled(panel, panelRb, _lastPartHand);
+                    panel.SetActive(false);
+                }
                 if (partRb == null) return;
                 partRb.linearVelocity = Vector3.zero;
                 partRb.angularVelocity = Vector3.zero;
@@ -232,19 +312,30 @@ namespace Ziptide.Gameplay
             });
             partGrab.selectExited.AddListener(_ =>
             {
+                if (IsCistern && _part && partRb && (int)_stage <= (int)RepairStage.Part)
+                {
+                    _recallAt=Time.time+1.25f;
+                    SettleLooseBody(partRb, useGravity:false);
+                    return;
+                }
                 if (partRb == null || _part == null || _stage != RepairStage.Part) return;
                 SettleLooseBody(partRb, useGravity: true);
             });
-            var partVisual = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var partVisual = GameObject.CreatePrimitive(IsCistern ? PrimitiveType.Cylinder : IsGateCoupler ? PrimitiveType.Capsule : PrimitiveType.Cube);
             partVisual.name = "PartVisual";
             StripCollider(partVisual);
             partVisual.transform.SetParent(part.transform, false);
-            partVisual.transform.localScale = new Vector3(0.18f, 0.18f, 0.18f);
+            partVisual.transform.localScale = new Vector3(0.18f, IsGateCoupler ? .14f : .18f, 0.18f);
             Paint(partVisual, PartColor);
+            if (IsCistern)
+            {
+                partVisual.transform.localScale=new Vector3(.23f,.045f,.23f);
+                partVisual.transform.localRotation=Quaternion.Euler(90,0,0);
+            }
             var partLabel = new GameObject("PartLabel");
             var ptm = partLabel.AddComponent<TextMesh>();
             ptm.text = (_def.partItemId ?? "part").Replace('_', ' ');
-            ptm.characterSize = 0.025f;
+            ptm.characterSize = IsCistern ? .006f : .025f;
             ptm.fontSize = 48;
             ptm.anchor = TextAnchor.MiddleCenter;
             ptm.alignment = TextAlignment.Center;
@@ -258,8 +349,10 @@ namespace Ziptide.Gameplay
 
         private void Update()
         {
+            if (IsCistern) TickPump();
             if (_stage == RepairStage.Part && _part != null && _socket != null &&
-                Vector3.Distance(_part.position, _socket.position) <= SeatDistance)
+                (Vector3.Distance(_part.position, _socket.position) <= SeatDistance ||
+                 (IsGateCoupler && _lastPartHand != null && Vector3.Distance(_part.position,_socket.position)<=.52f)))
             {
                 SeatPart();
             }
@@ -279,7 +372,7 @@ namespace Ziptide.Gameplay
             panel.transform.SetParent(null, true);
             if (_socket != null) _socket.gameObject.SetActive(true);
             SendFeedback(hand, "repair_panel", 0.22f, 0.045f, PanelReleaseClip());
-            PulseSurface(_socketRenderer, SocketEmpty, PartColor, 0.28f);
+            PulseSurface(_socketRenderer, IsGateCoupler ? Color.cyan : SocketEmpty, PartColor, 0.28f);
             Debug.Log("ZIPTIDE: MACHINE_STAGE id=" + _def.machineId + " stage=panel_off");
             UpdateLabel();
             PublishStageChanged();
@@ -314,7 +407,7 @@ namespace Ziptide.Gameplay
             if (_director == null) _director = FindObjectOfType<JobDirector>();
             if (_director != null) _director.ReportRepair(_def.machineId);
 
-            // THEMATIC_SPINE §3.1. Only the signal relay — the first repair the player makes to the
+            // THEMATIC_SPINE Â§3.1. Only the signal relay â€” the first repair the player makes to the
             // NETWORK rather than to their own ship. Said over every machine it would be wallpaper;
             // said once, over that one, it is the whole game in eight words.
             if (_def.machineId == "signal_relay")
@@ -406,7 +499,7 @@ namespace Ziptide.Gameplay
             return _powerOnClip;
         }
 
-        private static AudioClip BuildStageClip(string name, float fromHz, float toHz,
+        internal static AudioClip BuildStageClip(string name, float fromHz, float toHz,
             float duration, float noiseAmount)
         {
             const int sampleRate = 22050;
@@ -449,6 +542,22 @@ namespace Ziptide.Gameplay
         private void UpdateLabel()
         {
             if (_label == null) return;
+            if (IsCistern)
+            {
+                _label.characterSize=.009f;
+                _label.text = _stage==RepairStage.Panel ? "1   PULL PANEL" :
+                    _stage==RepairStage.Part ? "2   GOLD VALVE > BLUE SLOT" :
+                    _stage==RepairStage.Power ? "3   PRESS POWER" : "WATER ONLINE";
+                return;
+            }
+            if (IsGateCoupler)
+            {
+                _label.characterSize = .012f;
+                _label.text = NextRepairHint;
+                _label.color = _stage == RepairStage.Part ? Color.cyan :
+                    IsRepaired ? RunningColor : new Color(1f,.76f,.25f);
+                return;
+            }
             string name = string.IsNullOrEmpty(_def.displayName)
                 ? (_def.machineId ?? "machine").Replace('_', ' ')
                 : _def.displayName;

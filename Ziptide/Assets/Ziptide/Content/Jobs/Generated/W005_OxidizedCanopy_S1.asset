@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f76827a01ccef441a5730ebcef37bd8, type: 3}
   m_Name: W005_OxidizedCanopy_S1
   m_EditorClassIdentifier: 
+  stepId: 
   stepLabel: Reach the canopy grove
   markerId: poi_grove
   arriveDistance: 3.5

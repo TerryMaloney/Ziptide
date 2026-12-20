@@ -1,0 +1,607 @@
+{
+  "schema": "ziptide.quality_export.v1",
+  "provenance": {
+    "input_kind": "source",
+    "fixture": "journey_github_model",
+    "note": "model written from the GitHub copy of the code; GPT's local checkout may differ"
+  },
+  "journey": [
+    {
+      "id": "github_first_hour",
+      "source": "static source analysis of the GitHub copy; confirm every finding against GPT's local checkout",
+      "start": {
+        "location": "W000_DriftIn",
+        "flags": [
+          "FIRST_HOUR_STARTED"
+        ],
+        "source": "TerryMaloney/Ziptide@main docs/first_hour/first_hour_beats.json FH_BOOT_READY sets FIRST_HOUR_STARTED"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "abstract",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED",
+          "note": "ToxicCity_WorldPack collectibles -> JobDirector.CreateCollectibles -> CollectibleRuntime.OnGrabbed sets the flag and destroys the object; nothing creates an artifact_half_b item"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": "none",
+        "items_on_travel": "holster_only",
+        "reload_location": "saved",
+        "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/Inventory/InventoryState.cs (static list, holstered only); Core/Runtime/Persistence/PlayerProfile.cs has no carried-item field"
+      },
+      "steps": [
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow",
+          "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/Story/SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "toxic_city_contract",
+          "at": "ToxicCity",
+          "forbid_flags": [
+            "toxiccity_complete"
+          ],
+          "grants_flags": [
+            "toxiccity_complete",
+            "FIRST_JOB_COMPLETE"
+          ],
+          "reward": {
+            "credits": "job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "TerryMaloney/Ziptide@main Content/Jobs/ToxicCity_Contract.asset (completionFlag toxiccity_complete)"
+        },
+        {
+          "id": "humming_half_pickup",
+          "at": "ToxicCity",
+          "grants_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "critical": true,
+          "guidance": "floating label 'the humming half'",
+          "source": "TerryMaloney/Ziptide@main Content/Worlds/Packs/ToxicCity_WorldPack.asset collectibles[0]"
+        },
+        {
+          "id": "join_halves",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT",
+          "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/Story/ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "ToxicCity_berth",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "BeaconThreadRuntime",
+          "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/Story/KeySocketRuntime.cs; Editor/Patching/CityBuilder.cs AddKeySocketAndBeacon"
+        },
+        {
+          "id": "w002_pumps",
+          "at": "W002_DryCistern",
+          "requires_flags": [
+            "toxiccity_complete"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "TerryMaloney/Ziptide@main Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_DriftIn",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "holo-map",
+          "saves": true,
+          "source": "TerryMaloney/Ziptide@main docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "dev_warp",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "writes_profile": true,
+          "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/DevTools/DevWarp.cs -> TravelCoordinator.cs:201 AutosaveNow(\"travel\")"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_DriftIn",
+          "to": "SpaceLane",
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "TerryMaloney/Ziptide@main ArtifactThreadTests.TheFirstLaunchIsACastOff_NotAZiptide"
+        },
+        {
+          "id": "lane_onward",
+          "from": "SpaceLane",
+          "to": "ToxicCity",
+          "source": "TerryMaloney/Ziptide@main ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "toxic_city_exit",
+          "from": "ToxicCity",
+          "to": "W000_DriftIn",
+          "source": "TerryMaloney/Ziptide@main ToxicCityExit_WorldPack.asset sceneName W000_DriftIn"
+        },
+        {
+          "id": "w000_exit",
+          "from": "W000_DriftIn",
+          "to": "ToxicCity",
+          "source": "TerryMaloney/Ziptide@main W000_DriftInExit_WorldPack.asset sceneName ToxicCity"
+        },
+        {
+          "id": "to_berth",
+          "from": "ToxicCity",
+          "to": "ToxicCity_berth",
+          "source": "same scene"
+        },
+        {
+          "id": "from_berth",
+          "from": "ToxicCity_berth",
+          "to": "ToxicCity",
+          "source": "same scene"
+        },
+        {
+          "id": "boarding_station",
+          "from": "ToxicCity_berth",
+          "to": "W002_DryCistern",
+          "requires_flags": [
+            "toxiccity_complete"
+          ],
+          "source": "TerryMaloney/Ziptide@main CityBuilder.AddBoardingStation + W002_DryCistern_WorldPack flagsRequired [toxiccity_complete]"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "ToxicCity_berth",
+          "to": "W002_DryCistern",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "TerryMaloney/Ziptide@main KeySocketRuntime.ArmTheTide"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002_DryCistern",
+          "to": "MilestoneA_GrabCube",
+          "source": "TerryMaloney/Ziptide@main W002_DryCisternExit_WorldPack.asset sceneName MilestoneA_GrabCube (SceneTestRoom); the test room scene references no world pack"
+        },
+        {
+          "id": "dev_warp_travel",
+          "from": "*",
+          "to": "*",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "autosave": true,
+          "source": "TerryMaloney/Ziptide@main DevWarp.cs routes through TravelCoordinator"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "toxiccity_complete"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ]
+    },
+    {
+      "id": "github_first_hour_after_two_route_fixes",
+      "source": "static source analysis of the GitHub copy; confirm every finding against GPT's local checkout",
+      "start": {
+        "location": "W000_DriftIn",
+        "flags": [
+          "FIRST_HOUR_STARTED"
+        ],
+        "source": "TerryMaloney/Ziptide@main docs/first_hour/first_hour_beats.json FH_BOOT_READY sets FIRST_HOUR_STARTED"
+      },
+      "items": {
+        "artifact_half_a": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_A",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_half_b": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_HALF_B",
+          "spent_flag": "ARTIFACT_JOINED"
+        },
+        "artifact_key": {
+          "form": "holdable",
+          "critical": true,
+          "witness_flag": "ARTIFACT_JOINED",
+          "spent_flag": "KEY_SEATED"
+        }
+      },
+      "persistence": {
+        "flags": "at_save_points",
+        "items_on_reload": "none",
+        "items_on_travel": "holster_only",
+        "reload_location": "saved",
+        "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/Inventory/InventoryState.cs (static list, holstered only); Core/Runtime/Persistence/PlayerProfile.cs has no carried-item field"
+      },
+      "steps": [
+        {
+          "id": "salvage_find",
+          "at": "SpaceLane",
+          "forbid_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_flags": [
+            "ARTIFACT_HALF_A"
+          ],
+          "grants_items": [
+            "artifact_half_a"
+          ],
+          "critical": true,
+          "guidance": "FindGlow",
+          "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/Story/SpaceSalvageItemRuntime.cs"
+        },
+        {
+          "id": "toxic_city_contract",
+          "at": "ToxicCity",
+          "forbid_flags": [
+            "toxiccity_complete"
+          ],
+          "grants_flags": [
+            "toxiccity_complete",
+            "FIRST_JOB_COMPLETE"
+          ],
+          "reward": {
+            "credits": "job asset"
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "TerryMaloney/Ziptide@main Content/Jobs/ToxicCity_Contract.asset (completionFlag toxiccity_complete)"
+        },
+        {
+          "id": "humming_half_pickup",
+          "at": "ToxicCity",
+          "grants_flags": [
+            "ARTIFACT_HALF_B"
+          ],
+          "grants_items": [
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "critical": true,
+          "guidance": "floating label 'the humming half'",
+          "source": "TerryMaloney/Ziptide@main Content/Worlds/Packs/ToxicCity_WorldPack.asset collectibles[0]"
+        },
+        {
+          "id": "join_halves",
+          "requires_held": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "forbid_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "consumes_items": [
+            "artifact_half_a",
+            "artifact_half_b"
+          ],
+          "grants_flags": [
+            "ARTIFACT_JOINED"
+          ],
+          "grants_items": [
+            "artifact_key"
+          ],
+          "critical": true,
+          "guidance": "RILL ARTIFACT_JOIN_HINT",
+          "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/Story/ArtifactJoinRuntime.cs"
+        },
+        {
+          "id": "seat_key",
+          "at": "ToxicCity_berth",
+          "requires_held": [
+            "artifact_key"
+          ],
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "consumes_items": [
+            "artifact_key"
+          ],
+          "grants_flags": [
+            "KEY_SEATED"
+          ],
+          "critical": true,
+          "guidance": "BeaconThreadRuntime",
+          "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/Story/KeySocketRuntime.cs; Editor/Patching/CityBuilder.cs AddKeySocketAndBeacon"
+        },
+        {
+          "id": "w002_pumps",
+          "at": "W002_DryCistern",
+          "requires_flags": [
+            "toxiccity_complete"
+          ],
+          "forbid_flags": [
+            "W002_COMPLETE"
+          ],
+          "grants_flags": [
+            "W002_COMPLETE"
+          ],
+          "reward": {
+            "credits": 60,
+            "mineral": 5
+          },
+          "critical": true,
+          "guidance": "job markers",
+          "saves": true,
+          "source": "TerryMaloney/Ziptide@main Editor/Patching/WorldJobLibrary.cs W002_DryCistern"
+        },
+        {
+          "id": "changed_ship_payoff",
+          "at": "W000_DriftIn",
+          "requires_flags": [
+            "KEY_SEATED",
+            "W002_COMPLETE"
+          ],
+          "forbid_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "grants_flags": [
+            "FIRST_HOUR_COMPLETE"
+          ],
+          "critical": true,
+          "guidance": "holo-map",
+          "saves": true,
+          "source": "TerryMaloney/Ziptide@main docs/first_hour/first_hour_beats.json FH_CHANGED_SHIP_PAYOFF"
+        },
+        {
+          "id": "dev_warp",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "writes_profile": true,
+          "source": "TerryMaloney/Ziptide@main Gameplay/Runtime/DevTools/DevWarp.cs -> TravelCoordinator.cs:201 AutosaveNow(\"travel\")"
+        }
+      ],
+      "travel": [
+        {
+          "id": "cast_off",
+          "from": "W000_DriftIn",
+          "to": "SpaceLane",
+          "forbid_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "TerryMaloney/Ziptide@main ArtifactThreadTests.TheFirstLaunchIsACastOff_NotAZiptide"
+        },
+        {
+          "id": "lane_onward",
+          "from": "SpaceLane",
+          "to": "ToxicCity",
+          "source": "TerryMaloney/Ziptide@main ArtifactThreadTests.TheSalvageLegHasAnOnwardExit"
+        },
+        {
+          "id": "toxic_city_exit",
+          "from": "ToxicCity",
+          "to": "W000_DriftIn",
+          "source": "TerryMaloney/Ziptide@main ToxicCityExit_WorldPack.asset sceneName W000_DriftIn"
+        },
+        {
+          "id": "w000_exit",
+          "from": "W000_DriftIn",
+          "to": "ToxicCity",
+          "source": "TerryMaloney/Ziptide@main W000_DriftInExit_WorldPack.asset sceneName ToxicCity"
+        },
+        {
+          "id": "to_berth",
+          "from": "ToxicCity",
+          "to": "ToxicCity_berth",
+          "source": "same scene"
+        },
+        {
+          "id": "from_berth",
+          "from": "ToxicCity_berth",
+          "to": "ToxicCity",
+          "source": "same scene"
+        },
+        {
+          "id": "boarding_station",
+          "from": "ToxicCity_berth",
+          "to": "W002_DryCistern",
+          "requires_flags": [
+            "toxiccity_complete"
+          ],
+          "source": "TerryMaloney/Ziptide@main CityBuilder.AddBoardingStation + W002_DryCistern_WorldPack flagsRequired [toxiccity_complete]"
+        },
+        {
+          "id": "first_ziptide",
+          "from": "ToxicCity_berth",
+          "to": "W002_DryCistern",
+          "requires_flags": [
+            "KEY_SEATED"
+          ],
+          "source": "TerryMaloney/Ziptide@main KeySocketRuntime.ArmTheTide"
+        },
+        {
+          "id": "w002_leave",
+          "from": "W002_DryCistern",
+          "to": "W000_DriftIn",
+          "source": "TerryMaloney/Ziptide@main W002_DryCisternExit_WorldPack.asset sceneName MilestoneA_GrabCube (SceneTestRoom); the test room scene references no world pack"
+        },
+        {
+          "id": "dev_warp_travel",
+          "from": "*",
+          "to": "*",
+          "dev_only": true,
+          "available_in": [
+            "editor",
+            "development"
+          ],
+          "autosave": true,
+          "source": "TerryMaloney/Ziptide@main DevWarp.cs routes through TravelCoordinator"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "home",
+          "flag": "FIRST_HOUR_STARTED"
+        },
+        {
+          "id": "orbital_salvage",
+          "flag": "ARTIFACT_HALF_A"
+        },
+        {
+          "id": "toxic_city_job",
+          "flag": "toxiccity_complete"
+        },
+        {
+          "id": "second_half",
+          "flag": "ARTIFACT_HALF_B"
+        },
+        {
+          "id": "joined_key",
+          "flag": "ARTIFACT_JOINED"
+        },
+        {
+          "id": "departure",
+          "flag": "KEY_SEATED"
+        },
+        {
+          "id": "w002_cistern",
+          "flag": "W002_COMPLETE"
+        },
+        {
+          "id": "return_home",
+          "flag": "FIRST_HOUR_COMPLETE"
+        }
+      ],
+      "allowed_out_of_order": [
+        [
+          "toxic_city_job",
+          "second_half"
+        ]
+      ]
+    }
+  ]
+}

@@ -48,7 +48,7 @@ namespace Ziptide.Gameplay
                 Vector3.Distance(interactor.transform.position, col.ClosestPoint(interactor.transform.position))
                     > GripReachMeters)
                 return;
-            ClimbCoordinator.Ensure().BeginGrip(HandOf(interactor), interactor.transform);
+            ClimbCoordinator.Ensure().BeginGrip(HandOf(interactor), interactor.transform,col);
         }
 
         private void OnReleased(SelectExitEventArgs args)
@@ -117,6 +117,7 @@ namespace Ziptide.Gameplay
     {
         private static ClimbCoordinator _instance;
 
+        public static bool Holding => _instance != null && _instance._grip.IsClimbing;
         private readonly ClimbGrip _grip = new ClimbGrip();
         private Transform _rig;
         private ActionBasedContinuousMoveProvider _move;
@@ -134,7 +135,8 @@ namespace Ziptide.Gameplay
             return _instance;
         }
 
-        public void BeginGrip(Hand hand, Transform attach)
+        private Collider leftSurface,rightSurface;
+        public void BeginGrip(Hand hand, Transform attach,Collider surface=null)
         {
             if (_rig == null)
             {
@@ -145,6 +147,9 @@ namespace Ziptide.Gameplay
 
             if (hand == Hand.Left) { _leftAttach = attach; _leftLastPos = attach.position; }
             else { _rightAttach = attach; _rightLastPos = attach.position; }
+            if(hand==Hand.Left) leftSurface=surface; else rightSurface=surface;
+            crestTime = -1f;
+            _flingT = -1f;
             _grip.Grip(hand, ToT(attach.position));
             SuspendMove(true);
             Debug.Log("ZIPTIDE: CLIMB_GRIP hand=" + hand);
@@ -152,6 +157,9 @@ namespace Ziptide.Gameplay
 
         public void EndGrip(Hand hand)
         {
+            var held=hand==Hand.Left?_leftAttach:_rightAttach;
+            if(!held) return;
+            var surface=hand==Hand.Left?leftSurface:rightSurface;
             Vector3 vel = hand == Hand.Left ? _leftVel : _rightVel;
             var fling = _grip.Release(hand, ToT(vel), maxFling: 4f);
             if (hand == Hand.Left) _leftAttach = null; else _rightAttach = null;
@@ -159,6 +167,7 @@ namespace Ziptide.Gameplay
             if (!_grip.IsClimbing)
             {
                 SuspendMove(false);
+                if(surface && surface.name=="ClimbTower" && _rig && TryCrest(surface.bounds,held.position)) return;
                 var flingV = new Vector3(fling.X, fling.Y, fling.Z);
                 Debug.Log("ZIPTIDE: CLIMB_RELEASE fling=" + flingV.magnitude.ToString("F1"));
                 // A/B gate (1.4f): the comfort-clamped launch-off, OFF by default until Terry's device
@@ -197,6 +206,17 @@ namespace Ziptide.Gameplay
         private void Update()
         {
             float dt = Mathf.Max(1e-4f, Time.deltaTime);
+            if (crestTime >= 0 && _rig)
+            {
+                crestTime += dt;
+                float t = Mathf.Clamp01(crestTime / crestDuration);
+                // Lift clear of the lip before sliding over the deck.
+                var p = Vector3.Lerp(crestStart, crestEnd, Mathf.SmoothStep(0, 1, (t - .32f) / .68f));
+                p.y = Mathf.Lerp(crestStart.y, crestEnd.y, Mathf.SmoothStep(0, 1, t / .52f));
+                _rig.position = p;
+                if (t >= 1) { crestTime = -1f; SuspendMove(false); }
+                return;
+            }
             TickFling(dt);
 
             // Track hand velocities (for the release fling) + drive the rig from the DRIVING hand.
@@ -222,6 +242,31 @@ namespace Ziptide.Gameplay
             _grip.MoveGrip(_grip.Driver, ToT(driver.position));
             if (_grip.Driver == Hand.Left && _leftAttach != null) _leftLastPos = _leftAttach.position;
             if (_grip.Driver == Hand.Right && _rightAttach != null) _rightLastPos = _rightAttach.position;
+        }
+
+        private float crestTime = -1f, crestDuration;
+        private Vector3 crestStart, crestEnd;
+        private bool TryCrest(Bounds tower,Vector3 hand)
+        {
+            var eye=_rig.GetComponentInChildren<Camera>();
+            if(!eye || hand.y<tower.max.y-.42f) return false;
+            var feet=eye.transform.position;
+            feet.y=_rig.position.y;
+            if(feet.y<tower.max.y-.62f || feet.y>tower.max.y+.25f) return false;
+            var target=new Vector3(Mathf.Clamp(feet.x,tower.min.x+.54f,tower.max.x-.54f),tower.max.y+.055f,
+                Mathf.Clamp(feet.z,tower.min.z+.54f,tower.max.z-.54f));
+            var delta=target-feet;
+            if(delta.magnitude>1.25f) return false;
+            foreach(var c in Physics.OverlapCapsule(target+Vector3.up*.32f,target+Vector3.up*1.8f,.3f,~0,QueryTriggerInteraction.Ignore))
+                if(!c.transform.IsChildOf(_rig)) return false;
+            _flingT=-1f;
+            crestTime = 0;
+            crestDuration = Mathf.Clamp(delta.magnitude * .6f, .34f, .75f);
+            crestStart = _rig.position;
+            crestEnd = crestStart + delta;
+            SuspendMove(true);
+            Debug.Log("ZIPTIDE: CREST_ASSIST "+target);
+            return true;
         }
 
         private void SuspendMove(bool suspend)

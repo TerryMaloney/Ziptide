@@ -6,6 +6,103 @@ namespace Ziptide.Tests.EditMode
 {
     /// <summary>A4.5/4.6/4.7 pure layer: the augment clock, the slot rule, the effect hooks, the
     /// shared charge pool, and the locator's tiers/afterglow/Sixth-Sense scale. Headless.</summary>
+    public class EquipmentSwapTests
+    {
+        [Test] public void SwappingDoesNotRefillSpentDash()
+        {
+            var go=new UnityEngine.GameObject();
+            try
+            {
+                var c=go.AddComponent<AugmentController>();
+                var dash=UnityEngine.Resources.Load<Ziptide.Content.AugmentDefinition>("Items/AugmentSurgeDash");
+                var other=UnityEngine.Resources.Load<Ziptide.Content.AugmentDefinition>("Items/AugmentOverclock");
+                c.Equip(dash);
+                Assert.IsTrue(c.ActiveClock.TryActivate(100));
+                Assert.AreEqual("surge_dash",c.Equip(other));
+                Assert.IsTrue(c.ActiveClock.IsReady(101));
+                c.Equip(dash);
+                Assert.IsFalse(c.ActiveClock.TryActivate(101));
+                Assert.IsTrue(c.ActiveClock.TryActivate(100+dash.cooldownSeconds));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(go); AugmentEffects.ResetAll(); }
+        }
+    }
+
+    public class FieldLoanTests
+    {
+        [TestCase(72)] [TestCase(90)] [TestCase(120)]
+        public void JetFeathersWarnsLocksThenRequiresRelease(int hz)
+        {
+            var jet=new JetBurn();
+            float dt=1f/hz, v=3;
+            for(int i=0;i<hz/2;i++) v=jet.Step(v,16,3,true,dt);
+            float warm=jet.Heat;
+            for(int i=0;i<hz/4;i++) v=jet.Step(v,16,3,false,dt);
+            Assert.Less(jet.Heat,warm);
+            Assert.Less(v,0);
+            float first=jet.Step(v,16,3,true,dt);
+            Assert.Less(first,v);
+            v=first;
+            for(int i=0;i<hz/2;i++) v=jet.Step(v,16,3,true,dt);
+            Assert.Greater(v,0);
+            bool warning=false;
+            for(int i=0;i<3*hz && !jet.Locked;i++)
+            {
+                warning |= jet.Meter.Warning;
+                jet.Step(0,16,3,true,dt);
+            }
+            Assert.IsTrue(warning && jet.Locked);
+            for(int i=0;i<hz*4;i++) jet.Step(0,16,3,true,dt);
+            Assert.IsFalse(jet.Locked || jet.Burning);
+            jet.Step(0,16,3,false,dt);
+            jet.Step(0,16,3,true,dt);
+            Assert.IsTrue(jet.Burning);
+        }
+
+        [Test] public void MeterReflectsActualChargesAndTimedRecharge()
+        {
+            var pool=new Ziptide.Multiplayer.WeaponCharge(2,4);
+            pool.TryFire(0);
+            Assert.IsTrue(AbilityMeter.Charges(pool,0).Warning);
+            pool.TryFire(1);
+            Assert.IsTrue(AbilityMeter.Charges(pool,3).Locked);
+            Assert.AreEqual(.5f,AbilityMeter.Charges(pool,3).Available);
+            Assert.AreEqual(1,AbilityMeter.Charges(pool,5).Available);
+            var loan=new FieldLoan();
+            loan.Start("jet_kit",3,15,24,0);
+            Assert.IsTrue(loan.TimeMeter(13).Warning);
+            Assert.IsTrue(loan.TimeMeter(16).Locked);
+            Assert.AreEqual(.5f,loan.TimeMeter(27).Available);
+        }
+
+        [Test] public void LoanExpiresBeforeSharedCooldownAndTravelClearsBoth()
+        {
+            var loan=new FieldLoan();
+            Assert.IsTrue(loan.Start("current_runner",1.35f,12,24,100));
+            Assert.AreEqual(1.35f,loan.Sprint(111));
+            Assert.AreEqual(1f,loan.Sprint(112));
+            Assert.AreEqual(24,loan.Seconds(112));
+            Assert.IsFalse(loan.Start("jet_kit",3,15,24,135.9));
+            Assert.IsTrue(loan.Start("jet_kit",3,15,24,136));
+            Assert.AreEqual(3,loan.Lift(150));
+            Assert.AreEqual(0,loan.Lift(151));
+            loan.Clear();
+            Assert.AreEqual(0,loan.Seconds(152));
+            Assert.IsFalse(loan.Start("bogus",1,12,24,153));
+            Assert.IsFalse(FieldLoan.Supported("Arena"));
+        }
+
+        [TestCase("CurrentRunner","current_runner")]
+        [TestCase("JetKit","jet_kit")]
+        public void ResourceIsRealLoan(string suffix,string effect)
+        {
+            var d=UnityEngine.Resources.Load<Ziptide.Content.AugmentDefinition>("Items/Augment"+suffix);
+            Assert.AreEqual("augment_"+effect,d.itemId);
+            Assert.AreEqual(effect,d.effectId);
+            Assert.IsTrue(new FieldLoan().Start(effect,d.magnitude,d.durationSeconds,d.cooldownSeconds,0));
+        }
+    }
+
     public class AugmentCoreTests
     {
         [TearDown]

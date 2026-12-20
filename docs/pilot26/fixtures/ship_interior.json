@@ -1,0 +1,209 @@
+{
+  "schema": "ziptide.spatial_export.v1",
+  "scene": "Ship_MK2 interior (fixture)",
+  "provenance": {
+    "producer": "tools/forge_spatial/fixtures.py",
+    "evidence_tier": "simulated",
+    "source_revision": "cceb56792a60a4fc821a3f876df326b3d688a27c",
+    "note": "Hand-built from main's builders; not measured from a Unity scene."
+  },
+  "interiors": [
+    {
+      "id": "mk2_upper_cockpit",
+      "design_dimensions": {
+        "length": 6.0,
+        "width": 3.2,
+        "height": 2.4
+      },
+      "imported_dimensions": {
+        "length": 4.1,
+        "width": 2.2,
+        "height": 1.7
+      },
+      "floors": [
+        {
+          "name": "LowerDeck",
+          "x0": 0,
+          "x1": 6,
+          "z0": 0,
+          "z1": 3.2,
+          "y": 0.0
+        },
+        {
+          "name": "UpperCockpit",
+          "x0": 0,
+          "x1": 2.6,
+          "z0": 0.5,
+          "z1": 2.7,
+          "y": 1.6
+        }
+      ],
+      "ceilings": [
+        {
+          "name": "LowerCeiling",
+          "x0": 0,
+          "x1": 6,
+          "z0": 0,
+          "z1": 3.2,
+          "y": 2.3
+        },
+        {
+          "name": "UpperCanopy",
+          "x0": 0,
+          "x1": 2.6,
+          "z0": 0.5,
+          "z1": 2.7,
+          "y": 2.9
+        }
+      ],
+      "furnishings": [
+        {
+          "name": "PilotSeat",
+          "x0": 0.6,
+          "x1": 1.4,
+          "z0": 1.1,
+          "z1": 2.1,
+          "h": 1.1,
+          "floor": "UpperCockpit"
+        },
+        {
+          "name": "Console",
+          "x0": 0.0,
+          "x1": 0.6,
+          "z0": 0.5,
+          "z1": 2.7,
+          "h": 1.0,
+          "floor": "UpperCockpit"
+        },
+        {
+          "name": "CargoRack",
+          "x0": 3.2,
+          "x1": 4.4,
+          "z0": 0.0,
+          "z1": 2.55,
+          "h": 1.8,
+          "floor": "LowerDeck"
+        }
+      ],
+      "ramps": [
+        {
+          "name": "CockpitRamp",
+          "from_floor": "LowerDeck",
+          "to_floor": "UpperCockpit",
+          "bottom": [
+            3.4,
+            -0.12,
+            2.9
+          ],
+          "top": [
+            2.6,
+            1.6,
+            2.9
+          ],
+          "width": 0.9
+        }
+      ],
+      "doors": [
+        {
+          "name": "CockpitHatch",
+          "width": 0.62,
+          "height": 1.55
+        }
+      ],
+      "stations": [
+        {
+          "name": "Airlock",
+          "floor": "LowerDeck",
+          "at": [
+            5.6,
+            0.0,
+            1.6
+          ]
+        },
+        {
+          "name": "Helm",
+          "floor": "UpperCockpit",
+          "at": [
+            1.0,
+            1.6,
+            1.6
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "name": "FlightStick",
+          "at": [
+            1.0,
+            2.25,
+            2.25
+          ],
+          "seated_shoulder": [
+            1.0,
+            2.55,
+            1.5
+          ]
+        },
+        {
+          "name": "Throttle",
+          "at": [
+            1.65,
+            2.0,
+            1.4
+          ],
+          "seated_shoulder": [
+            1.0,
+            2.55,
+            1.5
+          ]
+        }
+      ],
+      "collision_vs_visual": [
+        {
+          "name": "HullShell",
+          "visual": [
+            0,
+            6,
+            0,
+            3.2,
+            0,
+            2.4
+          ],
+          "collision": [
+            0,
+            6,
+            0,
+            3.2,
+            0,
+            2.4
+          ]
+        },
+        {
+          "name": "InteriorTrim",
+          "visual": [
+            0.2,
+            5.8,
+            0.2,
+            3.0,
+            0.0,
+            2.2
+          ],
+          "collision": [
+            -0.3,
+            6.3,
+            -0.3,
+            3.5,
+            -0.2,
+            2.6
+          ]
+        }
+      ],
+      "self_overlaps": [
+        [
+          "UpperCockpit",
+          "LowerCeiling"
+        ]
+      ]
+    }
+  ]
+}

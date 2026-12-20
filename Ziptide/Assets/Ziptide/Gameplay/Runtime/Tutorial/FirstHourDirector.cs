@@ -190,8 +190,7 @@ namespace Ziptide.Gameplay
             CreatureRuntime.CreatureDisabled += OnCreatureDisabled;
             WristScanner.ScanResultPublished += OnScanResult;
 
-            if (FirstHourObservationAdapter.Instance != null)
-                FirstHourObservationAdapter.Instance.SignalCompleted += Accept;
+            BindObserver(FirstHourObservationAdapter.Instance);
         }
 
         private void Unsubscribe()
@@ -208,8 +207,7 @@ namespace Ziptide.Gameplay
             CreatureRuntime.CreatureDisabled -= OnCreatureDisabled;
             WristScanner.ScanResultPublished -= OnScanResult;
 
-            if (FirstHourObservationAdapter.Instance != null)
-                FirstHourObservationAdapter.Instance.SignalCompleted -= Accept;
+            BindObserver(null);
 
             UnbindSceneOwners();
         }
@@ -449,6 +447,18 @@ namespace Ziptide.Gameplay
             }
         }
 
+        private FirstHourObservationAdapter _observer;
+
+        // The adapter may be created after the director or replaced across a scene change.
+        // Subscribe before arming a one-shot observation and detach from the exact old source.
+        private void BindObserver(FirstHourObservationAdapter next)
+        {
+            if (ReferenceEquals(_observer, next)) return;
+            if (!ReferenceEquals(_observer, null)) _observer.SignalCompleted -= Accept;
+            _observer = next;
+            if (_observer != null) _observer.SignalCompleted += Accept;
+        }
+
         private void OnBeatChanged()
         {
             _watchedBeatId = _core != null ? _core.CurrentBeatId : null;
@@ -456,6 +466,7 @@ namespace Ziptide.Gameplay
 
             // Hand the observation beats to their adapter — it owns look/move/arrival measurement.
             var adapter = FirstHourObservationAdapter.Instance;
+            BindObserver(adapter);
             if (adapter == null) return;
             if (string.IsNullOrEmpty(_watchedBeatId) || !adapter.BeginBeat(_watchedBeatId)) adapter.CancelBeat();
         }
@@ -478,9 +489,11 @@ namespace Ziptide.Gameplay
             // The beat can change without a signal we heard (a save restore, a blocked prerequisite
             // clearing), so keep the hesitation clock honest.
             string current = _core.CurrentBeatId;
-            if (current != _watchedBeatId) OnBeatChanged();
+            if (current != _watchedBeatId || !ReferenceEquals(_observer, FirstHourObservationAdapter.Instance))
+                OnBeatChanged();
 
             if (!_core.ShouldOfferHint(Time.unscaledTime - _beatStartedAt)) return;
+            if(current=="FH_COMFORT_CONSOLE" && SceneManager.GetActiveScene().name!=ZiptideConstants.SceneW000) return;
             DeliverHint();
         }
 

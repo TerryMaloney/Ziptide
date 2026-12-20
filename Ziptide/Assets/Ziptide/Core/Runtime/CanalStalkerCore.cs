@@ -1,6 +1,44 @@
 namespace Ziptide.Core
 {
     /// <summary>What the stalker is doing to your boat right now.</summary>
+    /// <summary>Single local pilot. Count actual mounts, never proximity or creature respawns.</summary>
+    public static class CanalRide
+    {
+        public static UnityEngine.Transform Hull { get; private set; }
+        private static float _pendingYaw;
+        public static float TakeYaw(UnityEngine.Transform hull)
+        {
+            if (!hull || hull!=Hull) return 0;
+            float yaw=_pendingYaw;
+            _pendingYaw=0;
+            return yaw;
+        }
+        public static int Trip { get; private set; }
+        public static float RemainingYaw { get; private set; }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        public static void Reset() { Hull=null; Trip=0; _pendingYaw=0; RemainingYaw=0; }
+
+        public static void Report(UnityEngine.Transform hull, bool riding)
+        {
+            if (!riding) { if (Hull==hull) Hull=null; return; }
+            if (!hull || Hull==hull) return;
+            Hull=hull;
+            _pendingYaw=0;
+            Trip++;
+            RemainingYaw=CanalStalkerCore.BumpYawDegrees;
+        }
+
+        public static float ConsumeYaw(float dt)
+        {
+            if (!Hull || dt<=0) return 0;
+            float step=System.Math.Min(RemainingYaw,CanalStalkerCore.BumpYawDegrees*2f*dt);
+            RemainingYaw-=step;
+            _pendingYaw+=step;
+            return step;
+        }
+    }
+
     public enum StalkerStage
     {
         /// <summary>Nothing yet — it is somewhere else in the canal.</summary>

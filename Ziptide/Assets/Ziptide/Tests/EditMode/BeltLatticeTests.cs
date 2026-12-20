@@ -62,6 +62,24 @@ namespace Ziptide.Tests.EditMode
         }
 
         [Test]
+        public void TurnOccupiedModule_DeliversOnceAndOverridesAuthoredHeadingOnReload()
+        {
+            var belt=new BeltLattice(2,1);
+            belt.PlaceBelt(0,0,BeltDir.North);
+            belt.PlaceSink(1,0);
+            Assert.IsTrue(belt.HandPlaceItem(0,0,"scrap"));
+            belt.PlaceBelt(0,0,BeltDir.East);
+            for(int i=0;i<60;i++) belt.Tick(1f/30);
+            Assert.AreEqual(1,belt.SunkCount("scrap"));
+            var state=new BeltFloorState();
+            var original=new BeltCellRecord{kind=(int)CellKind.Belt,dir=(int)BeltDir.North};
+            BeltFloorSave.RecordTurn(state,new BeltCellRecord{kind=(int)CellKind.Belt,dir=(int)BeltDir.East},true);
+            var restored=BeltFloorSave.Apply(new[]{original},state);
+            Assert.AreEqual(1,restored.Count);
+            Assert.AreEqual((int)BeltDir.East,restored[0].dir);
+        }
+
+        [Test]
         public void Item_FlowsDownTheLine_AtBeltSpeed()
         {
             var b = Line(6);

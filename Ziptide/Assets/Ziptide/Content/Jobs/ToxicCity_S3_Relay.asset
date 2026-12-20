@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f76827a01ccef441a5730ebcef37bd8, type: 3}
   m_Name: ToxicCity_S3_Relay
   m_EditorClassIdentifier: 
+  stepId: reach_relay
   stepLabel: Find the downed signal relay
   markerId: relay_node
   arriveDistance: 2.5

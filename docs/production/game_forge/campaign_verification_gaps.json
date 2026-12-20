@@ -1,0 +1,225 @@
+{
+  "schema": "ziptide.campaign_verification_gaps/1",
+  "description": "Campaign verification gaps for W001 Toxic City and W002 Dry Cistern: questions no measured evidence answers yet. A gap closes only on a PASS verdict for its scenario and world, from a measured kind it lists, with current provenance. Static analysis and reports of local fixes are recorded as context and never close a gap. Closed gaps stay in this file.",
+  "worlds": {
+    "W001": "Toxic City",
+    "W002": "Dry Cistern"
+  },
+  "gaps": [
+    {
+      "id": "CVG-VEH-RECOVERY",
+      "title": "Vehicle recovery",
+      "question": "A vehicle left in deep water, on a ledge or in another district can be got back.",
+      "scenario": "GV-VEH-01",
+      "worlds": [
+        "W001",
+        "W002"
+      ],
+      "requiredKinds": [
+        "measured_playmode",
+        "measured_headset"
+      ],
+      "owner": null,
+      "status": {
+        "W001": "open",
+        "W002": "open"
+      },
+      "context": [
+        {
+          "kind": "static_analysis",
+          "note": "No vehicle recall or recovery code found on GitHub main (static_analysis, cceb567, 2026-12-17). Terry's report does not list a local fix.",
+          "recordedAt": "2026-12-17"
+        }
+      ],
+      "closedBy": {}
+    },
+    {
+      "id": "CVG-BRANCH-RETURN",
+      "title": "Optional branch return",
+      "question": "From every reachable state inside an optional branch the player can get back to its hub.",
+      "scenario": "GV-BRANCH-01",
+      "worlds": [
+        "W001",
+        "W002"
+      ],
+      "requiredKinds": [
+        "measured_playmode",
+        "measured_headset"
+      ],
+      "owner": null,
+      "status": {
+        "W001": "open",
+        "W002": "open"
+      },
+      "context": [
+        {
+          "kind": "static_analysis",
+          "note": "Route softlock analyzer exists in PR #125 (logic only); no scene graph export from W001 or W002 yet.",
+          "recordedAt": "2026-12-17"
+        }
+      ],
+      "closedBy": {}
+    },
+    {
+      "id": "CVG-MP-RECONNECT",
+      "title": "Multiplayer reconnect",
+      "question": "A player who drops and reconnects keeps exactly one owner for items, vehicles and pickups.",
+      "scenario": "GV-MP-02",
+      "worlds": [
+        "W001",
+        "W002"
+      ],
+      "requiredKinds": [
+        "measured_headset"
+      ],
+      "owner": null,
+      "status": {
+        "W001": "open",
+        "W002": "open"
+      },
+      "context": [
+        {
+          "kind": "static_analysis",
+          "note": "No network reconnect code found on GitHub main (static_analysis, cceb567, 2026-12-17). No two-client or headset intake exists.",
+          "recordedAt": "2026-12-17"
+        }
+      ],
+      "closedBy": {}
+    },
+    {
+      "id": "CVG-SAVE-SCENE",
+      "title": "Save and reload in the scene",
+      "question": "Quit and reload mid activity keeps pickups, repairs and mission progress.",
+      "scenario": "GV-SAVE-03",
+      "worlds": [
+        "W001",
+        "W002"
+      ],
+      "requiredKinds": [
+        "measured_playmode",
+        "measured_headset"
+      ],
+      "owner": null,
+      "status": {
+        "W001": "open",
+        "W002": "open"
+      },
+      "context": [
+        {
+          "kind": "reported",
+          "note": "Terry reports GPT has local checkpoint sessions; not on GitHub, not measured in a scene.",
+          "recordedAt": "2026-12-17"
+        }
+      ],
+      "closedBy": {}
+    },
+    {
+      "id": "CVG-TRAV-INTERRUPT",
+      "title": "Interrupted climb or zipline in the scene",
+      "question": "An interrupted climb or zipline leaves the player somewhere safe.",
+      "scenario": "GV-TRAV-02",
+      "worlds": [
+        "W001",
+        "W002"
+      ],
+      "requiredKinds": [
+        "measured_playmode",
+        "measured_headset"
+      ],
+      "owner": null,
+      "status": {
+        "W001": "open",
+        "W002": "open"
+      },
+      "context": [
+        {
+          "kind": "reported",
+          "note": "Terry reports GPT fixed the paused-zipline defect locally; only the logic case (GV-ZIP-01) has a fixture.",
+          "recordedAt": "2026-12-17"
+        }
+      ],
+      "closedBy": {}
+    },
+    {
+      "id": "CVG-ROUTE-SCENE",
+      "title": "Mandatory route in the built scene",
+      "question": "Every mandatory objective is physically reachable and no reachable state blocks finishing.",
+      "scenario": "GV-ROUTE-03",
+      "worlds": [
+        "W001",
+        "W002"
+      ],
+      "requiredKinds": [
+        "measured_playmode",
+        "measured_headset"
+      ],
+      "owner": null,
+      "status": {
+        "W001": "open",
+        "W002": "open"
+      },
+      "context": [
+        {
+          "kind": "static_analysis",
+          "note": "Mission logic order is measured in EditMode (GV-ROUTE-02); the built scenes are not walked.",
+          "recordedAt": "2026-12-17"
+        }
+      ],
+      "closedBy": {}
+    },
+    {
+      "id": "CVG-ABIL-TRAVEL",
+      "title": "Abilities across travel",
+      "question": "Equipped abilities and cooldowns survive scene travel without loss or refresh.",
+      "scenario": "GV-ABIL-04",
+      "worlds": [
+        "W001",
+        "W002"
+      ],
+      "requiredKinds": [
+        "measured_playmode",
+        "measured_headset"
+      ],
+      "owner": null,
+      "status": {
+        "W001": "open",
+        "W002": "open"
+      },
+      "context": [
+        {
+          "kind": "reported",
+          "note": "Terry reports GPT fixed augment cooldown on swap locally; travel is not measured.",
+          "recordedAt": "2026-12-17"
+        }
+      ],
+      "closedBy": {}
+    },
+    {
+      "id": "CVG-REPAIR-WORLD",
+      "title": "Repair changes the level",
+      "question": "After the machine is repaired something in the level outside the machine changes.",
+      "scenario": "GV-REPAIR-02",
+      "worlds": [
+        "W001",
+        "W002"
+      ],
+      "requiredKinds": [
+        "measured_playmode",
+        "measured_headset"
+      ],
+      "owner": null,
+      "status": {
+        "W001": "open",
+        "W002": "open"
+      },
+      "context": [
+        {
+          "kind": "static_analysis",
+          "note": "Static read of main found no world-side consumer of the repair stage change besides job and first-hour code (2026-12-17).",
+          "recordedAt": "2026-12-17"
+        }
+      ],
+      "closedBy": {}
+    }
+  ]
+}

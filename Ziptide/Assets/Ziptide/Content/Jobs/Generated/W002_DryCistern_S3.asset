@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5beeee973c5bea34da3dc52883242639, type: 3}
   m_Name: W002_DryCistern_S3
   m_EditorClassIdentifier: 
+  stepId: sample_seams
   stepLabel: Collect 3 mineral sample
   itemId: mineral_sample
   count: 3

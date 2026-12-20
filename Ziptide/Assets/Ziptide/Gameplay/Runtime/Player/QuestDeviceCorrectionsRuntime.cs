@@ -26,7 +26,7 @@ namespace Ziptide.Gameplay
         public const float CorrectedEyeHeight = 1.48f;
 
         private Coroutine _heightPass;
-        private float _nextBladeScan;
+        private float _pendingBladeScanAt = -1f;
 
         public static QuestDeviceCorrectionsRuntime EnsureOnRig(GameObject rig)
         {
@@ -43,26 +43,37 @@ namespace Ziptide.Gameplay
         private void OnEnable()
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
+            MeleeWeaponRuntime.Initialized += OnMeleeWeaponInitialized;
+            EnsureBreakerBladeCalibrators();
+            _pendingBladeScanAt = Time.unscaledTime + 0.30f;
             QueueHeightPass("enable");
         }
 
         private void OnDisable()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
+            MeleeWeaponRuntime.Initialized -= OnMeleeWeaponInitialized;
             if (_heightPass != null) StopCoroutine(_heightPass);
             _heightPass = null;
         }
 
         private void Update()
         {
-            if (Time.unscaledTime < _nextBladeScan) return;
-            _nextBladeScan = Time.unscaledTime + 0.20f;
+            if (_pendingBladeScanAt < 0f || Time.unscaledTime < _pendingBladeScanAt) return;
+            _pendingBladeScanAt = -1f;
             EnsureBreakerBladeCalibrators();
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            EnsureBreakerBladeCalibrators();
+            _pendingBladeScanAt = Time.unscaledTime + 0.30f;
             QueueHeightPass("scene:" + scene.name);
+        }
+
+        private static void OnMeleeWeaponInitialized(MeleeWeaponRuntime weapon)
+        {
+            EnsureBreakerBladeCalibrator(weapon);
         }
 
         private void QueueHeightPass(string reason)
@@ -86,22 +97,14 @@ namespace Ziptide.Gameplay
 
             // OpenXR and XROrigin can both re-apply their tracking-origin state for several frames.
             // Reassert and remeasure for six seconds so the correction survives the complete arrival.
-            float deadline = Time.realtimeSinceStartup + 6f;
-            float nextProbe = 0f;
-            while (Time.realtimeSinceStartup < deadline)
+            // A standing adult is a valid tracked pose. Do not counteract the
+            // controller's ground resolution by sinking its capsule every 100 ms.
+            yield return null;
+            if (!TravelCoordinator.IsTravelling && !FlightSignals.Piloting && !FlightSignals.Driving)
             {
                 ApplyFloorOriginContract();
-                if (Time.realtimeSinceStartup >= nextProbe)
-                {
-                    nextProbe = Time.realtimeSinceStartup + 0.10f;
-                    TryLowerTallEyeHeight(reason);
-                }
-                yield return null;
+                TryLowerTallEyeHeight(reason);
             }
-
-            // One final measurement after all arrival systems have settled.
-            ApplyFloorOriginContract();
-            TryLowerTallEyeHeight(reason + ":final");
             _heightPass = null;
         }
 
@@ -109,18 +112,20 @@ namespace Ziptide.Gameplay
         {
             MeleeWeaponRuntime[] weapons = UnityEngine.Object.FindObjectsOfType<MeleeWeaponRuntime>(true);
             for (int i = 0; i < weapons.Length; i++)
-            {
-                MeleeWeaponRuntime weapon = weapons[i];
-                if (weapon == null) continue;
+                EnsureBreakerBladeCalibrator(weapons[i]);
+        }
 
-                ItemRuntime item = weapon.GetComponent<ItemRuntime>();
-                ArenaWeaponDefinition definition = item != null
-                    ? item.Definition as ArenaWeaponDefinition : null;
-                if (definition == null || definition.kind != ArenaWeaponKind.BreakerBlade) continue;
+        private static void EnsureBreakerBladeCalibrator(MeleeWeaponRuntime weapon)
+        {
+            if (weapon == null) return;
 
-                if (weapon.GetComponent<BreakerBladeHandPoseRuntime>() == null)
-                    weapon.gameObject.AddComponent<BreakerBladeHandPoseRuntime>();
-            }
+            ItemRuntime item = weapon.GetComponent<ItemRuntime>();
+            ArenaWeaponDefinition definition = item != null
+                ? item.Definition as ArenaWeaponDefinition : null;
+            if (definition == null || definition.kind != ArenaWeaponKind.BreakerBlade) return;
+
+            if (weapon.GetComponent<BreakerBladeHandPoseRuntime>() == null)
+                weapon.gameObject.AddComponent<BreakerBladeHandPoseRuntime>();
         }
 
         private void ApplyFloorOriginContract()
@@ -132,7 +137,7 @@ namespace Ziptide.Gameplay
                 XRInputSubsystem subsystem = subsystems[i];
                 if (subsystem == null || !subsystem.running) continue;
                 TrackingOriginModeFlags supported = subsystem.GetSupportedTrackingOriginModes();
-                if ((supported & TrackingOriginModeFlags.Floor) != 0)
+                if ((supported & TrackingOriginModeFlags.Floor) != 0 && subsystem.GetTrackingOriginMode()!=TrackingOriginModeFlags.Floor)
                     subsystem.TrySetTrackingOriginMode(TrackingOriginModeFlags.Floor);
             }
 
@@ -194,7 +199,7 @@ namespace Ziptide.Gameplay
             }
 
             float eyeHeight = camera.transform.position.y - groundY;
-            if (eyeHeight <= MaximumAllowedEyeHeight)
+            if (eyeHeight <= PlayerSafetyRuntime.MaximumPlausibleEyeHeight)
             {
                 Debug.Log("ZIPTIDE: QUEST_HEIGHT_OK eye=" + eyeHeight.ToString("F2")
                     + " ground=" + groundName + " reason=" + reason);
@@ -253,9 +258,7 @@ namespace Ziptide.Gameplay
     }
 
     /// <summary>
-    /// Calibrates the Breaker Blade from the ACTUAL live hand attach transform at grab time. This avoids
-    /// all controller-axis and imported-model Euler guesses. On grab, the blade points mostly upward and
-    /// slightly forward/away from the player's face, then follows the wrist normally.
+    /// Restore the same 20-degree neutral blade grip each time the hand selects it.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class BreakerBladeHandPoseRuntime : MonoBehaviour
@@ -295,47 +298,55 @@ namespace Ziptide.Gameplay
             }
             if (grip == null) return;
 
-            Camera camera = Camera.main;
-            if (camera == null) camera = UnityEngine.Object.FindFirstObjectByType<Camera>();
-            if (camera == null) return;
-
-            Vector3 viewForward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
-            if (viewForward.sqrMagnitude < 0.001f) viewForward = Vector3.forward;
-            viewForward.Normalize();
-
-            // THRUST CARRY (device 2026-07-28, Terry): the tip LEADS, roughly 20 degrees above
-            // horizontal — a knife held to stab, not a sword raised to salute. The previous value
-            // was up*0.93 + forward*0.37, i.e. ~68 degrees above horizontal, which reads as the
-            // blade sticking up out of the fist. This component runs AFTER ItemFactory's grip pose
-            // and overrides it, which is why tuning gripEuler in the factory never changed anything.
-            // Tuning knob: raise the up term to lift the tip, raise the forward term to level it.
-            // It still cannot point back at the player because the forward component IS the
-            // camera's outward view direction.
-            Vector3 desiredBladeAxis = (viewForward * 0.94f + Vector3.up * 0.34f).normalized;
-            Vector3 desiredBladeWidth = Vector3.ProjectOnPlane(camera.transform.right, desiredBladeAxis);
-            if (desiredBladeWidth.sqrMagnitude < 0.001f) desiredBladeWidth = camera.transform.right;
-            desiredBladeWidth.Normalize();
-
-            Vector3 localGripPosition = transform.InverseTransformPoint(grip.position);
-            Vector3 localBladeAxis = WeaponPoseCore.ResolveAxisLocal(transform, _tip, localGripPosition);
-            Vector3 localBladeWidth = WeaponPoseCore.ResolveUpHintLocal(localBladeAxis);
-            Quaternion desiredRootRotation = WeaponPoseCore.MapLocalBasisToWorld(
-                localBladeAxis, localBladeWidth, desiredBladeAxis, desiredBladeWidth);
-
-            // XRI solves itemRoot = handAttach * inverse(gripLocal). Solve the grip local rotation
-            // from the desired root rotation and the real hand rotation rather than guessing Euler axes.
-            grip.localRotation = Quaternion.Inverse(desiredRootRotation) * handAttach.rotation;
+            // Resolve the same grip on spawn and regrab, including roll. Never follow the HMD.
+            var localGripPosition = transform.InverseTransformPoint(grip.position);
+            var axis = WeaponPoseCore.ResolveAxisLocal(transform, _tip, localGripPosition);
+            float rake = MeleeGripCore.RakeFor(false);
+            var desiredBladeAxis = handAttach.TransformDirection(MeleeGripCore.BladeDirectionInHandSpace(rake));
+            var local = MeleeGripCore.GripLocalRotation(axis, WeaponPoseCore.ResolveUpHintLocal(axis), rake);
+            var desiredRootRotation = handAttach.rotation * Quaternion.Inverse(local);
+            grip.rotation = transform.rotation * local;
             _grab.attachTransform = grip;
 
             // Apply immediately; XRI will preserve the same relationship on subsequent frames.
             transform.rotation = desiredRootRotation;
             transform.position += handAttach.position - grip.position;
 
+            // XRI calls OnGrab during SelectEntering, before this SelectEntered callback.
+            // Recapture only the built-in single-hand transformer's stale offset.
+            if (_grab.interactorsSelecting.Count == 1)
+            {
+                for (int i = 0; i < _grab.singleGrabTransformersCount; i++)
+                {
+                    if (_grab.GetSingleGrabTransformerAt(i) is UnityEngine.XR.Interaction.Toolkit.Transformers.XRGeneralGrabTransformer general)
+                        general.OnGrab(_grab);
+                }
+                _checkHand = handAttach;
+                _expectedLocal = handAttach.InverseTransformDirection(desiredBladeAxis);
+                _checkGrip = grip;
+                _checkAt = Time.unscaledTime + 0.35f;
+            }
+
             Vector3 actualAxis = (_tip.position - grip.position).normalized;
             Debug.Log("ZIPTIDE: BREAKER_BLADE_LIVE_CALIBRATED desired="
                 + desiredBladeAxis.ToString("F2") + " actual=" + actualAxis.ToString("F2")
-                + " awayDot=" + Vector3.Dot(actualAxis, viewForward).ToString("F2")
+                + " forwardDot=" + Vector3.Dot(actualAxis, handAttach.forward).ToString("F2")
                 + " upDot=" + Vector3.Dot(actualAxis, Vector3.up).ToString("F2"));
+        }
+
+        private Transform _checkHand, _checkGrip;
+        private Vector3 _expectedLocal;
+        private float _checkAt;
+
+        private void LateUpdate()
+        {
+            if (!_checkHand || Time.unscaledTime < _checkAt) return;
+            var hand = _checkHand;
+            _checkHand = null;
+            if (!_checkGrip || !_tip || !_grab || _grab.interactorsSelecting.Count != 1 ||
+                _grab.interactorsSelecting[0].GetAttachTransform(_grab) != hand) return;
+            var actual = hand.InverseTransformDirection((_tip.position - _checkGrip.position).normalized);
+            Debug.Log("ZIPTIDE: HELD_POSE_SETTLED handDot=" + Vector3.Dot(actual, _expectedLocal).ToString("F3"));
         }
     }
 }

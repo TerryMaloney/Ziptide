@@ -1,0 +1,89 @@
+{
+  "fps": 30,
+  "root_motion": false,
+  "clips": {
+    "Idle": {
+      "frames": 60,
+      "seconds": 2.0,
+      "loop": true
+    },
+    "Walk": {
+      "frames": 42,
+      "seconds": 1.4,
+      "loop": true,
+      "speed_mps": 0.85,
+      "cycle_s": 1.4,
+      "stride_m": 1.19,
+      "stance_fraction": 0.6,
+      "foot_contact_frames": {
+        "L": 0,
+        "R": 21
+      },
+      "foot_lift_frames": {
+        "L": 25,
+        "R": 4
+      },
+      "note": "Feet travel backward at speed_mps while planted; play at runtime speed/speed_mps rate."
+    },
+    "Turn": {
+      "frames": 30,
+      "seconds": 1.0,
+      "loop": true,
+      "note": "Stepping in place with a leading torso twist; gameplay rotates the root."
+    },
+    "AimAnticipation": {
+      "frames": 15,
+      "seconds": 0.5,
+      "loop": false,
+      "events": {
+        "glow_ramp_start": 0,
+        "aim_locked": 14
+      }
+    },
+    "Discharge": {
+      "frames": 9,
+      "seconds": 0.3,
+      "loop": false,
+      "events": {
+        "muzzle_fire": 1,
+        "recoil_peak": 2
+      }
+    },
+    "Settle": {
+      "frames": 18,
+      "seconds": 0.6,
+      "loop": false
+    },
+    "Hit": {
+      "frames": 15,
+      "seconds": 0.5,
+      "loop": false,
+      "events": {
+        "impact": 0,
+        "peak": 4
+      }
+    }
+  },
+  "clipping_check": {
+    "rest_idle": [],
+    "crouch_aim": [],
+    "discharge_peak": [],
+    "hit_peak": [],
+    "walk_contact": [],
+    "walk_passing": [],
+    "walk_contact_R": [],
+    "walk_lift": [],
+    "turn_step": []
+  },
+  "muzzle_aim_pose_world": [
+    0.507,
+    -1.257,
+    1.488
+  ],
+  "triangles": {
+    "bot": 11632,
+    "v01": 11724,
+    "delta": -92,
+    "projectile": 128
+  }
+}

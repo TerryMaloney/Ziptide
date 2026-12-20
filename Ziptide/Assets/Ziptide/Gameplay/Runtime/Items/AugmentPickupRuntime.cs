@@ -26,7 +26,15 @@ namespace Ziptide.Gameplay
         private void Take()
         {
             if (_def == null) return;
-            AugmentController.Ensure().Equip(_def);
+            if (Ziptide.Multiplayer.Augments.FieldLoan.Known(_def.effectId))
+            {
+                if (!Ziptide.Multiplayer.Augments.FieldLoan.Supported(gameObject.scene.name)) return;
+                var rig=Object.FindFirstObjectByType<PlayerRigPersistence>();
+                var dash=rig ? rig.GetComponent<DashLocomotion>() : null;
+                if (!dash || !dash.isActiveAndEnabled ||
+                    !dash.Loan.Start(_def.effectId,_def.magnitude,_def.durationSeconds,_def.cooldownSeconds,Time.timeAsDouble)) return;
+            }
+            else AugmentController.Ensure().Equip(_def);
             Destroy(gameObject);
         }
     }

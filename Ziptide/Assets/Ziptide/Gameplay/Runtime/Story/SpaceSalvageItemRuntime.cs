@@ -21,7 +21,32 @@ namespace Ziptide.Gameplay
     {
         /// <summary>How close the player must get before the find becomes a real object.</summary>
         private const float MaterialiseRange = 6f;
-        private const float ScanIntervalSeconds = 0.25f;
+        private Transform viewer;
+        private Vector3 previous;
+        private bool sampled;
+        private Material beaconMaterial;
+        private Transform beacon;
+        private AudioSource ping;
+        private AudioClip notes;
+        private float nextPing;
+
+        // Pilot stays still while the lane moves. Ignore discontinuities on lane resets.
+        public static bool WithinPass(Vector3 from, Vector3 to, out Vector3 closest)
+        {
+            Vector3 travel=to-from;
+            float length=travel.sqrMagnitude;
+            closest=to;
+            if (length>.000001f && length<100f)
+                closest=from+travel*Mathf.Clamp01(-Vector3.Dot(from,travel)/length);
+            return closest.sqrMagnitude<=MaterialiseRange*MaterialiseRange;
+        }
+
+        void OnDisable() => sampled=false;
+        void OnDestroy()
+        {
+            if (beaconMaterial) Destroy(beaconMaterial);
+            if (notes) Destroy(notes);
+        }
 
         [SerializeField] private string itemId = "artifact_half_a";
         [SerializeField] private string grantsFlag = ZiptideFlags.ARTIFACT_HALF_A;
@@ -80,38 +105,62 @@ namespace Ziptide.Gameplay
                 material.SetColor("_EmissionColor", colour * 2.2f);
             }
             renderer.sharedMaterial = material;
+            beaconMaterial=material;
+            beacon=glow.transform;
+            ping=gameObject.AddComponent<AudioSource>();
+            ping.playOnAwake=false;
+            ping.spatialBlend=1;
+            ping.dopplerLevel=0;
+            ping.minDistance=5;
+            ping.maxDistance=32;
+            notes=WreckLatchRuntime.MakeSignal();
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
         private void Update()
         {
             if (_materialised || Time.unscaledTime < _nextScanAt) return;
-            _nextScanAt = Time.unscaledTime + ScanIntervalSeconds;
-
-            // Camera.main depends on a MainCamera tag that a generated scene is not guaranteed to
-            // carry. The persistent rig always exists, so fall back to it rather than having the find
-            // silently never materialise -- which would look exactly like the artifact being missing.
-            Transform viewer = null;
-            Camera cam = Camera.main;
-            if (cam != null) viewer = cam.transform;
-            else
+            if (!viewer || !viewer.gameObject.activeInHierarchy)
             {
-                var rig = FindObjectOfType<PlayerRigPersistence>();
-                if (rig != null) viewer = rig.transform;
+                sampled=false;
+                var cam=Camera.main;
+                var rig=cam ? null : FindObjectOfType<PlayerRigPersistence>();
+                viewer=cam ? cam.transform : rig ? rig.transform : null;
+                if (!viewer) { _nextScanAt=Time.unscaledTime+.25f; return; }
             }
-            if (viewer == null) return;
-            if (Vector3.Distance(viewer.position, transform.position) > MaterialiseRange) return;
+            var delta=transform.position-viewer.position;
+            if (beacon && delta.sqrMagnitude<32f*32f)
+            {
+                float proximity=1f-Mathf.Clamp01(delta.magnitude/32f);
+                beacon.localScale=Vector3.one*(.45f+.08f*Mathf.Sin(Time.time*6f));
+                if (Time.time>=nextPing)
+                {
+                    ping.PlayOneShot(notes,.6f);
+                    nextPing=Time.time+Mathf.Lerp(3f,1.25f,proximity);
+                }
+            }
+            bool found=WithinPass(sampled?previous:delta,delta,out var closest);
+            previous=delta;
+            sampled=true;
+            if (found) SpawnAt(viewer.position+closest);
+        }
 
+        /// <summary>Materializes the salvageable item in world space (also callable by the Scrapper's grabbing arm).</summary>
+        public GameObject MaterialiseNow() => SpawnAt(transform.position);
+
+        private GameObject SpawnAt(Vector3 point)
+        {
+            if (_materialised) return null;
             _materialised = true;
 
             // Released into WORLD space: the lane content is moving, and a grabbable that slides away
             // from the hand while you reach for it is the worst possible version of this moment.
-            GameObject item = ItemFactory.Create(itemId, transform.position);
+            GameObject item = ItemFactory.Create(itemId, point);
             if (item == null)
             {
                 Debug.LogWarning("ZIPTIDE: SALVAGE_FIND_FAILED id=" + itemId
                     + " — no ItemDefinition with that id in Resources/Items.");
-                return;
+                return null;
             }
 
             PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
@@ -126,6 +175,7 @@ namespace Ziptide.Gameplay
 
             Transform glow = transform.Find("FindGlow");
             if (glow != null) Destroy(glow.gameObject);
+            return item;
         }
     }
 }

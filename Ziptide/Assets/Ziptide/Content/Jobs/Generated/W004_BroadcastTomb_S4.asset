@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5beeee973c5bea34da3dc52883242639, type: 3}
   m_Name: W004_BroadcastTomb_S4
   m_EditorClassIdentifier: 
+  stepId: 
   stepLabel: Collect 1 transmission fragment
   itemId: transmission_fragment
   count: 1

@@ -1,0 +1,561 @@
+{
+  "layout": "spec",
+  "fps": 30,
+  "root_motion": false,
+  "clips": {
+    "Idle": {
+      "frames": 60,
+      "seconds": 2.0,
+      "loop": true
+    },
+    "Walk": {
+      "frames": 42,
+      "seconds": 1.4,
+      "loop": true,
+      "speed_mps": 0.85,
+      "cycle_s": 1.4,
+      "stride_m": 1.19,
+      "stance_fraction": 0.6,
+      "foot_contact_frames": {
+        "L": 0,
+        "R": 21
+      },
+      "foot_lift_frames": {
+        "L": 25,
+        "R": 4
+      },
+      "note": "Feet travel backward at speed_mps while planted; play at runtime speed/speed_mps rate."
+    },
+    "Turn": {
+      "frames": 30,
+      "seconds": 1.0,
+      "loop": true,
+      "note": "Stepping in place with a leading torso twist; gameplay rotates the root."
+    },
+    "AimAnticipation": {
+      "frames": 15,
+      "seconds": 0.5,
+      "loop": false,
+      "events": {
+        "glow_ramp_start": 0,
+        "aim_locked": 14
+      }
+    },
+    "Discharge": {
+      "frames": 9,
+      "seconds": 0.3,
+      "loop": false,
+      "events": {
+        "muzzle_fire": 1,
+        "recoil_peak": 2
+      }
+    },
+    "Settle": {
+      "frames": 18,
+      "seconds": 0.6,
+      "loop": false
+    },
+    "Hit": {
+      "frames": 15,
+      "seconds": 0.5,
+      "loop": false,
+      "events": {
+        "impact": 0,
+        "peak": 4
+      }
+    }
+  },
+  "coordinate_note": "All positions/directions in this file are UNITY world coordinates (+X right, +Y up, +Z forward), converted from Blender as Unity's FBX import does: (x,y,z)_unity = (-x, z, -y)_blender.",
+  "clip_sweep": {
+    "Idle": {
+      "frames_checked": 60,
+      "clipping_pairs": {},
+      "worst_overlap_triangle_pairs": 0,
+      "foot_ik_max_error_m": 0.0,
+      "planted_foot_drift_max_m_per_frame": 0.0,
+      "lowest_foot_vertex_y_m": -0.004
+    },
+    "Walk": {
+      "frames_checked": 42,
+      "clipping_pairs": {},
+      "worst_overlap_triangle_pairs": 0,
+      "foot_ik_max_error_m": 0.0,
+      "planted_foot_drift_max_m_per_frame": 0.0,
+      "lowest_foot_vertex_y_m": 0.001
+    },
+    "Turn": {
+      "frames_checked": 30,
+      "clipping_pairs": {},
+      "worst_overlap_triangle_pairs": 0,
+      "foot_ik_max_error_m": 0.0,
+      "planted_foot_drift_max_m_per_frame": 0.0,
+      "lowest_foot_vertex_y_m": -0.005
+    },
+    "AimAnticipation": {
+      "frames_checked": 15,
+      "clipping_pairs": {},
+      "worst_overlap_triangle_pairs": 0,
+      "foot_ik_max_error_m": 0.0,
+      "planted_foot_drift_max_m_per_frame": 0.0,
+      "lowest_foot_vertex_y_m": -0.005
+    },
+    "Discharge": {
+      "frames_checked": 9,
+      "clipping_pairs": {},
+      "worst_overlap_triangle_pairs": 0,
+      "foot_ik_max_error_m": 0.0,
+      "planted_foot_drift_max_m_per_frame": 0.0,
+      "lowest_foot_vertex_y_m": -0.005
+    },
+    "Settle": {
+      "frames_checked": 18,
+      "clipping_pairs": {},
+      "worst_overlap_triangle_pairs": 0,
+      "foot_ik_max_error_m": 0.0,
+      "planted_foot_drift_max_m_per_frame": 0.0,
+      "lowest_foot_vertex_y_m": -0.005
+    },
+    "Hit": {
+      "frames_checked": 15,
+      "clipping_pairs": {},
+      "worst_overlap_triangle_pairs": 0,
+      "foot_ik_max_error_m": 0.0,
+      "planted_foot_drift_max_m_per_frame": 0.0,
+      "lowest_foot_vertex_y_m": -0.005
+    }
+  },
+  "measure": {
+    "bind": {
+      "pose": "bind (rest skeleton)",
+      "muzzle_anchor_pos": [
+        0.667,
+        1.168,
+        0.559
+      ],
+      "barrel_direction": [
+        0.08,
+        -0.18,
+        0.98
+      ],
+      "muzzle_anchor_axes": {
+        "x": [
+          -0.607,
+          -0.785,
+          -0.12
+        ],
+        "y": [
+          0.12,
+          -0.241,
+          0.963
+        ],
+        "z": [
+          0.785,
+          -0.57,
+          -0.241
+        ]
+      },
+      "visor_eye_slits_bounds": {
+        "min": [
+          -0.09,
+          2.015,
+          0.392
+        ],
+        "max": [
+          0.09,
+          2.045,
+          0.404
+        ],
+        "center": [
+          0.0,
+          2.03,
+          0.398
+        ],
+        "size": [
+          0.18,
+          0.03,
+          0.012
+        ]
+      },
+      "helmet_bounds": {
+        "min": [
+          -0.182,
+          1.874,
+          0.036
+        ],
+        "max": [
+          0.182,
+          2.23,
+          0.422
+        ],
+        "center": [
+          0.0,
+          2.052,
+          0.229
+        ],
+        "size": [
+          0.364,
+          0.356,
+          0.386
+        ]
+      },
+      "chest_bone_armour_bounds": {
+        "min": [
+          -0.359,
+          1.494,
+          -0.421
+        ],
+        "max": [
+          0.502,
+          2.061,
+          0.272
+        ],
+        "center": [
+          0.072,
+          1.777,
+          -0.074
+        ],
+        "size": [
+          0.861,
+          0.567,
+          0.693
+        ]
+      },
+      "upperarm_R_head": [
+        0.34,
+        1.8,
+        0.02
+      ],
+      "upperarm_L_head": [
+        -0.34,
+        1.8,
+        0.02
+      ]
+    },
+    "idle": {
+      "pose": "Idle frame 0",
+      "muzzle_anchor_pos": [
+        0.551,
+        1.092,
+        1.034
+      ],
+      "barrel_direction": [
+        -0.0,
+        -0.128,
+        0.992
+      ],
+      "muzzle_anchor_axes": {
+        "x": [
+          -0.611,
+          -0.781,
+          -0.126
+        ],
+        "y": [
+          0.04,
+          -0.19,
+          0.981
+        ],
+        "z": [
+          0.79,
+          -0.595,
+          -0.148
+        ]
+      },
+      "visor_eye_slits_bounds": {
+        "min": [
+          -0.09,
+          1.785,
+          0.631
+        ],
+        "max": [
+          0.09,
+          1.817,
+          0.648
+        ],
+        "center": [
+          0.0,
+          1.801,
+          0.639
+        ],
+        "size": [
+          0.18,
+          0.032,
+          0.017
+        ]
+      },
+      "helmet_bounds": {
+        "min": [
+          -0.182,
+          1.642,
+          0.26
+        ],
+        "max": [
+          0.182,
+          1.967,
+          0.674
+        ],
+        "center": [
+          0.0,
+          1.804,
+          0.467
+        ],
+        "size": [
+          0.364,
+          0.325,
+          0.414
+        ]
+      },
+      "chest_bone_armour_bounds": {
+        "min": [
+          -0.359,
+          1.269,
+          -0.031
+        ],
+        "max": [
+          0.526,
+          1.99,
+          0.481
+        ],
+        "center": [
+          0.084,
+          1.629,
+          0.225
+        ],
+        "size": [
+          0.885,
+          0.721,
+          0.512
+        ]
+      },
+      "upperarm_R_head": [
+        0.341,
+        1.539,
+        0.285
+      ],
+      "upperarm_L_head": [
+        -0.341,
+        1.539,
+        0.285
+      ]
+    },
+    "aim_locked": {
+      "pose": "Discharge frame 0 = AimAnticipation end (aim locked)",
+      "muzzle_anchor_pos": [
+        0.631,
+        1.413,
+        1.255
+      ],
+      "barrel_direction": [
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "muzzle_anchor_axes": {
+        "x": [
+          -0.607,
+          -0.794,
+          -0.025
+        ],
+        "y": [
+          0.041,
+          -0.063,
+          0.997
+        ],
+        "z": [
+          0.793,
+          -0.605,
+          -0.07
+        ]
+      },
+      "visor_eye_slits_bounds": {
+        "min": [
+          -0.145,
+          1.69,
+          0.666
+        ],
+        "max": [
+          0.035,
+          1.722,
+          0.681
+        ],
+        "center": [
+          -0.055,
+          1.706,
+          0.673
+        ],
+        "size": [
+          0.18,
+          0.032,
+          0.015
+        ]
+      },
+      "helmet_bounds": {
+        "min": [
+          -0.234,
+          1.548,
+          0.304
+        ],
+        "max": [
+          0.129,
+          1.892,
+          0.701
+        ],
+        "center": [
+          -0.053,
+          1.72,
+          0.502
+        ],
+        "size": [
+          0.363,
+          0.344,
+          0.397
+        ]
+      },
+      "chest_bone_armour_bounds": {
+        "min": [
+          -0.387,
+          1.2,
+          -0.017
+        ],
+        "max": [
+          0.56,
+          1.957,
+          0.506
+        ],
+        "center": [
+          0.087,
+          1.579,
+          0.244
+        ],
+        "size": [
+          0.947,
+          0.757,
+          0.523
+        ]
+      },
+      "upperarm_R_head": [
+        0.299,
+        1.492,
+        0.354
+      ],
+      "upperarm_L_head": [
+        -0.373,
+        1.467,
+        0.272
+      ]
+    },
+    "firing": {
+      "pose": "Discharge frame 1 (muzzle_fire event)",
+      "muzzle_anchor_pos": [
+        0.631,
+        1.483,
+        1.251
+      ],
+      "barrel_direction": [
+        0.0,
+        0.078,
+        0.997
+      ],
+      "muzzle_anchor_axes": {
+        "x": [
+          -0.607,
+          -0.794,
+          0.037
+        ],
+        "y": [
+          0.041,
+          0.016,
+          0.999
+        ],
+        "z": [
+          0.793,
+          -0.608,
+          -0.023
+        ]
+      },
+      "visor_eye_slits_bounds": {
+        "min": [
+          -0.146,
+          1.683,
+          0.663
+        ],
+        "max": [
+          0.034,
+          1.716,
+          0.679
+        ],
+        "center": [
+          -0.056,
+          1.7,
+          0.671
+        ],
+        "size": [
+          0.18,
+          0.033,
+          0.016
+        ]
+      },
+      "helmet_bounds": {
+        "min": [
+          -0.235,
+          1.542,
+          0.301
+        ],
+        "max": [
+          0.128,
+          1.885,
+          0.699
+        ],
+        "center": [
+          -0.053,
+          1.714,
+          0.5
+        ],
+        "size": [
+          0.363,
+          0.343,
+          0.398
+        ]
+      },
+      "chest_bone_armour_bounds": {
+        "min": [
+          -0.387,
+          1.196,
+          -0.022
+        ],
+        "max": [
+          0.56,
+          1.963,
+          0.503
+        ],
+        "center": [
+          0.087,
+          1.579,
+          0.24
+        ],
+        "size": [
+          0.947,
+          0.767,
+          0.525
+        ]
+      },
+      "upperarm_R_head": [
+        0.298,
+        1.489,
+        0.35
+      ],
+      "upperarm_L_head": [
+        -0.374,
+        1.462,
+        0.267
+      ]
+    }
+  },
+  "triangles": {
+    "bot": 13448,
+    "v01": 11724,
+    "v02": 11632,
+    "delta_vs_v01": 1724,
+    "budget_max": 14500,
+    "projectile": 128
+  }
+}

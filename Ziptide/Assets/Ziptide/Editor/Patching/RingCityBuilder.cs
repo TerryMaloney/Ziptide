@@ -73,7 +73,11 @@ namespace Ziptide.Editor.Patching
             {
                 BuildCanalRing(root, r, pal, y);
                 BuildRadialCanals(root, r, pal, y);
-                BuildCauseways(root, r, pal, y);
+                if (kit.sceneName == Ziptide.Core.ZiptideConstants.SceneToxicCity && r.causewayCount == 4 &&
+                    Mathf.Abs(r.canalRingRadius - 74f) < .01f && Mathf.Abs(r.canalWidth - 9f) < .01f)
+                    BuildCanalCrossings(root, pal, y);
+                else
+                    BuildCauseways(root, r, pal, y);
             }
             if (r.buildWedges) BuildWedges(root, r, pal, y, rng, kit.cityId, kit.seed);
             if (r.buildSeaWall) BuildSeaWall(root, r, pal, y);
@@ -432,6 +436,39 @@ namespace Ziptide.Editor.Patching
             if (created) AssetDatabase.CreateAsset(mesh, path);
             else EditorUtility.SetDirty(mesh);
             return mesh;
+        }
+
+        // The old tangent decks lay lengthwise along the water. Cross radially and leave
+        // 3.65 m over the ring surface (-.25). Each approach runs 9 m to a flush landing.
+        private static void BuildCanalCrossings(Transform root, GlobalPalette pal, float y)
+        {
+            var ways = Child(root, "Causeways", new Vector3(0, y, 0));
+            const float half = 6f, run = 9f, rise = 3.65f, thickness = .25f;
+            float pitch = Mathf.Atan2(rise, run) * Mathf.Rad2Deg;
+            for (int i = 0; i < 4; i++)
+            {
+                var heading = Quaternion.Euler(0, 90 - i * 90, 0);
+                var span = Child(ways, "Crossing_" + i, heading * Vector3.forward * 74f);
+                span.localRotation = heading;
+                var width = i == 3 ? 8f : 4.5f;
+                for (int side = -1; side <= 1; side++)
+                {
+                    var slope = Quaternion.Euler(side * pitch, 0, 0);
+                    float length = side == 0 ? 2 * half : Mathf.Sqrt(run * run + rise * rise);
+                    var surface = new Vector3(0, side == 0 ? rise : rise / 2, side * (half + run / 2));
+                    var deck = Cube(span, side == 0 ? "Causeway_" + i : "Approach_" + side,
+                        surface - slope * Vector3.up * (thickness / 2),
+                        new Vector3(width, thickness, length), SlotStone, pal.concrete, collider: true);
+                    deck.transform.localRotation = slope;
+                    for (int edge = -1; edge <= 1; edge += 2)
+                    {
+                        var rail = Cube(span, "Gunwale_" + edge + "_" + side,
+                            surface + new Vector3(edge * (width / 2 - .08f), .49f, 0),
+                            new Vector3(.12f, 1f, length), SlotMetal, pal.rail, collider: true);
+                        rail.transform.localRotation = slope;
+                    }
+                }
+            }
         }
 
         private static void BuildCauseways(Transform root, RingCityDef r, GlobalPalette pal, float y)

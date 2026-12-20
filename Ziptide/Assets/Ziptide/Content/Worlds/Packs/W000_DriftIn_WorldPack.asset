@@ -27,7 +27,8 @@ MonoBehaviour:
     localPosition: {x: 0, y: 0.1, z: 20}
     localEulerAngles: {x: 0, y: 0, z: 0}
   collectibles:
-  - itemId: guild_manifest
+  - placementId: guild_manifest_primary
+    itemId: guild_manifest
     displayName: guild manifest
     localPosition: {x: -4, y: 0.1, z: 2}
     flagOnCollect: 
@@ -42,8 +43,9 @@ MonoBehaviour:
   mines: []
   gardens: []
   sockets: []
-  deliberatelySilent: 0
+  beltFloors: []
   audioProfile: {fileID: 11400000, guid: 6fbda911a1633ed4eac94eed037a0781, type: 2}
+  deliberatelySilent: 0
   flagsRequired: []
   flagsGranted:
   - TUTORIAL_COMPLETE

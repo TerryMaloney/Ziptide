@@ -69,6 +69,13 @@ namespace Ziptide.Editor.Patching
             job.jobId = "toxiccity_contract";
             job.title = "Dockmaster's Bounty";
             job.steps = new List<JobStepDefinition> { s1, s2, s3, s4, s5, s6 };
+            job.checkpointRevision = 1;
+            job.replayPolicy = MissionReplayPolicy.OneTime;
+            job.grantsWorldCompletion = true;
+            s1.stepId = "meet_dockmaster"; s2.stepId = "clear_canal";
+            s3.stepId = "reach_relay"; s4.stepId = "restore_signal";
+            s5.stepId = "survey_flats"; s6.stepId = "report_berth";
+            foreach (var step in job.steps) EditorUtility.SetDirty(step);
             job.completionFlag = CompletionFlag;
             job.reward = new List<ResourceCost>
             {

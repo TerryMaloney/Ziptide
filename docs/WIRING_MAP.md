@@ -1,5 +1,12 @@
 # ZIPTIDE — THE WIRING MAP (authoritative)
 
+## Pilot 27 QA wiring
+
+VehicleSafetyRuntime checks VehicleRuntime.OnCanal before probing ground. RestoreSupportedPose updates the rider, vehicle and steering state together. See PilotVesselTests and the 27B results.
+
+ZIPTIDE_FAMILY_QA=1 ? BuildAndroid and SpatialExporter ? ScenePatcherSpaceLane ? Pilot26Yard.Model ? ScrapperBoardingAndHelmRuntime ? ShipFlightRuntime physical controls. The fixed orbital deck uses a closed ramp. CityBuilder still loads ScrapperPrefabBuilder for ground berths. ToxicCityVehicleBuilder ? VehicleRuntime.UseWorkboat ? authored deck, seat, mount, footprint ? SkiffWaterLockRuntime. The inactive mode retains the earlier fallback. No new story flag, scene ID or save field. FieldKit ? JobDirector.Runtime.StepText and ShipCastOffRuntime.ReadyToLaunch. ZiptideGateEffect ? Undertow shader, existing Call and Answer audio and impulse schedule.
+
+
 **Read this before changing anything that spans data → runtime.** It answers one question for every
 system: *how is it wired, and how do I prove BOTH sides are connected?* Three models built in parallel;
 the failure class this map kills is **"wired on one side but not the other"** (an authored library not
@@ -168,3 +175,88 @@ PlayerRigPersistence -> PlayerMenuRuntime (Y or FieldKit wrist) -> LodgePlay. Fi
 Race/Grow/Build/Claims -> Teach -> SandboxTestLab -> RILL guide. Fly -> SpaceLane_Trial; Arena -> Arena_Cistern.
 All use TravelCoordinator. Race finish, flight qualification, first delivery, guided belt completion and a local
 Claims end-turn light five profile stamps. Arena is free play. No APK or device readiness inferred from menu tests.
+
+### Pilot 05 - opening route
+DispatchKiosk -> JobDirector.Runtime -> FirstHourW001Orchestrator (MOSS_GUIDE, target bearing and RillCompanion subtitle; not a mission writer). Look for the dome, antennae, then barrel roofs. Verify job resume and intro when skipping the comfort console. QuestDeviceCorrectionsRuntime samples once after travel; PlayerSafetyRuntime remains responsible for implausible poses. BeltDispenserRuntime -> BeltFloorRuntime.TurnModule -> BeltFloorSave.RecordTurn. WateringCanRuntime uses tilt or XR grab activation -> GardenPlotRuntime.TryTend -> GardenService. FoundryShell only owns render geometry. No new save keys.
+
+### Pilot 06 / Canal Works
+- CityBuilder.BuildDistrict consumes window RNG before QuayFronts. Only ToxicCity without a building style; decorative facades are culled at bridge/door approaches. Ground bridge rails end inside supported pads. Compare CANAL_FRONTS per district and regenerated audit; mesh is scene-owned. RingCityBuilder is separate. No navmesh routing implied.
+- BeltFloorRuntime captures authored sections before overlay. A missing authored cell exposes a service socket; BeltDispenserRuntime driver uses RepairAt -> PlaceCellFromHand -> original persistence. Loose roller stays available; no salvage currency. Hand-built additions outside the original plan have no restore socket. TurnModule changes direction without clearing cargo.
+- GardenPlotRuntime glyphs reflect seed, tend and readiness. DroneRuntime skimmer casing is visual-only; SkyVistaRig.AddIceBands shares the orbital body transform.
+
+### First Light / Pilot 07
+FirstHourW001Orchestrator.GuideCity -> OpenPort uses __TOXIC_CITY_ROOT/Connections/Bridge_CanalRow_Dispatch. Keep that authored link or update the binding. SignalOnline reads toxiccity_contract steps after a credited repair or W001_COMPLETE / toxiccity_complete. No new grant, movement, input or save. Missing bridge leaves direct marker guidance. FoundryShell.Loft uses aft-to-bow elliptical stations. Fleet and gate are runtime visuals outside static scene budgets. Verify sightlines, clearance and telemetry MOSS_FLEET, MOSS_SERVICE_RESTORED with tools/moss_playtest.py. Already complete profiles should not emit a new restore on entry.
+
+### W002 / Second Spring (local Pilot 08)
+WorldJobLibrary.SpecFor pins valve to works, not ruin. Generated pack -> JobDirector creates Machines, Collectibles, Gardens, BuildSockets. RepairableMachine owns stage, valve return and cosmetic gauges. FirstHourW001Orchestrator.GuideCinder shares bearing and RILL cue; same scene director and kiosk required. Root/child names are binding contracts until typed handles replace them. Optional grove and socket hints are proximity-based, not new progression. No restored river, defense event, planting requirement or key fix implied. CityLandmarkAuthoringTests verifies generated pack reach data only. Verify CRT on device: dropped valve, early sample, exact-once reward and resume. tools/moss_playtest.py reports ordered campaign landmarks by process; review actual travel between them and note partial saves.
+
+### Return path / Homecoming
+WorldStubGenerator.EnsureTravelStation -> W002_DryCisternExit_WorldPack -> WorldTravelStation -> TravelCoordinator -> W000_DriftIn. Cinder alone overrides FirstOtherBuildSceneName. Pilot 08's generated door targeted the test room. W000 still has a lab shortcut. The intended campaign starts at the helm, not that door. The flight dock has BOTH a home return and a station for ToxicCity; test the latter with artifact_half_a holstered. ToxicCity_WorldPack supplies artifact_half_b. KeySocketRuntime seats the joined key on the boarded ship for W002. Check mission flag toxiccity_complete independently: a launch gate and a story flag are different conditions.
+tools/moss_playtest.py follows seven ordered indicators per process (ship / space / Moss / Moss receipt / Cinder / Cinder receipt / home). An intermediate home stop is optional. Review extra trips, lifecycle and key events separately; matching all seven is not proof of a first-time run. Partial saves should not be scored as failures.
+
+### Pilot 10 / Undertow
+Moss and Cinder use revision 1 one-time jobs. JobDirector.Checkpoints -> MissionCheckpointSession -> MissionRewards. Keep step IDs and placement IDs stable in generators and assets. Only new grants emit JOB_REWARD_GRANTED. Check MISSION_RESTORE_BLOCKED and MISSION_COMMIT_FAIL in moss_playtest.py.
+Earned halves -> KeySocketRuntime berth recovery -> ArtifactJoinRuntime -> seat -> ShipCastOffRuntime -> TravelCoordinator -> ZiptideGateEffect / Resources/Undertow.shader. Ordinary flight keeps its wake. Check ARTIFACT_CRADLE, KEY_SEATED, ZIPTIDE_GATE and TRAVEL_OK on device. GPU EditMode captures prove isolated render only.
+
+### Clear view / SLV-01
+PlayerAvatarRig.Wear -> SuitAvatar.BindLocal -> only glove branches. RillCompanion.ShoulderPoint uses eye-relative clearance. ToxicCity_Theme -> SkyVistaRig -> Resources/MossDusk + MossPanorama, otherwise baked fallback. No second body on painted vista.
+ScrapperPrefabBuilder -> Ship/Prefabs/SLV01_Scrapper -> ScrapperBoardingAndHelmRuntime -> ShipFlightRuntime -> FlightInputCore.WithHelm. Physical selection overrides only corresponding axes. Check launch versus cast-off owner and moving cockpit alignment on hardware. See project_art_plan/ANTIGRAVITY_HERO_BRIEFS.md.
+
+### Pilot 12 / Quest regression follow-up
+FirstHourObservationAdapter.ActiveBeatId -> RillCompanion.TutorialBearing while FH_LOOK_AT_RILL is tracking (18 degree cone, 0.75 seconds). Outside the tutorial ShoulderPoint limits idle/speech offset to ~21-31 degrees. Suit gloves unchanged.
+ShipFlightRuntime.physicalHelmEnabled defaults off. Sticks own flight; optional physical axes only when explicitly enabled. Hold X/B for 0.55 s, release before next roll. PILOT_AXES reports input, centering gate and speed. Verify on Quest.
+SkyVistaRig and MossPanorama use queue 2501 after the skybox and before transparent effects. RepairPartSafetyRuntime accepts a 20 cm home tolerance even on trays beyond the 3 m machine leash.
+
+### SpikeStalker / Pilot 13
+Editor Ziptide/Art/Build SpikeStalker (SpikeAuthor.Build) imports staged Art/Generated/SpikeStalker_Bot, remaps the two FBXs to Mat_SpikeStalker_Bot and corrects FBX empty offsets on the generated prefabs only. Run after changing source FBX or maps. Resources/Enemies/spike_stalker.asset uses the normal CreatureRuntime definitions. SandboxTestLab only, Editor/Development: WorldRuntime.Start -> active __SPAWN_enemy marker -> SpikeStalkerCombatRuntime.Place before nullable worldProfile. Look for SPIKE_SPAWN at (10.7,0,11.8). Existing CreatureRuntime controls hit/disable, signal and 12s reset. SpikeStalkerHitReactionRuntime uses property blocks, four reusable visual projectiles, no reward. SpikeContracts checks renderer/material, bones, anchors, hit geometry and heat. Separate headset proof still needed for reach, occlusion, actual frame cost and motion.
+
+### Hero pilot 14 / local source, not deployed
+SpikeStalkerCombatRuntime -> bounded home patrol or clear-sight approach to 5 m planar range. Travel drives temporary thigh/shin pose only on the clipless rig; remove fallback when adopting animation and coordinate right-arm ownership. SpikeMotionTests uses the Resources prefab in PlayMode. This is not a visual approval or evidence of sandbox pathing.
+CityBuilder disables replaced hull proxies before adding SLV01_Scrapper. ShipBoardingStation, ShipBoardingPresentationGuard and ShipCastOffRuntime resolve Col_CockpitDeckFloor for that ship; no extra seat/rails. ScrapperPrefabBuilder and prefab must agree on ramp and roof. ShipBoardingStation.PlaceTrackedRig offsets tracked XZ only for deck hops, not flight seating. SpikeContracts includes an offset camera and centerline prefab collision check. Rebuild scenes before device testing; test visible hull, recenter, return, station rays, stair edges and launch separately.
+SpikeAuthor.ReviewV02 builds an editor-only controller and candidate in Assets/Ziptide/Editor/SpikeReview/v02. SpikeMotionTests exercises both candidates. SpikeStalkerCombatRuntime uses clip states when a controller is assigned, procedural fallback otherwise. Do not substitute screenshots for device evidence.
+
+### Local Spike cue review
+SpikeMotionTests.ReviewClipsDriveBonesAndLaunch: set ZIPTIDE_SPIKE_CAPTURE to a fresh directory before Unity PlayMode to write warning, launch and impact PNGs. Controlled Unity frames only. SpikeStalkerCombatRuntime uses Resources/Audio/Spike/{step,charge,launch,impact} spatial cues and walk half stride 0.595 m. SpikeStalkerHitReactionRuntime swaps the review atlas during peak heat. Beacon is a transient effect; legacy prefab retains tint fallback. ScrapperBoardingAndHelmRuntime reads controls relative to local rest rotations.
+Review v02 uses a BarrelTip under Hand_R from the generator barrel axis. Preserve the original FBX empties. Recheck handedness and socket against each new export; do not assume v03 matches.
+
+Hero assets and level work: [read the workflow and W001 intake before editing](project_art_plan/HERO_AND_LEVEL_WORKFLOW.md).
+
+VehicleRuntime.IsRiding -> SkiffWaterLockRuntime -> CanalRide (one local pilot) -> CanalStalkerBehavior. No scene scan; do not count proximity as boarding.
+
+SkiffWaterLockRuntime -> QuayRun (CanalWaterCore.cs) -> reusable signal arch. CanalRide.TakeYaw and hull position feed VehicleRuntime before FlightModel.Tick so FixedUpdate bank corrections persist. Keep W001 on-foot route independent.
+
+Pilot 18: QuayRun (gate plane crossing, hazard timers, dodges) -> SkiffWaterLockRuntime.Pursuit -> DroneThreatPresentationCore + reusable visual proxy. No DroneCombatBehavior or profile mutation. Separate real city enemies may still engage. Search ZIPTIDE: QUAY tag / evade / finish. Check short rider view, left and right starts, stop during charge, pause, bank recovery and dismount. Validate actual gate clearance and city patrol overlap before enabling rewards.
+
+### Pilot 19 / Game Forge V2
+docs/production/GAME_FORGE_V2.md -> game_forge/baseline.json and W001/W002 cards -> tools/game_forge_gate.py. --design is preflight; full checks require generated scenes. W001 WorldSpec -> flats_half -> JobDirector.PickupPosition (adds .9 m) -> survey_flats -> FirstHourW001Orchestrator prioritizes unclaimed B during report_berth. Quest clearance pending. W002 BioRefiner target uses existing RecipeDefinition -> RecipeService total per ID -> ProductionGraph only starts after successful debit -> RewardRouter. No live bench or weapon consumer asserted.
+
+Pilot 20 local: ScenePatcherSpaceLane -> SpaceSalvageItemRuntime.WithinPass checks moving beacon relative to pilot (segments >=10m treated as resets); arm retains MaterialiseNow. Space beacon and WreckLatchRuntime share a two-note cue. W001 flats_half only: JobDirector -> CollectibleRuntime.Init -> split release (either order), nearby WAKER_LOG_FLATS shortcut or 25 s nearby assist. Only the existing pickup awards B. GuideCity reads IsOpen. Unfinished latch resets on reload; no new save fields. WreckLatchTests synthetic selects, not real grip reach. Verify log-first, late log, left/right alone, suspend, assist, marker after unlock and actual mission credit.
+
+Pilot 21 local: staged SLV01_Scrapper/v02 -> Ship/Art/Scrapper (original GUIDs) -> ScrapperPrefabBuilder incl lever offsets and CargoRack_2 -> ship prefab. ShipBoardingStation takes native anchor XZ with floor proof; serialized cockpitLocalPos stays layout origin for panels, quarters, etc. ScenePatcherSpaceLane subtracts actual anchor, not legacy z3.45. Recheck old saves, beam clearance, helm release, reach and all four lever axes on device. Do not rerun the v01 Blender generator over v02.
+SalvageSkiff/v01 -> Ship/Art/SalvageSkiff -> SalvageSkiffAuthor.Refresh (also rebuilds SLV) -> Resources/Vehicles/SalvageSkiffView -> VehicleRuntime.BuildSkiff; Quay finish plays Crane_Work. Preserve FBX local orientation, seat/hand offsets and 0.5 m hover until seeing foil submersion in motion. RillCompanion/v02 -> Resources/RillShell.json -> FitShell bronze materials except dynamic iris. PilotVesselTests checks runtime instantiation, hook motion, socket registration and shell.
+
+Pilot22: AugmentAuthor -> Resources/Items -> ItemFactory.FindDefinition -> FieldKit Cargo / AugmentPickupRuntime -> DashLocomotion.Loan (FieldLoan in AugmentCore). Y > Cargo > Run or Jet. Hold L3 for 1.35x sprint window 12s or A at takeoff for up to .65s assist per jump over 15s. Shared 24s recharge. Travel clears; no save/network. W001/W002/Sandbox only. Check menu, climb, ride and ceiling at short/tall heights. W001 relay_signature -> W002 pump is planned only.
+
+Pilot23 supersedes Pilot22 one-burn jump. FieldLoan.Jet -> DashLocomotion.HandleJump -> CharacterController; JetBurn heat and TimeMeter -> FieldKit.TickMeter + right haptic. JetPackAuthor.Bake -> Resources/Avatars/JetKit -> PlayerAvatarRig + SuitAvatar.ShowBack + SlipstreamCircuit display and Cargo miniature. Pack local and preview only. Test grab/menu/low ceiling, lock release, dip on relight, fall after 15s and skin swaps on Quest.
+
+Pilot24: tools/bake_undertow.py (numpy) -> Resources/UndertowAudio/{Call,Answer,Pipe1..6} and Content/Audio/Clips/Understone.wav. TravelCoordinator -> ZiptideGateEffect -> Undertow.shader, Sfx and haptics, Cozy attenuation. F008/F009/F011 motif = bells 1,3,5 at 247.5,371.25,495 Hz. W002_DryCistern_WorldPack -> Understone.asset -> AudioDirector music; BiomeAmbience separate. No live bell hits wired yet. On PC audition Builds/UndertowPreview.wav (illustrative 333ms gap, actual load varies). Check RILL intelligibility, Sfx mute, Cozy, slow loads and both eyes.
+
+
+## Pilot 25 | expedition candidate
+ToxicCity WorldRuntime.Start -> __FLATS_EXPEDITION_SITE -> ExpeditionKit.Wreck uses marker offset, ladder and ZipBoard. JobDirector -> RepairableMachine.Init(cistern_pump) -> ExpeditionKit.Fit; RestoreStage before Start suppresses replay. Pipe1/3/5 automatic; repeat via six bells for optional gold glyphs. W002_DryCistern only: climb plus DeckPath. Sandbox dev spawn prefers Expedition/SpikeStalker_Bot v04; Enemies fallback. Do not infer v04 behavior from old prefab tests. See ExpeditionTests.
+
+## Pilot 25 equipment
+JetPackAuthor.Bake -> Resources/Avatars/JetKit -> SuitAvatar.BackMount / FieldKit preview / SlipstreamCircuit display. JetPackView reads JetBurn. VehicleRuntime suppresses the pack during skiff seating and releases it on either exit. Owner renderers stay hidden. No replicated loadout changes.
+
+## Forge scale review
+baseline.json checks.scale -> registered W001/W002 plans and new card templates -> game_forge_gate.coverage and --review -> measured headset verdict in GAME_FORGE_V2.md. Lesson matching uses the same category ID.
+
+## Pilot 26 | checks across owners
+
+- Inspect the authored canal channel and dock datum before VehicleRuntime starts. Test a bridge, blocked water edge, dismount, remount and recall. Verify free locomotion after exit.
+- Follow each Scrapper lever from the builder through the prefab into both gameplay states. Confirm interactable type, local pivot, grip, release and second selection while moving.
+- Bake ToxicCity, reopen it, construct the wreck and sweep both cable and body. Compare serialized endpoints inside the APK. Inspect supports and hand height separately.
+- RILL in Sandbox with FullDevelopment, DevWarpBoard, the QA package and no lesson active exposes Cinder QA. Confirm twice in five seconds. SaveSystem saves normally before switching to a cloned profile and cinder-practice.json. TravelCoordinator loads W002. Restart the app to exit. Compare ordinary flags and inventory before and after. Test normal A, B, report, join, key seat and punch separately.
+- City descent from SpaceLane_Trial uses the reentry arrival. Verify keyed travel still gets its gate, sound and haptics. Compare the same APK hash in the build manifest and the continuous capture.
+- Verify RingCityBuilder causeways and CityBuilder southern road together. Check a 3.65 m air gap over the water and walk the approach in both directions. ToxicCityVehicleBuilder supplies SkiffLanding separately from the painted pad. Keep Duet's simulated fixtures separate from ExpeditionProbe and require an actual target hash for headset evidence.
+- Follow the QA build from BuildAndroid through PilotFingerprint to Pilot26Fingerprint.txt in Resources. Check the packaged digest and QA_INPUTS on boot. SpatialExporter writes collider axes, guided feet and handle height. Check those against the independent ExpeditionProbe. Pilot26Yard builds the QA inspection models only. Confirm the full-size preview can be entered and exited on foot.

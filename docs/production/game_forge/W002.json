@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "id": "W002",
+  "scene": "W002_DryCistern",
+  "pack": "dry_cistern",
+  "job": "w002_pumps",
+  "completion": "W002_COMPLETE",
+  "steps": [
+    "reach_gallery",
+    "clear_gallery",
+    "sample_seams",
+    "reach_works",
+    "restore_pump",
+    "read_basin"
+  ],
+  "plan": {
+    "identity": "Dead pump under a lone shaft of daylight; restart it and watch water reach the grove.",
+    "route": "Lift cage, blue mineral gallery, amber valve stand, giant flywheel, basin, return lift.",
+    "exploration": "Fossil alcove and mushroom nursery reconnect above the pump, with a visible way back.",
+    "scale": "Compare a suited human with the lift cage, ore cart, pump platform and bell wall at final scale. Measure door and head clearance, turning space, seated valve reach and usable landing depth. Test both suits entering and exiting the moving lift and topping out without a fall. Quest review pending.",
+    "architecture": "Pump house, workers refuge, settling tanks and maintenance gantry share pipes that trace the flow.",
+    "art": "Ceramic valves, polished stone glyphs, corroded handrails, transparent water gauge and glow caps.",
+    "light": "Dark-adapt at lift, phosphor trail and backup lights through power loss; never require blind walking.",
+    "sound": "Shaft echo, skitter across stone, ore ping, jam clack, valve hiss, water rush, calm return.",
+    "music": "Drop melody on descent; belt rhythm becomes pump theme, fades under RILL.",
+    "traversal": "Lower an anchor to the catwalk, ride a return cable or use the switchback lift.",
+    "vehicle": "Ore cart hauls optional crates past the sluice; parallel path and callable lift.",
+    "flight": "Short approach over a sinkhole, descend on foot, surface and return home; no indoor flight.",
+    "encounter": "Teach one swarm retreat to light, gallery clear, optional protect-the-pump wave after repair.",
+    "creature": "Skitter moves dust, curls away from light and retreats into vents; no spawn behind eyes.",
+    "inscriptions": "Repeat relay_signature and its three notes on pump. Change water_off to water_on with gauge rise. Keep safe_return beside lit lift.",
+    "wearables": "Test jet overheat under galleries, ceiling cutoff, handholds, lift bypass and expiry before pump. Check gauge contrast against bright water. No flight required.",
+    "abilities": "Cargo: Jet Kit to inspect mineral shelves or Current Runner through gallery; stairs and valve path remain free. Hold A/L3, timed, shared cooldown, reset on departure.",
+    "weapons": "Light and mineral cutter first, charged stun tool for swarm, no ammo needed for valve.",
+    "seeds": "Find dew bulb at grove, pocket duplicate, return to ship with a nursery sample.",
+    "growth": "Grove plot grows fiber for demonstration; explicitly distinguish crop, seed and spore receipts.",
+    "machines": "Fit extractor at works, tighten tool fastener, clear fault and refit gold valve.",
+    "belts": "Extractor to mineral bin; reverse wrong segment, watch first mineral arrive, refund removed parts.",
+    "craft": "Combine two spores and two mineral in the registered cell recipe; feed the tool or trade; no story dependency.",
+    "progression": "Reveal matching ancient pump glyph after flow returns; preserve W002_COMPLETE independently of optional builds.",
+    "feedback": "RILL traces pipe direction once. Distinct broken link, full bin and wet soil icons. Repeat hint on request.",
+    "replay": "Try shorter belt layout, quiet swarm route and timed haul after restart; no second job payout.",
+    "persistence": "Save after early sample, dropped valve, jam, paid batch, repaired pump and lift exit.",
+    "comfort": "Check low valve reach, lift exit, fallback lighting and no forced camera drop.",
+    "performance": "Capture pump restart with particles, swarm, wet surfaces, garden and loaded conveyor together.",
+    "social": "Solo factory only until ownership, simultaneous spend and reconnect tests pass.",
+    "exit": "Flow reaches basin, glyph matches relay, lift opens, travel to W000_DriftIn and verify inventory."
+  },
+  "evidence": {},
+  "sceneFiles": {
+    "Generated/W002_DryCistern": [
+      "DispatchKiosk",
+      "JobDirector",
+      "WorldTravelStation",
+      "WorldRuntime"
+    ]
+  },
+  "requires": [
+    "toxiccity_complete"
+  ],
+  "exit": "W000_DriftIn",
+  "assets": {
+    "machines": [
+      {
+        "machineId": "cistern_pump",
+        "partItemId": "pump_valve"
+      }
+    ],
+    "mines": [
+      {
+        "id": "cistern_extractor",
+        "resourceId": "mineral"
+      }
+    ],
+    "beltFloors": [
+      {
+        "feedMineId": "cistern_extractor",
+        "payoutResourceId": "mineral"
+      }
+    ],
+    "gardens": [
+      {
+        "plantId": "dew_bulb"
+      },
+      {
+        "plantId": "rust_fern"
+      },
+      {
+        "plantId": "glass_reed"
+      }
+    ],
+    "sockets": [
+      {
+        "id": "socket_works"
+      }
+    ],
+    "collectibles": [
+      {
+        "itemId": "mineral_sample",
+        "minimum": 3
+      }
+    ]
+  },
+  "route": [
+    [
+      "descent",
+      5,
+      [
+        "toxiccity_complete",
+        "seated"
+      ],
+      [
+        "gallery"
+      ],
+      "Follow light to gallery",
+      "Return to lift"
+    ],
+    [
+      "defend",
+      5,
+      [
+        "gallery"
+      ],
+      [
+        "safe"
+      ],
+      "Clear gallery; leave lit escape path",
+      "Retreat to refuge"
+    ],
+    [
+      "samples",
+      7,
+      [
+        "safe"
+      ],
+      [
+        "samples"
+      ],
+      "Collect three samples from camp, grove and ruin",
+      "Credit early samples and point to nearest missing one"
+    ],
+    [
+      "works",
+      4,
+      [
+        "samples"
+      ],
+      [
+        "works"
+      ],
+      "Read pipes to find works",
+      "Relight route to valve"
+    ],
+    [
+      "pump",
+      5,
+      [
+        "works"
+      ],
+      [
+        "flow"
+      ],
+      "Repair pump; show water moving",
+      "Recover dropped valve"
+    ],
+    [
+      "basin",
+      4,
+      [
+        "flow"
+      ],
+      [
+        "W002_COMPLETE"
+      ],
+      "Read ancient glyph and collect payment",
+      "Resume without paying twice"
+    ],
+    [
+      "home",
+      3,
+      [
+        "W002_COMPLETE"
+      ],
+      [
+        "returned"
+      ],
+      "Return home with inventory",
+      "Recall lift and retry travel"
+    ]
+  ],
+  "extras": [
+    ["echo_climb", "samples", "works", 4, "Follow resonant mineral holds up the shaft to ring three pipe bells. RILL echoes the relay motif. Drop a ladder and zip to Works. Catch shelves and a walkable bypass."],
+    ["sluice_run", "pump", "basin", 3, "After restart, redirect three water jets with wheel handles to float a seed pod into the nursery. Reset at the bank; never spend the pump valve."],
+    [
+      "nursery",
+      "samples",
+      "works",
+      4,
+      "Plant at grove, pocket a seed"
+    ],
+    [
+      "factory",
+      "works",
+      "pump",
+      6,
+      "Mine, fix belt, feed BioRefiner if stocked, test cell"
+    ],
+    [
+      "cart",
+      "pump",
+      "basin",
+      3,
+      "Take ore downhill, return at basin"
+    ]
+  ],
+  "bindings": {
+    "reach_gallery": {
+      "markerId": "poi_camp_a"
+    },
+    "clear_gallery": {
+      "count": 3
+    },
+    "sample_seams": {
+      "itemId": "mineral_sample",
+      "count": 3
+    },
+    "reach_works": {
+      "markerId": "poi_works"
+    },
+    "restore_pump": {
+      "machineId": "cistern_pump"
+    },
+    "read_basin": {
+      "markerId": "poi_story"
+    }
+  }
+}

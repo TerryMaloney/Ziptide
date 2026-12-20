@@ -65,7 +65,8 @@ namespace Ziptide.Content.Traversal
         /// <summary>Advance the ride by dt seconds. Returns the current world position.</summary>
         public TVec3 Step(float dt)
         {
-            if (dt <= 0f || Length <= 1e-4f) { Progress = 1f; Speed = 0f; return B; }
+            if (!(dt > 0f) || float.IsInfinity(dt)) return Position;
+            if (Length <= 1e-4f) { Progress = 1f; Speed = 0f; return B; }
             if (Arrived) { Speed = 0f; return B; }
 
             // Along-cable gravity component: drop over run. B below A ⇒ positive accel.

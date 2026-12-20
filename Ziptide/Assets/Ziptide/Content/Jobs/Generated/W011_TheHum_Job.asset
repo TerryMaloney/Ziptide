@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: W011_TheHum_Job
   m_EditorClassIdentifier: 
   jobId: w011_resonators
+  checkpointRevision: 0
+  replayPolicy: 0
+  grantsWorldCompletion: 0
   title: Tune the Resonator Banks
   steps:
   - {fileID: 11400000, guid: 11836d84d3ceda04e94f79df6e21cc2f, type: 2}

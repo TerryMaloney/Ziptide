@@ -123,10 +123,14 @@ namespace Ziptide.Gameplay
 
         private void Start()
         {
+            foreach(var part in cells)
+                if(part.kind==CellKind.Belt || part.kind==CellKind.Splitter)
+                    _plan[CellKey(part.x,part.z)]=part;
             RestoreFromProfile(); // 4.1f: cells becomes authored ⊕ the player's saved overlay
 
             _lattice = CreateGrid(width,depth,cells);
             BuildTiles();
+            foreach(var part in _plan.Values) Socket(part.x,part.z);
             Debug.Log("ZIPTIDE: BELT_FLOOR ready cells=" + cells.Count +
                       " size=" + width + "x" + depth);
         }
@@ -155,6 +159,38 @@ namespace Ziptide.Gameplay
         /// <summary>Rebuild <see cref="cells"/> as canonical-authored + saved player overlay. The
         /// authored Belt coords are snapshotted first so RemoveBeltAt can tell an authored pick-up
         /// (remember it as removed) from a player-placed one (just drop it from the overlay).</summary>
+        private readonly Dictionary<long,BeltCellSpec> _plan=new Dictionary<long,BeltCellSpec>();
+        private readonly Dictionary<long,GameObject> _sockets=new Dictionary<long,GameObject>();
+        public int MissingParts => _sockets.Count;
+        public int Delivered {get;private set;}
+
+        public bool MissingAt(int x,int z) => _sockets.ContainsKey(CellKey(x,z));
+
+        private void Socket(int x,int z)
+        {
+            long key=CellKey(x,z);
+            if(!_plan.TryGetValue(key,out var spec) || !CanPlaceAt(x,z) || MissingAt(x,z)) return;
+            var socket=FoundryShell.At(transform,Vector3.zero,cellSize);
+            socket.name="Service socket";
+            socket.transform.position=CellCenter(x,z)+Vector3.up*.03f;
+            socket.transform.localRotation=Quaternion.Euler(0,(int)spec.dir*90,0);
+            socket.Lathe(1,Vector3.zero,Quaternion.identity,.31f,0,.32f,.028f,.28f,.03f,.28f,0);
+            for(int i=-1;i<=1;i+=2)
+                socket.Drum(2,new Vector3(i*.13f,.04f,-.09f),new Vector3(0,.04f,.12f),.023f);
+            socket.Seal();
+            _sockets.Add(key,socket.gameObject);
+        }
+
+        public bool RepairAt(Vector3 at)
+        {
+            if(!TryWorldToCell(at,out int x,out int z) || !MissingAt(x,z) ||
+               !_plan.TryGetValue(CellKey(x,z),out var part)) return false;
+            var heading=transform.rotation*Quaternion.Euler(0,90*(int)part.dir,0)*Vector3.forward;
+            if(!PlaceCellFromHand(at,heading,part.kind)) return false;
+            Debug.Log("ZIPTIDE: MODULE_REPAIRED x="+x+" z="+z+" remaining="+MissingParts);
+            return true;
+        }
+
         private void RestoreFromProfile()
         {
             _authoredRemovable.Clear();
@@ -247,8 +283,42 @@ namespace Ziptide.Gameplay
 
         /// <summary>One cell's visual — a per-cell container so runtime removal is one Destroy.
         /// Hand-placed BELT tiles are grip-pickable (select → the belt returns to your hand).</summary>
+        /// <summary>Turn an installed module in place, preserving its occupant and payout state.</summary>
+        public bool TurnModule(Vector3 at)
+        {
+            if (_lattice==null || !TryWorldToCell(at,out int x,out int z)) return false;
+            for(int i=0;i<cells.Count;i++)
+            {
+                var c=cells[i];
+                if(c.x!=x || c.z!=z) continue;
+                if(c.kind!=CellKind.Belt && c.kind!=CellKind.Splitter) return false;
+                c.dir=(BeltDir)(((int)c.dir+1)%4);
+                if(c.kind==CellKind.Belt) _lattice.PlaceBelt(x,z,c.dir);
+                else _lattice.PlaceSplitter(x,z,c.dir);
+                cells[i]=c;
+                if(_cellVisuals.TryGetValue(z*width+x,out var old) && old) Destroy(old);
+                BuildCellVisual(c);
+                var save=SaveState(createIfMissing:true);
+                if(save!=null)
+                {
+                    BeltFloorSave.RecordTurn(save,new BeltCellRecord{x=x,z=z,kind=(int)c.kind,dir=(int)c.dir},
+                        _authoredRemovable.Contains(CellKey(x,z)));
+                    SaveSystem.AutosaveNow("belt_edit");
+                }
+                Debug.Log("ZIPTIDE: MODULE_TURN x="+x+" z="+z+" dir="+c.dir);
+                return true;
+            }
+            return false;
+        }
+
         private void BuildCellVisual(BeltCellSpec c)
         {
+            var key=CellKey(c.x,c.z);
+            if(_sockets.TryGetValue(key,out var socket))
+            {
+                if(socket) Destroy(socket);
+                _sockets.Remove(key);
+            }
             var tileCol = new Color(0.17f, 0.19f, 0.21f);
             var chevCol = new Color(0.35f, 0.95f, 0.75f); // salvage teal — the automation accent
             var srcCol = new Color(0.30f, 0.45f, 0.60f);
@@ -259,6 +329,21 @@ namespace Ziptide.Gameplay
             _cellVisuals[c.z * width + c.x] = cellRoot;
 
             Vector3 at = CellCenter(c.x, c.z);
+            var casing=FoundryShell.At(cellRoot.transform,Vector3.zero,cellSize);
+            casing.transform.position=at+Vector3.up*.1f;
+            casing.transform.rotation=transform.rotation*Quaternion.Euler(0,90*(int)c.dir,0);
+            if(c.kind==CellKind.Source){
+                casing.Lathe(0,new Vector3(0,0,-.15f),Quaternion.identity,.34f,0,.36f,.05f,.32f,.54f,.21f,.7f,0,.7f);
+                casing.Drum(1,new Vector3(0,.32f,-.17f),new Vector3(0,.32f,.2f),.28f);
+                casing.Drum(0,new Vector3(0,.32f,.2f),new Vector3(0,.32f,.24f),.22f);
+                casing.Drum(2,new Vector3(0,.32f,.24f),new Vector3(0,.32f,.26f),.145f);
+            } else if(c.kind!=CellKind.Sink){
+                for(int j=-2;j<=2;j++) if(j!=0)
+                    casing.Drum(0,new Vector3(-.4f,.005f,j*.18f),new Vector3(.4f,.005f,j*.18f),.037f);
+                for(int j=-1;j<=1;j+=2)
+                    casing.Drum(1,new Vector3(j*.44f,.035f,-.45f),new Vector3(j*.44f,.035f,.45f),.052f);
+            }
+            casing.Seal();
             var tile = GameObject.CreatePrimitive(PrimitiveType.Cube);
             tile.name = "BeltTile";
             tile.transform.SetParent(cellRoot.transform, true);
@@ -283,7 +368,14 @@ namespace Ziptide.Gameplay
                     chev.transform.position = at + Vector3.up * 0.11f;
                     chev.transform.rotation = transform.rotation
                         * Quaternion.Euler(0f, 90f * ((int)c.dir + b), 0f);
-                    chev.transform.localScale = new Vector3(0.14f, 0.03f, cellSize * (b == 0 ? 0.5f : 0.38f));
+                    chev.transform.localScale = new Vector3(0.065f, 0.03f, cellSize * (b == 0 ? 0.5f : 0.38f));
+                    // A bar has no direction. The two swept tips show the actual output.
+                    var forward=chev.transform.forward;
+                    for(int side=-1;side<=1;side+=2)
+                        Deco(cellRoot.transform,PrimitiveType.Cube,"Flow tip",
+                            at+Vector3.up*.148f+forward*(cellSize*.17f)+chev.transform.right*(side*cellSize*.09f),
+                            new Vector3(.05f,.018f,cellSize*.28f),
+                            chev.transform.rotation*Quaternion.Euler(0,-side*42f,0),chevCol);
                     Tint(chev, chevCol);
                     var cr = chev.GetComponent<Renderer>();
                     if (cr != null) cr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -318,15 +410,11 @@ namespace Ziptide.Gameplay
             if (c.kind == CellKind.Sink)
             {
                 // The depot: four leaning funnel plates + an agitator that churns while ore flows.
-                for (int side = 0; side < 4; side++)
-                {
-                    var q = Quaternion.Euler(0f, 90f * side, 0f);
-                    var plate = Deco(cellRoot.transform, PrimitiveType.Cube, "FunnelPlate",
-                        at + Vector3.up * 0.26f, new Vector3(cellSize * 0.8f, 0.34f, 0.03f), q,
-                        new Color(0.42f, 0.32f, 0.18f));
-                    plate.transform.position += q * new Vector3(0f, 0f, cellSize * 0.36f);
-                    plate.transform.rotation = q * Quaternion.Euler(-24f, 0f, 0f);
-                }
+                var hopper=FoundryShell.At(cellRoot.transform,Vector3.zero,cellSize);
+                hopper.transform.position=at+Vector3.up*.08f;
+                hopper.Lathe(1,Vector3.zero,Quaternion.identity,.19f,0,.28f,.16f,.46f,.41f,.46f,.48f,.39f,.48f,.16f,.1f);
+                hopper.Lathe(2,Vector3.zero,Quaternion.identity,.46f,.41f,.47f,.425f,.47f,.45f,.46f,.46f);
+                hopper.Seal();
                 var agitator = Deco(cellRoot.transform, PrimitiveType.Cube, "Agitator",
                     at + Vector3.up * 0.20f, new Vector3(0.30f, 0.04f, 0.06f),
                     Quaternion.identity, new Color(0.75f, 0.58f, 0.30f));
@@ -423,6 +511,7 @@ namespace Ziptide.Gameplay
             _cellVisuals.Remove(idx);
             for (int i = cells.Count - 1; i >= 0; i--)
                 if (cells[i].x == x && cells[i].z == z) cells.RemoveAt(i);
+            Socket(x,z);
             PersistRemove(x, z); // 4.1f: an authored cell is remembered as removed; a placed one just leaves
 
             BeltTileItem.Spawn(CellCenter(x, z) + Vector3.up * 0.35f, kind);
@@ -539,7 +628,7 @@ namespace Ziptide.Gameplay
             chev.name = "GhostChevron";
             Destroy(chev.GetComponent<Collider>());
             chev.transform.SetParent(_ghost.transform, true);
-            chev.transform.localScale = new Vector3(0.14f, 0.03f, cellSize * 0.5f);
+            chev.transform.localScale = new Vector3(0.065f, 0.03f, cellSize * 0.5f);
             _ghostChev = chev.transform;
             _ghostChevR = chev.GetComponent<Renderer>();
             for(int i=0;i<2;i++)
@@ -677,6 +766,7 @@ namespace Ziptide.Gameplay
                 if (n <= 0) continue;
                 RewardRouter.Grant(profile, LedgerSource.Factory, c.resourceId, n,
                     reason: "belt_sink", relatedId: "");
+                Delivered+=n;
                 Debug.Log("ZIPTIDE: BELT_SUNK resource=" + c.resourceId + " n=" + n);
             }
         }

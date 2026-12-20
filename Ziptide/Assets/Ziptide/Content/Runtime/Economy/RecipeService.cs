@@ -18,9 +18,27 @@ namespace Ziptide.Content
             {
                 var c = recipe.costs[i];
                 if (c == null || string.IsNullOrEmpty(c.resourceId) || c.amount <= 0) continue;
-                if (profile.GetResource(c.resourceId) < c.amount) return false;
+                double balance = profile.GetResource(c.resourceId);
+                double total = Total(recipe, i);
+                if (double.IsNaN(balance) || double.IsInfinity(balance) ||
+                    double.IsNaN(total) || double.IsInfinity(total) || balance < total) return false;
             }
             return true;
+        }
+
+        // Small ingredient lists: aggregate without allocating per factory tick.
+        // Only the first valid row for an id owns its ledger entry.
+        private static double Total(RecipeDefinition recipe, int row)
+        {
+            double total = 0;
+            for (int j = 0; j < recipe.costs.Count; j++)
+            {
+                var cost = recipe.costs[j];
+                if (cost == null || cost.resourceId != recipe.costs[row].resourceId || cost.amount <= 0) continue;
+                if (j < row) return 0;
+                total += cost.amount;
+            }
+            return total;
         }
 
         /// <summary>Deduct the recipe's costs from the profile if (and only if) affordable.
@@ -33,8 +51,9 @@ namespace Ziptide.Content
             {
                 var c = recipe.costs[i];
                 if (c == null || string.IsNullOrEmpty(c.resourceId) || c.amount <= 0) continue;
-                RewardRouter.TrySpend(profile, LedgerSource.RecipeCost, c.resourceId, c.amount,
-                    reason: recipe.id);
+                double total = Total(recipe, i);
+                if (total > 0 && !RewardRouter.TrySpend(profile, LedgerSource.RecipeCost,
+                    c.resourceId, total, reason: recipe.id)) return false;
             }
             return true;
         }

@@ -36,6 +36,24 @@ namespace Ziptide.Gameplay
         private float _health = 1f;
         private float _stunnedUntil;
         private bool _down;
+        private float _reaction;
+        private Vector3 _reactionStart;
+        private void React(float duration)
+        {
+            _reactionStart=transform.localScale;
+            _reaction=duration;
+        }
+
+        private void AnimateReaction()
+        {
+            if(_reaction<=0f) return;
+            _reaction=Mathf.Max(0,_reaction-Time.deltaTime);
+            float t=1f-_reaction/(_down?.48f:.23f);
+            float flex=Mathf.Sin(Mathf.PI*t)*(1-t);
+            var goal=_down?Vector3.Scale(_homeScale,new Vector3(1.08f,.46f,1.08f)):_homeScale;
+            var size=Vector3.Lerp(_reactionStart,goal,Mathf.SmoothStep(0,1,t));
+            transform.localScale=Vector3.Scale(size,new Vector3(1+.16f*flex,1-.25f*flex,1+.16f*flex));
+        }
         private Vector3 _homePos;
         private Vector3 _homeScale;
 
@@ -67,6 +85,8 @@ namespace Ziptide.Gameplay
         public int PlayerIndex => -1;
         public bool IsAlive => !_down;
 
+        private SpikeStalkerCombatRuntime _spike;
+        private SpikeStalkerHitReactionRuntime _heat;
         private void Awake()
         {
             _homePos = transform.position;
@@ -76,12 +96,15 @@ namespace Ziptide.Gameplay
                 Debug.LogWarning("ZIPTIDE: CREATURE_DEF_MISSING id=" + creatureId);
             _health = DifficultyScale.ScaledHealth(_def != null ? _def.maxHealth : CreatureBaselines.DefaultHealth, difficultyTier);
             _behavior = GetComponent<CreatureBehaviorBase>();
+            _spike = _behavior as SpikeStalkerCombatRuntime;
+            if (_spike) _heat = GetComponent<SpikeStalkerHitReactionRuntime>();
             _renderers = GetComponentsInChildren<Renderer>(true);
         }
 
         private void Update()
         {
             // Un-stun visual restore (behaviors read IsActive themselves).
+            AnimateReaction();
             if (!_down && _stunnedUntil > 0f && Time.time >= _stunnedUntil)
             {
                 _stunnedUntil = 0f;
@@ -108,7 +131,8 @@ namespace Ziptide.Gameplay
             // on the same integer scale. This retires the old hardcoded taser=10/gravity=8 that put
             // creatures on a separate economy AND silently gave the whole arsenal (net/thumper/prism)
             // gravity's number because they fell through to the `else`.
-            _health -= PvpCombatant.DamageFor(weapon);
+            if (_heat) _heat.Impact();
+            _health -= PvpCombatant.DamageFor(weapon) * (_spike ? (int)_spike.HitScale(point) : 1);
 
             // Per-weapon FEEL (independent of the number): taser stuns; melee/gravity shove the body
             // along the hit (collision-clean — behaviors re-clamp next frame, never through walls).
@@ -122,7 +146,7 @@ namespace Ziptide.Gameplay
                 default: transform.position += flat * 0.5f; break;                     // gravity/net/etc kick
             }
 
-            if (_health <= 0f) Disable();
+            if (_health <= 0f) Disable(); else React(.23f);
         }
 
         // ── Non-lethal disable / respawn ─────────────────────────────────────
@@ -135,8 +159,9 @@ namespace Ziptide.Gameplay
             Tint(DownTint);
             // Crumple, don't ragdoll — readable and cheap — with a burst of discharge arcs so the
             // disable reads as an EVENT, not a texture swap (the drone shock-arc pattern).
-            transform.localScale = new Vector3(_homeScale.x * 1.15f, _homeScale.y * 0.35f, _homeScale.z * 1.15f);
-            for (int i = 0; i < 6; i++) SpawnArc();
+            React(.48f);
+            (_behavior as SpikeStalkerCombatRuntime)?.Defeat();
+            if (!_spike) for (int i = 0; i < 6; i++) SpawnArc();
 
             var profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
             if (profile != null && _def != null && _def.loot != null)
@@ -189,6 +214,7 @@ namespace Ziptide.Gameplay
         private IEnumerator RespawnAfter()
         {
             yield return new WaitForSeconds(respawnDelay);
+            _reaction=0;
             _down = false;
             _stunnedUntil = 0f;
             _health = DifficultyScale.ScaledHealth(_def != null ? _def.maxHealth : CreatureBaselines.DefaultHealth, difficultyTier);
@@ -246,7 +272,7 @@ namespace Ziptide.Gameplay
 
         private void Tint(Color c, bool restore = false)
         {
-            if (_renderers == null) return;
+            if (_spike || _renderers == null) return;
             foreach (var r in _renderers)
             {
                 if (r == null || r.material == null) continue;

@@ -348,6 +348,11 @@ namespace Ziptide.Editor.Patching
             pack.packId = kit.cityId;
             pack.displayName = string.IsNullOrEmpty(kit.displayName) ? kit.cityId : kit.displayName;
             pack.sceneName = kit.sceneName;
+            if (kit.sceneName == ZiptideConstants.SceneW002)
+            {
+                var score=AssetDatabase.LoadAssetAtPath<Ziptide.Content.AudioProfile>("Assets/Ziptide/Content/Audio/Understone.asset");
+                if (score) pack.audioProfile=score;
+            }
             // Update ONLY the player spawn — objective markers authored by WorldJobLibrary (or by hand)
             // are preserved across regeneration, same as jobs/flags/themes.
             var player = pack.spawnMarkers.Find(m => m != null && m.markerId == "player");
@@ -429,8 +434,10 @@ namespace Ziptide.Editor.Patching
                 AssetDatabase.CreateAsset(exitPack, path);
             }
             exitPack.packId = kit.cityId + "_exit";
-            exitPack.displayName = "Leave";
-            exitPack.sceneName = FirstOtherBuildSceneName(kit.sceneName);
+            exitPack.displayName = kit.sceneName == ZiptideConstants.SceneW002 ? "Return to ship" : "Leave";
+            // The Cinder return belongs to the campaign. Build order can put the lab first.
+            exitPack.sceneName = kit.sceneName == ZiptideConstants.SceneW002
+                ? ZiptideConstants.SceneW000 : FirstOtherBuildSceneName(kit.sceneName);
             EditorUtility.SetDirty(exitPack);
 
             Vector3 pos = kit.shipyard != null && kit.shipyard.enabled

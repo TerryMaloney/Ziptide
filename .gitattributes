@@ -47,6 +47,7 @@ LightingData.asset binary
 *.ttf binary
 *.dll binary
 *.apk binary
+Ziptide/Assets/Ziptide/Resources/Orbit/*.bytes binary
 
 # ── Git LFS stanzas (COMMENTED — deliberate deferral, see ARCHITECTURE_V2 §deferrals).
 #    Trigger: repo binary payload approaches ~500MB (Picasso's audio/texture waves) AND Terry has

@@ -12,26 +12,26 @@ namespace Ziptide.Editor.Patching
     /// Table-driven job/story authoring for generated worlds (specs from docs/storyboard/WORLD_DATA.md;
     /// generalizes ToxicCityContractBuilder). For a world it authors: the JobDefinition + real step
     /// assets, the reward + completionFlag, the pack's flagsRequired/flagsGranted (story gating +
-    /// grants — incl. W004's first Transmission fragment), and pack spawnMarkers for every GoToMarker
-    /// target (JobDirector materializes them as Marker_&lt;id&gt; at runtime — pure data, no scene objects).
+    /// grants â€” incl. W004's first Transmission fragment), and pack spawnMarkers for every GoToMarker
+    /// target (JobDirector materializes them as Marker_&lt;id&gt; at runtime â€” pure data, no scene objects).
     ///
     /// Called from WorldStubGenerator.Populate on every (re)generation. CODE IS THE SOURCE OF TRUTH for
-    /// step order/flags of generated worlds — tune numbers on the assets; restructure a contract here.
+    /// step order/flags of generated worlds â€” tune numbers on the assets; restructure a contract here.
     /// TO ADD A WORLD'S CONTRACT: copy a Spec block below, add it to SpecFor. Steps supported:
-    /// Go(markerId, position) and Drones(count) — Collect/Deliver land when collectible spawning does.
+    /// Go(markerId, position) and Drones(count) â€” Collect/Deliver land when collectible spawning does.
     /// </summary>
     public static class WorldJobLibrary
     {
         private const string JobFolder = "Assets/Ziptide/Content/Jobs/Generated";
 
-        // ── The specs ──────────────────────────────────────────────────────────────────────────────
+        // â”€â”€ The specs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         private class Spec
         {
             public string jobId, title, completionFlag;
             public List<(string kind, string markerId, Vector3 pos, int count, string label)> steps
                 = new List<(string, string, Vector3, int, string)>();
             public List<(string resourceId, double amount)> reward = new List<(string, double)>();
-            // Spawn entries carry an optional POI anchor (P1g): atPoi != null → localPosition is an
+            // Spawn entries carry an optional POI anchor (P1g): atPoi != null â†’ localPosition is an
             // OFFSET from that POI's terrain pad, resolved by EnsureJobsFor.
             public List<(CollectibleSpawnDefinition def, string atPoi)> pickups
                 = new List<(CollectibleSpawnDefinition, string)>();
@@ -45,11 +45,11 @@ namespace Ziptide.Editor.Patching
             public Spec Go(string markerId, Vector3 pos, string label = null)
             { steps.Add(("go", markerId, pos, 0, label)); return this; }
             // P1g: route the contract THROUGH the POI network. "poi_<id>" pack markers are synced from
-            // kit.pois by WorldStubGenerator — no raw coordinates in the spec at all.
+            // kit.pois by WorldStubGenerator â€” no raw coordinates in the spec at all.
             public Spec GoPoi(string poiId, string label)
             { steps.Add(("go", "poi_" + poiId, Vector3.zero, 0, label)); return this; }
             public Spec Drones(int count) { steps.Add(("drones", null, Vector3.zero, count, null)); return this; }
-            // Collect step: requires <count> pickups of <itemId> — pair with Pickup() entries below.
+            // Collect step: requires <count> pickups of <itemId> â€” pair with Pickup() entries below.
             public Spec Collect(string itemId, int count) { steps.Add(("collect", itemId, Vector3.zero, count, null)); return this; }
             // A physical pickup in the world (JobDirector spawns a CollectibleRuntime from pack data).
             public Spec Pickup(string itemId, Vector3 pos, string flagOnCollect = "", string label = "")
@@ -68,7 +68,7 @@ namespace Ziptide.Editor.Patching
                 }, poiId));
                 return this;
             }
-            // Repair step: requires the named machine's hands-on fix — pair with a Machine() entry.
+            // Repair step: requires the named machine's hands-on fix â€” pair with a Machine() entry.
             public Spec Repair(string machineId) { steps.Add(("repair", machineId, Vector3.zero, 1, null)); return this; }
             // A repairable machine in the world (JobDirector spawns a RepairableMachine from pack data).
             public Spec Machine(string machineId, Vector3 pos, string partItemId, Vector3 partPos, string label = "")
@@ -80,7 +80,7 @@ namespace Ziptide.Editor.Patching
                 }, null, null));
                 return this;
             }
-            // Machine at one POI, its missing part at ANOTHER — the walk between pockets is the job.
+            // Machine at one POI, its missing part at ANOTHER â€” the walk between pockets is the job.
             public Spec MachineAtPoi(string machineId, string poiId, Vector3 offset, string partItemId,
                 string partAtPoi, Vector3 partOffset, string label = "")
             {
@@ -112,7 +112,7 @@ namespace Ziptide.Editor.Patching
         }
 
         /// <summary>Coverage gate hook (EXCELLENCE_MAP gap #3): does this scene carry authored
-        /// jobs/beats? Additive — the story-beat coverage test asserts every shipped story world
+        /// jobs/beats? Additive â€” the story-beat coverage test asserts every shipped story world
         /// answers true, so a new world can't ship beat-less by accident.</summary>
         public static bool HasJobsFor(string sceneName) => SpecFor(sceneName) != null;
 
@@ -131,12 +131,12 @@ namespace Ziptide.Editor.Patching
                         flagsGranted = new[] { ZiptideFlags.TUTORIAL_COMPLETE, ZiptideFlags.FIRST_TRAVEL,
                                                ZiptideFlags.C1_W001_RILL_BOOT },
                     }
-                    // The record's helm→coupler→gate route, teaching each verb the game now HAS:
-                    .Go("helm", new Vector3(0, 0.1f, 20))                       // move/look — walk to your ship
-                    .Collect("guild_manifest", 1)                               // grab — take your papers
+                    // The record's helmâ†’couplerâ†’gate route, teaching each verb the game now HAS:
+                    .Go("helm", new Vector3(0, 0.1f, 20))                       // move/look â€” walk to your ship
+                    .Collect("guild_manifest", 1)                               // grab â€” take your papers
                     .Pickup("guild_manifest", new Vector3(-4, 0.1f, 2), label: "guild manifest")
                     .Machine("gate_coupler", new Vector3(6, 0.1f, 14), "coupler_cell",
-                             new Vector3(-3, 0.1f, 16), "gate coupler")         // repair — prime the coupler
+                             new Vector3(-3, 0.1f, 16), "gate coupler")         // repair â€” prime the coupler
                     .Repair("gate_coupler")
                     .Reward("credits", 0);
                     // Then RILL points you at the ship: boarding + departing IS the travel lesson.
@@ -147,11 +147,11 @@ namespace Ziptide.Editor.Patching
                         jobId = "w002_pumps",
                         title = "Restart the Cistern Pumps",
                         completionFlag = ZiptideFlags.W002_COMPLETE,
-                        // W001's contract gates entry (W000 tutorial is parked — see WORLD_DATA note).
+                        // W001's contract gates entry (W000 tutorial is parked â€” see WORLD_DATA note).
                         flagsRequired = new[] { "toxiccity_complete" },
                         flagsGranted = new[] { ZiptideFlags.W002_COMPLETE },
                     }
-                    // P1g: the contract now WALKS THE WORLD — every leg lands on a POI pocket.
+                    // P1g: the contract now WALKS THE WORLD â€” every leg lands on a POI pocket.
                     .GoPoi("camp_a", "Reach the gallery camp")
                     .Drones(3)                                           // the gallery swarm (drone stand-in)
                     .Collect("mineral_sample", 3)                        // samples strewn across three pockets
@@ -159,12 +159,11 @@ namespace Ziptide.Editor.Patching
                     .PickupAtPoi("mineral_sample", "camp_a", new Vector3(-3f, 0.1f, 2f), label: "mineral sample")
                     .PickupAtPoi("mineral_sample", "grove", new Vector3(1f, 0.1f, -3f), label: "mineral sample")
                     .GoPoi("works", "Reach the pump works")
-                    // THE M2 GATE LOOP at POI scale: the pump lives at the works, its valve waits back
-                    // at the ruin cache — the walk between pockets IS the job.
+                    // The ruins already hold a sample. Keep the valve at the pump for seated reach.
                     .MachineAtPoi("cistern_pump", "works", new Vector3(4.5f, 0.1f, -2f),
-                                  "pump_valve", "ruin", new Vector3(-2f, 0.1f, 1.5f), "cistern pump")
+                                  "pump_valve", "works", new Vector3(5.38f, 0.1f, -2.48f), "cistern pump")
                     .Repair("cistern_pump")
-                    // Idle economy made visible: an extractor at the works — it produces while you're
+                    // Idle economy made visible: an extractor at the works â€” it produces while you're
                     // away (ECON_RESOLVE) and pays out when you select the hopper.
                     .MineAtPoi("cistern_extractor", "mineral", 0.05, 40, "works", new Vector3(-4f, 0.1f, 3f))
                     .GoPoi("story", "Reach the old basin heart")
@@ -193,7 +192,7 @@ namespace Ziptide.Editor.Patching
                         completionFlag = ZiptideFlags.W004_COMPLETE,
                         flagsRequired = new[] { ZiptideFlags.W003_COMPLETE },
                         // Ch.1 capstone: RILL's question + Signal threshold + THE FIRST TRANSMISSION
-                        // FRAGMENT — granting FRAGMENT_T1_FOUND makes TransmissionProgress raise
+                        // FRAGMENT â€” granting FRAGMENT_T1_FOUND makes TransmissionProgress raise
                         // clarity tier 1 (the de-garble UI's first stage).
                         flagsGranted = new[]
                         {
@@ -208,7 +207,7 @@ namespace Ziptide.Editor.Patching
                     .GoPoi("cave", "Follow the spine underground")
                     .GoPoi("story", "Reach the broadcast core")
                     // THE FIRST TRANSMISSION FRAGMENT IS A PHYSICAL OBJECT: it waits on the story
-                    // anchor's dais — FRAGMENT_T1_FOUND fires the moment you grab it (the pack's
+                    // anchor's dais â€” FRAGMENT_T1_FOUND fires the moment you grab it (the pack's
                     // flagsGranted keeps it too as an idempotent completion backstop).
                     .Collect("transmission_fragment", 1)
                     .PickupAtPoi("transmission_fragment", "story", new Vector3(0f, 0.95f, 0f),
@@ -267,7 +266,7 @@ namespace Ziptide.Editor.Patching
                         title = "Restore the Archive",
                         completionFlag = ZiptideFlags.W008_COMPLETE,
                         flagsRequired = new[] { ZiptideFlags.W007_COMPLETE },
-                        // The Architects get NAMED here — Ch.2's lore turn.
+                        // The Architects get NAMED here â€” Ch.2's lore turn.
                         flagsGranted = new[] { ZiptideFlags.W008_COMPLETE, ZiptideFlags.C2_ARCHITECTS_NAMED },
                     }
                     .GoPoi("ruin", "Find the vault door")
@@ -282,7 +281,7 @@ namespace Ziptide.Editor.Patching
                         title = "Raise the Swarm-Deterrent Pylons",
                         completionFlag = ZiptideFlags.W009_COMPLETE,
                         flagsRequired = new[] { ZiptideFlags.W008_COMPLETE },
-                        // RILL's memory audibly glitches here — Ch.2's ★ beat.
+                        // RILL's memory audibly glitches here â€” Ch.2's â˜… beat.
                         flagsGranted = new[] { ZiptideFlags.W009_COMPLETE, ZiptideFlags.C2_W009_RILL_MISIDENTIFIED },
                     }
                     .GoPoi("camp_a", "Reach the wall gate camp")
@@ -328,7 +327,7 @@ namespace Ziptide.Editor.Patching
                         title = "Stabilize the Failing Gate",
                         completionFlag = ZiptideFlags.C2_CONTAINMENT_REVEALED,
                         flagsRequired = new[] { ZiptideFlags.W011_COMPLETE },
-                        // Chapter 2 capstone: Mara's ship bounces off the Shell — the cage is REAL.
+                        // Chapter 2 capstone: Mara's ship bounces off the Shell â€” the cage is REAL.
                         flagsGranted = new[] { ZiptideFlags.W012_COMPLETE, ZiptideFlags.C2_CONTAINMENT_REVEALED },
                     }
                     .GoPoi("camp_a", "Reach the launch gantry")
@@ -342,7 +341,7 @@ namespace Ziptide.Editor.Patching
             }
         }
 
-        // ── Authoring (idempotent create-or-update; called per-world from WorldStubGenerator) ─────
+        // â”€â”€ Authoring (idempotent create-or-update; called per-world from WorldStubGenerator) â”€â”€â”€â”€â”€
         private const float GoArriveDistance = 3.5f; // generous for graybox marker-at-building targets
 
         public static void EnsureJobsFor(CityLayoutDefinition kit, WorldPackDefinition pack)
@@ -350,7 +349,7 @@ namespace Ziptide.Editor.Patching
             var spec = SpecFor(kit.sceneName);
             if (spec == null || pack == null) return;
 
-            // P1g: resolve POI anchors — "AtPoi" spawn offsets and GoPoi markers land on the POI's
+            // P1g: resolve POI anchors â€” "AtPoi" spawn offsets and GoPoi markers land on the POI's
             // terrain pad. Non-experience worlds have no POIs; offsets pass through untouched.
             var poiPos = new Dictionary<string, Vector3>();
             if (kit.pois != null)
@@ -364,7 +363,7 @@ namespace Ziptide.Editor.Patching
                 if (string.IsNullOrEmpty(atPoi)) return offset;
                 if (poiPos.TryGetValue(atPoi, out var basePos)) return basePos + offset;
                 Debug.LogWarning("[Ziptide] WorldJobLibrary: spec for " + kit.sceneName +
-                                 " targets unknown POI '" + atPoi + "' — using raw offset.");
+                                 " targets unknown POI '" + atPoi + "' â€” using raw offset.");
                 return offset;
             }
 
@@ -390,7 +389,7 @@ namespace Ziptide.Editor.Patching
                     EditorUtility.SetDirty(step);
                     job.steps.Add(step);
 
-                    // The marker itself is pack DATA — JobDirector creates Marker_<id> at runtime.
+                    // The marker itself is pack DATA â€” JobDirector creates Marker_<id> at runtime.
                     // "poi_" markers are already synced (with terrain heights) by WorldStubGenerator.
                     if (!s.markerId.StartsWith("poi_"))
                     {
@@ -451,6 +450,31 @@ namespace Ziptide.Editor.Patching
 
             // Physical pickups + machines + mines are PACK data (JobDirector spawns the runtimes at
             // scene start). AtPoi entries resolve to their POI's terrain pad here.
+            if (kit.sceneName == ZiptideConstants.SceneW002)
+            {
+                job.checkpointRevision = 1;
+                job.replayPolicy = MissionReplayPolicy.OneTime;
+                job.grantsWorldCompletion = true;
+                foreach (var step in job.steps)
+                {
+                    if (step is GoToMarkerStepDefinition marker)
+                    {
+                        switch (marker.markerId)
+                        {
+                            case "poi_camp_a": step.stepId="reach_gallery"; break;
+                            case "poi_works": step.stepId="reach_works"; break;
+                            case "poi_story": step.stepId="read_basin"; break;
+                            default: throw new System.InvalidOperationException("Cinder checkpoint marker needs migration");
+                        }
+                    }
+                    else if (step is DisableDronesCountStepDefinition) step.stepId="clear_gallery";
+                    else if (step is CollectItemIdCountStepDefinition) step.stepId="sample_seams";
+                    else if (step is RepairMachineCountStepDefinition) step.stepId="restore_pump";
+                    else throw new System.InvalidOperationException("Unknown Cinder contract step");
+                    EditorUtility.SetDirty(step);
+                }
+                foreach (var entry in spec.pickups) entry.def.placementId = "sample_"+entry.atPoi;
+            }
             pack.collectibles.Clear();
             foreach (var (def, atPoi) in spec.pickups)
             {

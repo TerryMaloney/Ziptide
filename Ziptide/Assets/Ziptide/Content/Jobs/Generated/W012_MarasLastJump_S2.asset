@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f76827a01ccef441a5730ebcef37bd8, type: 3}
   m_Name: W012_MarasLastJump_S2
   m_EditorClassIdentifier: 
+  stepId: 
   stepLabel: Stabilize gate core one
   markerId: poi_works
   arriveDistance: 3.5

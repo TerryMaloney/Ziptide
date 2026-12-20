@@ -25,6 +25,7 @@ namespace Ziptide.Gameplay
         int highlighted = -1;
         Transform rotor, pointer;
         SuitAvatar displaySuit;
+        PlayerAvatarRig displayOwner;
         Vector3 previous;
         bool sampled, requested, paired;
         string digits = "";
@@ -169,9 +170,12 @@ namespace Ziptide.Gameplay
         void SuitKey(string label,string look,float z)
         {
             var key=Part(label,V(-7.9f,.88f,z),V(.1f,.27f,.82f),hull,true);
-            Sign(label,V(-7.96f,.88f,z),90,.008f);
+            Sign("WEAR "+label,V(-7.96f,.88f,z),90,.0065f);
             key.gameObject.AddComponent<XRSimpleInteractable>().selectEntered.AddListener(_ =>
             {
+                var rig=FindFirstObjectByType<PlayerAvatarRig>();
+                if (rig && !rig.Wear(look))
+                    Debug.LogWarning("ZIPTIDE: SUIT_BIND_PENDING "+look);
                 bool hide=displaySuit!=null && displaySuit.lookId==look;
                 if(displaySuit!=null) Destroy(displaySuit.gameObject);
                 displaySuit=null;
@@ -180,6 +184,7 @@ namespace Ziptide.Gameplay
                 if(displaySuit==null) return;
                 displaySuit.transform.localPosition=V(-7,.17f,2.8f);
                 displaySuit.transform.localRotation=Quaternion.Euler(0,-90,0);
+                displayOwner=rig;
                 displaySuit.Tick(0);
                 displaySuit.enabled=false;
                 Debug.Log("ZIPTIDE: SUIT_PREVIEW "+look);
@@ -219,6 +224,8 @@ namespace Ziptide.Gameplay
         static string TimeText(int ms) => ms==0 ? "--" : (ms/1000f).ToString("0.000")+"s";
         void Update()
         {
+            if(displaySuit && displayOwner) displayOwner.UpdatePack(displaySuit);
+            else if(displaySuit) displaySuit.ShowBack(null);
             rotor.Rotate(0,Time.deltaTime*10,0);
             pointer.localPosition=SlipstreamLap.Route[lap.Next]+Vector3.up*(4.75f+.13f*Mathf.Sin(Time.time*3));
             var cam=Camera.main;

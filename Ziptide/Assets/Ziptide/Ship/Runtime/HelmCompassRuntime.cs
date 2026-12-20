@@ -30,10 +30,21 @@ namespace Ziptide.Ship
 
         private static readonly Color Idle = new Color(0.18f, 0.20f, 0.24f);
 
+        private Material ribbon;
+        private void OnDestroy() { if (ribbon) Destroy(ribbon); }
+
         private void Start()
         {
             _block = new MaterialPropertyBlock();
             Build();
+            var shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (!shader) shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader)
+            {
+                ribbon=new Material(shader);
+                if (_stripRenderer) _stripRenderer.sharedMaterial=ribbon;
+                if (_markerRenderer) _markerRenderer.sharedMaterial=ribbon;
+            }
         }
 
         private void Build()

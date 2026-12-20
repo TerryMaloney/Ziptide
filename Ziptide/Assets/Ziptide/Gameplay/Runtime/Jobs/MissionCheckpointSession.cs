@@ -91,7 +91,14 @@ namespace Ziptide.Gameplay
                     completeTemplate.currentStepId = job.steps[job.steps.Count - 1].stepId;
                     completeTemplate.isComplete = true;
                     if (!candidate.Runtime.TryRestoreCheckpoint(job, worldId, candidate.RunId, completeTemplate, out error)) return false;
-                    foreach (var id in candidate._pickups.Keys) candidate._consumed.Add(id);
+                    foreach (var pair in candidate._pickups)
+                    {
+                        // The survey objects are optional. A bounty receipt does not prove discovery.
+                        if (worldId == ZiptideConstants.SceneToxicCity &&
+                            !string.IsNullOrEmpty(pair.Value.flagOnCollect) &&
+                            !profile.HasFlag(pair.Value.flagOnCollect)) continue;
+                        candidate._consumed.Add(pair.Key);
+                    }
                     var ids = new List<string>(candidate._repairs.Keys);
                     foreach (var id in ids) candidate._repairs[id] = 3;
                     if (!MissionRewards.TryGrant(profile, job, worldId, candidate.RunId, pack.flagsGranted,
@@ -140,6 +147,8 @@ namespace Ziptide.Gameplay
                 if (!MissionRewards.TryGrant(Profile, _job, WorldId, RunId, _worldFlags,
                     out var result, out error, nowUnix: DateTimeOffset.UtcNow.ToUnixTimeSeconds())) return false;
                 receiptChanged = result == MissionRewardResult.Granted || result == MissionRewardResult.ImportedLegacy;
+                if (result == MissionRewardResult.Granted)
+                    Debug.Log("ZIPTIDE: JOB_REWARD_GRANTED job=" + _job.jobId + " source=checkpoint");
                 TransmissionProgress.SyncClarityFlags(Profile);
             }
             if (json == _lastCommitted && !receiptChanged) return true;

@@ -55,21 +55,27 @@ MonoBehaviour:
   - id: garden_grove_0
     plantId: dew_bulb
     localPosition: {x: -16.596903, y: 2.884846, z: 108.79588}
+    hazardStrength01: 0
   - id: garden_grove_1
     plantId: rust_fern
     localPosition: {x: -13.396902, y: 2.884846, z: 108.79588}
+    hazardStrength01: 0
   - id: garden_grove_2
     plantId: glass_reed
     localPosition: {x: -10.196902, y: 2.884846, z: 108.79588}
+    hazardStrength01: 0
   - id: garden_grove_3
     plantId: dew_bulb
     localPosition: {x: -16.596903, y: 2.884846, z: 113.59589}
+    hazardStrength01: 0
   - id: garden_grove_4
     plantId: rust_fern
     localPosition: {x: -13.396902, y: 2.884846, z: 113.59589}
+    hazardStrength01: 0
   - id: garden_grove_5
     plantId: glass_reed
     localPosition: {x: -10.196902, y: 2.884846, z: 113.59589}
+    hazardStrength01: 0
   sockets:
   - id: socket_works
     resourceId: mineral
@@ -77,8 +83,9 @@ MonoBehaviour:
     ratePerSecond: 0.05
     storageCap: 40
     localPosition: {x: -7.644474, y: 7.812899, z: -137.19113}
-  deliberatelySilent: 0
+  beltFloors: []
   audioProfile: {fileID: 11400000, guid: 6fbda911a1633ed4eac94eed037a0781, type: 2}
+  deliberatelySilent: 0
   flagsRequired:
   - W008_COMPLETE
   flagsGranted:

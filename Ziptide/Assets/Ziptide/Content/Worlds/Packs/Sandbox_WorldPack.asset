@@ -46,7 +46,8 @@ MonoBehaviour:
   mines: []
   gardens: []
   sockets: []
-  deliberatelySilent: 1
+  beltFloors: []
   audioProfile: {fileID: 0}
+  deliberatelySilent: 1
   flagsRequired: []
   flagsGranted: []

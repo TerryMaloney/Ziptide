@@ -130,7 +130,8 @@ namespace Ziptide.Tests.EditMode
 
             Assert.AreEqual(1, Count(source, "_ride.Step(Time.deltaTime);"));
             Assert.AreEqual(1, Count(source, "if (_rig != null) _rig.position += delta;"));
-            Assert.AreEqual(1, Count(source, "grab.selectExited.AddListener(_ => EndRide(\"released\"));"));
+            StringAssert.DoesNotContain("grab.selectExited.AddListener", source);
+            Assert.AreEqual(1, Count(source, "grab.selectEntered.AddListener(_ => SelectHandle());"));
             Assert.AreEqual(1, Count(source, "if (_ride.Arrived) EndRide(\"arrived\");"));
             Assert.AreEqual(1, Count(source, "_idleT = Mathf.Max(0f, _idleT - Time.deltaTime * 0.25f);"));
 
@@ -153,6 +154,23 @@ namespace Ziptide.Tests.EditMode
             StringAssert.DoesNotContain("SaveSystem", source);
             StringAssert.DoesNotContain("FirstHour", source);
             StringAssert.DoesNotContain("Tutorial", source);
+        }
+
+        [Test]
+        public void LatchedRide_IgnoresImmediateReselect_ThenAllowsExplicitDrop()
+        {
+            var line = CreateLine("latch");
+            string reason = null;
+            line.RideEnded += (value, progress) => reason = value;
+            Invoke(line, "BeginRide");
+            Invoke(line, "SelectHandle");
+            Assert.IsNotNull(GetRide(line));
+            Assert.IsNull(reason);
+            typeof(ZiplineRuntime).GetField("_releaseAfter",
+                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(line, -1f);
+            Invoke(line, "SelectHandle");
+            Assert.IsNull(GetRide(line));
+            Assert.AreEqual("released", reason);
         }
 
         private ZiplineRuntime CreateLine(string name)

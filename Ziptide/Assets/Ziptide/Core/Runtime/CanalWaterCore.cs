@@ -107,4 +107,83 @@ namespace Ziptide.Core
             return best;
         }
     }
+
+    /// <summary>Optional local challenge. A miss leaves the same arch available for recovery.</summary>
+    public sealed class QuayRun
+    {
+        public const int Count=6;
+        public int Cleared {get; private set;}
+        public bool Finished => Cleared==Count;
+        public Vector3 Target {get; private set;}
+        /// <summary>Recon demonstrates at gate two. Two later crossings put the inside or
+        /// outside lane under fire. Never lock onto a rider or change their steering.</summary>
+        public bool Recon => Started && Cleared==1;
+        public bool Guarded => Started && (Cleared==2 || Cleared==4);
+        public int Dodges {get; private set;}
+        public int Tags {get; private set;}
+        public float Charge {get; private set;}
+        public float Flight => Charge>=1.55f ? 1f : Mathf.Clamp01((Charge-1.1f)/.45f);
+        public Vector3 Strike => Target.normalized*(Target.magnitude+_pattern*(Cleared==2?1:-1)*.65f);
+        public void Advance(float dt,bool visible)
+        {
+            Charge=visible && Guarded ? Mathf.Min(1.55f,Charge+Mathf.Clamp(dt,0,.1f)) : 0;
+        }
+        private Vector3 _start, _previous;
+        private float _radius, _lane, _sign;
+        private int _pattern;
+        public bool Begin(Vector3 origin,float radius,float width,int trip)
+        {
+            Cleared=Dodges=Tags=0;
+            Charge=0;
+            _radius=0;
+            if(radius<30 || width<6 || !CanalWaterCore.InRingCanal(origin,radius,width)) return false;
+            _previous=new Vector3(origin.x,0,origin.z);
+            _radius=radius;
+            _start=new Vector3(origin.x,0,origin.z).normalized;
+            _lane=Mathf.Min(1.35f,width*.5f-2.7f);
+            _pattern=trip%2==0?-1:1;
+            _sign=0;
+            return true;
+        }
+        public bool Started => _sign!=0 && _radius>0;
+        private void Next()
+        {
+            float offset=Cleared==0 || Cleared==Count-1 ? 0 : _lane*_pattern*(Cleared%2==0?1:-1);
+            Target=Quaternion.AngleAxis(_sign*(Cleared+1)*14f/_radius*Mathf.Rad2Deg,Vector3.up)*_start*(_radius+offset);
+        }
+        public bool Visit(Vector3 point)
+        {
+            if(_radius<=0 || Finished) return false;
+            point.y=0;
+            if(!Started)
+            {
+                float distance=Vector3.Dot(point,Vector3.Cross(Vector3.up,_start));
+                if(Mathf.Abs(distance)<1.5f) return false;
+                _sign=Mathf.Sign(distance);
+                Next();
+            }
+            // Score the swept hull centre at the arch, not at the edge of a proximity sphere.
+            Vector3 previous=_previous;
+            _previous=point;
+            Vector3 normal=Vector3.Cross(Vector3.up,Target.normalized);
+            float before=Vector3.Dot(previous-Target,normal);
+            float after=Vector3.Dot(point-Target,normal);
+            if(Mathf.Abs(after)>.08f)
+            {
+                if(before*after>=0 || (point-previous).sqrMagnitude>36f) return false;
+                point=Vector3.Lerp(previous,point,before/(before-after));
+            }
+            if((point-Target).sqrMagnitude>2.4f*2.4f) return false;
+            if(Guarded)
+            {
+                // The impact leaves a charged patch until the hull passes through the arch.
+                if(Charge>=1.55f && (point-Strike).sqrMagnitude<1.45f*1.45f) Tags++;
+                else Dodges++;
+            }
+            Charge=0;
+            Cleared++;
+            if(!Finished) Next();
+            return true;
+        }
+    }
 }

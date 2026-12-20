@@ -34,6 +34,8 @@ namespace Ziptide.Visuals
             public GameObject go;
             public Material material;
             public Texture2D texture;
+            public Mesh ringMesh;
+            public Material ringMaterial;
             public SkyVistaDefinition.CelestialBodyDef def;
         }
 
@@ -49,8 +51,9 @@ namespace Ziptide.Visuals
             EnsureDome();
             if (!sameVista)
             {
-                BakeDome(vista);
-                RebuildBodies(vista);
+                bool painted = TryPaintMoss(vista);
+                if (!painted) BakeDome(vista);
+                RebuildBodies(vista, painted);
                 ApplyAtmosphere(vista);
             }
             PositionAll();
@@ -152,8 +155,16 @@ namespace Ziptide.Visuals
             _domeRoot.transform.localPosition = Vector3.zero;
             _domeRoot.transform.localRotation = Quaternion.identity;
             // Negative scale flips the sphere inside-out, same trick as SkyPlanetRig.
-            _domeRoot.transform.localScale = new Vector3(-DomeRadius * 2f, -DomeRadius * 2f, -DomeRadius * 2f);
-            Destroy(_domeRoot.GetComponent<Collider>());
+            // Unity compensates mirrored transforms when culling. Use positive scale
+            // and explicitly render the inside faces on Quest.
+            _domeRoot.transform.localScale = Vector3.one * (DomeRadius * 2f);
+            // Spawn checks run in this same frame, before deferred destruction.
+            var domeCollider = _domeRoot.GetComponent<Collider>();
+            if (domeCollider != null)
+            {
+                domeCollider.enabled = false;
+                Destroy(domeCollider);
+            }
 
             Shader unlit = Shader.Find(URPUnlitShaderName);
             if (unlit == null) return;
@@ -164,6 +175,7 @@ namespace Ziptide.Visuals
                 renderQueue = 1000
             };
 
+            _domeMaterial.SetFloat("_Cull", (float)UnityEngine.Rendering.CullMode.Front);
             var r = _domeRoot.GetComponent<Renderer>();
             if (r != null)
             {
@@ -171,6 +183,42 @@ namespace Ziptide.Visuals
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 r.receiveShadows = false;
             }
+        }
+
+        private static bool LoadBaked(Texture2D texture,string key)
+        {
+            var data=Resources.Load<TextAsset>("Orbit/"+key);
+            if(!data) return false;
+            var bytes=data.bytes;
+            if(bytes.Length!=texture.width*texture.height*4) return false;
+            texture.LoadRawTextureData(bytes);
+            texture.Apply(false,false);
+            Resources.UnloadAsset(data);
+            Debug.Log("ZIPTIDE: ORBIT_BAKED "+key);
+            return true;
+        }
+
+        private bool TryPaintMoss(SkyVistaDefinition vista)
+        {
+            if (!_domeMaterial) return false;
+            if (vista.vistaId == "w001_toxic_venice")
+            {
+                var shader = Resources.Load<Shader>("MossPanorama");
+                var sky = Resources.Load<Texture2D>("MossDusk");
+                if (shader && shader.isSupported && sky)
+                {
+                    _domeMaterial.shader = shader;
+                    // Draw after skybox, before transparent effects. Nearer opaque pixels still win.
+                    _domeMaterial.renderQueue = 2501;
+                    _domeMaterial.SetTexture(ShaderBaseMap, sky);
+                    Debug.Log("ZIPTIDE: MOSS_DUSK active");
+                    return true;
+                }
+            }
+            _domeMaterial.shader = Shader.Find(URPUnlitShaderName);
+            _domeMaterial.SetFloat("_Cull", (float)UnityEngine.Rendering.CullMode.Front);
+            _domeMaterial.renderQueue = 1000;
+            return false;
         }
 
         private void BakeDome(SkyVistaDefinition vista)
@@ -186,10 +234,12 @@ namespace Ziptide.Visuals
                 };
             }
 
+            if(!LoadBaked(_domeTexture,vista.vistaId+"_sky")) {
             var pixels = new Color32[DomeTextureWidth * DomeTextureHeight];
             SkyVistaTexture.BakeDome(vista, DomeTextureWidth, DomeTextureHeight, pixels);
             _domeTexture.SetPixels32(pixels);
             _domeTexture.Apply(false, false);
+            }
 
             if (_domeMaterial.HasProperty(Shader.PropertyToID(ShaderBaseMap)))
                 _domeMaterial.SetTexture(ShaderBaseMap, _domeTexture);
@@ -197,17 +247,19 @@ namespace Ziptide.Visuals
 
         // ── Bodies ───────────────────────────────────────────────────────────
 
-        private void RebuildBodies(SkyVistaDefinition vista)
+        private void RebuildBodies(SkyVistaDefinition vista, bool painted)
         {
             foreach (var b in _bodies)
             {
                 if (b.go != null) Destroy(b.go);
+                if(b.ringMesh) Destroy(b.ringMesh);
+                if(b.ringMaterial) Destroy(b.ringMaterial);
                 if (b.material != null) Destroy(b.material);
                 if (b.texture != null) Destroy(b.texture);
             }
             _bodies.Clear();
 
-            if (vista.bodies == null) return;
+            if (painted || vista.bodies == null) return;
             Shader unlit = Shader.Find(URPUnlitShaderName);
             if (unlit == null) return;
 
@@ -221,17 +273,24 @@ namespace Ziptide.Visuals
                 inst.go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 inst.go.name = "SkyVistaBody_" + def.type + "_" + i;
                 inst.go.transform.SetParent(transform);
-                Destroy(inst.go.GetComponent<Collider>());
+                var bodyCol = inst.go.GetComponent<Collider>();
+                if (bodyCol != null)
+                {
+                    bodyCol.enabled = false;
+                    Destroy(bodyCol);
+                }
 
                 inst.texture = new Texture2D(BodyTextureWidth, BodyTextureHeight, TextureFormat.RGBA32, false)
                 {
                     wrapModeU = TextureWrapMode.Repeat,
                     wrapModeV = TextureWrapMode.Clamp
                 };
+                if(!LoadBaked(inst.texture,vista.vistaId+"_"+i)) {
                 var pixels = new Color32[BodyTextureWidth * BodyTextureHeight];
                 SkyVistaTexture.BakeBody(def, BodyTextureWidth, BodyTextureHeight, pixels);
                 inst.texture.SetPixels32(pixels);
                 inst.texture.Apply(false, false);
+                }
 
                 inst.material = new Material(unlit)
                 {
@@ -250,8 +309,48 @@ namespace Ziptide.Visuals
                     r.receiveShadows = false;
                 }
 
+                if(def.type==SkyVistaDefinition.BodyType.BandedPlanet &&
+                    (vista.vistaId=="space_moss_orbit" || vista.vistaId=="w001_toxic_venice"))
+                    AddIceBands(inst,unlit);
                 _bodies.Add(inst);
             }
+        }
+
+        // Thin opaque bands share a single draw and use planetary depth for occlusion.
+        private static void AddIceBands(BodyInstance body, Shader shader)
+        {
+            var ring=new GameObject("Moss | ice bands");
+            ring.transform.SetParent(body.go.transform,false);
+            var v=new List<Vector3>();
+            var indices=new List<int>();
+            const int arcs=72;
+            var edges=new[]{.59f,.611f,.619f,.672f,.678f,.692f,.726f,.741f};
+            for(int b=0;b<edges.Length;b+=2)
+            {
+                for(int i=0;i<=arcs;i++)
+                {
+                    float angle=2*Mathf.PI*i/arcs;
+                    Vector3 ray=new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle));
+                    int k=v.Count;
+                    v.Add(ray*edges[b]);v.Add(ray*edges[b+1]);
+                    if(i==0) continue;
+                    indices.Add(k-2);indices.Add(k);indices.Add(k+1);
+                    indices.Add(k-2);indices.Add(k+1);indices.Add(k-1);
+                }
+            }
+            var mesh=body.ringMesh=new Mesh{name="Moss ice"};
+            mesh.SetVertices(v);
+            mesh.SetTriangles(indices,0);
+            mesh.UploadMeshData(true);
+            var mat=body.ringMaterial=new Material(shader){color=new Color(.69f,.73f,.78f),renderQueue=1002};
+            mat.SetFloat("_Cull",0);
+            ring.AddComponent<MeshFilter>().sharedMesh=mesh;
+            var renderer=ring.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial=mat;
+            renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows=false;
+            // The sky body rotates locally around its polar axis.
+            body.go.transform.rotation=Quaternion.LookRotation(body.def.direction.normalized) * Quaternion.Euler(-18,0,19);
         }
 
         private void PositionAll()
@@ -349,6 +448,8 @@ namespace Ziptide.Visuals
             if (_domeTexture != null) Destroy(_domeTexture);
             foreach (var b in _bodies)
             {
+                if(b.ringMesh) Destroy(b.ringMesh);
+                if(b.ringMaterial) Destroy(b.ringMaterial);
                 if (b.material != null) Destroy(b.material);
                 if (b.texture != null) Destroy(b.texture);
             }

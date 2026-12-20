@@ -37,6 +37,90 @@ namespace Ziptide.Gameplay
             if (!string.IsNullOrEmpty(destination)) destinationScene = destination;
         }
 
+        private Transform _dock;
+        private float _nextRecovery;
+        private bool _offered;
+        public Vector3 SeatPosition => _dock ? _dock.position : transform.position;
+
+        private void DockAtHelm()
+        {
+            if (_dock) return;
+            var ship=GetComponentInParent<ShipCastOffRuntime>();
+            if (!ship || !ship.ConsoleAnchor) return;
+            _dock=new GameObject("Tide key | join cradle").transform;
+            _dock.SetParent(ship.ConsoleAnchor,false);
+            _dock.localPosition=new Vector3(.49f,.97f,-.26f);
+            var bezel=FoundryShell.At(_dock,Vector3.zero);
+            bezel.Drum(0,new Vector3(-.33f,-.18f,.14f),new Vector3(0,-.18f,.14f),.048f);
+            bezel.Drum(1,new Vector3(0,-.18f,.14f),Vector3.forward*.08f,.055f);
+            bezel.Lathe(0,Vector3.forward*.03f,Quaternion.Euler(90,0,0),
+                0,0,.19f,0,.205f,.035f,.17f,.09f,0,.09f);
+            bezel.Seal();
+            var ring=transform.Find("SocketRing");
+            if (ring) Mount(ring);
+        }
+
+        private void Mount(Transform ring)
+        {
+            ring.SetParent(_dock,false);
+            ring.localPosition=Vector3.zero;
+            ring.localRotation=Quaternion.Euler(90,0,0);
+        }
+
+        /// <summary>Re-present earned, missing story pieces only while at the console.
+        /// Never copy a held, socketed, holstered or inactive piece.</summary>
+        private void RestoreAtBerth()
+        {
+            if (!_dock || TravelCoordinator.IsTravelling || Time.unscaledTime<_nextRecovery) return;
+            _nextRecovery=Time.unscaledTime+1.5f;
+            var p=SaveSystem.Instance!=null ? SaveSystem.Instance.Profile : null;
+            if (p==null || p.HasFlag(ZiptideFlags.KEY_SEATED)) return;
+            bool joined=p.HasFlag(ZiptideFlags.ARTIFACT_JOINED);
+            if (!joined && !(p.HasFlag(ZiptideFlags.ARTIFACT_HALF_A) && p.HasFlag(ZiptideFlags.ARTIFACT_HALF_B))) return;
+            var cam=Camera.main;
+            if (!cam || (cam.transform.position-SeatPosition).sqrMagnitude>6.25f) return;
+            var items=Object.FindObjectsOfType<ItemRuntime>(true);
+            if (joined) Present(keyItemId,0,items);
+            else
+            {
+                Present(ArtifactJoinRuntime.HalfAItemId,-.16f,items);
+                Present(ArtifactJoinRuntime.HalfBItemId,.16f,items);
+            }
+            if (!_offered)
+            {
+                var rill=FindObjectOfType<RillCompanion>();
+                if (rill) rill.BriefCity("join_cradle",joined ?
+                    "Place the key in the round socket beside the launch button." :
+                    "Hold one half in each hand. Bring them together, then put the key in the round socket.");
+                _offered=true;
+            }
+        }
+
+        private void Present(string id,float side,ItemRuntime[] items)
+        {
+            Vector3 at=_dock.TransformPoint(side,.25f,-.16f);
+            GameObject piece=null;
+            foreach (var item in items)
+            {
+                if (!item || !item.Definition || item.Definition.itemId!=id) continue;
+                var grab=item.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+                if (!grab || grab.isSelected || item.transform.parent || !item.gameObject.activeInHierarchy) return;
+                if ((item.transform.position-at).sqrMagnitude<.16f) return;
+                piece=item.gameObject;
+                break;
+            }
+            if (!piece) piece=ItemFactory.Create(id,at);
+            if (!piece) return;
+            var rb=piece.GetComponent<Rigidbody>();
+            if (rb)
+            {
+                if (!rb.isKinematic) { rb.linearVelocity=Vector3.zero; rb.angularVelocity=Vector3.zero; }
+                rb.useGravity=false;
+            }
+            piece.transform.SetPositionAndRotation(at,_dock.rotation);
+            Debug.Log("ZIPTIDE: ARTIFACT_CRADLE id="+id);
+        }
+
         private void Start()
         {
             PlayerProfile profile = SaveSystem.Instance != null ? SaveSystem.Instance.Profile : null;
@@ -55,12 +139,16 @@ namespace Ziptide.Gameplay
 
         private void Update()
         {
+            DockAtHelm();
             if (_seated || Time.unscaledTime < _nextScanAt) return;
             _nextScanAt = Time.unscaledTime + ScanIntervalSeconds;
 
+            RestoreAtBerth();
+            var eye = Camera.main;
+            if (eye && (eye.transform.position-SeatPosition).sqrMagnitude>9f) return;
             ItemRuntime key = FindHeldKey();
             if (key == null) return;
-            if (Vector3.Distance(key.transform.position, transform.position) > SeatRadius) return;
+            if (Vector3.Distance(key.transform.position, SeatPosition) > SeatRadius) return;
 
             Seat(key);
         }
@@ -92,7 +180,7 @@ namespace Ziptide.Gameplay
 
             // The key STAYS. The changed ship is the story, not a trophy in a menu — it is mounted on
             // the hull and it glows from here to the end of the game.
-            key.transform.SetParent(transform, worldPositionStays: false);
+            key.transform.SetParent(_dock ? _dock : transform, worldPositionStays: false);
             key.transform.localPosition = Vector3.zero;
             key.transform.localRotation = Quaternion.identity;
 
@@ -136,13 +224,14 @@ namespace Ziptide.Gameplay
         /// <summary>The socket ring. Dark until the key is in it, then lit forever.</summary>
         private void BuildSocketVisual(bool lit)
         {
-            Transform existing = transform.Find("SocketRing");
+            Transform existing = (_dock ? _dock : transform).Find("SocketRing");
             if (existing != null) Destroy(existing.gameObject);
 
             var ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             ring.name = "SocketRing";
             ring.transform.SetParent(transform, false);
             ring.transform.localScale = new Vector3(0.34f, 0.02f, 0.34f);
+            if (_dock) Mount(ring.transform);
             var collider = ring.GetComponent<Collider>();
             if (collider != null) Destroy(collider);
 

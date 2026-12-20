@@ -15,7 +15,7 @@ MonoBehaviour:
   id: tendril
   displayName: 
   archetype: 1
-  maxHealth: 20
+  maxHealth: 8
   moveSpeed: 2
   damage: 4
   biomeId: glass_shelf
@@ -23,3 +23,4 @@ MonoBehaviour:
   - resourceId: spore
     amount: 1
   shockable: 1
+  statScaleVersion: 1

@@ -1,0 +1,5894 @@
+{
+ "boxes": [
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -11.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -10.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -10.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -9.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -9.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -8.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -8.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -7.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -7.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -6.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -6.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -5.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -5.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -4.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -4.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -3.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -3.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -2.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -2.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -1.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -1.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -0.85
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    -0.35
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    0.15
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    0.65
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    1.15
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    1.65
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    2.15
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    2.65
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    3.15
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    3.65
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    4.15
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    4.65
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    5.15
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    5.65
+   ],
+   "size": [
+    8.6,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    6.15
+   ],
+   "size": [
+    8.2348,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    6.65
+   ],
+   "size": [
+    7.7783,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    7.15
+   ],
+   "size": [
+    7.3217,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    7.65
+   ],
+   "size": [
+    6.8652,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    8.15
+   ],
+   "size": [
+    6.4087,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    8.65
+   ],
+   "size": [
+    5.9522,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    9.15
+   ],
+   "size": [
+    5.4957,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    9.65
+   ],
+   "size": [
+    5.0391,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    10.15
+   ],
+   "size": [
+    4.5826,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D1",
+   "center": [
+    0.0,
+    -0.09,
+    10.5
+   ],
+   "size": [
+    4.4,
+    0.18,
+    0.2
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.375,
+    2.91,
+    -11.15
+   ],
+   "size": [
+    7.45,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.375,
+    2.91,
+    -10.65
+   ],
+   "size": [
+    7.45,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -10.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -9.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -9.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -8.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -8.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -7.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -7.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -6.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -6.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -5.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -5.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -4.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -4.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -3.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -3.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -2.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -2.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -1.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -1.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -0.65
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    -0.15
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    0.35
+   ],
+   "size": [
+    8.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.75,
+    2.91,
+    0.85
+   ],
+   "size": [
+    6.7,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.9,
+    2.91,
+    0.85
+   ],
+   "size": [
+    0.4,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.75,
+    2.91,
+    1.35
+   ],
+   "size": [
+    6.7,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.9,
+    2.91,
+    1.35
+   ],
+   "size": [
+    0.4,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.75,
+    2.91,
+    1.85
+   ],
+   "size": [
+    6.7,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.9,
+    2.91,
+    1.85
+   ],
+   "size": [
+    0.4,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.75,
+    2.91,
+    2.35
+   ],
+   "size": [
+    6.7,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.9,
+    2.91,
+    2.35
+   ],
+   "size": [
+    0.4,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.75,
+    2.91,
+    2.85
+   ],
+   "size": [
+    6.7,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.9,
+    2.91,
+    2.85
+   ],
+   "size": [
+    0.4,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.75,
+    2.91,
+    3.35
+   ],
+   "size": [
+    6.7,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.9,
+    2.91,
+    3.35
+   ],
+   "size": [
+    0.4,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.75,
+    2.91,
+    3.85
+   ],
+   "size": [
+    6.7,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.9,
+    2.91,
+    3.85
+   ],
+   "size": [
+    0.4,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.75,
+    2.91,
+    4.35
+   ],
+   "size": [
+    6.7,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.9,
+    2.91,
+    4.35
+   ],
+   "size": [
+    0.4,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.7233,
+    2.91,
+    4.85
+   ],
+   "size": [
+    6.6467,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.8733,
+    2.91,
+    4.85
+   ],
+   "size": [
+    0.3467,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    -0.59,
+    2.91,
+    5.35
+   ],
+   "size": [
+    6.38,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    3.74,
+    2.91,
+    5.35
+   ],
+   "size": [
+    0.08,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    5.85
+   ],
+   "size": [
+    7.0267,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    6.35
+   ],
+   "size": [
+    6.4933,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    6.85
+   ],
+   "size": [
+    5.96,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    7.35
+   ],
+   "size": [
+    5.4267,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D2",
+   "center": [
+    0.0,
+    2.91,
+    7.8
+   ],
+   "size": [
+    5.0,
+    0.18,
+    0.4
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    -2.4,
+    5.91,
+    2.85
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.6,
+    5.91,
+    2.85
+   ],
+   "size": [
+    3.8,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    -2.4,
+    5.91,
+    3.35
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.6,
+    5.91,
+    3.35
+   ],
+   "size": [
+    3.8,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    -2.4,
+    5.91,
+    3.85
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.6,
+    5.91,
+    3.85
+   ],
+   "size": [
+    3.8,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    -2.4,
+    5.91,
+    4.35
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.6,
+    5.91,
+    4.35
+   ],
+   "size": [
+    3.8,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    -2.4,
+    5.91,
+    4.85
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.6,
+    5.91,
+    4.85
+   ],
+   "size": [
+    3.8,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    -2.4,
+    5.91,
+    5.35
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.6,
+    5.91,
+    5.35
+   ],
+   "size": [
+    3.8,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.0,
+    5.91,
+    5.85
+   ],
+   "size": [
+    5.0,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.0,
+    5.91,
+    6.35
+   ],
+   "size": [
+    5.0,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.0,
+    5.91,
+    6.85
+   ],
+   "size": [
+    5.0,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.0,
+    5.91,
+    7.35
+   ],
+   "size": [
+    5.0,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.0,
+    5.91,
+    7.85
+   ],
+   "size": [
+    5.0,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Floor_D3",
+   "center": [
+    0.0,
+    5.91,
+    8.35
+   ],
+   "size": [
+    5.0,
+    0.18,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -11.3477
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -10.8432
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -10.3386
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -9.8341
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -9.3295
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -8.825
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -8.3205
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -7.8159
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -7.3114
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -6.8068
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -6.3023
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -5.7977
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -5.2932
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -4.7886
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -4.2841
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -3.7795
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -3.275
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -2.7705
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -2.2659
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -1.7614
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -1.2568
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -0.7523
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    -0.2477
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    0.2568
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    0.7614
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    1.2659
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    1.7705
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    2.275
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    2.7795
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    3.2841
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    3.7886
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    4.2932
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    4.7977
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.36,
+    1.4,
+    5.3023
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.3465,
+    1.4,
+    5.8068
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5253
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.05342,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -4.2179,
+    1.4,
+    6.3114
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -3.9875,
+    1.4,
+    6.8159
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -3.7572,
+    1.4,
+    7.3205
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -3.5268,
+    1.4,
+    7.825
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -3.2965,
+    1.4,
+    8.3295
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -3.0662,
+    1.4,
+    8.8341
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -2.8358,
+    1.4,
+    9.3386
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -2.6055,
+    1.4,
+    9.8432
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    -2.3752,
+    1.4,
+    10.3477
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -11.3477
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -10.8432
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -10.3386
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -9.8341
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -9.3295
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -8.825
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -8.3205
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -7.8159
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -7.3114
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -6.8068
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -6.3023
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -5.7977
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -5.2932
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -4.7886
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -4.2841
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -3.7795
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -3.275
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -2.7705
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -2.2659
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -1.7614
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -1.2568
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -0.7523
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    -0.2477
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    0.2568
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    0.7614
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    1.2659
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    1.7705
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    2.275
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    2.7795
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    3.2841
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    3.7886
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    4.2932
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    4.7977
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.36,
+    1.4,
+    5.3023
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5245
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.3465,
+    1.4,
+    5.8068
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5253
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.05342,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    4.2179,
+    1.4,
+    6.3114
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    3.9875,
+    1.4,
+    6.8159
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    3.7572,
+    1.4,
+    7.3205
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    3.5268,
+    1.4,
+    7.825
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    3.2965,
+    1.4,
+    8.3295
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    3.0662,
+    1.4,
+    8.8341
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    2.8358,
+    1.4,
+    9.3386
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    2.6055,
+    1.4,
+    9.8432
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D1",
+   "center": [
+    2.3752,
+    1.4,
+    10.3477
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5746
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.42826,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Stern_D1",
+   "center": [
+    -2.95,
+    1.4,
+    -11.66
+   ],
+   "size": [
+    2.7,
+    2.8,
+    0.12
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Stern_D1",
+   "center": [
+    2.95,
+    1.4,
+    -11.66
+   ],
+   "size": [
+    2.7,
+    2.8,
+    0.12
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Bow_D1",
+   "center": [
+    0,
+    1.4,
+    10.66
+   ],
+   "size": [
+    4.4,
+    2.8,
+    0.12
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -11.1447
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -10.6342
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -10.1237
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -9.6132
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -9.1026
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -8.5921
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -8.0816
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -7.5711
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -7.0605
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -6.55
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -6.0395
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -5.5289
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -5.0184
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -4.5079
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -3.9974
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -3.4868
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -2.9763
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -2.4658
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -1.9553
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -1.4447
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -0.9342
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    -0.4237
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    0.0868
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    0.5974
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    1.1079
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    1.6184
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    2.1289
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    2.6395
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    3.15
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    3.6605
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    4.1711
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.16,
+    4.3,
+    4.6816
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -4.0407,
+    4.3,
+    5.1921
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5835
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.43719,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -3.7853,
+    4.3,
+    5.7026
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -3.513,
+    4.3,
+    6.2132
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -3.2407,
+    4.3,
+    6.7237
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -2.9684,
+    4.3,
+    7.2342
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    -2.6961,
+    4.3,
+    7.7447
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -11.1447
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -10.6342
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -10.1237
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -9.6132
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -9.1026
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -8.5921
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -8.0816
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -7.5711
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -7.0605
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -6.55
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -6.0395
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -5.5289
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -5.0184
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -4.5079
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -3.9974
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -3.4868
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -2.9763
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -2.4658
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -1.9553
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -1.4447
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -0.9342
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    -0.4237
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    0.0868
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    0.5974
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    1.1079
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    1.6184
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    2.1289
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    2.6395
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    3.15
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    3.6605
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    4.1711
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.16,
+    4.3,
+    4.6816
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5305
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    4.0407,
+    4.3,
+    5.1921
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5835
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.43719,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    3.7853,
+    4.3,
+    5.7026
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    3.513,
+    4.3,
+    6.2132
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    3.2407,
+    4.3,
+    6.7237
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    2.9684,
+    4.3,
+    7.2342
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_HullWall_D2",
+   "center": [
+    2.6961,
+    4.3,
+    7.7447
+   ],
+   "size": [
+    0.12,
+    2.6,
+    0.5986
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    -0.48996,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Stern_D2",
+   "center": [
+    0,
+    4.3,
+    -11.46
+   ],
+   "size": [
+    8.2,
+    2.6,
+    0.12
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Bow_D2",
+   "center": [
+    0,
+    4.3,
+    8.06
+   ],
+   "size": [
+    5.0,
+    2.6,
+    0.12
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    -2.65,
+    1.4,
+    -4.0
+   ],
+   "size": [
+    0.12,
+    2.8,
+    3.3
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    2.65,
+    1.4,
+    -4.0
+   ],
+   "size": [
+    0.12,
+    2.8,
+    3.3
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    -1.0,
+    1.4,
+    -3.2
+   ],
+   "size": [
+    0.12,
+    2.8,
+    1.6
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    1.0,
+    1.4,
+    -3.2
+   ],
+   "size": [
+    0.12,
+    2.8,
+    1.6
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    -0.8,
+    1.4,
+    -2.4
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.4
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    0.8,
+    1.4,
+    -2.4
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.4
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    -1.31,
+    1.4,
+    -2.15
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    -1.31,
+    1.4,
+    -0.45
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    1.31,
+    1.4,
+    -2.15
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    1.31,
+    1.4,
+    -0.45
+   ],
+   "size": [
+    0.12,
+    2.8,
+    0.5
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    -2.805,
+    1.4,
+    -0.2
+   ],
+   "size": [
+    0.12,
+    2.8,
+    2.99
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    2.805,
+    1.4,
+    -0.2
+   ],
+   "size": [
+    0.12,
+    2.8,
+    2.99
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    -1.31,
+    1.4,
+    -3.2
+   ],
+   "size": [
+    0.12,
+    2.8,
+    1.6
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D1",
+   "center": [
+    1.31,
+    1.4,
+    -3.2
+   ],
+   "size": [
+    0.12,
+    2.8,
+    1.6
+   ],
+   "yaw_or_pitch": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D2",
+   "center": [
+    -2.4,
+    4.3,
+    -5.2
+   ],
+   "size": [
+    0.12,
+    2.6,
+    3.4
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D2",
+   "center": [
+    2.4,
+    4.3,
+    -5.2
+   ],
+   "size": [
+    0.12,
+    2.6,
+    3.4
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D2",
+   "center": [
+    -2.55,
+    4.3,
+    0.0
+   ],
+   "size": [
+    0.12,
+    2.6,
+    3.1
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Wall_D2",
+   "center": [
+    2.55,
+    4.3,
+    0.0
+   ],
+   "size": [
+    0.12,
+    2.6,
+    3.1
+   ],
+   "yaw_or_pitch": [
+    -0.0,
+    1.5708,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Stair_WorkToCrew",
+   "center": [
+    3.15,
+    1.45,
+    3.16
+   ],
+   "size": [
+    1.1,
+    0.1,
+    5.2595
+   ],
+   "yaw_or_pitch": [
+    -0.60699,
+    -0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Stair_WorkToCrew_TopLanding",
+   "center": [
+    3.15,
+    2.95,
+    5.47
+   ],
+   "size": [
+    1.1,
+    0.1,
+    0.3
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_StairwellRail",
+   "center": [
+    2.55,
+    3.55,
+    2.985
+   ],
+   "size": [
+    0.06,
+    1.1,
+    3.97
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_StairwellRail",
+   "center": [
+    3.75,
+    3.55,
+    2.985
+   ],
+   "size": [
+    0.06,
+    1.1,
+    3.97
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_StairwellRail",
+   "center": [
+    3.15,
+    3.55,
+    0.97
+   ],
+   "size": [
+    1.2,
+    1.1,
+    0.06
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Stair_CrewToBridge",
+   "center": [
+    -1.8,
+    4.45,
+    3.06
+   ],
+   "size": [
+    1.0,
+    0.1,
+    5.2595
+   ],
+   "yaw_or_pitch": [
+    -0.60699,
+    -0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "COL_Stair_CrewToBridge_TopLanding",
+   "center": [
+    -1.8,
+    5.95,
+    5.37
+   ],
+   "size": [
+    1.0,
+    0.1,
+    0.3
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_StairwellRail",
+   "center": [
+    -2.35,
+    6.55,
+    3.735
+   ],
+   "size": [
+    0.06,
+    1.1,
+    2.27
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_StairwellRail",
+   "center": [
+    -1.25,
+    6.55,
+    3.735
+   ],
+   "size": [
+    0.06,
+    1.1,
+    2.27
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HoldRack_P0",
+   "center": [
+    -3.85,
+    1.1,
+    -10.6
+   ],
+   "size": [
+    0.8,
+    2.2,
+    1.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HoldRack_S0",
+   "center": [
+    3.85,
+    1.1,
+    -10.6
+   ],
+   "size": [
+    0.8,
+    2.2,
+    1.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HoldRack_P1",
+   "center": [
+    -3.85,
+    1.1,
+    -8.6
+   ],
+   "size": [
+    0.8,
+    2.2,
+    1.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HoldRack_S1",
+   "center": [
+    3.85,
+    1.1,
+    -8.6
+   ],
+   "size": [
+    0.8,
+    2.2,
+    1.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HoldRack_P2",
+   "center": [
+    -3.85,
+    1.1,
+    -6.6
+   ],
+   "size": [
+    0.8,
+    2.2,
+    1.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HoldRack_S2",
+   "center": [
+    3.85,
+    1.1,
+    -6.6
+   ],
+   "size": [
+    0.8,
+    2.2,
+    1.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HoldCrateStack",
+   "center": [
+    -1.9,
+    0.45,
+    -5.0
+   ],
+   "size": [
+    1.2,
+    0.9,
+    1.2
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_ArmoryLockers",
+   "center": [
+    3.95,
+    1.05,
+    -2.1
+   ],
+   "size": [
+    0.6,
+    2.1,
+    3.4
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_SuitRack",
+   "center": [
+    2.6,
+    1.0,
+    -3.7
+   ],
+   "size": [
+    2.4,
+    2.0,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_WeaponBench",
+   "center": [
+    3.1,
+    0.45,
+    -0.6
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_ToolWall",
+   "center": [
+    -3.95,
+    1.05,
+    -2.1
+   ],
+   "size": [
+    0.6,
+    2.1,
+    3.4
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Workstand",
+   "center": [
+    -2.6,
+    0.45,
+    -3.4
+   ],
+   "size": [
+    1.4,
+    0.9,
+    0.8
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Sorter",
+   "center": [
+    -2.3,
+    0.9,
+    4.2
+   ],
+   "size": [
+    2.6,
+    1.8,
+    2.4
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Shredder",
+   "center": [
+    -0.4,
+    1.1,
+    8.4
+   ],
+   "size": [
+    2.2,
+    2.2,
+    1.8
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Conveyor",
+   "center": [
+    -0.4,
+    0.55,
+    5.9
+   ],
+   "size": [
+    0.9,
+    0.7,
+    3.2
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_SalvageWorkbench",
+   "center": [
+    -3.6,
+    0.45,
+    1.3
+   ],
+   "size": [
+    1.2,
+    0.9,
+    1.8
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BinRow",
+   "center": [
+    1.6,
+    0.5,
+    9.0
+   ],
+   "size": [
+    1.6,
+    1.0,
+    1.0
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_ClawFeedChute",
+   "center": [
+    -0.4,
+    1.6,
+    10.0
+   ],
+   "size": [
+    1.6,
+    1.4,
+    0.9
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_ReactorCore",
+   "center": [
+    0.0,
+    4.3,
+    -8.6
+   ],
+   "size": [
+    2.2,
+    2.6,
+    2.2
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Turbine_P",
+   "center": [
+    -3.0,
+    4.1,
+    -8.8
+   ],
+   "size": [
+    1.6,
+    2.2,
+    3.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_Turbine_S",
+   "center": [
+    3.0,
+    4.1,
+    -8.8
+   ],
+   "size": [
+    1.6,
+    2.2,
+    3.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_EngConsole",
+   "center": [
+    -2.6,
+    3.55,
+    -5.6
+   ],
+   "size": [
+    1.6,
+    1.1,
+    0.5
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BunkPod_P0",
+   "center": [
+    -3.45,
+    4.15,
+    -4.0
+   ],
+   "size": [
+    1.3,
+    2.3,
+    2.1
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BunkPod_S0",
+   "center": [
+    3.45,
+    4.15,
+    -4.0
+   ],
+   "size": [
+    1.3,
+    2.3,
+    2.1
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BunkPod_P1",
+   "center": [
+    -3.45,
+    4.15,
+    -1.6
+   ],
+   "size": [
+    1.3,
+    2.3,
+    2.1
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BunkPod_S1",
+   "center": [
+    3.45,
+    4.15,
+    -1.6
+   ],
+   "size": [
+    1.3,
+    2.3,
+    2.1
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_MessTable",
+   "center": [
+    0.0,
+    3.4,
+    -2.6
+   ],
+   "size": [
+    1.0,
+    0.8,
+    1.8
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_QuartersLockers",
+   "center": [
+    -1.3,
+    4.05,
+    -5.0
+   ],
+   "size": [
+    1.6,
+    2.1,
+    0.35
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_GrowRack_A",
+   "center": [
+    -3.75,
+    4.0,
+    1.9
+   ],
+   "size": [
+    0.7,
+    2.0,
+    1.9
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_GrowRack_B",
+   "center": [
+    -3.75,
+    4.0,
+    3.95
+   ],
+   "size": [
+    0.7,
+    2.0,
+    1.9
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_WaterTank",
+   "center": [
+    -3.75,
+    3.6,
+    0.55
+   ],
+   "size": [
+    0.6,
+    1.2,
+    0.7
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HelmDesk",
+   "center": [
+    0.0,
+    6.7,
+    7.75
+   ],
+   "size": [
+    2.0,
+    0.2,
+    0.6
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_HelmDeskFront",
+   "center": [
+    0.0,
+    6.3,
+    7.98
+   ],
+   "size": [
+    2.0,
+    0.6,
+    0.15
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_CraneStation",
+   "center": [
+    -2.25,
+    6.5,
+    6.7
+   ],
+   "size": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_NavStation",
+   "center": [
+    2.15,
+    6.5,
+    5.4
+   ],
+   "size": [
+    0.6,
+    1.0,
+    1.4
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_ChartTable",
+   "center": [
+    0.9,
+    6.45,
+    4.0
+   ],
+   "size": [
+    1.0,
+    0.9,
+    1.0
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BridgeSide",
+   "center": [
+    -2.56,
+    7.25,
+    5.6
+   ],
+   "size": [
+    0.12,
+    2.5,
+    6.0
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BridgeSide",
+   "center": [
+    2.56,
+    7.25,
+    5.6
+   ],
+   "size": [
+    0.12,
+    2.5,
+    6.0
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BridgeNose",
+   "center": [
+    0,
+    7.25,
+    8.66
+   ],
+   "size": [
+    5.0,
+    2.5,
+    0.12
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BridgeRear",
+   "center": [
+    -2.425,
+    7.25,
+    2.54
+   ],
+   "size": [
+    0.15,
+    2.5,
+    0.12
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BridgeRear",
+   "center": [
+    0.625,
+    7.25,
+    2.54
+   ],
+   "size": [
+    3.75,
+    2.5,
+    0.12
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_StairHood",
+   "center": [
+    -2.41,
+    7.15,
+    2.05
+   ],
+   "size": [
+    0.12,
+    3.1,
+    1.1
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_StairHood",
+   "center": [
+    -1.19,
+    7.15,
+    2.05
+   ],
+   "size": [
+    0.12,
+    3.1,
+    1.1
+   ],
+   "yaw_or_pitch": null
+  },
+  {
+   "name": "COL_BridgeRoof",
+   "center": [
+    0,
+    8.62,
+    5.6
+   ],
+   "size": [
+    5.0,
+    0.25,
+    6.0
+   ],
+   "yaw_or_pitch": null
+  }
+ ],
+ "anchors": [
+  {
+   "name": "CockpitStandAnchor",
+   "position": [
+    0.0,
+    6.0,
+    7.15
+   ]
+  },
+  {
+   "name": "CockpitSeatAnchor",
+   "position": [
+    0.0,
+    6.48,
+    7.15
+   ]
+  },
+  {
+   "name": "MainDeckStandAnchor",
+   "position": [
+    0.0,
+    0.1,
+    -1.3
+   ]
+  },
+  {
+   "name": "FlightYoke_Pivot",
+   "position": [
+    0.0,
+    7.12,
+    7.62
+   ]
+  },
+  {
+   "name": "ThrottleLever_Pivot",
+   "position": [
+    -0.3,
+    7.0,
+    7.55
+   ]
+  },
+  {
+   "name": "ArmSwingLever_Pivot",
+   "position": [
+    -0.44,
+    6.95,
+    7.45
+   ]
+  },
+  {
+   "name": "ArmExtendLever_Pivot",
+   "position": [
+    0.36,
+    6.95,
+    7.5
+   ]
+  },
+  {
+   "name": "LaunchSwitch",
+   "position": [
+    0.45,
+    6.85,
+    7.55
+   ]
+  },
+  {
+   "name": "ClawToggle_Button",
+   "position": [
+    -0.45,
+    6.85,
+    7.62
+   ]
+  },
+  {
+   "name": "BoardingRamp_Pivot",
+   "position": [
+    0.0,
+    0.0,
+    -11.6
+   ]
+  },
+  {
+   "name": "BoardingHatch_Door",
+   "position": [
+    0.0,
+    0.0,
+    -4.0
+   ]
+  },
+  {
+   "name": "AirlockInner_Door",
+   "position": [
+    0.0,
+    0.0,
+    -2.4
+   ]
+  },
+  {
+   "name": "CargoRack_0",
+   "position": [
+    -3.4,
+    0.9,
+    -8.6
+   ]
+  },
+  {
+   "name": "CargoRack_1",
+   "position": [
+    3.4,
+    0.9,
+    -8.6
+   ]
+  },
+  {
+   "name": "CargoRack_2",
+   "position": [
+    1.6,
+    1.05,
+    9.0
+   ]
+  },
+  {
+   "name": "QuartersRack_0",
+   "position": [
+    -1.3,
+    3.6,
+    -4.7
+   ]
+  },
+  {
+   "name": "QuartersRack_1",
+   "position": [
+    1.2,
+    3.6,
+    -4.7
+   ]
+  },
+  {
+   "name": "HydroponicsBay",
+   "position": [
+    -3.3,
+    3.0,
+    2.7
+   ]
+  },
+  {
+   "name": "PlanterBed_0",
+   "position": [
+    -3.75,
+    3.66,
+    1.4
+   ]
+  },
+  {
+   "name": "PlanterBed_1",
+   "position": [
+    -3.75,
+    3.66,
+    2.9
+   ]
+  },
+  {
+   "name": "PlanterBed_2",
+   "position": [
+    -3.75,
+    3.66,
+    4.4
+   ]
+  },
+  {
+   "name": "EngineAccess_Hatch",
+   "position": [
+    0.0,
+    7.0,
+    -11.0
+   ]
+  },
+  {
+   "name": "Crane_Base",
+   "position": [
+    -3.9,
+    2.2,
+    10.2
+   ]
+  },
+  {
+   "name": "Galley_Socket",
+   "position": [
+    0.0,
+    3.8,
+    -2.6
+   ]
+  },
+  {
+   "name": "ArmoryRack",
+   "position": [
+    3.6,
+    0.9,
+    -2.1
+   ]
+  },
+  {
+   "name": "SalvageIntake",
+   "position": [
+    -0.4,
+    1.6,
+    10.0
+   ]
+  },
+  {
+   "name": "HelmSeat_Rail",
+   "position": [
+    0,
+    6.0,
+    7.15
+   ]
+  },
+  {
+   "name": "Crane_Slew",
+   "position": [
+    -3.9,
+    2.2,
+    10.2
+   ]
+  }
+ ]
+}

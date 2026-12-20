@@ -1,9 +1,16 @@
 # ZIPTIDE — CURRENT EXECUTION CHECKLIST
 
+## Pilot 27 | 2026-12-18
+
+PC engineering only. Compare the QA orbital helm and canal workboat to the Pilot 26 baseline. Keep the old campaign ground berths until clearances and transfers are verified. Check docs/pilot27/LOCAL_INTEGRATION.md for open risks.
+
+
 ## ▶ Current state — 2026-12-11 (read this block; everything below it is history)
 
 Update THIS block when the state changes (replace it, don't stack another note on top). Every
 claim names its evidence on the same line.
+
+**Local opening campaign, 2026-12-17 (not trunk):** Game Forge V2 route and production checks in docs/production/GAME_FORGE_V2.md. Pilot 19: 1732 EditMode and 250 Python gate tests passed (C:/ZiptideAI/FamilyQA/edit19b.xml and forge19tests.err). Local preflight still blocked by five existing SpaceLane and W011 findings (forge19.txt). Verify wreck reach in Quest, then pump feedback and real BioRefiner input/output before marking playable.
 
 **Trunk, engine and tooling**
 - Trunk is `main` (merge `e780f59a`, then PR #105 → `c9576738`). Protected: PR + `EditMode tests` +

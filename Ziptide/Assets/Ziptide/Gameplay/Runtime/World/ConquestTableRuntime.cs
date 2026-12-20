@@ -299,7 +299,7 @@ namespace Ziptide.Gameplay
             LeagueControls();
             if(!Online) Tile("NEW WAR", new Vector3(0.95f, 0.95f, 0.35f), NewWarPressed,
                  new Color(0.45f, 0.3f, 0.35f));
-            if(!Online && !_state.League) Tile("HOTSEAT", new Vector3(0.95f, 0.75f, 0.35f), HotseatPressed,
+            if(!Online && !_state.League) Tile("HOTSEAT\nPASS HEADSET", new Vector3(0.95f, 0.75f, 0.35f), HotseatPressed,
                  new Color(0.3f, 0.5f, 0.45f));
             // THE FULL CATALOG (the richness bar: 8 defenses + 8 vessels, not two tiles) — every
             // label and cost is pulled straight from ConquestCatalog, zero rules in this component.

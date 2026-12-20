@@ -71,13 +71,22 @@ namespace Ziptide.Ship
 
         private void Start()
         {
-            TryRecordSafePose("start");
+            if (_vehicle && !_vehicle.OnCanal) TryRecordSafePose("start");
         }
 
         private void LateUpdate()
         {
             if (_vehicle == null) return;
 
+            // Canal support belongs to the dock datum, even beneath walkable bridges.
+            if (_vehicle.OnCanal)
+            {
+                if (Mathf.Abs(transform.position.y-_vehicle.RestY)>.001f)
+                    _vehicle.RestoreSupportedPose(transform.position,transform.rotation);
+                if (_vehicle.IsRiding) RepairMountedEyeHeight();
+                else _eyeRepairLogged=false;
+                return;
+            }
             bool supported = TryGroundY(transform.position, out float groundY);
             if (supported)
             {
@@ -153,7 +162,7 @@ namespace Ziptide.Ship
             }
 
             Vector3 escaped = transform.position;
-            transform.SetPositionAndRotation(_lastSafePosition, _lastSafeRotation);
+            _vehicle.RestoreSupportedPose(_lastSafePosition,_lastSafeRotation);
             _unsupportedSince = -1f;
             Debug.LogError("ZIPTIDE: VEHICLE_VERTICAL_ESCAPE_RECOVER id=" + _vehicle.VehicleId
                 + " reason=" + reason + " from=" + escaped.ToString("F2")

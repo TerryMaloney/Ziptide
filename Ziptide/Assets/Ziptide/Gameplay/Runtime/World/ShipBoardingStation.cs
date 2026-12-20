@@ -35,6 +35,7 @@ namespace Ziptide.Gameplay
 
         private Vector3 _berthReturnPos;
         private Transform _cockpitDeck;
+        private bool _nativeCab;
 
         /// <summary>Edit-time wiring (CityBuilder) — serialized fields only, no scene work here.</summary>
         public void Configure(List<WorldPackDefinition> packs, Vector3 cockpitPos, Vector3 doorPos)
@@ -75,7 +76,7 @@ namespace Ziptide.Gameplay
 
             Vector3 deckCenter = cockpitLocalPos;
             var toQuarters = MakePanel("QuartersPanel",
-                transform.TransformPoint(deckCenter + new Vector3(-1.2f, 0.6f, -1.55f)),
+                transform.TransformPoint(deckCenter + (_nativeCab ? new Vector3(-.91f,1.05f,-.79f) : new Vector3(-1.2f, 0.6f, -1.55f))),
                 "QUARTERS", new Color(0.30f, 0.22f, 0.40f), () =>
                 {
                     if (!StepTo(transform.TransformPoint(roomLocal) + Vector3.up * ShipDeckCore.StandClearance,
@@ -159,6 +160,14 @@ namespace Ziptide.Gameplay
                 Bounds b = deckCollider.bounds;
                 candidate = new Vector3(b.center.x, ShipDeckCore.StandY(b.max.y), b.center.z);
                 source = "deck_collider";
+                // Keep the legacy offset for panel layout. The vessel owns the pilot stance.
+                var anchor=transform.Find("SLV01_Scrapper/CockpitStandAnchor");
+                if (_nativeCab && anchor && b.Contains(new Vector3(anchor.position.x,b.center.y,anchor.position.z)))
+                {
+                    candidate.x=anchor.position.x;
+                    candidate.z=anchor.position.z;
+                    source="deck_collider+helm_anchor";
+                }
             }
             else
             {
@@ -201,28 +210,33 @@ namespace Ziptide.Gameplay
             // seat + helm. Every number comes from ShipDeckCore so the boarding teleport, the
             // builder and the tests cannot drift apart again.
             Vector3 deckCenter = cockpitLocalPos;
-            var deck = MakeCube("CockpitDeck", deckCenter + new Vector3(0f, ShipDeckCore.PlateCentreY, 0f),
-                new Vector3(ShipDeckCore.DeckSize, ShipDeckCore.DeckThickness, ShipDeckCore.DeckSize),
-                new Color(0.18f, 0.20f, 0.24f), collider: true);
-            _cockpitDeck = deck.transform;
-
-            // RailF is new. Until 2026-08-02 the bow side was OPEN: walking forward off the deck was
-            // a legal move with a long drop under it, and the fall-safety net was doing the catching.
-            ShipDeckCore.RailOffsets(out float[] railX, out float[] railZ);
-            for (int i = 0; i < RailNames.Length; i++)
+            _cockpitDeck=transform.Find("SLV01_Scrapper/Colliders/Col_CockpitDeckFloor");
+            if(!_cockpitDeck)
             {
-                ShipDeckCore.RailSize(i, out float sx, out float sy, out float sz);
-                MakeCube(RailNames[i],
-                    deckCenter + new Vector3(railX[i], ShipDeckCore.RailCentreY, railZ[i]),
-                    new Vector3(sx, sy, sz), new Color(0.13f, 0.14f, 0.17f), collider: true);
+                var deck = MakeCube("CockpitDeck", deckCenter + new Vector3(0f, ShipDeckCore.PlateCentreY, 0f),
+                    new Vector3(ShipDeckCore.DeckSize, ShipDeckCore.DeckThickness, ShipDeckCore.DeckSize),
+                    new Color(0.18f, 0.20f, 0.24f), collider: true);
+                _cockpitDeck = deck.transform;
+
+                // RailF is new. Until 2026-08-02 the bow side was OPEN: walking forward off the deck was
+                // a legal move with a long drop under it, and the fall-safety net was doing the catching.
+                ShipDeckCore.RailOffsets(out float[] railX, out float[] railZ);
+                for (int i = 0; i < RailNames.Length; i++)
+                {
+                    ShipDeckCore.RailSize(i, out float sx, out float sy, out float sz);
+                    MakeCube(RailNames[i],
+                        deckCenter + new Vector3(railX[i], ShipDeckCore.RailCentreY, railZ[i]),
+                        new Vector3(sx, sy, sz), new Color(0.13f, 0.14f, 0.17f), collider: true);
+                }
+                MakeCube("PilotSeat", deckCenter + new Vector3(0f, 0.3f, -0.9f), new Vector3(0.6f, 0.6f, 0.6f), new Color(0.25f, 0.22f, 0.20f), true);
+
+                // The helm console: destination rows, story-gated like the travel doors.
+                var console = MakeCube("Helm", deckCenter + new Vector3(0f, 0.7f, 1.3f),
+                    new Vector3(2.6f, 1.3f, 0.15f), new Color(0.10f, 0.12f, 0.15f), collider: false);
+                console.transform.localRotation = Quaternion.Euler(-20f, 0f, 0f);
+
             }
-            MakeCube("PilotSeat", deckCenter + new Vector3(0f, 0.3f, -0.9f), new Vector3(0.6f, 0.6f, 0.6f), new Color(0.25f, 0.22f, 0.20f), true);
-
-            // The helm console: destination rows, story-gated like the travel doors.
-            var console = MakeCube("Helm", deckCenter + new Vector3(0f, 0.7f, 1.3f),
-                new Vector3(2.6f, 1.3f, 0.15f), new Color(0.10f, 0.12f, 0.15f), collider: false);
-            console.transform.localRotation = Quaternion.Euler(-20f, 0f, 0f);
-
+            else _nativeCab=true;
             RebuildHelmRows();
 
             // THE ARMOURY RACK (⚖ Terry: the ship is where weapons live). Built before the
@@ -232,7 +246,7 @@ namespace Ziptide.Gameplay
             // Disembark — gated on being armed. The BUTTON is the gate, not a collider: a press can
             // refuse and explain, where a wall can only shove, and shoving a standing VR player is
             // how you make someone take the headset off.
-            var off = MakePanel("DisembarkPanel", transform.TransformPoint(deckCenter + new Vector3(0f, 0.6f, -1.55f)),
+            var off = MakePanel("DisembarkPanel", transform.TransformPoint(deckCenter + (_nativeCab ? new Vector3(.91f,1.05f,-.79f) : new Vector3(0f, 0.6f, -1.55f))),
                 "DISEMBARK", new Color(0.35f, 0.28f, 0.14f), () =>
                 {
                     DepartureVerdict verdict = ShipArmouryRuntime.EvaluateNow(_armouryRack);
@@ -405,7 +419,7 @@ namespace Ziptide.Gameplay
             // failed seat nudge, so this proves the point but does not abort on a miss.
             string seatSource = "pilot_seat";
             Vector3 seat = transform.TransformPoint(cockpitLocalPos + new Vector3(0f, 0.1f, -0.9f));
-            if (TryProveStand(seat, ref seatSource, out Vector3 seated)) TeleportRig(seated);
+            if (!_nativeCab && TryProveStand(seat, ref seatSource, out Vector3 seated)) TeleportRig(seated);
 
             // Star streaks: elongated unlit slivers racing PAST the deck, ramping with a launch rumble
             // feel — pure world motion, zero camera manipulation (VR comfort law).
@@ -491,7 +505,9 @@ namespace Ziptide.Gameplay
         private static Vector3? RigPosition()
         {
             var rig = FindObjectOfType<PlayerRigPersistence>();
-            return rig != null ? rig.transform.position : (Vector3?)null;
+            if(!rig) return null;
+            var eye=rig.GetComponentInChildren<Camera>(true);
+            return eye ? new Vector3(eye.transform.position.x,rig.transform.position.y,eye.transform.position.z) : rig.transform.position;
         }
 
         /// <summary>Proven teleport for the short in-ship hops. False = refused, player not moved.</summary>
@@ -511,10 +527,19 @@ namespace Ziptide.Gameplay
         {
             var rig = FindObjectOfType<PlayerRigPersistence>();
             if (rig == null) return;
-            var cc = rig.GetComponent<CharacterController>();
-            if (cc != null) cc.enabled = false;   // same pattern as the fall-safety respawn
-            rig.transform.position = worldPos;
-            if (cc != null) cc.enabled = true;
+            PlaceTrackedRig(rig.transform,worldPos);
+        }
+
+        /// <summary>Place tracked feet over a proven landing without changing tracking height or heading.</summary>
+        public static void PlaceTrackedRig(Transform rig,Vector3 landing)
+        {
+            var cc=rig.GetComponent<CharacterController>();
+            var eye=rig.GetComponentInChildren<Camera>(true);
+            if(eye) landing+=Vector3.ProjectOnPlane(rig.position-eye.transform.position,Vector3.up);
+            bool restore=cc && cc.enabled;
+            if(restore) cc.enabled=false;
+            try { rig.position=landing; }
+            finally { if(restore) cc.enabled=true; }
         }
 
         // ── Primitive helpers ────────────────────────────────────────────────
@@ -542,6 +567,13 @@ namespace Ziptide.Gameplay
             plate.name = "Plate";
             plate.transform.SetParent(root.transform, false);
             plate.transform.localScale = small ? new Vector3(1.15f, 0.22f, 0.05f) : new Vector3(0.9f, 0.45f, 0.06f);
+            // XR rays may ignore triggers. Exclude just the walking capsule, not ray selection.
+            if(transform.Find("SLV01_Scrapper"))
+            {
+                var rig=FindObjectOfType<PlayerRigPersistence>();
+                if(rig && rig.TryGetComponent<CharacterController>(out var walker) && walker.enabled)
+                    Physics.IgnoreCollision(plate.GetComponent<Collider>(),walker);
+            }
             Paint(plate, color);
             var renderer = plate.GetComponent<Renderer>();
 
