@@ -1,0 +1,21 @@
+{
+  "schema": "ziptide.forge_trace_config/1",
+  "about": "Where the forge trace reads from. Scene names starting with Wnnn_ map to that world id by themselves; list the others here.",
+  "sceneWorldAliases": {
+    "ToxicCity": "W001"
+  },
+  "storyCatalog": "docs/storyboard/v2/story_world_catalog_v2.json",
+  "storyProducer": "tools/story/story_v2_catalog.py",
+  "worldSpecDir": "docs/worldspecs",
+  "worldSpecCompiler": "Ziptide/Assets/Ziptide/Editor/Spec/WorldSpecCompiler.cs",
+  "unityContentDir": "Ziptide/Assets/Ziptide/Content",
+  "conceptManifest": "docs/project_art_plan/concept_intake_manifest.json",
+  "keeperSidecarDir": "docs/project_art_plan/keeper_sidecars",
+  "heroManifestDir": "docs/project_art_plan/hero_assets",
+  "heroConceptLinks": {
+    "ship_mk2_architect_hero": "ship_mk2_architect"
+  },
+  "heroPolicy": "docs/project_art_plan/hero_evidence_policy.json",
+  "routeCardDir": "docs/production/game_forge",
+  "declaredLinks": "docs/production/game_forge/trace/trace_links.json"
+}
