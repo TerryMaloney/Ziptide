@@ -68,7 +68,7 @@ experiment or measurement · [PRESS] journalism or analysis · [REC] this resear
 
 | # | Decision | Why it's needed | Where |
 |---|---|---|---|
-| 1 | **Music: no vocals at all?** GPT's brief says no singing, vocal pads, choirs or vocalisations. The canonical score genome (`FIRST_HOUR_MUSIC_DIRECTION.md` §1a) and open PR #130's Toxic Venice brief both use a wordless choir. Background NPC speech (walla) is a separate question | The two directions can't both stand | 05 §1 |
+| 1 | **Music: partly decided (Terry, 2026-12-29).** Terry handles most of the music himself. Agents may add music, but every track must be labelled as Terry's or agent-made, so he can later pull up all of it and perfect it. Still open for Terry's own tracks: whether the wordless choir in the score genome (`FIRST_HOUR_MUSIC_DIRECTION.md` §1a) and PR #130's Toxic Venice brief stays. Background NPC speech (walla) is separate | The labelling rule needs a home; the choir is his call | 05 §1 |
 | 2 | **Update the performance budget?** The repo doc says 72 fps / ≤120 draw calls / ≤150k triangles; Meta's Quest 3/3S figures support about 90 Hz / ≤200 draw calls / ≤1.0M triangles | Every art and level decision leans on it | 03 §6 |
 | 3 | **Allow city-wide "shift phases"** as a narrow exception to the streetscape doc's "no NPC schedules" rule | Lets the cast change with the relay without per-person schedules | 02 §1 |
 | 4 | **Work-order choices in the first hour?** A spare part *to spec* or a scavenged fit *to need* at the W000 coupler, and power routing at the W001 relay | Teaches the bible's core choice early; touches story canon | 07 §3, 06 §4 |

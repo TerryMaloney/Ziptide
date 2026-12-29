@@ -18,7 +18,16 @@ off; ≤24 voices hard cap with per-family caps; DSP buffer 1024; built-in panni
 Audio spatializer as a measured later upgrade; no occlusion in v1; a caption twin for every cue whose
 miss blocks progress or safety; *quiet is a feature*.
 
-### Music conflict that needs Terry's decision
+### Terry's music rule (2026-12-29)
+Terry: agents "can put some music in", but he will handle "the musical aspect for the most part", and
+**everything must be labelled as either something he put in or something an agent put in**, so that
+once more of the game is complete he can pull up all the music, whoever made it, and perfect it.
+Practical reading [REC]: every music file carries its maker in its record (Terry, or the agent and
+tool that made it), alongside the provenance the licence manifest and PR #130's generator sidecars
+already keep, and one list of all music shows the maker, status (placeholder or keeper) and where it
+plays. Agent-made music follows his brief to GPT: instrumental, no vocals.
+
+### The earlier conflict (choir), now Terry's call for his own tracks
 GPT's brief states the creator's preference: **minimalist, memorable instrumental music; no singing,
 vocal pads, choirs or musical vocalisations.** Two existing documents disagree:
 - `docs/design/FIRST_HOUR_MUSIC_DIRECTION.md` §1a, the canonical score "genome", opens with *"Ethereal,

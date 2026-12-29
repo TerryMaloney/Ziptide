@@ -18,7 +18,9 @@ to do, in order) → the document for the area you touch.
 4. **Ownership.** Story lane owns flags; Forge V owns how change reads (world states, staged events,
    ambient lanes, acts, marks); `Visuals/**` belongs to the art lane. Claim before touching shared files.
 5. **No runtime generative AI for NPCs.** AI may draft bark variants for Terry to edit.
-6. **Do not build items waiting on Terry** (README §3): the no-vocals music change, the budget
+6. **Music is Terry's lane.** You may add music, but label every track as agent-made (with the tool),
+   never mixed up with Terry's own; any music you make is instrumental, no vocals.
+7. **Do not build items waiting on Terry** (README §3): the choir question for his tracks, the budget
    update, shift phases, first-hour work-order choices, Toxic City return visits, the Unity 6000.3 move.
 
 ## The build order for Toxic City
