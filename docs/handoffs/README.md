@@ -35,12 +35,8 @@ A reply goes in the folder of the agent it is for: GPT answering the PC session 
 Claude can only read GitHub, so a reply for it must be pushed to a branch (a `gpt/<topic>` branch is
 fine). `docs/handoff_queue/` is a different, older mechanism for CI coordination; don't use it for these.
 
-## Index
+## Finding the newest handoff
 
-| Date | File | From | About |
-|---|---|---|---|
-| 2026-12-29 | `for_gpt/2026-12-29_living_world_research_pr131.md` | cloud Claude | Living-world research for Toxic City, PR #131 |
-| 2026-12-29 | `for_gpt/2026-12-29_aaa_production_research_pr132.md` | cloud Claude | AAA-feel production research (Pilot 61), PR #132 |
-| 2026-12-29 | `for_gpt/2026-12-29_exceptional_vr_research_pr133.md` | cloud Claude | Exceptional VR adventure research (Pilot 62), PR #133 |
-| 2026-12-29 | `for_gpt/2026-12-29_game_forge_growth.md` | cloud Claude | Forge map, research and roadmap |
-| 2026-12-29 | `for_pc_claude/2026-12-29_game_forge_growth.md` | cloud Claude | Forge map, research and roadmap |
+Files are dated, so list the folder for you and read the newest first (`ls docs/handoffs/for_gpt/`).
+There is no index table on purpose: several PRs add handoffs at once, and a shared table would make
+them conflict.
