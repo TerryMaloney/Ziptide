@@ -1,0 +1,34 @@
+{
+  "schema": "ziptide.forge_trace_links/1",
+  "about": "Chains no manifest covers yet: image-to-3D runs, Blender cleanup, prefabs. One node per step; inputs name earlier nodes. Paths are repo-relative and hashed; files that live only on the PC go under external with their sha256.",
+  "nodes": [
+    {
+      "id": "art:scrapper_hull/concept_sheet",
+      "kind": "concept_external",
+      "external": [{"path": "SLV-01 Scrapper ortho sheet (Terry's PC; not archived)", "sha256": null}],
+      "note": "The four-panel ortho sheet cut into views by prep_scrapper_views.py."
+    },
+    {
+      "id": "art:scrapper_hull/mesh",
+      "kind": "generated_mesh",
+      "paths": [
+        "Ziptide/Assets/Ziptide/Ship/Art/Scrapper/ScrapperHull_14k.fbx",
+        "Ziptide/Assets/Ziptide/Ship/Art/Scrapper/ScrapperHull_Normal.png",
+        "Ziptide/Assets/Ziptide/Ship/Art/Scrapper/ScrapperHull_AO.png"
+      ],
+      "inputs": ["art:scrapper_hull/concept_sheet"],
+      "producer": "tools/art_pipeline/hunyuan3d/scrapper_bake.py",
+      "note": "Hunyuan3D-2 multiview shape, cleanup and decimate to 14k, xatlas unwrap, Cycles bake (tools/art_pipeline/hunyuan3d/README.md)."
+    },
+    {
+      "id": "unity:prefab:scrapper_hull",
+      "kind": "unity_prefab",
+      "paths": [
+        "Ziptide/Assets/Ziptide/Ship/Art/Scrapper/ScrapperHull.prefab",
+        "Ziptide/Assets/Ziptide/Ship/Art/Scrapper/ScrapperHull.mat"
+      ],
+      "inputs": ["art:scrapper_hull/mesh"],
+      "note": "URP Lit material and prefab; ShipHullKitLibrary registers it."
+    }
+  ]
+}
