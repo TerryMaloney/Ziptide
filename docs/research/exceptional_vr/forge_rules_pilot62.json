@@ -1,0 +1,538 @@
+{
+  "schema": "ziptide.forge_rule_proposals/1",
+  "description": "Pilot 62 proposed reusable rules for Game Forge V2 (GPT owns the framework). Proposals only: GPT decides whether each becomes a Forge category check, an evidence-library metric or a lesson. 'forgeArea' names one of the eight areas in FORGE_V2_EVIDENCE_CONTRACT.md, or a new area marked '(new)' that needs GPT's agreement. Thresholds marked as hypotheses in the docs stay provisional until Terry confirms them.",
+  "date": "2026-12-29",
+  "rules": [
+    {
+      "id": "F-RILL-1",
+      "statement": "A RILL line is marked said only when its delivery finishes; a dropped or expired line is never latched.",
+      "checkType": "editmode",
+      "forgeArea": "companion (new)",
+      "evidence": [
+        "repo audit"
+      ],
+      "lane": "GPT",
+      "detail": "02 §8.1, SPEC-1",
+      "status": "proposed"
+    },
+    {
+      "id": "F-RILL-2",
+      "statement": "RILL says nothing during climbing, zipline rides, vehicles at speed or combat, except S0 safety lines and short combat barks.",
+      "checkType": "editmode+telemetry",
+      "forgeArea": "companion (new)",
+      "evidence": [
+        "R14",
+        "R33",
+        "R1"
+      ],
+      "lane": "GPT",
+      "detail": "SPEC-1",
+      "status": "proposed"
+    },
+    {
+      "id": "F-RILL-3",
+      "statement": "RILL never speaks over an NPC or Cal line within 8 m.",
+      "checkType": "telemetry",
+      "forgeArea": "companion (new)",
+      "evidence": [
+        "R2",
+        "R4"
+      ],
+      "lane": "GPT",
+      "detail": "SPEC-1",
+      "status": "proposed"
+    },
+    {
+      "id": "F-RILL-4",
+      "statement": "Every RILL line declares tier, duration and topic; no authored line repeats within a save and no bark variant repeats within 30 minutes.",
+      "checkType": "data_lint",
+      "forgeArea": "companion (new)",
+      "evidence": [
+        "R35"
+      ],
+      "lane": "Story + Cloud",
+      "detail": "SPEC-1",
+      "status": "proposed"
+    },
+    {
+      "id": "F-RILL-5",
+      "statement": "RILL never performs a puzzle or repair solution and never hints optional secrets, mysteries or caches.",
+      "checkType": "data_lint+review",
+      "forgeArea": "companion (new)",
+      "evidence": [
+        "R41",
+        "R5",
+        "R6"
+      ],
+      "lane": "Story",
+      "detail": "SPEC-2",
+      "status": "proposed"
+    },
+    {
+      "id": "F-RILL-6",
+      "statement": "Every RILL line that names something in the world has a worldCueTarget the player can see; the lens turns to it 0.3-0.6 s before speaking.",
+      "checkType": "data_lint+playmode",
+      "forgeArea": "companion (new)",
+      "evidence": [
+        "R1",
+        "R12",
+        "R27",
+        "R23"
+      ],
+      "lane": "GPT + Claude art",
+      "detail": "02 §8.3, SPEC-3",
+      "status": "proposed"
+    },
+    {
+      "id": "F-RILL-7",
+      "statement": "Jokes: at most one per three ambient lines, never consecutive, none within 15 s of an emotional line.",
+      "checkType": "data_lint+telemetry",
+      "forgeArea": "companion (new)",
+      "evidence": [
+        "R37"
+      ],
+      "lane": "Story",
+      "detail": "SPEC-1",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-1",
+      "statement": "Every authored space declares one question it raises and one thing a player can find there.",
+      "checkType": "data_lint",
+      "forgeArea": "optional_branches",
+      "evidence": [
+        "X1",
+        "X5"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-2",
+      "statement": "No room's full contents are visible from its entrance; the room's type is visible before entry.",
+      "checkType": "scene_analysis",
+      "forgeArea": "navigation",
+      "evidence": [
+        "X5"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-3",
+      "statement": "Greybox carries 'see X from Y' vision markers; the art pass keeps X visible from Y.",
+      "checkType": "scene_analysis",
+      "forgeArea": "navigation",
+      "evidence": [
+        "X21"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-4",
+      "statement": "Each district lists its large, medium and small view-blockers and at least two landmarks per hub.",
+      "checkType": "data_lint",
+      "forgeArea": "navigation",
+      "evidence": [
+        "X26",
+        "X53"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-5",
+      "statement": "Each traversal affordance has one visual rule used everywhere and never faked.",
+      "checkType": "scene_analysis",
+      "forgeArea": "navigation",
+      "evidence": [
+        "X54"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-6",
+      "statement": "Each curiosity has at least three clues from at least two sources; clues the critical path needs are redundant.",
+      "checkType": "data_lint",
+      "forgeArea": "campaign_continuity",
+      "evidence": [
+        "X25"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-7",
+      "statement": "No floating text for world discoveries; the object changes light, sound or shape; text only on the Board or Cal's tool.",
+      "checkType": "scene_analysis",
+      "forgeArea": "interaction_recovery",
+      "evidence": [
+        "X16",
+        "X17",
+        "X32"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-8",
+      "statement": "Every resolved curiosity opens at least one new blank card.",
+      "checkType": "data_lint",
+      "forgeArea": "campaign_continuity",
+      "evidence": [
+        "X1",
+        "X6"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-9",
+      "statement": "Every scannable returns a useful result, not only a record.",
+      "checkType": "data_lint",
+      "forgeArea": "optional_branches",
+      "evidence": [
+        "X55"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-10",
+      "statement": "Physical puzzles accept at least two tool combinations.",
+      "checkType": "scripted_playtest",
+      "forgeArea": "optional_branches",
+      "evidence": [
+        "X29",
+        "X31"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-11",
+      "statement": "No percentage, tally or completion icon for discoveries.",
+      "checkType": "scene_analysis",
+      "forgeArea": "replayability",
+      "evidence": [
+        "X9",
+        "X52"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-12",
+      "statement": "Every path changed on a revisit keeps a fallback route.",
+      "checkType": "scene_analysis",
+      "forgeArea": "navigation",
+      "evidence": [
+        "X20"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "DISC-13",
+      "statement": "Every clue and Board card carries its campaign thread and the earliest chapter it may resolve; a clue may not resolve earlier.",
+      "checkType": "data_lint",
+      "forgeArea": "campaign_continuity",
+      "evidence": [
+        "Story Bible v2 §3"
+      ],
+      "lane": "Claude art + Story + GPT Forge",
+      "detail": "03 §6",
+      "status": "proposed"
+    },
+    {
+      "id": "F-HOME-1",
+      "statement": "No enemy spawn markers, damage decals or hazard volumes inside the Scrapper's living volumes in Chapters 0-1.",
+      "checkType": "scene_analysis",
+      "forgeArea": "home (new)",
+      "evidence": [
+        "H15",
+        "H16"
+      ],
+      "lane": "GPT + Claude art",
+      "detail": "04 §3",
+      "status": "proposed"
+    },
+    {
+      "id": "F-HOME-2",
+      "statement": "Every souvenir sets at least two of worldId, giverNpcId or rillLineId, and a player-action grantFlag.",
+      "checkType": "data_lint",
+      "forgeArea": "home (new)",
+      "evidence": [
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "lane": "GPT + Claude art",
+      "detail": "04 §3",
+      "status": "proposed"
+    },
+    {
+      "id": "F-HOME-3",
+      "statement": "Placed keepsakes are kinematic in sockets; three trips and three reloads lose none and move none more than 1 mm.",
+      "checkType": "playmode",
+      "forgeArea": "home (new)",
+      "evidence": [
+        "H5",
+        "H25"
+      ],
+      "lane": "GPT + Claude art",
+      "detail": "04 §3",
+      "status": "proposed"
+    },
+    {
+      "id": "F-HOME-4",
+      "statement": "Every music asset has musicAuthor terry or agent and no vocal tag.",
+      "checkType": "data_lint",
+      "forgeArea": "home (new)",
+      "evidence": [
+        "Terry 2026-12-29 music rule"
+      ],
+      "lane": "GPT + Claude art",
+      "detail": "04 §3",
+      "status": "proposed"
+    },
+    {
+      "id": "F-HOME-5",
+      "statement": "At least one visible home change per return for the first three returns.",
+      "checkType": "data_lint",
+      "forgeArea": "home (new)",
+      "evidence": [
+        "H20"
+      ],
+      "lane": "GPT + Claude art",
+      "detail": "04 §3",
+      "status": "proposed"
+    },
+    {
+      "id": "F-HOME-6",
+      "statement": "RILL makes at most one non-story remark per boarding, no exact repeat within three boardings.",
+      "checkType": "editmode+telemetry",
+      "forgeArea": "home (new)",
+      "evidence": [
+        "H23"
+      ],
+      "lane": "GPT + Claude art",
+      "detail": "04 §3",
+      "status": "proposed"
+    },
+    {
+      "id": "F-FH-1",
+      "statement": "Every first-hour beat has an intended intensity 1-5; every beat of 4 or more is followed by a 30-90 s valley; no two 5s within 8 minutes.",
+      "checkType": "data_lint",
+      "forgeArea": "first_hour (new)",
+      "evidence": [
+        "H42",
+        "H41"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "04 §3, SPEC-6",
+      "status": "proposed"
+    },
+    {
+      "id": "F-FH-2",
+      "statement": "Each first-hour verb has authored intro, develop, twist and mastery beats.",
+      "checkType": "data_lint",
+      "forgeArea": "first_hour (new)",
+      "evidence": [
+        "H44",
+        "H45"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "04 §3, SPEC-6",
+      "status": "proposed"
+    },
+    {
+      "id": "F-FH-3",
+      "statement": "No mandatory text panel and no unskippable non-interactive sequence longer than 20 s in the first hour (threshold a hypothesis).",
+      "checkType": "scene_analysis",
+      "forgeArea": "first_hour (new)",
+      "evidence": [
+        "H37"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "04 §3, SPEC-6",
+      "status": "proposed"
+    },
+    {
+      "id": "F-FH-4",
+      "statement": "The session summary holds the beat timestamps, idle gaps and doff context and nothing outside the closed field list.",
+      "checkType": "editmode",
+      "forgeArea": "first_hour (new)",
+      "evidence": [
+        "PLAYTEST_AND_TELEMETRY.md"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "04 §3, SPEC-6",
+      "status": "proposed"
+    },
+    {
+      "id": "F-FH-5",
+      "statement": "Natural stopping points and saves occur only after a success state.",
+      "checkType": "data_lint",
+      "forgeArea": "first_hour (new)",
+      "evidence": [
+        "H41"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "04 §3, SPEC-6",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-1",
+      "statement": "A Quest performance number counts only with charging boost disabled, no pinned levels, release config and start temperature recorded.",
+      "checkType": "measured_headset",
+      "forgeArea": "evidence integrity (new)",
+      "evidence": [
+        "Z21"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-2",
+      "statement": "GPU time comes from OVR Metrics, ovrgpuprofiler or Perfetto, never from FrameTimingManager or Oculus Stats under OpenXR.",
+      "checkType": "static_analysis",
+      "forgeArea": "evidence integrity (new)",
+      "evidence": [
+        "Z31",
+        "Z32"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-3",
+      "statement": "Report the VRC floor (60 fps) and the house frame rule (72 or 90 Hz) separately.",
+      "checkType": "data_lint",
+      "forgeArea": "evidence integrity (new)",
+      "evidence": [
+        "Z68"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-4",
+      "statement": "Every authored reveal has a 'seen' measurement with a head cone of at least 25 degrees, never a ray.",
+      "checkType": "scripted_playtest",
+      "forgeArea": "first_hour (new)",
+      "evidence": [
+        "Z15",
+        "Z16"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-5",
+      "statement": "Every non-player camera motion has a lead-in cue and a comfort tag; vehicle views keep a fixed frame and a horizon.",
+      "checkType": "scene_analysis",
+      "forgeArea": "comfort (new)",
+      "evidence": [
+        "Z10",
+        "K64",
+        "K65"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-6",
+      "statement": "Text that must be read is at least 0.65 degrees tall at its intended distance on a 20 PPD display.",
+      "checkType": "scene_analysis",
+      "forgeArea": "comfort (new)",
+      "evidence": [
+        "Z69"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-7",
+      "statement": "Vision models triage glitches; they never gate a build and never judge visual regression.",
+      "checkType": "process",
+      "forgeArea": "evidence integrity (new)",
+      "evidence": [
+        "05 §1.3"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-8",
+      "statement": "Acceptance tests are read-only to the agent that wrote the code; a different run re-executes them.",
+      "checkType": "process",
+      "forgeArea": "evidence integrity (new)",
+      "evidence": [
+        "Z64"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-9",
+      "statement": "A scene or prefab PR is not done without an assertion of what changed and a capture.",
+      "checkType": "process",
+      "forgeArea": "evidence integrity (new)",
+      "evidence": [
+        "Z58",
+        "Z59"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-10",
+      "statement": "A successful agent playthrough counts only once frozen into an actor-relative replay that re-runs with no model calls.",
+      "checkType": "scripted_playtest",
+      "forgeArea": "replayability",
+      "evidence": [
+        "Z53"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    },
+    {
+      "id": "FORGE-PI-11",
+      "statement": "Every hand interaction pairs an audio event and a haptic event fired in the same frame.",
+      "checkType": "data_lint",
+      "forgeArea": "interaction_recovery",
+      "evidence": [
+        "K61",
+        "K25"
+      ],
+      "lane": "Cloud + GPT",
+      "detail": "05 §8, SPEC-9, SPEC-10",
+      "status": "proposed"
+    }
+  ]
+}
