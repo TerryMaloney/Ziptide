@@ -1,0 +1,9 @@
+{
+ "about": "Missing target: the relay lever is still listed as required but was not spawned.",
+ "case": "05_missing_target",
+ "codes": [
+  "target_missing"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "fail"
+}

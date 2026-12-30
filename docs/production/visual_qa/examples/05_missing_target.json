@@ -1,0 +1,119 @@
+{
+ "counts": {
+  "fail": 1,
+  "info": 0,
+  "warn": 0
+ },
+ "evidenceTier": "synthetic",
+ "findings": [
+  {
+   "code": "target_missing",
+   "confidence": "high",
+   "evidence": "mono_capture",
+   "eye": null,
+   "measured": {
+    "fullPixels": {
+     "mono": 0
+    }
+   },
+   "note": "Required target is not in the frame at all (not spawned, removed, or outside the view). Different from hidden: nothing would be drawn even with nothing in front.",
+   "severity": "fail",
+   "subject": "unity:prop:relay_lever",
+   "target": "int.relay_lever",
+   "threshold": {},
+   "viewId": "synthetic.05_missing_target"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "before.json",
+   "role": "manifest",
+   "sha256": "19d0bbff30844db7832223e6566fcd410a3f529fb5862797efbf7d89182b95eb",
+   "side": "before"
+  },
+  {
+   "path": "before_mono.png",
+   "role": "mono.color",
+   "sha256": "a7777cfc13246e840b2de86592b6a6e22e37c648cc8d04b453a4b6cee64c5ab8",
+   "side": "before"
+  },
+  {
+   "path": "before_mono_ids.png",
+   "role": "mono.ids",
+   "sha256": "d1335d6d36454aacf70ec33452b2460e2c4231507b72f497f4619788d4f799fe",
+   "side": "before"
+  },
+  {
+   "path": "after.json",
+   "role": "manifest",
+   "sha256": "9001cec4320355dea600c4553003b07f15ffed109182c39bae7d9fa51629091d",
+   "side": "after"
+  },
+  {
+   "path": "after_mono.png",
+   "role": "mono.color",
+   "sha256": "1f279b830e1969acc2807612871c1f6ea31e836835ec468e10d8aafd07ad9224",
+   "side": "after"
+  },
+  {
+   "path": "after_mono_ids.png",
+   "role": "mono.ids",
+   "sha256": "91b86383bf1cc942c3780998496004ef9e04178c85ce65d211e946d7c0a7308d",
+   "side": "after"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No aesthetic score. It answers narrow questions (is the target there, visible to both eyes, changed, separable from its surround) and says when it cannot answer.",
+  "All thresholds are provisional starting values. None is calibrated against Terry's calls yet.",
+  "Visibility needs an id buffer exported from Unity; without one, occlusion is not measured.",
+  "Contrast uses the WCAG flat-screen formula on captured pixels. The Quest panel and lenses differ.",
+  "Comfort, presence, readability at real distance and anything about motion need the headset."
+ ],
+ "location": "synthetic_station",
+ "naiveWholeFrameDiff": {
+  "mono": {
+   "changedFraction": 0.0098,
+   "wouldSay": "changed"
+  }
+ },
+ "schema": "ziptide.visual_qa_report/1",
+ "source": {
+  "after": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  },
+  "before": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  }
+ },
+ "subjects": [
+  "story:people:dockmaster",
+  "unity:decal:floor_arrow",
+  "unity:prop:relay_lever"
+ ],
+ "thresholds": {
+  "blockedFrameFraction": 0.6,
+  "controlChangedFraction": 0.01,
+  "flatColourTolerance": 6,
+  "maxFovDeltaDeg": 0.01,
+  "maxPosDeltaM": 0.005,
+  "maxRotDeltaDeg": 0.2,
+  "minContrastRatio": 3.0,
+  "minVisibleFraction": 0.5,
+  "naiveChangedRatio": 0.001,
+  "oneEyeVisibleFraction": 0.1,
+  "pixelDelta": 0.08,
+  "provisional": true,
+  "registrationGain": 0.5,
+  "registrationSearchPx": 3,
+  "targetChangedFraction": 0.1
+ },
+ "tool": {
+  "name": "tools/visual_qa_check.py",
+  "version": "0.1.0"
+ },
+ "verdict": "fail",
+ "viewId": "synthetic.05_missing_target"
+}

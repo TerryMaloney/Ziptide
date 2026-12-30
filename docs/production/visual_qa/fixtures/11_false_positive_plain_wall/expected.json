@@ -1,0 +1,9 @@
+{
+ "about": "Known false positive: the view legitimately faces a plain wall with a door. The flat-colour heuristic warns; the geometry check (camera not inside anything) clears it.",
+ "case": "11_false_positive_plain_wall",
+ "codes": [
+  "view_possibly_blocked"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "pass"
+}

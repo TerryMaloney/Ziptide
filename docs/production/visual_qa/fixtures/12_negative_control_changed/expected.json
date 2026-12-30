@@ -1,0 +1,11 @@
+{
+ "about": "Negative control changed: the intended retexture is there, but the whole back wall got brighter (exposure or lighting not frozen), so the diff cannot be trusted. The brighter wall also drops the dockmaster's contrast below 3:1, which the check reports too.",
+ "case": "12_negative_control_changed",
+ "codes": [
+  "change_outside_targets",
+  "control_changed",
+  "low_contrast"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "fail"
+}

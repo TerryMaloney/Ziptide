@@ -1,0 +1,160 @@
+{
+ "counts": {
+  "fail": 0,
+  "info": 2,
+  "warn": 0
+ },
+ "evidenceTier": "synthetic",
+ "findings": [
+  {
+   "code": "change_in_ignored_region",
+   "confidence": "high",
+   "evidence": "mono_capture",
+   "eye": "left",
+   "measured": {
+    "pixels": 32
+   },
+   "note": "Changes inside declared ignore regions (ambient animation) were left out.",
+   "severity": "info",
+   "subject": null,
+   "target": null,
+   "threshold": {},
+   "viewId": "synthetic.01_good_retexture_stereo"
+  },
+  {
+   "code": "change_in_ignored_region",
+   "confidence": "high",
+   "evidence": "mono_capture",
+   "eye": "right",
+   "measured": {
+    "pixels": 32
+   },
+   "note": "Changes inside declared ignore regions (ambient animation) were left out.",
+   "severity": "info",
+   "subject": null,
+   "target": null,
+   "threshold": {},
+   "viewId": "synthetic.01_good_retexture_stereo"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "before.json",
+   "role": "manifest",
+   "sha256": "af3759804e7d24aa0d46b310abb8ec28a3379269ba7086a79d6c0ee03822ca10",
+   "side": "before"
+  },
+  {
+   "path": "before_left.png",
+   "role": "left.color",
+   "sha256": "a7777cfc13246e840b2de86592b6a6e22e37c648cc8d04b453a4b6cee64c5ab8",
+   "side": "before"
+  },
+  {
+   "path": "before_left_ids.png",
+   "role": "left.ids",
+   "sha256": "d1335d6d36454aacf70ec33452b2460e2c4231507b72f497f4619788d4f799fe",
+   "side": "before"
+  },
+  {
+   "path": "before_right.png",
+   "role": "right.color",
+   "sha256": "45932dc95f7d736ec9cea8149efb3363723ea0881c1d7fce1770166af1544200",
+   "side": "before"
+  },
+  {
+   "path": "before_right_ids.png",
+   "role": "right.ids",
+   "sha256": "f64ba17a3a86b1e72b6171bc0006d1e5142506e551106731caa9661e1a71aab4",
+   "side": "before"
+  },
+  {
+   "path": "after.json",
+   "role": "manifest",
+   "sha256": "d92db4e71a56a22bc2a2cad2fc47b2c64820dd589e6a91ccabf383c355498a82",
+   "side": "after"
+  },
+  {
+   "path": "after_left.png",
+   "role": "left.color",
+   "sha256": "cfb8941ebe9f5564364cd72d863ea10cd5b680513c2064b0f47e800027e4f67f",
+   "side": "after"
+  },
+  {
+   "path": "after_left_ids.png",
+   "role": "left.ids",
+   "sha256": "d1335d6d36454aacf70ec33452b2460e2c4231507b72f497f4619788d4f799fe",
+   "side": "after"
+  },
+  {
+   "path": "after_right.png",
+   "role": "right.color",
+   "sha256": "a7b3e2a3bb39fa49c7e4398d19bdd0de6cd62b6c9216918c2c04be030436e06d",
+   "side": "after"
+  },
+  {
+   "path": "after_right_ids.png",
+   "role": "right.ids",
+   "sha256": "f64ba17a3a86b1e72b6171bc0006d1e5142506e551106731caa9661e1a71aab4",
+   "side": "after"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No aesthetic score. It answers narrow questions (is the target there, visible to both eyes, changed, separable from its surround) and says when it cannot answer.",
+  "All thresholds are provisional starting values. None is calibrated against Terry's calls yet.",
+  "Visibility needs an id buffer exported from Unity; without one, occlusion is not measured.",
+  "Contrast uses the WCAG flat-screen formula on captured pixels. The Quest panel and lenses differ.",
+  "Comfort, presence, readability at real distance and anything about motion need the headset."
+ ],
+ "location": "synthetic_station",
+ "naiveWholeFrameDiff": {
+  "left": {
+   "changedFraction": 0.0247,
+   "wouldSay": "changed"
+  },
+  "right": {
+   "changedFraction": 0.0247,
+   "wouldSay": "changed"
+  }
+ },
+ "schema": "ziptide.visual_qa_report/1",
+ "source": {
+  "after": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  },
+  "before": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  }
+ },
+ "subjects": [
+  "story:people:dockmaster",
+  "unity:decal:floor_arrow",
+  "unity:prop:relay_lever"
+ ],
+ "thresholds": {
+  "blockedFrameFraction": 0.6,
+  "controlChangedFraction": 0.01,
+  "flatColourTolerance": 6,
+  "maxFovDeltaDeg": 0.01,
+  "maxPosDeltaM": 0.005,
+  "maxRotDeltaDeg": 0.2,
+  "minContrastRatio": 3.0,
+  "minVisibleFraction": 0.5,
+  "naiveChangedRatio": 0.001,
+  "oneEyeVisibleFraction": 0.1,
+  "pixelDelta": 0.08,
+  "provisional": true,
+  "registrationGain": 0.5,
+  "registrationSearchPx": 3,
+  "targetChangedFraction": 0.1
+ },
+ "tool": {
+  "name": "tools/visual_qa_check.py",
+  "version": "0.1.0"
+ },
+ "verdict": "pass",
+ "viewId": "synthetic.01_good_retexture_stereo"
+}

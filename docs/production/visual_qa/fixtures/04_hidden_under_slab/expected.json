@@ -1,0 +1,9 @@
+{
+ "about": "Synthetic control: the floor arrow is still placed, but a slab now covers it (hidden target).",
+ "case": "04_hidden_under_slab",
+ "codes": [
+  "target_occluded"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "fail"
+}

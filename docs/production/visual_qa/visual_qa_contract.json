@@ -1,0 +1,43 @@
+{
+ "schema": "ziptide.visual_qa_contract/1",
+ "about": "The small evidence contract for the Pilot 63 visual check (tools/visual_qa_check.py). Three records: a capture manifest per view and side, an optional acceptance file, and the report the tool writes. Report only. Field names follow PR #132 X1 (camera, freeze) and PR #136 (subjects are trace node ids, inputs carry sha256).",
+ "status": "proposal (draft PR, unmerged)",
+ "records": {
+  "ziptide.visual_capture/1": {
+   "writtenBy": "whoever owns the Unity editor (editor captures) or Terry (device captures); synthetic fixtures by tools/visual_qa/fixtures.py",
+   "required": ["schema", "viewId", "side", "eyes"],
+   "fields": {
+    "viewId": "stable bookmark id, same in before and after, e.g. dispatch.arrival_standing",
+    "location": "e.g. dispatch",
+    "side": "before | after",
+    "source": {"kind": "synthetic | unity_editor | quest_device", "commit": "git sha", "build": "apk or fingerprint"},
+    "camera": {"pos": "[x, y, z] metres", "yawDeg": "number", "pitchDeg": "number", "rollDeg": "number", "fovDeg": "vertical FoV", "resolution": "[w, h] per eye", "posture": "standing | seated", "eyeHeightM": "number"},
+    "stereo": {"ipdM": "metres; only with left+right eyes"},
+    "freeze": {"seed": "int", "timeOfDay": "0-1", "particles": "paused", "npcs": "pose_snapshot", "taa": "off"},
+    "eyes": {"mono | left | right": {"color": "PNG next to the manifest", "ids": "id-buffer PNG: each target drawn in its idColor, everything else black, no AA, no post, no tonemapping"}},
+    "targets": [{"id": "unique in this capture", "subject": "PR #136 trace node id or taste-ledger subject", "assetKey": "registry key", "role": "resident | interactive | decorative | hazard | wayfinding | structure", "required": "bool", "expect": "change | same | any", "idColor": "[r, g, b]", "fullPixels": {"eye": "pixel count of the target rendered alone (unoccluded)"}, "bounds": {"eye": "[x0, y0, x1, y1] fallback when no id buffer"}}],
+    "controls": [{"id": "negative-control region that must not change", "rect": "[x0, y0, x1, y1]", "eye": "optional"}],
+    "ignore": [{"id": "declared ambient animation", "rect": "[x0, y0, x1, y1]", "reason": "text", "eye": "optional"}],
+    "geometry": {"blockers": [{"id": "collider near the camera", "min": "[x, y, z]", "max": "[x, y, z]"}]}
+   },
+   "rules": ["Image paths are relative and inside the manifest's folder; URLs and absolute paths are refused.", "Before and after must share viewId, eyes, resolution, pose (within tolerance), posture, IPD and freeze block, or the verdict is inconclusive."]
+  },
+  "ziptide.visual_acceptance/1": {
+   "writtenBy": "proposed by agents, confirmed by Terry",
+   "fields": {"thresholds": "any subset of the keys in tools/visual_qa/checks.py DEFAULT_THRESHOLDS; unknown keys are refused", "provisional": "true until calibrated against Terry's calls"}
+  },
+  "ziptide.visual_qa_report/1": {
+   "writtenBy": "tools/visual_qa_check.py check --json",
+   "fields": {
+    "verdict": "pass | fail | inconclusive (inconclusive when views are not matched or images are offset)",
+    "evidenceTier": "synthetic | rendered | real_headset_capture (Pilot 26 PROVENANCE.md tiers; never human_visual)",
+    "naiveWholeFrameDiff": "what a plain whole-frame diff would have said, per eye, for comparison",
+    "findings": [{"code": "see VISUAL_QA_CHECK.md", "severity": "fail | warn | info", "viewId": "", "eye": "", "target": "", "subject": "", "measured": {}, "threshold": {}, "confidence": "high | medium | low", "evidence": "mono_capture | stereo_capture | headset", "note": ""}],
+    "subjects": "every target subject, so PR #136's trace graph and PR #135's taste ledger can join on them",
+    "inputs": [{"path": "", "sha256": "", "role": "", "side": ""}],
+    "thresholds": "the values used, with provisional: true",
+    "limits": "what the report cannot say"
+   }
+  }
+ }
+}

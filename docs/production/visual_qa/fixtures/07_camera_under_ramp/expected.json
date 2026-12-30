@@ -1,0 +1,12 @@
+{
+ "about": "Synthetic control: a ramp added in this pass encloses the capture camera, so the 'after' view is the underside of the ramp.",
+ "case": "07_camera_under_ramp",
+ "codes": [
+  "camera_inside_geometry",
+  "control_changed",
+  "target_occluded",
+  "view_possibly_blocked"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "fail"
+}

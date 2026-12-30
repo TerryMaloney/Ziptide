@@ -1,0 +1,122 @@
+{
+ "counts": {
+  "fail": 1,
+  "info": 0,
+  "warn": 0
+ },
+ "evidenceTier": "synthetic",
+ "findings": [
+  {
+   "code": "views_not_matched",
+   "confidence": "high",
+   "evidence": "mono_capture",
+   "eye": null,
+   "measured": {
+    "fovDeltaDeg": 10.0,
+    "posDeltaM": 0.3
+   },
+   "note": "Before and after are not the same view, so change checks are not trustworthy. Fix the capture, then rerun. Change verdicts below are marked inconclusive.",
+   "severity": "fail",
+   "subject": null,
+   "target": null,
+   "threshold": {
+    "maxFovDeltaDeg": 0.01,
+    "maxPosDeltaM": 0.005,
+    "maxRotDeltaDeg": 0.2
+   },
+   "viewId": "synthetic.09_unmatched_views"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "before.json",
+   "role": "manifest",
+   "sha256": "749496c9a521f5549616bc466f641d5b2535147dcfd5dc9e3d009231cbdf2ea1",
+   "side": "before"
+  },
+  {
+   "path": "before_mono.png",
+   "role": "mono.color",
+   "sha256": "a7777cfc13246e840b2de86592b6a6e22e37c648cc8d04b453a4b6cee64c5ab8",
+   "side": "before"
+  },
+  {
+   "path": "before_mono_ids.png",
+   "role": "mono.ids",
+   "sha256": "d1335d6d36454aacf70ec33452b2460e2c4231507b72f497f4619788d4f799fe",
+   "side": "before"
+  },
+  {
+   "path": "after.json",
+   "role": "manifest",
+   "sha256": "8f3bef086302d69cb152450a6cace21837d14e35f37ea25fbe15dcd15c8f40bc",
+   "side": "after"
+  },
+  {
+   "path": "after_mono.png",
+   "role": "mono.color",
+   "sha256": "c3632d0aef269d812a1a7702bf70999ce585c958789f2df2891b4ab757b4d690",
+   "side": "after"
+  },
+  {
+   "path": "after_mono_ids.png",
+   "role": "mono.ids",
+   "sha256": "57ff04a2f6b28afe33a13dbd4bf3ed3524b0f917bebc8b1df882b60c006c2e3a",
+   "side": "after"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No aesthetic score. It answers narrow questions (is the target there, visible to both eyes, changed, separable from its surround) and says when it cannot answer.",
+  "All thresholds are provisional starting values. None is calibrated against Terry's calls yet.",
+  "Visibility needs an id buffer exported from Unity; without one, occlusion is not measured.",
+  "Contrast uses the WCAG flat-screen formula on captured pixels. The Quest panel and lenses differ.",
+  "Comfort, presence, readability at real distance and anything about motion need the headset."
+ ],
+ "location": "synthetic_station",
+ "naiveWholeFrameDiff": {
+  "mono": {
+   "changedFraction": 0.0492,
+   "wouldSay": "changed"
+  }
+ },
+ "schema": "ziptide.visual_qa_report/1",
+ "source": {
+  "after": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  },
+  "before": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  }
+ },
+ "subjects": [
+  "story:people:dockmaster",
+  "unity:decal:floor_arrow",
+  "unity:prop:relay_lever"
+ ],
+ "thresholds": {
+  "blockedFrameFraction": 0.6,
+  "controlChangedFraction": 0.01,
+  "flatColourTolerance": 6,
+  "maxFovDeltaDeg": 0.01,
+  "maxPosDeltaM": 0.005,
+  "maxRotDeltaDeg": 0.2,
+  "minContrastRatio": 3.0,
+  "minVisibleFraction": 0.5,
+  "naiveChangedRatio": 0.001,
+  "oneEyeVisibleFraction": 0.1,
+  "pixelDelta": 0.08,
+  "provisional": true,
+  "registrationGain": 0.5,
+  "registrationSearchPx": 3,
+  "targetChangedFraction": 0.1
+ },
+ "tool": {
+  "name": "tools/visual_qa_check.py",
+  "version": "0.1.0"
+ },
+ "verdict": "inconclusive",
+ "viewId": "synthetic.09_unmatched_views"
+}

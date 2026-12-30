@@ -1,0 +1,7 @@
+{
+ "about": "Good pass, stereo: the dockmaster's outfit was retextured as intended; the fan spins but is declared ambient.",
+ "case": "01_good_retexture_stereo",
+ "codes": [],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "pass"
+}

@@ -1,0 +1,9 @@
+{
+ "about": "Low contrast: the dockmaster's new outfit is almost the colour of the wall behind them.",
+ "case": "10_low_contrast",
+ "codes": [
+  "low_contrast"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "pass"
+}

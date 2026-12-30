@@ -1,0 +1,9 @@
+{
+ "about": "Unmatched views: the after camera moved 0.3 m and the FoV went from 90 to 100 degrees, so no pixel comparison is trustworthy. The verdict is inconclusive, not fail.",
+ "case": "09_unmatched_views",
+ "codes": [
+  "views_not_matched"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "inconclusive"
+}

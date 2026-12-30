@@ -1,0 +1,115 @@
+{
+ "about": "Unmatched views: the after camera moved 0.3 m and the FoV went from 90 to 100 degrees, so no pixel comparison is trustworthy. The verdict is inconclusive, not fail.",
+ "camera": {
+  "eyeHeightM": 1.6,
+  "fovDeg": 90.0,
+  "pitchDeg": 0.0,
+  "pos": [
+   0.0,
+   1.6,
+   -4.0
+  ],
+  "posture": "standing",
+  "resolution": [
+   96,
+   64
+  ],
+  "rollDeg": 0.0,
+  "yawDeg": 0.0
+ },
+ "controls": [
+  {
+   "id": "ctrl.wall_upper_left",
+   "rect": [
+    2,
+    14,
+    10,
+    24
+   ]
+  },
+  {
+   "id": "ctrl.floor_right",
+   "rect": [
+    80,
+    56,
+    92,
+    62
+   ]
+  }
+ ],
+ "eyes": {
+  "mono": {
+   "color": "before_mono.png",
+   "ids": "before_mono_ids.png"
+  }
+ },
+ "freeze": {
+  "npcs": "pose_snapshot",
+  "particles": "paused",
+  "seed": 63,
+  "taa": "off",
+  "timeOfDay": 0.4
+ },
+ "geometry": {
+  "blockers": []
+ },
+ "ignore": [],
+ "location": "synthetic_station",
+ "schema": "ziptide.visual_capture/1",
+ "side": "before",
+ "source": {
+  "kind": "synthetic",
+  "producer": "tools/visual_qa/fixtures.py"
+ },
+ "targets": [
+  {
+   "assetKey": "npc.dockmaster",
+   "expect": "change",
+   "fullPixels": {
+    "mono": 220
+   },
+   "id": "res.dockmaster",
+   "idColor": [
+    255,
+    0,
+    0
+   ],
+   "required": true,
+   "role": "resident",
+   "subject": "story:people:dockmaster"
+  },
+  {
+   "assetKey": "prop.relay_lever",
+   "expect": "any",
+   "fullPixels": {
+    "mono": 60
+   },
+   "id": "int.relay_lever",
+   "idColor": [
+    0,
+    255,
+    0
+   ],
+   "required": true,
+   "role": "interactive",
+   "subject": "unity:prop:relay_lever"
+  },
+  {
+   "assetKey": "decal.floor_arrow",
+   "expect": "any",
+   "fullPixels": {
+    "mono": 72
+   },
+   "id": "way.floor_arrow",
+   "idColor": [
+    0,
+    0,
+    255
+   ],
+   "required": true,
+   "role": "wayfinding",
+   "subject": "unity:decal:floor_arrow"
+  }
+ ],
+ "viewId": "synthetic.09_unmatched_views"
+}

@@ -1,0 +1,9 @@
+{
+ "about": "Visible in one eye only: a near pillar added beside the station hides the relay lever from the right eye but not the left. A mono capture of the left eye looks fine.",
+ "case": "06_visible_one_eye_only",
+ "codes": [
+  "target_one_eye_only"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "fail"
+}
