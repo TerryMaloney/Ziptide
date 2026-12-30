@@ -1,0 +1,16 @@
+{
+ "schema": "ziptide.visual_acceptance/1",
+ "about": "Example acceptance file for the Dispatch benchmark views. The values are the tool's starting defaults, written out so they can be reviewed. None is calibrated; Terry confirms before any of them is used as a bar.",
+ "provisional": true,
+ "thresholds": {
+  "pixelDelta": 0.08,
+  "targetChangedFraction": 0.10,
+  "controlChangedFraction": 0.01,
+  "minVisibleFraction": 0.50,
+  "oneEyeVisibleFraction": 0.10,
+  "minContrastRatio": 3.0,
+  "maxPosDeltaM": 0.005,
+  "maxRotDeltaDeg": 0.2,
+  "maxFovDeltaDeg": 0.01
+ }
+}

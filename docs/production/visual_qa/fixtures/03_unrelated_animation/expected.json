@@ -1,0 +1,10 @@
+{
+ "about": "Unrelated animation fools a whole-frame diff: the dockmaster did not change, but an undeclared fan and a drifting cloud did, so a plain diff says 'changed'.",
+ "case": "03_unrelated_animation",
+ "codes": [
+  "target_unchanged",
+  "whole_frame_diff_misleading"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "fail"
+}

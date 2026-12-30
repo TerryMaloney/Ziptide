@@ -1,0 +1,135 @@
+{
+ "counts": {
+  "fail": 1,
+  "info": 0,
+  "warn": 1
+ },
+ "evidenceTier": "synthetic",
+ "findings": [
+  {
+   "code": "target_unchanged",
+   "confidence": "high",
+   "evidence": "mono_capture",
+   "eye": "mono",
+   "measured": {
+    "targetChangedFraction": 0.0
+   },
+   "note": "The change this pass was meant to make did not show up on the target.",
+   "severity": "fail",
+   "subject": "story:people:dockmaster",
+   "target": "res.dockmaster",
+   "threshold": {
+    "targetChangedFraction": 0.1
+   },
+   "viewId": "synthetic.03_unrelated_animation"
+  },
+  {
+   "code": "whole_frame_diff_misleading",
+   "confidence": "high",
+   "evidence": "mono_capture",
+   "eye": "mono",
+   "measured": {
+    "shareOfChangeOutsideTargets": 1.0,
+    "wholeFrameChangedFraction": 0.0169
+   },
+   "note": "A whole-frame diff would report this pair as changed, but most of the change is outside every target and the targets themselves failed. Something unrelated (animation, a moved prop) is doing the changing.",
+   "severity": "warn",
+   "subject": null,
+   "target": null,
+   "threshold": {},
+   "viewId": "synthetic.03_unrelated_animation"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "before.json",
+   "role": "manifest",
+   "sha256": "ebca853211808369d7d18ca1b8fb1ce15703f76e251ed1849270bd5592b803dd",
+   "side": "before"
+  },
+  {
+   "path": "before_mono.png",
+   "role": "mono.color",
+   "sha256": "08fb5480e3ae628a1c646c046731b07b997718488dd7b884c91d2ea1da2ba23b",
+   "side": "before"
+  },
+  {
+   "path": "before_mono_ids.png",
+   "role": "mono.ids",
+   "sha256": "d1335d6d36454aacf70ec33452b2460e2c4231507b72f497f4619788d4f799fe",
+   "side": "before"
+  },
+  {
+   "path": "after.json",
+   "role": "manifest",
+   "sha256": "3c1741606dcc675a0bb850e91a420655f8d24a430fef2e31b3f2a5842c35f4e7",
+   "side": "after"
+  },
+  {
+   "path": "after_mono.png",
+   "role": "mono.color",
+   "sha256": "cbc457186c2d79c590917ced25c64d92043e795fc03cad86e00552d65e3fbca6",
+   "side": "after"
+  },
+  {
+   "path": "after_mono_ids.png",
+   "role": "mono.ids",
+   "sha256": "d1335d6d36454aacf70ec33452b2460e2c4231507b72f497f4619788d4f799fe",
+   "side": "after"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No aesthetic score. It answers narrow questions (is the target there, visible to both eyes, changed, separable from its surround) and says when it cannot answer.",
+  "All thresholds are provisional starting values. None is calibrated against Terry's calls yet.",
+  "Visibility needs an id buffer exported from Unity; without one, occlusion is not measured.",
+  "Contrast uses the WCAG flat-screen formula on captured pixels. The Quest panel and lenses differ.",
+  "Comfort, presence, readability at real distance and anything about motion need the headset."
+ ],
+ "location": "synthetic_station",
+ "naiveWholeFrameDiff": {
+  "mono": {
+   "changedFraction": 0.0169,
+   "wouldSay": "changed"
+  }
+ },
+ "schema": "ziptide.visual_qa_report/1",
+ "source": {
+  "after": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  },
+  "before": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  }
+ },
+ "subjects": [
+  "story:people:dockmaster",
+  "unity:decal:floor_arrow",
+  "unity:prop:relay_lever"
+ ],
+ "thresholds": {
+  "blockedFrameFraction": 0.6,
+  "controlChangedFraction": 0.01,
+  "flatColourTolerance": 6,
+  "maxFovDeltaDeg": 0.01,
+  "maxPosDeltaM": 0.005,
+  "maxRotDeltaDeg": 0.2,
+  "minContrastRatio": 3.0,
+  "minVisibleFraction": 0.5,
+  "naiveChangedRatio": 0.001,
+  "oneEyeVisibleFraction": 0.1,
+  "pixelDelta": 0.08,
+  "provisional": true,
+  "registrationGain": 0.5,
+  "registrationSearchPx": 3,
+  "targetChangedFraction": 0.1
+ },
+ "tool": {
+  "name": "tools/visual_qa_check.py",
+  "version": "0.1.0"
+ },
+ "verdict": "fail",
+ "viewId": "synthetic.03_unrelated_animation"
+}

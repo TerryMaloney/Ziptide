@@ -1,0 +1,9 @@
+{
+ "about": "Synthetic control: two valve wheels share one asset key, but one is decorative and one is interactive. The player and the trace graph cannot tell them apart.",
+ "case": "08_conflicting_asset_keys",
+ "codes": [
+  "asset_key_role_conflict"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "fail"
+}

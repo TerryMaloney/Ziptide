@@ -1,0 +1,152 @@
+{
+ "counts": {
+  "fail": 1,
+  "info": 0,
+  "warn": 0
+ },
+ "evidenceTier": "synthetic",
+ "findings": [
+  {
+   "code": "target_one_eye_only",
+   "confidence": "high",
+   "evidence": "stereo_capture",
+   "eye": null,
+   "measured": {
+    "visibleFraction": {
+     "left": 1.0,
+     "right": 0.0
+    }
+   },
+   "note": "Visible to one eye and hidden from the other (a near edge, pillar or frame cuts it). A mono capture cannot see this. Whether it is uncomfortable or just missed needs the headset.",
+   "severity": "fail",
+   "subject": "unity:prop:relay_lever",
+   "target": "int.relay_lever",
+   "threshold": {
+    "minVisibleFraction": 0.5,
+    "oneEyeVisibleFraction": 0.1
+   },
+   "viewId": "synthetic.06_visible_one_eye_only"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "before.json",
+   "role": "manifest",
+   "sha256": "0c2d8809d4b3f859105b3cddf5e3292ffb5ff5746d075447258b1e64749c5cbc",
+   "side": "before"
+  },
+  {
+   "path": "before_left.png",
+   "role": "left.color",
+   "sha256": "a7777cfc13246e840b2de86592b6a6e22e37c648cc8d04b453a4b6cee64c5ab8",
+   "side": "before"
+  },
+  {
+   "path": "before_left_ids.png",
+   "role": "left.ids",
+   "sha256": "d1335d6d36454aacf70ec33452b2460e2c4231507b72f497f4619788d4f799fe",
+   "side": "before"
+  },
+  {
+   "path": "before_right.png",
+   "role": "right.color",
+   "sha256": "45932dc95f7d736ec9cea8149efb3363723ea0881c1d7fce1770166af1544200",
+   "side": "before"
+  },
+  {
+   "path": "before_right_ids.png",
+   "role": "right.ids",
+   "sha256": "f64ba17a3a86b1e72b6171bc0006d1e5142506e551106731caa9661e1a71aab4",
+   "side": "before"
+  },
+  {
+   "path": "after.json",
+   "role": "manifest",
+   "sha256": "ef97086c1723d227dea637de0c39beab146aad14f2f431d7aafdf6ca6be44542",
+   "side": "after"
+  },
+  {
+   "path": "after_left.png",
+   "role": "left.color",
+   "sha256": "844d31fd6a7ff7a2556b061e6f5b676f706957433f2e78cf045aee105d7ce6e1",
+   "side": "after"
+  },
+  {
+   "path": "after_left_ids.png",
+   "role": "left.ids",
+   "sha256": "d5e73cc736042e86d0f42030c0ea51656bf05022e98b272fe71fa636c2d14322",
+   "side": "after"
+  },
+  {
+   "path": "after_right.png",
+   "role": "right.color",
+   "sha256": "9ab1f2e376f7683208d31ac2ca10821762de56c3f274af374919a49f5bc856d9",
+   "side": "after"
+  },
+  {
+   "path": "after_right_ids.png",
+   "role": "right.ids",
+   "sha256": "d00b49dc05bb333fc5721eb19f8ebd9392c5ee6a6eedfbce4ecc429a07f19fa4",
+   "side": "after"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No aesthetic score. It answers narrow questions (is the target there, visible to both eyes, changed, separable from its surround) and says when it cannot answer.",
+  "All thresholds are provisional starting values. None is calibrated against Terry's calls yet.",
+  "Visibility needs an id buffer exported from Unity; without one, occlusion is not measured.",
+  "Contrast uses the WCAG flat-screen formula on captured pixels. The Quest panel and lenses differ.",
+  "Comfort, presence, readability at real distance and anything about motion need the headset."
+ ],
+ "location": "synthetic_station",
+ "naiveWholeFrameDiff": {
+  "left": {
+   "changedFraction": 0.0703,
+   "wouldSay": "changed"
+  },
+  "right": {
+   "changedFraction": 0.0703,
+   "wouldSay": "changed"
+  }
+ },
+ "schema": "ziptide.visual_qa_report/1",
+ "source": {
+  "after": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  },
+  "before": {
+   "kind": "synthetic",
+   "producer": "tools/visual_qa/fixtures.py"
+  }
+ },
+ "subjects": [
+  "story:people:dockmaster",
+  "str.pillar",
+  "unity:decal:floor_arrow",
+  "unity:prop:relay_lever"
+ ],
+ "thresholds": {
+  "blockedFrameFraction": 0.6,
+  "controlChangedFraction": 0.01,
+  "flatColourTolerance": 6,
+  "maxFovDeltaDeg": 0.01,
+  "maxPosDeltaM": 0.005,
+  "maxRotDeltaDeg": 0.2,
+  "minContrastRatio": 3.0,
+  "minVisibleFraction": 0.5,
+  "naiveChangedRatio": 0.001,
+  "oneEyeVisibleFraction": 0.1,
+  "pixelDelta": 0.08,
+  "provisional": true,
+  "registrationGain": 0.5,
+  "registrationSearchPx": 3,
+  "targetChangedFraction": 0.1
+ },
+ "tool": {
+  "name": "tools/visual_qa_check.py",
+  "version": "0.1.0"
+ },
+ "verdict": "fail",
+ "viewId": "synthetic.06_visible_one_eye_only"
+}

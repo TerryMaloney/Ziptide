@@ -1,0 +1,9 @@
+{
+ "about": "Unchanged target: the pass was meant to retexture the dockmaster, but the capture is identical.",
+ "case": "02_target_unchanged",
+ "codes": [
+  "target_unchanged"
+ ],
+ "note": "codes = every fail and warn code the check must report",
+ "verdict": "fail"
+}
