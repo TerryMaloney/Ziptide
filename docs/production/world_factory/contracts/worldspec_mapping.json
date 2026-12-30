@@ -1,0 +1,26 @@
+{
+ "schema": "ziptide.world_factory_worldspec_mapping/1",
+ "status": "proposal (draft PR, unmerged)",
+ "about": "How a generated world could DRAFT a docs/worldspecs/*.spec.json for the WorldSpecCompiler. Nothing writes to docs/worldspecs; a person promotes a draft. Field names on the right are the real WorldSpec fields seen in docs/worldspecs/ToxicCity.spec.json.",
+ "map": {
+  "regions[]": "districts[] {id, anchor{x,0,z}=center, bounds{x,y}=rect.sx/sz}",
+  "routes[]": "connections[] {fromDistrictId=a, toDistrictId=b, kind: street=0 GroundStreet, elevated=1, bridge=2, ramp=3; width=widthM; tier}",
+  "hazards[] (water)": "canals[] / hazards[]",
+  "footprints[] kind=hero/utility building": "districts[].heroBuildings[] {localPos = rect centre - district anchor, footprint, interiorMarkerId}",
+  "landmarks[]": "districts[].landmarks[] {name, localPos, height=heightM, width=rect.sx}",
+  "encounters[] hostile drone-like": "droneZones[] {id, center, radius, count, combat=hostile}",
+  "encounters[] creatures": "creatureZones[] {id, center, radius, count, creatureId=species}",
+  "utilities[] + restore job": "machines[] {machineId, localPosition, partItemId}",
+  "caches[]": "collectibles[] or machine part positions",
+  "markers[] used by jobs": "heroBuildings[].interiorMarkerId or poi_<id> (tools/worldspec_contract_gate.py checks these)",
+  "identity.sky / palette": "skyHorizonColor, skyTopColor, palette{...} (needs an art-owned lookup table; not generated here)",
+  "jobs[]": "WorldPack JobDefinition + step assets (WORLD_DATA.md \u00a70.1); the compiler, not this tool, creates assets"
+ },
+ "notInScope": [
+  "props",
+  "interiors",
+  "mines, gardens, sockets",
+  "skyline ring",
+  "experience terrain"
+ ]
+}

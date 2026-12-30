@@ -1,0 +1,300 @@
+[
+ {
+  "description": "two workshop footprints share floor",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "footprint_overlap"
+  ],
+  "finalCodes": [],
+  "id": "F01_footprint_overlap",
+  "ok": true,
+  "rawCodes": [
+   "footprint_overlap"
+  ],
+  "repairs": [
+   "nudge_footprint",
+   "nudge_footprint",
+   "nudge_footprint",
+   "agent_replan"
+  ]
+ },
+ {
+  "description": "a 0.8 m route a cart and a person must share",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "route_clearance"
+  ],
+  "finalCodes": [],
+  "id": "F02_route_too_narrow",
+  "ok": true,
+  "rawCodes": [
+   "route_clearance"
+  ],
+  "repairs": [
+   "widen_route"
+  ]
+ },
+ {
+  "description": "a street slab crosses a new acid spill",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "route_crosses_hazard_unrailed"
+  ],
+  "finalCodes": [],
+  "id": "F03_unrailed_hazard_crossing",
+  "ok": true,
+  "rawCodes": [
+   "route_crosses_hazard_unrailed"
+  ],
+  "repairs": [
+   "make_bridge"
+  ]
+ },
+ {
+  "description": "every route to a discovery's region removed",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "unreachable_objective"
+  ],
+  "finalCodes": [],
+  "id": "F04_unreachable_discovery",
+  "ok": true,
+  "rawCodes": [
+   "unreachable_objective",
+   "unreachable_region"
+  ],
+  "repairs": [
+   "add_route",
+   "add_route"
+  ]
+ },
+ {
+  "description": "a job collects an item nothing provides",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "impossible_dependency"
+  ],
+  "finalCodes": [],
+  "id": "F05_missing_item_source",
+  "ok": true,
+  "rawCodes": [
+   "impossible_dependency"
+  ],
+  "repairs": [
+   "add_cache",
+   "add_cache",
+   "add_cache"
+  ]
+ },
+ {
+  "description": "GoToMarker to a marker nobody plants (the repo's JOB_MARKER_MISSING class)",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "impossible_dependency"
+  ],
+  "finalCodes": [],
+  "id": "F06_missing_marker",
+  "ok": true,
+  "rawCodes": [
+   "impossible_dependency"
+  ],
+  "repairs": [
+   "add_marker"
+  ]
+ },
+ {
+  "description": "power needs water and water needs power, both broken",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "dependency_cycle"
+  ],
+  "finalCodes": [],
+  "id": "F07_restoration_cycle",
+  "ok": true,
+  "rawCodes": [
+   "dependency_cycle"
+  ],
+  "repairs": [
+   "add_bootstrap"
+  ]
+ },
+ {
+  "description": "no settlement can get water",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "disconnected_economy"
+  ],
+  "finalCodes": [],
+  "id": "F08_no_water_anywhere",
+  "ok": true,
+  "rawCodes": [
+   "disconnected_economy"
+  ],
+  "repairs": [
+   "add_local_producer",
+   "add_trade_link"
+  ]
+ },
+ {
+  "description": "the founding event is caused by the last event",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "contradictory_event"
+  ],
+  "finalCodes": [],
+  "id": "F09_effect_before_cause",
+  "ok": true,
+  "rawCodes": [
+   "contradictory_event"
+  ],
+  "repairs": [
+   "drop_impossible_cause"
+  ]
+ },
+ {
+  "description": "a reachable region with nothing in it",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "stale_region"
+  ],
+  "finalCodes": [],
+  "id": "F10_empty_region",
+  "ok": true,
+  "rawCodes": [
+   "route_through_footprint",
+   "stale_region"
+  ],
+  "repairs": [
+   "nudge_footprint",
+   "add_discovery"
+  ]
+ },
+ {
+  "description": "a curiosity with a single clue",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "clue_shortage"
+  ],
+  "finalCodes": [],
+  "id": "F11_one_clue",
+  "ok": true,
+  "rawCodes": [
+   "clue_shortage"
+  ],
+  "repairs": [
+   "add_clues"
+  ]
+ },
+ {
+  "description": "a hostile nest on the landing point",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "hostile_near_spawn"
+  ],
+  "finalCodes": [],
+  "id": "F12_nest_on_spawn",
+  "ok": true,
+  "rawCodes": [
+   "hostile_near_spawn"
+  ],
+  "repairs": [
+   "move_zone"
+  ]
+ },
+ {
+  "description": "an NPC route straight through a building",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "swept_collision"
+  ],
+  "finalCodes": [],
+  "id": "F13_npc_walks_through_wall",
+  "ok": true,
+  "rawCodes": [
+   "swept_collision"
+  ],
+  "repairs": [
+   "agent_removed_no_path"
+  ]
+ },
+ {
+  "description": "two carts meet head-on on one slab at the same moment",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "moving_conflict"
+  ],
+  "finalCodes": [],
+  "id": "F14_carts_head_on",
+  "ok": true,
+  "rawCodes": [
+   "moving_conflict"
+  ],
+  "repairs": [
+   "retime_agent"
+  ]
+ },
+ {
+  "description": "the main landmark is 1 m tall at the far edge",
+  "expectAfterRepair": [],
+  "expectRaw": [
+   "landmark_not_visible"
+  ],
+  "finalCodes": [],
+  "id": "F15_hidden_landmark",
+  "ok": true,
+  "rawCodes": [
+   "landmark_not_visible"
+  ],
+  "repairs": [
+   "raise_landmark"
+  ]
+ },
+ {
+  "description": "generated text names a campaign thread; repair must refuse",
+  "expectAfterRepair": [
+   "canon_violation"
+  ],
+  "expectRaw": [
+   "canon_violation"
+  ],
+  "finalCodes": [
+   "canon_violation"
+  ],
+  "id": "F16_campaign_thread_leak",
+  "ok": true,
+  "rawCodes": [
+   "canon_violation"
+  ],
+  "repairs": []
+ },
+ {
+  "description": "an imported W001 hero building moved in memory",
+  "expectAfterRepair": [
+   "canon_violation"
+  ],
+  "finalCodes": [
+   "canon_violation",
+   "route_through_footprint"
+  ],
+  "id": "F17_pinned_canon_moved",
+  "ok": true,
+  "stillMoved": true
+ },
+ {
+  "description": "a v1 save with one delta for a removed entity",
+  "id": "F18_save_v1_with_orphan",
+  "log": [
+   "migrated v1 -> v2",
+   "migrated v2 -> v3",
+   "orphaned delta for missing id set:R99_removed"
+  ],
+  "ok": true
+ },
+ {
+  "description": "same spec and seed twice",
+  "id": "F19_twin_worlds",
+  "ok": true,
+  "pairsAfter": 0,
+  "pairsBefore": 1
+ }
+]

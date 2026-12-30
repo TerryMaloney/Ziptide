@@ -1,0 +1,195 @@
+{
+ "schema": "ziptide.world_spec/1",
+ "worldId": "W001",
+ "name": "Toxic Venice (reference)",
+ "canonStatus": "canon_reference",
+ "canonSources": [
+  "docs/storyboard/W001_ToxicCity/README.md",
+  "docs/worldspecs/ToxicCity.spec.json"
+ ],
+ "readOnly": true,
+ "about": "Read-only reference. Geometry is imported from the real worldspec; the job table, markers and identity summarise README sections 5, 11 and 12. The generator adds only PROPOSAL layers (livelihoods, history traces, optional discoveries, sim) and never moves an imported entity.",
+ "chapter": 1,
+ "archetype": "flooded_city",
+ "worldspecImport": "docs/worldspecs/ToxicCity.spec.json",
+ "importBiome": "canal_flats",
+ "abilities": [
+  "walk",
+  "bridge"
+ ],
+ "historyDepth": 3,
+ "resources": [
+  "scrap",
+  "signal_node"
+ ],
+ "utilities": [
+  "signal",
+  "power",
+  "water"
+ ],
+ "identity": {
+  "landmark": "glass_towers",
+  "sky": "sodium_haze",
+  "palette": "rust_green",
+  "soundBed": "industrial_drip",
+  "signatureVerb": "reseat_relay"
+ },
+ "speciesPalette": [
+  {
+   "id": "drone",
+   "name": "feral maintenance drone (README \u00a710)",
+   "bodyPlan": "machine",
+   "habitats": [
+    "canal_flats"
+   ],
+   "temperament": "hostile",
+   "radiusM": 0.4,
+   "dodgesAim": false,
+   "earthAnimal": false
+  },
+  {
+   "id": "swarm_bug",
+   "name": "worldspec creature id",
+   "bodyPlan": "swarm",
+   "habitats": [
+    "canal_flats"
+   ],
+   "temperament": "unknown",
+   "radiusM": 0.3,
+   "dodgesAim": false,
+   "earthAnimal": false
+  },
+  {
+   "id": "witness_mite",
+   "name": "worldspec creature id",
+   "bodyPlan": "swarm",
+   "habitats": [
+    "canal_flats"
+   ],
+   "temperament": "unknown",
+   "radiusM": 0.3,
+   "dodgesAim": false,
+   "earthAnimal": false
+  },
+  {
+   "id": "tendril",
+   "name": "worldspec creature id",
+   "bodyPlan": "tendril",
+   "habitats": [
+    "canal_flats"
+   ],
+   "temperament": "unknown",
+   "radiusM": 0.5,
+   "dodgesAim": false,
+   "earthAnimal": false
+  },
+  {
+   "id": "husk_molter",
+   "name": "worldspec creature id",
+   "bodyPlan": "hexapod",
+   "habitats": [
+    "canal_flats"
+   ],
+   "temperament": "unknown",
+   "radiusM": 0.6,
+   "dodgesAim": false,
+   "earthAnimal": false
+  },
+  {
+   "id": "tox_canal_stalker_01",
+   "name": "signature creature (worldspec id)",
+   "bodyPlan": "tendril",
+   "habitats": [
+    "canal_flats"
+   ],
+   "temperament": "unknown",
+   "radiusM": 0.9,
+   "dodgesAim": false,
+   "earthAnimal": false
+  }
+ ],
+ "sites": [
+  {
+   "region": "Market",
+   "name": "Market quarter (proposal)"
+  },
+  {
+   "region": "Shipyard",
+   "name": "Shipyard crews (proposal)"
+  },
+  {
+   "region": "CanalRow",
+   "name": "Canal Row scavengers (proposal)"
+  },
+  {
+   "region": "Plaza",
+   "name": "Plaza residents (proposal)"
+  }
+ ],
+ "anchors": {
+  "utilities": [
+   {
+    "kind": "signal",
+    "id": "util:signal_relay",
+    "region": "CanalRow",
+    "status": "broken",
+    "footprint": false,
+    "needs": [],
+    "restoredBy": "toxiccity_complete"
+   }
+  ],
+  "markers": [
+   {
+    "id": "dispatch_inside",
+    "region": "Dispatch"
+   },
+   {
+    "id": "relay_node",
+    "region": "CanalRow"
+   },
+   {
+    "id": "shipyard_office",
+    "region": "Shipyard"
+   }
+  ],
+  "jobs": [
+   {
+    "jobId": "ToxicCity_Contract",
+    "title": "README \u00a711 contract (WorldPack asset is the runtime truth)",
+    "steps": [
+     {
+      "verb": "GoToMarker",
+      "markerId": "dispatch_inside"
+     },
+     {
+      "verb": "DisableDrones",
+      "count": 5
+     },
+     {
+      "verb": "GoToMarker",
+      "markerId": "relay_node"
+     },
+     {
+      "verb": "GoToMarker",
+      "markerId": "shipyard_office"
+     }
+    ],
+    "reward": [
+     {
+      "resourceId": "credits",
+      "amount": 100
+     }
+    ],
+    "completionFlag": "toxiccity_complete"
+   }
+  ]
+ },
+ "locks": [
+  "util:signal_relay",
+  "ToxicCity_Contract",
+  "dispatch_inside",
+  "relay_node",
+  "shipyard_office"
+ ],
+ "universeLinksNote": "W002's pumps feed Toxic City (W002 README \u00a72); the link is declared on W002."
+}

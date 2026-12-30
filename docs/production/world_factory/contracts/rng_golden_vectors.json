@@ -1,0 +1,30 @@
+{
+ "Stream(65,'history','eras') first 5 u64": [
+  "fae7b7bd790a34ef",
+  "7d3ebb88841b4eda",
+  "f22985bbefa9e366",
+  "a53f77a82cf79f1e",
+  "feffd6addbc84c53"
+ ],
+ "Stream(65,'history','eras') randint(1,6) x5": [
+  4,
+  3,
+  3,
+  3,
+  2
+ ],
+ "about": "Reproduce these in the C# port before trusting any regenerated world.",
+ "fnv1a64": {
+  "": "cbf29ce484222325",
+  "65|geography/seeds": "ca2e99a05c5d02f3",
+  "a": "af63dc4c8601ec8c",
+  "ziptide": "f6523e1ac527f0c8"
+ },
+ "key_seed(65,'settlements','R03')": "7a837060111a1ea4",
+ "schema": "ziptide.rng_golden_vectors/1",
+ "splitmix64(0) first 3 outputs": [
+  "e220a8397b1dcdaf",
+  "6e789e6aa1b965f4",
+  "06c45d188009454f"
+ ]
+}

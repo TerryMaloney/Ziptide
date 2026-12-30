@@ -1,0 +1,1664 @@
+[
+ {
+  "allFinalFindings": [
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:R04",
+     "metal"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:R04",
+     "parts"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:R09",
+     "metal"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:R09",
+     "parts"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:R11",
+     "metal"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:R11",
+     "parts"
+    ],
+    "threshold": {}
+   }
+  ],
+  "archetype": "ocean_platforms",
+  "canonStatus": "hypothetical",
+  "chapter": 4,
+  "consequences": [
+   {
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:power",
+      "value": "online"
+     }
+    ],
+    "id": "cq:job_restore_power",
+    "trigger": {
+     "flag": "HX01_POWER_RESTORED"
+    },
+    "visibleChanges": [
+     "Kanee Ward: fabricator back at work",
+     "Kanee Ward: hydro grower back at work",
+     "Kanee Ward: smelter back at work",
+     "Morka Works: fabricator back at work",
+     "Morka Works: smelter back at work",
+     "Qika Row: fabricator back at work",
+     "Qika Row: hydro grower back at work",
+     "Qika Row: smelter back at work",
+     "power plant lit and humming"
+    ]
+   },
+   {
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:water",
+      "value": "online"
+     }
+    ],
+    "id": "cq:job_restore_water",
+    "trigger": {
+     "flag": "HX01_WATER_RESTORED"
+    },
+    "visibleChanges": [
+     "Kanee Ward: pump keeper back at work",
+     "Morka Works: pump keeper back at work",
+     "Qika Row: pump keeper back at work",
+     "pump station lit and humming"
+    ]
+   }
+  ],
+  "counts": {
+   "agents": 5,
+   "consequences": 2,
+   "discoveries": 6,
+   "encounters": 7,
+   "footprints": 23,
+   "history": 8,
+   "jobs": 3,
+   "regions": 12,
+   "routes": 15,
+   "settlements": 3,
+   "species": 4,
+   "traces": 7,
+   "trade": 1,
+   "utilities": 2
+  },
+  "deterministic": true,
+  "final": {
+   "byCode": {
+    "product_dead_end": 6
+   },
+   "bySeverity": {
+    "info": 6
+   },
+   "verdict": "pass"
+  },
+  "finalFindings": [],
+  "hash": "af1d627380225cd8",
+  "identity": {
+   "landmark": "lantern_rig",
+   "palette": "coral_pink",
+   "signatureVerb": "steer_tides",
+   "sky": "green_dawn",
+   "soundBed": "surf_wash"
+  },
+  "jobs": [
+   {
+    "anchor": false,
+    "completionFlag": "HX01_POWER_RESTORED",
+    "jobId": "job_restore_power",
+    "restores": "util:power",
+    "reward": [
+     {
+      "amount": 80,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "util_power_panel",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": 2,
+      "itemId": "parts",
+      "verb": "Collect"
+     },
+     {
+      "count": 2,
+      "itemId": "parts",
+      "socketId": "util:power:socket",
+      "verb": "Deliver"
+     }
+    ],
+    "title": "Restore the power power plant"
+   },
+   {
+    "anchor": false,
+    "completionFlag": "HX01_WATER_RESTORED",
+    "jobId": "job_restore_water",
+    "restores": "util:water",
+    "reward": [
+     {
+      "amount": 120,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "util_water_panel",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": 4,
+      "itemId": "parts",
+      "verb": "Collect"
+     },
+     {
+      "count": 4,
+      "itemId": "parts",
+      "socketId": "util:water:socket",
+      "verb": "Deliver"
+     }
+    ],
+    "title": "Restore the water pump station"
+   },
+   {
+    "anchor": false,
+    "completionFlag": "HX01_NEST_CLEARED",
+    "jobId": "job_clear_R09",
+    "reward": [
+     {
+      "amount": 50,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "count": 5,
+      "verb": "DisableDrones"
+     }
+    ],
+    "title": "Clear the nest in R09"
+   }
+  ],
+  "raw": {
+   "byCode": {
+    "clue_shortage": 3,
+    "dependency_cycle": 1,
+    "footprint_overlap": 11,
+    "product_dead_end": 6,
+    "route_clearance": 1,
+    "route_through_footprint": 25,
+    "swept_collision": 6
+   },
+   "bySeverity": {
+    "fail": 47,
+    "info": 6
+   },
+   "verdict": "fail"
+  },
+  "repairs": 45,
+  "saveRoundTrip": true,
+  "seed": 65,
+  "sim": {
+   "eventRing": 64,
+   "eventsLogged": 182,
+   "immediateVisibleChanges": [
+    "Kanee Ward: fabricator back at work",
+    "Kanee Ward: hydro grower back at work",
+    "Kanee Ward: smelter back at work",
+    "Morka Works: fabricator back at work",
+    "Morka Works: smelter back at work",
+    "Qika Row: fabricator back at work"
+   ],
+   "opsLongAbsence": 3010,
+   "opsPerDayDaily": 43.0,
+   "returnVisitDiff": [
+    "Kanee Ward: more people (169 -> 221)",
+    "Morka Works: more people (147 -> 198)",
+    "Qika Row: fewer people (63 -> 22)",
+    "util:water: online -> broken",
+    "news: rationing at Qika Row (day 428)",
+    "news: rationing at Kanee Ward (day 429)",
+    "news: rationing at Qika Row (day 429)"
+   ]
+  },
+  "timingMs": {
+   "generateValidateRepair": 170.7,
+   "simulate": 7.0
+  },
+  "worldId": "HX01"
+ },
+ {
+  "allFinalFindings": [],
+  "archetype": "volcanic_foundry",
+  "canonStatus": "hypothetical",
+  "chapter": 6,
+  "consequences": [
+   {
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:water",
+      "value": "online"
+     }
+    ],
+    "id": "cq:job_restore_water",
+    "trigger": {
+     "flag": "HX02_WATER_RESTORED"
+    },
+    "visibleChanges": [
+     "pump station lit and humming"
+    ]
+   },
+   {
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:signal",
+      "value": "online"
+     }
+    ],
+    "id": "cq:job_restore_signal",
+    "trigger": {
+     "flag": "HX02_SIGNAL_RESTORED"
+    },
+    "visibleChanges": [
+     "Yuzel Landing: dock hand back at work",
+     "relay mast lit and humming"
+    ]
+   }
+  ],
+  "counts": {
+   "agents": 13,
+   "consequences": 2,
+   "discoveries": 5,
+   "encounters": 4,
+   "footprints": 29,
+   "history": 10,
+   "jobs": 3,
+   "regions": 11,
+   "routes": 14,
+   "settlements": 4,
+   "species": 4,
+   "traces": 11,
+   "trade": 7,
+   "utilities": 3
+  },
+  "deterministic": true,
+  "final": {
+   "byCode": {},
+   "bySeverity": {},
+   "verdict": "pass"
+  },
+  "finalFindings": [],
+  "hash": "fd3d1b1bf328a1fa",
+  "identity": {
+   "landmark": "caldera_forge",
+   "palette": "ember_orange",
+   "signatureVerb": "reroute_power",
+   "sky": "ash_red",
+   "soundBed": "geothermal_hiss"
+  },
+  "jobs": [
+   {
+    "anchor": false,
+    "completionFlag": "HX02_WATER_RESTORED",
+    "jobId": "job_restore_water",
+    "restores": "util:water",
+    "reward": [
+     {
+      "amount": 80,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "util_water_panel",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": 2,
+      "itemId": "parts",
+      "verb": "Collect"
+     },
+     {
+      "count": 2,
+      "itemId": "parts",
+      "socketId": "util:water:socket",
+      "verb": "Deliver"
+     }
+    ],
+    "title": "Restore the water pump station"
+   },
+   {
+    "anchor": false,
+    "completionFlag": "HX02_SIGNAL_RESTORED",
+    "jobId": "job_restore_signal",
+    "restores": "util:signal",
+    "reward": [
+     {
+      "amount": 120,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "util_signal_panel",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": 4,
+      "itemId": "parts",
+      "verb": "Collect"
+     },
+     {
+      "count": 4,
+      "itemId": "parts",
+      "socketId": "util:signal:socket",
+      "verb": "Deliver"
+     }
+    ],
+    "title": "Restore the signal relay mast"
+   },
+   {
+    "anchor": false,
+    "completionFlag": "HX02_NEST_CLEARED",
+    "jobId": "job_clear_R10",
+    "reward": [
+     {
+      "amount": 50,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "count": 3,
+      "verb": "DisableDrones"
+     }
+    ],
+    "title": "Clear the nest in R10"
+   }
+  ],
+  "raw": {
+   "byCode": {
+    "clue_shortage": 2,
+    "footprint_overlap": 4,
+    "landmark_not_visible": 1,
+    "moving_conflict": 7,
+    "route_through_footprint": 36,
+    "swept_collision": 17
+   },
+   "bySeverity": {
+    "fail": 66,
+    "warn": 1
+   },
+   "verdict": "fail"
+  },
+  "repairs": 57,
+  "saveRoundTrip": true,
+  "seed": 65,
+  "sim": {
+   "eventRing": 64,
+   "eventsLogged": 208,
+   "immediateVisibleChanges": [
+    "pump station lit and humming",
+    "Yuzel Landing: dock hand back at work",
+    "relay mast lit and humming"
+   ],
+   "opsLongAbsence": 3780,
+   "opsPerDayDaily": 54.0,
+   "returnVisitDiff": [
+    "Yuzel Landing: steady -> struggling (shutters down, fewer lamps lit)",
+    "Yuzel Landing: fewer people (199 -> 49)",
+    "Pelven Ward: thriving -> struggling (shutters down, fewer lamps lit)",
+    "Pelven Ward: fewer people (132 -> 30)",
+    "Drasul Works: more people (64 -> 118)",
+    "Morka Works: thriving -> struggling (shutters down, fewer lamps lit)",
+    "Morka Works: fewer people (126 -> 29)",
+    "util:signal: online -> broken"
+   ]
+  },
+  "timingMs": {
+   "generateValidateRepair": 615.2,
+   "simulate": 10.9
+  },
+  "worldId": "HX02"
+ },
+ {
+  "allFinalFindings": [
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:R04",
+     "metal"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:R09",
+     "metal"
+    ],
+    "threshold": {}
+   }
+  ],
+  "archetype": "ice_shelf",
+  "canonStatus": "hypothetical",
+  "chapter": 8,
+  "consequences": [
+   {
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:water",
+      "value": "online"
+     }
+    ],
+    "id": "cq:job_restore_water",
+    "trigger": {
+     "flag": "HX03_WATER_RESTORED"
+    },
+    "visibleChanges": [
+     "pump station lit and humming"
+    ]
+   }
+  ],
+  "counts": {
+   "agents": 3,
+   "consequences": 1,
+   "discoveries": 5,
+   "encounters": 6,
+   "footprints": 14,
+   "history": 6,
+   "jobs": 2,
+   "regions": 10,
+   "routes": 13,
+   "settlements": 2,
+   "species": 4,
+   "traces": 5,
+   "trade": 0,
+   "utilities": 2
+  },
+  "deterministic": true,
+  "final": {
+   "byCode": {
+    "product_dead_end": 2
+   },
+   "bySeverity": {
+    "info": 2
+   },
+   "verdict": "pass"
+  },
+  "finalFindings": [],
+  "hash": "25d0270591a0ba55",
+  "identity": {
+   "landmark": "ice_cathedral",
+   "palette": "frost_cyan",
+   "signatureVerb": "map_echoes",
+   "sky": "aurora_sheet",
+   "soundBed": "ice_groan"
+  },
+  "jobs": [
+   {
+    "anchor": false,
+    "completionFlag": "HX03_WATER_RESTORED",
+    "jobId": "job_restore_water",
+    "restores": "util:water",
+    "reward": [
+     {
+      "amount": 80,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "util_water_panel",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": 2,
+      "itemId": "parts",
+      "verb": "Collect"
+     },
+     {
+      "count": 2,
+      "itemId": "parts",
+      "socketId": "util:water:socket",
+      "verb": "Deliver"
+     }
+    ],
+    "title": "Restore the water pump station"
+   },
+   {
+    "anchor": false,
+    "completionFlag": "HX03_NEST_CLEARED",
+    "jobId": "job_clear_R02",
+    "reward": [
+     {
+      "amount": 50,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "count": 2,
+      "verb": "DisableDrones"
+     }
+    ],
+    "title": "Clear the nest in R02"
+   }
+  ],
+  "raw": {
+   "byCode": {
+    "clue_shortage": 2,
+    "footprint_overlap": 4,
+    "product_dead_end": 2,
+    "route_through_footprint": 23,
+    "swept_collision": 1
+   },
+   "bySeverity": {
+    "fail": 30,
+    "info": 2
+   },
+   "verdict": "fail"
+  },
+  "repairs": 30,
+  "saveRoundTrip": true,
+  "seed": 65,
+  "sim": {
+   "eventRing": 26,
+   "eventsLogged": 26,
+   "immediateVisibleChanges": [
+    "pump station lit and humming"
+   ],
+   "opsLongAbsence": 1890,
+   "opsPerDayDaily": 27.0,
+   "returnVisitDiff": [
+    "Zannee Reach: more people (215 -> 398)",
+    "Reevey Works: more people (124 -> 234)",
+    "util:water: online -> broken",
+    "news: market day at Reevey Works (day 416)",
+    "news: market day at Zannee Reach (day 422)",
+    "news: market day at Reevey Works (day 422)"
+   ]
+  },
+  "timingMs": {
+   "generateValidateRepair": 89.3,
+   "simulate": 4.2
+  },
+  "worldId": "HX03"
+ },
+ {
+  "allFinalFindings": [
+   {
+    "anchored": false,
+    "code": "item_off_walkable",
+    "measured": {
+     "pos": [
+      -43.3,
+      12.3
+     ]
+    },
+    "note": "not inside any district, region or corridor this layout knows; walkable only if other terrain covers it",
+    "severity": "info",
+    "subjects": [
+     "cache:parts0"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": true,
+    "code": "item_off_walkable",
+    "measured": {
+     "pos": [
+      151.6,
+      87.5
+     ]
+    },
+    "note": "not inside any district, region or corridor this layout knows; walkable only if other terrain covers it",
+    "severity": "info",
+    "subjects": [
+     "collectible:artifact_half_b"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": true,
+    "code": "item_off_walkable",
+    "measured": {
+     "pos": [
+      148.4,
+      84.6
+     ]
+    },
+    "note": "not inside any district, region or corridor this layout knows; walkable only if other terrain covers it",
+    "severity": "info",
+    "subjects": [
+     "collectible:waker_log_flats"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:CanalRow",
+     "glass"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:Market",
+     "glass"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:Plaza",
+     "glass"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:Shipyard",
+     "glass"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 7.78
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:CanalRow-Dispatch",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 8.4
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:CanalRow-Dispatch",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 6.5
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Colonnade-CanalRow",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 3.5
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Colonnade-CanalRow",
+     "landmark:ColonnadeArch"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 9.47
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Dispatch-Market",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 6.99
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-CanalRow",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 4.51
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Colonnade",
+     "landmark:ColonnadeArch"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 12.17
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Colonnade",
+     "landmark:GardenTower"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 12.52
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Market",
+     "landmark:OligarchTower"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 11.74
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Quay-Shipyard",
+     "landmark:Crane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 4.87
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Quay-Shipyard",
+     "landmark:QuayCrane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 1.49
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 9.49
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "hero:ShipyardOffice"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 1.24
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "landmark:Crane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   }
+  ],
+  "archetype": "flooded_city",
+  "canonStatus": "canon_reference",
+  "chapter": 1,
+  "consequences": [
+   {
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:power",
+      "value": "online"
+     }
+    ],
+    "id": "cq:job_restore_power",
+    "proposal": true,
+    "trigger": {
+     "flag": "W001_POWER_RESTORED"
+    },
+    "visibleChanges": [
+     "Market quarter (proposal): fabricator back at work",
+     "Shipyard crews (proposal): fabricator back at work",
+     "Shipyard crews (proposal): hydro grower back at work",
+     "Canal Row scavengers (proposal): fabricator back at work",
+     "Canal Row scavengers (proposal): hydro grower back at work",
+     "Plaza residents (proposal): hydro grower back at work",
+     "power plant lit and humming"
+    ]
+   },
+   {
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:water",
+      "value": "online"
+     }
+    ],
+    "id": "cq:job_restore_water",
+    "proposal": true,
+    "trigger": {
+     "flag": "W001_WATER_RESTORED"
+    },
+    "visibleChanges": [
+     "Market quarter (proposal): pump keeper back at work",
+     "Shipyard crews (proposal): pump keeper back at work",
+     "Canal Row scavengers (proposal): pump keeper back at work",
+     "Plaza residents (proposal): pump keeper back at work",
+     "pump station lit and humming"
+    ]
+   },
+   {
+    "anchor": false,
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:signal_relay",
+      "value": "online"
+     }
+    ],
+    "id": "cq:util:signal_relay:toxiccity_complete",
+    "proposal": true,
+    "trigger": {
+     "flag": "toxiccity_complete"
+    },
+    "visibleChanges": [
+     "Market quarter (proposal): dock hand back at work",
+     "util:signal_relay online"
+    ]
+   }
+  ],
+  "counts": {
+   "agents": 10,
+   "consequences": 3,
+   "discoveries": 3,
+   "encounters": 8,
+   "footprints": 33,
+   "history": 6,
+   "jobs": 3,
+   "regions": 7,
+   "routes": 8,
+   "settlements": 4,
+   "species": 6,
+   "traces": 5,
+   "trade": 4,
+   "utilities": 3
+  },
+  "deterministic": true,
+  "final": {
+   "byCode": {
+    "item_off_walkable": 3,
+    "product_dead_end": 4,
+    "route_through_footprint": 14
+   },
+   "bySeverity": {
+    "fail": 14,
+    "info": 7
+   },
+   "verdict": "fail"
+  },
+  "finalFindings": [
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 7.78
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:CanalRow-Dispatch",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 8.4
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:CanalRow-Dispatch",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 6.5
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Colonnade-CanalRow",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 3.5
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Colonnade-CanalRow",
+     "landmark:ColonnadeArch"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 9.47
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Dispatch-Market",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 6.99
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-CanalRow",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 4.51
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Colonnade",
+     "landmark:ColonnadeArch"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 12.17
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Colonnade",
+     "landmark:GardenTower"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 12.52
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Market",
+     "landmark:OligarchTower"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 11.74
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Quay-Shipyard",
+     "landmark:Crane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 4.87
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Quay-Shipyard",
+     "landmark:QuayCrane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 1.49
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 9.49
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "hero:ShipyardOffice"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 1.24
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "landmark:Crane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   }
+  ],
+  "hash": "b8c17271f709c9f6",
+  "identity": {
+   "landmark": "glass_towers",
+   "palette": "rust_green",
+   "signatureVerb": "reseat_relay",
+   "sky": "sodium_haze",
+   "soundBed": "industrial_drip"
+  },
+  "jobs": [
+   {
+    "anchor": true,
+    "completionFlag": "toxiccity_complete",
+    "jobId": "ToxicCity_Contract",
+    "reward": [
+     {
+      "amount": 100,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "dispatch_inside",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": 5,
+      "verb": "DisableDrones"
+     },
+     {
+      "markerId": "relay_node",
+      "verb": "GoToMarker"
+     },
+     {
+      "markerId": "shipyard_office",
+      "verb": "GoToMarker"
+     }
+    ],
+    "title": "README \u00a711 contract (WorldPack asset is the runtime truth)"
+   },
+   {
+    "anchor": false,
+    "completionFlag": "W001_POWER_RESTORED",
+    "jobId": "job_restore_power",
+    "proposal": true,
+    "restores": "util:power",
+    "reward": [
+     {
+      "amount": 80,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "util_power_panel",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": 2,
+      "itemId": "parts",
+      "verb": "Collect"
+     },
+     {
+      "count": 2,
+      "itemId": "parts",
+      "socketId": "util:power:socket",
+      "verb": "Deliver"
+     }
+    ],
+    "title": "Restore the power power plant"
+   },
+   {
+    "anchor": false,
+    "completionFlag": "W001_WATER_RESTORED",
+    "jobId": "job_restore_water",
+    "proposal": true,
+    "restores": "util:water",
+    "reward": [
+     {
+      "amount": 120,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "util_water_panel",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": 4,
+      "itemId": "parts",
+      "verb": "Collect"
+     },
+     {
+      "count": 4,
+      "itemId": "parts",
+      "socketId": "util:water:socket",
+      "verb": "Deliver"
+     }
+    ],
+    "title": "Restore the water pump station"
+   }
+  ],
+  "raw": {
+   "byCode": {
+    "clue_shortage": 1,
+    "dependency_cycle": 1,
+    "footprint_overlap": 14,
+    "item_off_walkable": 3,
+    "moving_conflict": 1,
+    "product_dead_end": 4,
+    "route_through_footprint": 39,
+    "swept_collision": 10
+   },
+   "bySeverity": {
+    "fail": 66,
+    "info": 7
+   },
+   "verdict": "fail"
+  },
+  "repairs": 49,
+  "saveRoundTrip": true,
+  "seed": 65,
+  "sim": {
+   "eventRing": 64,
+   "eventsLogged": 226,
+   "immediateVisibleChanges": [
+    "Market quarter (proposal): fabricator back at work",
+    "Shipyard crews (proposal): fabricator back at work",
+    "Shipyard crews (proposal): hydro grower back at work",
+    "Canal Row scavengers (proposal): fabricator back at work",
+    "Canal Row scavengers (proposal): hydro grower back at work",
+    "Plaza residents (proposal): hydro grower back at work"
+   ],
+   "opsLongAbsence": 3640,
+   "opsPerDayDaily": 52.0,
+   "returnVisitDiff": [
+    "Canal Row scavengers (proposal): fewer people (65 -> 23)",
+    "Market quarter (proposal): more people (174 -> 228)",
+    "Plaza residents (proposal): more people (145 -> 203)",
+    "Shipyard crews (proposal): fewer people (106 -> 18)",
+    "util:water: online -> broken",
+    "news: rationing at Canal Row scavengers (proposal) (day 429)",
+    "news: families leave at Market quarter (proposal) (day 429)",
+    "news: rationing at Plaza residents (proposal) (day 429)"
+   ]
+  },
+  "timingMs": {
+   "generateValidateRepair": 116.4,
+   "simulate": 9.5
+  },
+  "worldId": "W001"
+ },
+ {
+  "allFinalFindings": [
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:PumpFloor",
+     "mineral"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": false,
+    "code": "product_dead_end",
+    "measured": {},
+    "note": "made here but nobody uses or buys it",
+    "severity": "info",
+    "subjects": [
+     "set:PumpFloor",
+     "scrap"
+    ],
+    "threshold": {}
+   }
+  ],
+  "archetype": "underground_works",
+  "canonStatus": "canon_reference",
+  "chapter": 1,
+  "consequences": [
+   {
+    "anchor": false,
+    "effects": [
+     {
+      "field": "status",
+      "op": "set",
+      "target": "util:cistern_pumps",
+      "value": "online"
+     }
+    ],
+    "id": "cq:util:cistern_pumps:W002_COMPLETE",
+    "proposal": true,
+    "trigger": {
+     "flag": "W002_COMPLETE"
+    },
+    "visibleChanges": [
+     "Pump crew camp (proposal): pump keeper back at work",
+     "util:cistern_pumps online"
+    ]
+   },
+   {
+    "effects": [
+     {
+      "field": "import:water",
+      "op": "add",
+      "target": "universe:W001",
+      "value": 6.0
+     }
+    ],
+    "id": "cq:link:cistern_to_toxic_venice",
+    "proposal": true,
+    "trigger": {
+     "flag": "W002_COMPLETE"
+    },
+    "visibleChanges": [
+     "PROPOSAL: canal-side taps run again in Toxic Venice (README \u00a72: the pumps feed Toxic City)"
+    ]
+   }
+  ],
+  "counts": {
+   "agents": 2,
+   "consequences": 2,
+   "discoveries": 4,
+   "encounters": 2,
+   "footprints": 10,
+   "history": 8,
+   "jobs": 2,
+   "regions": 8,
+   "routes": 13,
+   "settlements": 1,
+   "species": 1,
+   "traces": 7,
+   "trade": 0,
+   "utilities": 2
+  },
+  "deterministic": true,
+  "final": {
+   "byCode": {
+    "product_dead_end": 2
+   },
+   "bySeverity": {
+    "info": 2
+   },
+   "verdict": "pass"
+  },
+  "finalFindings": [],
+  "hash": "5eba69d06ba5d9b8",
+  "identity": {
+   "landmark": "light_shaft",
+   "palette": "ink_blue",
+   "signatureVerb": "restart_pumps",
+   "sky": "cavern_glow",
+   "soundBed": "cave_echo"
+  },
+  "jobs": [
+   {
+    "anchor": true,
+    "completionFlag": "W002_COMPLETE",
+    "jobId": "W002_Contract",
+    "reward": [
+     {
+      "amount": null,
+      "resourceId": "credits"
+     },
+     {
+      "amount": null,
+      "resourceId": "mineral"
+     }
+    ],
+    "steps": [
+     {
+      "markerId": "pump_floor",
+      "verb": "GoToMarker"
+     },
+     {
+      "count": null,
+      "verb": "DisableDrones"
+     },
+     {
+      "count": null,
+      "itemId": "mineral",
+      "verb": "Collect"
+     },
+     {
+      "markerId": "cistern_control",
+      "verb": "GoToMarker"
+     }
+    ],
+    "title": "README \u00a711 beats (counts not given in README)"
+   },
+   {
+    "anchor": false,
+    "completionFlag": "W002_NEST_CLEARED",
+    "jobId": "job_clear_ShaftMouth",
+    "proposal": true,
+    "reward": [
+     {
+      "amount": 50,
+      "resourceId": "credits"
+     }
+    ],
+    "steps": [
+     {
+      "count": 5,
+      "verb": "DisableDrones"
+     }
+    ],
+    "title": "Clear the nest in ShaftMouth"
+   }
+  ],
+  "raw": {
+   "byCode": {
+    "clue_shortage": 2,
+    "footprint_overlap": 6,
+    "hostile_near_spawn": 1,
+    "impossible_dependency": 1,
+    "product_dead_end": 2,
+    "route_crosses_hazard_unrailed": 4,
+    "route_through_footprint": 28,
+    "swept_collision": 2
+   },
+   "bySeverity": {
+    "fail": 40,
+    "info": 2,
+    "warn": 4
+   },
+   "verdict": "fail"
+  },
+  "repairs": 43,
+  "saveRoundTrip": true,
+  "seed": 65,
+  "sim": {
+   "eventRing": 63,
+   "eventsLogged": 63,
+   "immediateVisibleChanges": [],
+   "opsLongAbsence": 980,
+   "opsPerDayDaily": 14.0,
+   "returnVisitDiff": [
+    "Pump crew camp (proposal): fewer people (114 -> 49)",
+    "news: families leave at Pump crew camp (proposal) (day 424)",
+    "news: families leave at Pump crew camp (proposal) (day 427)",
+    "news: rationing at Pump crew camp (proposal) (day 429)"
+   ]
+  },
+  "timingMs": {
+   "generateValidateRepair": 85.8,
+   "simulate": 3.0
+  },
+  "worldId": "W002"
+ }
+]

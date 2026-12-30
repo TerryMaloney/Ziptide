@@ -1,0 +1,24 @@
+{
+ "schema": "ziptide.world_spec/1",
+ "worldId": "HX02",
+ "name": "Cinder Orchard (HYPOTHETICAL)",
+ "canonStatus": "hypothetical",
+ "about": "Not canon. Terraced orchards on geothermal vents; the foundry's power feeds the growers, so one repair restarts both.",
+ "chapter": 6,
+ "archetype": "volcanic_foundry",
+ "size": 11,
+ "historyDepth": 5,
+ "abilities": [
+  "walk",
+  "bridge",
+  "climb",
+  "zipline"
+ ],
+ "identity": {
+  "landmark": "caldera_forge",
+  "sky": "ash_red",
+  "palette": "ember_orange",
+  "soundBed": "geothermal_hiss",
+  "signatureVerb": "reroute_power"
+ }
+}

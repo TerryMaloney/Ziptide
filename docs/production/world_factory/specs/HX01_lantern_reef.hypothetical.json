@@ -1,0 +1,23 @@
+{
+ "schema": "ziptide.world_spec/1",
+ "worldId": "HX01",
+ "name": "Lantern Reef (HYPOTHETICAL)",
+ "canonStatus": "hypothetical",
+ "about": "Not canon. A tidal platform world: drifting light-creatures, a reef economy that rises and falls with power to the tide gates.",
+ "chapter": 4,
+ "archetype": "ocean_platforms",
+ "size": 12,
+ "historyDepth": 4,
+ "abilities": [
+  "walk",
+  "bridge",
+  "climb"
+ ],
+ "identity": {
+  "landmark": "lantern_rig",
+  "sky": "green_dawn",
+  "palette": "coral_pink",
+  "soundBed": "surf_wash",
+  "signatureVerb": "steer_tides"
+ }
+}
