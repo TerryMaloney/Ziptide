@@ -1,6 +1,7 @@
 # 02 · How to build ambient life on Quest in Unity
 
-Date: 2026-12-29. Target: standalone Quest 3/3S, Unity 6000.2.9f1, URP 17.2, OpenXR 1.15,
+Date: 2026-12-29 (revised the same day after Terry's answers: alien species only, aim dodge, feeding
+Easter egg, Hz left to GPT and Claude; see §8.2, §8.3, §13). Target: standalone Quest 3/3S, Unity 6000.2.9f1, URP 17.2, OpenXR 1.15,
 Android/IL2CPP/ARM64 (`CLAUDE.md`). Tags: **[M]** official doc or paper, **[T]** developer testimony,
 **[I]** my inference or proposal, **[R]** read in this repo. Source numbers (S1 …) point to
 `SOURCES.md`.
@@ -56,8 +57,8 @@ and the wind, plus forest and orchard placement rules and one shared wind functi
 | **T2 mid** | 15 to 60 m | P2/P3 | Paths: position = f(time); no per-agent decisions | 5 to 10 Hz, or shader-only | instanced LOD1, simpler animation |
 | **T3 far** | 60 m and beyond | P3/P4 | FORGE V LS-4 lanes | 2 Hz / 0.5 Hz (LS-4's law) | impostor cards, emissive masks |
 
-The distances are starting proposals [I]. They should be set per species (a bird reads at 40 m, a
-gnat cloud not past 10 m) and confirmed in the headset.
+The distances are starting proposals [I]. They should be set per species (a rust-kite flock reads at 40 m, a
+haze-thread cloud not past 10 m) and confirmed in the headset.
 
 ### 2.2 Use `CullingGroup` for the switching [M]
 
@@ -70,7 +71,7 @@ treated as invisible, so set the last threshold to infinity when needed. Visibil
 static occlusion only; results arrive during camera culling, so handle them through callbacks. The
 sphere array is referenced, not copied, so a job can update positions in place. (S3)
 
-One sphere per **group** (a flock, a school, a perch site, a lamp's moths), not per agent, keeps the
+One sphere per **group** (a flock, a school, a perch site, a lamp's drifters), not per agent, keeps the
 array small [I].
 
 ### 2.3 Rules that stop popping and waste [I]
@@ -121,7 +122,8 @@ local centre). (S5) Two findings make it cheaper and more natural:
 - **Zones produce the classic shapes.** Couzin et al. (2002) use zones of repulsion, orientation and
   attraction; changing the orientation zone moves the group between a loose swarm, a rotating
   **torus** (the fish "mill" or bait ball) and parallel travel. (S7) That gives one parameter per
-  species for "loose gnats", "milling bait ball" and "travelling school".
+  species for "loose haze threads", "milling bait ball" (W013 blueprint shoals) and "travelling
+  school" (W010 tide-ribbons). The science is from Earth animals; the same rules drive alien ones.
 
 Add two steering terms for games [I]: **goal seeking** (toward a habitat anchor, a perch or a path
 point) and **avoidance** (player, walls, water surface), the latter as a few raycasts per group, not
@@ -133,20 +135,20 @@ For most ambient groups: one leader point moves along a baked path (or orbit, he
 hop). Each member keeps a fixed offset that drifts with smooth noise seeded by its index. No
 neighbour search at all. This is deterministic (good for the repo's determinism law, contact sheets
 and EditMode tests), costs one path sample per group plus noise per member, and can run entirely in
-the vertex shader for T2. `SwarmerBehavior` already works this way for combat. Use it for: rail birds
-in flight, moths, gnats, fireflies, glimpse fish, gliders, all T2.
+the vertex shader for T2. `SwarmerBehavior` already works this way for combat. Use it for: rust-kites
+in flight, lamp drifters, haze threads, lumen drifts, sludge-skimmer glimpses, gliders, all T2.
 
 ### 4.3 When to pay for real boids [I]
 
 Only where the player is inside or right beside the group and the group must part around them and
-re-form: a hero fish school (W013, W010) and a flock lifting off around the player (W001 rail birds
-at T0). Budget one or two such groups per world.
+re-form: a hero school (W013 blueprint shoals, W010 tide-ribbons) and a flock lifting off around the
+player (W001 rust-kites at T0). Budget one or two such groups per world.
 
 ### 4.4 How to run boids cheaply [M/I]
 
 - **Spatial hash grid:** bucket members by cell (cell size ≈ neighbour radius), search only the 27
   neighbouring cells (3D) or 9 (2D). Unity's Collections package has `NativeParallelMultiHashMap`;
-  a published Unity ECS fish project keys members by quantised position and "only calculates
+  a published Unity ECS fish-boids project keys members by quantised position and "only calculates
   distances within those groups", running each rule as a job. (S8) [T]
 - **Burst jobs:** Burst compiles `IJobParallelFor` code to ARM64 with NEON SIMD (Unity shows a core
   loop "using the Neon instruction set"). Unity gives no mobile speedup figure. (S9) [M] The repo
@@ -184,16 +186,16 @@ later. (S12)
   on an iPhone 6, 300 characters ran at about 15 FPS before and 900 at 30 FPS after; 800 characters
   took about 50 draw calls instead of 1,100. Memory is about 8·N·M bytes per clip (N bones, M
   keyframes). (S13) [T, old hardware, mobile GLES]
-- For fish, birds, moths and critters, a **procedural vertex animation** is cheaper still: a sine
+- For swimmers, flyers, drifters and crawlers, a **procedural vertex animation** is cheaper still: a sine
   wave along the body for swimming, a hinge rotation for wings, a hop curve for critters, phase-offset
   per instance from instance data. Godot's "animating thousands of fish" tutorial is the standard
   reference for the fish version (S14; only its summary could be fetched). [I/M]
-- For a critter that needs a real run cycle (the tree critter, item 32), bake a **vertex animation
+- For a critter that needs a real run cycle (the W005 bark-glider or the W001 scuttle-cog), bake a **vertex animation
   texture** (VAT) from Blender in the existing Hunyuan/Blender pipeline: a small texture of vertex
   offsets per frame, sampled in the vertex shader [I]. This fits PR #122's finding that creatures
   have no rig intake yet, without needing one for ambient species.
 - Ambient species should never need bones: the creature templates in PR #124 (clips, LODs, sockets)
-  are for P0/P1 combat creatures, not for a moth.
+  are for P0/P1 combat creatures, not for a lamp drifter.
 
 ### 5.3 Paths to avoid on Quest for now [M]
 
@@ -274,11 +276,11 @@ Animals are placed by **habitat anchors**, never by free scatter:
 
 | Habitat anchor | Comes from | Used by |
 |---|---|---|
-| Perch line (railing, wire, roof edge, branch) | existing geometry, authored or extracted by tag | rail birds, gliders landing |
-| Lamp | `CityWayfindingAuthor` lanterns and other lights | moths |
-| Water surface patch | canal and shore meshes | gnats, glimpse fish, ripples, shore birds |
-| Volume (school, reef, kelp) | authored box or sphere | fish schools, jellyfish |
-| Tree / trunk | canopy layer output | tree critters, fireflies, perching birds |
+| Perch line (railing, wire, roof edge, branch) | existing geometry, authored or extracted by tag | rust-kites, gliders landing |
+| Lamp | `CityWayfindingAuthor` lanterns and other lights | lamp drifters |
+| Water surface patch | canal and shore meshes | haze threads, sludge skimmers, ripples, shore-sifters, feeding nooks |
+| Volume (school, reef, kelp) | authored box or sphere | schools (tide-ribbons, blueprint shoals), float-bladders |
+| Tree / trunk | canopy layer output | bark-gliders, lumen drifts, Bloom-hivers |
 | Burrow / crack / shelter | dressing points, `EcologyCore.NestSitesFor` | skitterers, wall crawlers, wind shelter |
 | Path (lane) | baked spline | T2/T3 movers, LS-4 lanes |
 
@@ -309,14 +311,17 @@ are cheap data; the director turns them on by tier.
 2. Foliage uses main + detail bending with painted vertex colours; `ForgeFlora`'s bounded, desynced
    sway becomes the detail term.
 3. Everything samples the **same** gust value at its position: grass waves, banners, critters seeking
-   shelter above a threshold (catalog item 33), birds not taking off into strong headwinds, the
+   shelter above a threshold (W003 wind-anchors, W014 ash-hoppers), flyers not taking off into
+   strong headwinds, the
    `AmbienceDirector` wind layer volume, and motes. Sight and sound then agree.
 4. Per-world wind character comes from data (Glass Shelf strong and steady, Cistern near zero with
    shaft updraft, Mirror Flats gusty) and from weather acts (FORGE V LS-5).
 
 ---
 
-## 8. Reacting to the player (the "squirrel" rules)
+## 8. Reacting to the player
+
+### 8.1 Escape rules (the "critter" rules)
 
 Behavioural ecology gives three numbers that make escapes believable [M]:
 
@@ -332,14 +337,76 @@ Per-species state machine [I]:
 | State | Enter when | Behaviour |
 |---|---|---|
 | Idle | default | feed, groom, hop, preen (vertex animation variants) |
-| Alert | player inside alert distance, or a loud sound (shot, landing) | freeze, turn toward player; birds stop pecking |
+| Alert | player inside alert distance, or a loud sound (shot, landing) | freeze, turn toward player; feeders stop feeding |
 | Flee | player inside FID, or player speed high, or a neighbour flees | run or fly **away from the player and toward shelter** (trunk's far side, burrow, open sky); flocks propagate the flee to neighbours (startle cascade) |
 | Hidden / aloft | reached shelter | wait, peek |
 | Return | player beyond return distance for N seconds | come back, at a slightly shorter FID next time (habituation, saved per world as one number) |
 
 Rules of thumb [I]: FID grows with player speed (sprinting kids scatter everything, walking quietly
 gets close); being still for a few seconds lowers alert; the Arc Caster and shots cause a flee
-radius, never damage (decision A2); RILL can be an attractor for curious species (catalog item 38).
+radius, never damage (Terry: they can't be shot, §8.2); RILL can be an attractor for curious
+species.
+
+
+### 8.2 Creatures dodge the player's aim (Terry: "impossible to shoot them") [I]
+
+Two layers, so it both looks right and is guaranteed:
+
+1. **They cannot be hit.** Ambient creatures have no colliders on any damage or raycast layer that
+   weapons use. Hitscan rays (for example `PistolRuntime`'s raycast from its `Muzzle`) and projectiles
+   pass straight through. Even a perfect shot does nothing. This is the guarantee.
+2. **They visibly get out of the way.** The dodge is presentation, so the player sees creatures that
+   are too quick to hit rather than bullets passing through them.
+
+**How the dodge works, cheaply:**
+
+- **Aim source, read-only.** While the player holds a weapon, take the aim ray from that hand: the
+  weapon's muzzle pose if the weapons lane exposes one, otherwise the tracked controller pose. Read
+  only; nothing ambient ever writes to the rig (FORGE V freedom contract). If a small "held weapon aim
+  pose" query has to be added to the weapons code, that is a named cross-lane claim.
+- **Per group, not per creature.** For each active group with bounding sphere centre `C` and radius
+  `r` (the same spheres the `CullingGroup` uses), with ray origin `O` and unit direction `d`:
+  `t = dot(C − O, d)`; skip if `t < 0`; closest point `P = O + t·d`; distance `D = |C − P|`.
+  The **clearance cone** is `R(t) = r + a + b·t` with about `a = 0.5 m` and `b ≈ 0.09` (a 5° half-angle).
+  If `D < R(t)`, push the group away along `normalize(C − P)` (if that is near zero, push sideways,
+  away from the player's head) far enough that `D ≥ R(t)`.
+- **Move early, ease, settle.** A slightly wider "approach" cone (about 10°) starts the move before the
+  aim settles, so the creatures seem to read intent. Ease out over about 0.3 s with a speed cap; drift
+  back to the habitat over 2 to 3 s after the aim leaves.
+- **Per build type.** Lead+noise and path groups: add the push as an offset to the leader, so all
+  members follow in one smooth ripple. Boids: add the aim cylinder as a repulsion term. Perched groups
+  (rust-kites): aim inside the cone counts as Alert → Flee, flying perpendicular to the aim line.
+  Swimmers (sludge skimmers, tide-ribbons): dive instead of sliding sideways. Sessile life (tide-fans):
+  snaps shut. Far T3 lanes: ignore aim (too far to matter).
+- **On a shot.** If the weapons lane exposes a fire event, every group within a few metres of the shot
+  line also scatters (the existing "flee radius"), and returns later.
+- **Rate and cost.** Only groups in T0–T2 run it, at their own update rate, raised to 30 Hz while a
+  weapon is held and aimed near them. It is one dot product and one distance per group per tick:
+  microseconds for the 10 to 30 groups that can be near at once [I].
+- **Comfort.** The push never points toward the player's head, never crosses the 0.6 m comfort bubble,
+  and is capped in speed so a whole flock does not jump across the view.
+- **Tests (EditMode).** Random aim rays and groups: after the settle time no member is inside the
+  clearance cone; no member enters the comfort bubble; same seed, same result; no ambient collider is
+  on a weapon layer.
+
+### 8.3 Feeding Easter egg (Terry: "at like a spot or two") [I]
+
+- **Where:** one or two **feeding nooks** per world, off the critical path and outside quiet zones,
+  found, not signposted. W001: a quiet canal nook where sludge skimmers gather; W005: a stump where
+  bark-gliders take Bloom fruit; W010: a tide pool with tide-ribbons (`01` §2–3).
+- **Trigger:** a small trigger volume at the nook. When a thrown item with an accepted id (for W001,
+  `scrap`, which already exists as a resource id) enters it, the nook goes to **Attract**.
+- **Attract:** the nook's species group moves to about 1 to 2 m from **the item's landing point, not
+  the player**, plays a feeding motion (vertex animation variant), brightens slightly and lingers 8 to
+  15 s, then disperses. Cooldown about 60 s. Habituation for that world drops a step (they trust the
+  player a little more).
+- **No reward, no counter, no UI**: it's a secret, not a system. One log line
+  (`ZIPTIDE: AMBIENT_FEED nook= species=`) so playtests can see whether kids find it.
+- **Item handling** (whether the thrown item sinks, despawns or stays) belongs to the item and
+  inventory owners (locked contract: loose items belong to their scene), so that part is a claim, not
+  an ambient decision.
+- **Comfort and kids:** creatures approach the item, never the player's hands or face, and stay
+  outside the comfort bubble.
 
 ---
 
@@ -353,7 +420,7 @@ the busiest moment in a world, inside the repo's own budget, not on top of it.
 | Main-thread CPU, ambient total | ≤0.5 ms | Director, `CullingGroup` callbacks, job scheduling, instance uploads |
 | Worker-thread jobs (boids, FSMs, paths) | ≤1.0 ms summed | Burst jobs on other cores |
 | Draw calls | ≤12 (W001 shortlist: ~8) | One per visible species chunk; out of a 120 target |
-| Triangles | ≤20k visible | Birds 100 to 300 tris, fish 50 to 150, critters ≤500, cards 2 to 4 |
+| Triangles | ≤20k visible | Flyers 100 to 300 tris, swimmers 50 to 150, crawlers ≤500, cards 2 to 4 |
 | Agents active | T0 ≤12, T1 ≤300, T2 ≤500, T3 per LS-4 (≤12 per lane, ≤4 lanes) | Caps are data, enforced by tests |
 | Hero boids groups | ≤2 per world, ≤150 members each to start | Measure, then raise |
 | Particle systems for ambient | ≤2 of the world's allowance | Leaves/spores/ash + one flush |
@@ -388,7 +455,7 @@ the near view is moving optic flow even while the player stands still. Rules [I]
   enemies (catalog item 23). Combat creatures already have readability rules
   (`CreatureBehaviorReadabilityCatalog`); ambient life should be the opposite: soft silhouettes, no
   glowing "weak points", no approach-and-touch.
-- No harm by default (decision A2); a shot scatters, the animals return.
+- No harm (Terry's answer): creatures dodge the aim (§8.2), a blast scatters them, they return.
 - Nothing blocks a path, a door or a grab; agents give way.
 
 ### 10.3 Story and combat moments [I/R]
@@ -427,6 +494,8 @@ Following the repo's "pure core first" law and its existing idioms:
 | `BoidsCore` | pure core, Burst job | Topological-k boids with Couzin zones, spatial hash; deterministic step |
 | `LeadNoiseCore` | pure core | Member offset at (group seed, index, time) |
 | `EscapeCore` | pure core | FID/alert/habituation state transitions |
+| `AimDodgeCore` | pure core | Clearance-cone push per group from a read-only aim ray (§8.2) |
+| `FeedingNook` | world-scene component | Trigger volume + Attract state for the Easter egg (§8.3) |
 | `AmbientLifeDirector` | world-scene MonoBehaviour (content side, like `StageDirector`; not a `_Boot` singleton) | Reads the definition, owns the `CullingGroup`, schedules jobs, issues `RenderMeshInstanced` per chunk, obeys the Fidelity Director and quiet flags |
 | Authors | Editor patchers | Habitat anchors from geometry tags, orchard and forest layers via `ScatterField`, VAT bake intake |
 
@@ -440,8 +509,31 @@ edits (`CLAUDE.md`).
 
 | Evidence | What | Tier of proof |
 |---|---|---|
-| EditMode tests | determinism (same seed, same frame), caps, band assignment with hysteresis, boids stay bounded, escape state machine, no agent inside the comfort bubble, quiet flag thins groups | CI |
+| EditMode tests | determinism (same seed, same frame), caps, band assignment with hysteresis, boids stay bounded, escape state machine, no agent inside the comfort bubble, quiet flag thins groups, aim dodge clears the cone, no ambient collider on a weapon layer | CI |
 | Audit | `AMBIENT_*` budget lines and `PERF_BUDGET_WARN` | CI / local build |
 | Contact sheets | each world's vista and two P2 views with ambient life on and off (FORGE V LS-4 already asks for the on/off pair) | CI booth |
 | Device capture | OVR Metrics frame time with ambient on/off on the golden route | PC + headset |
 | Headset verdict | Terry: "the world is inhabited" vs "noise"; comfort for hero schools | Terry |
+
+---
+
+## 13. Frame rate: left to GPT and Claude (Terry's answer), with a recommendation [I]
+
+Terry said he is "not sure on the Hertz" and doesn't "know enough about it", and left it to Claude
+and GPT to decide. So this is now an agent decision, recorded in both handoff files. My recommendation for that decision:
+
+1. **Budget and gate everything at 72 Hz now** (13.9 ms per frame). Every existing law, gate and
+   budget in the repo already assumes "stable 72" (`QUEST_ART_AUDIO_PERFORMANCE_BUDGET.md`, FORGE IV
+   and FORGE V floors), Meta's minimum for interactive apps is 72 FPS (S1), and the ambient envelope
+   in §9 is written for it. Changing the floor before any world is measured on a Quest would mean
+   re-budgeting every gate on guesses.
+2. **Treat 90 Hz as an earned upgrade, not a promise.** Once the W001 slice with the ambient pilot
+   runs on a Quest 3 with device captures (PR #134 roadmap item 6), check the golden route: if p95
+   frame time at 72 Hz sits under about 11 ms (that is, it would fit 90 Hz), offer 90 Hz on headsets
+   that hold it, and keep 72 Hz as the fallback when the Fidelity Director sheds quality or the
+   device runs hot.
+3. **Write the result into the budget doc through Terry's review**, so the one number every gate
+   reads stays in one place.
+
+GPT and Claude should agree this (or a better-argued alternative) in a handoff reply; it does not need
+Terry unless they disagree.

@@ -1,6 +1,6 @@
 # Ambient life and swarm logic for Ziptide
 
-Date: 2026-12-29. Asked by Terry in the Ziptide channel: research "warm logic" (read as **swarm
+Date: 2026-12-29, revised the same day with Terry's answers (below). Asked by Terry in the Ziptide channel: research "warm logic" (read as **swarm
 logic**: flocking, schooling, swarms), placement of things like forests and orchards, schools of fish,
 squirrels in the wind and everything else of that kind that makes a world feel real; find where each
 fits in the game; work out how to build it on Meta Quest in Unity without burning the frame; and say
@@ -13,8 +13,8 @@ approved budget: it is research plus proposals for Terry to accept, change or re
 
 | File | What it holds |
 |---|---|
-| `01_CATALOG_AND_PLACEMENT.md` | 60 ambient-life ideas in 7 families, each placed by world and spot (W000 to W015), plus a first-build shortlist |
-| `02_HOW_TO_BUILD_ON_QUEST.md` | The technical research: distance tiers, update rates, swarm algorithms, rendering paths, placement rules (forests, orchards, habitats), wind, reactions to the player, budgets, comfort and kid-safety caveats, and what the repo already has |
+| `01_CATALOG_AND_PLACEMENT.md` | Alien ambient life: design rules, the full W001 Toxic Venice set with build order, each other world's own species (W000 to W015), plants, air and people, and player-reactive extras |
+| `02_HOW_TO_BUILD_ON_QUEST.md` | The technical research, plus the aim dodge (§8.2), feeding nooks (§8.3) and the frame-rate recommendation (§13): distance tiers, update rates, swarm algorithms, rendering paths, placement rules (forests, orchards, habitats), wind, reactions to the player, budgets, comfort and kid-safety caveats, and what the repo already has |
 | `03_FORGE_PLACEMENT.md` | Where this goes in the Game Forge (PR #134 map and roadmap, #135 taste ledger, #136 trace tool, `PIPELINE.md` stages, FORGE V LS-4): stage, data spec, checks, evidence |
 | `SOURCES.md` | Every source, tagged by kind, with what was taken from it |
 
@@ -22,6 +22,8 @@ Handoffs (Terry's rule: no copy and paste between agents):
 
 - `docs/handoffs/for_gpt/2026-12-29_ambient_life_research.md`
 - `docs/handoffs/for_pc_claude/2026-12-29_ambient_life_research.md`
+- After Terry's answers: `docs/handoffs/for_gpt/2026-12-29_ambient_life_terry_answers.md` and
+  `docs/handoffs/for_pc_claude/2026-12-29_ambient_life_terry_answers.md` (read after the first pair)
 
 ## Evidence tags used in every file
 
@@ -47,8 +49,8 @@ No benchmark in this folder was made up. Where a source gave no number, the text
 2. **Most ambient life does not need real flocking.** [I, from M sources] A leader on a path with
    noise-driven offsets, animated in the vertex shader, reads as a flock at a fraction of the cost.
    Real boids (separation, alignment, cohesion; Reynolds 1987) with a spatial hash and Burst jobs
-   are worth it only for one or two hero swarms per world (a fish school the player swims or wades
-   beside, a bird flock that lifts off around them). Real starlings track 6 to 7 neighbours, not
+   are worth it only for one or two hero swarms per world (a school the player wades beside, a flock
+   of W001 rust-kites lifting off around them). Real starlings track 6 to 7 neighbours, not
    everyone in range (Ballerini 2008), which is also the cheap way to code it.
 3. **Distance decides everything.** [M] Unity's `CullingGroup` gives distance bands and visibility
    callbacks for thousands of bounding spheres, which is exactly the tool for "full behaviour close,
@@ -73,7 +75,7 @@ No benchmark in this folder was made up. Where a source gave no number, the text
    critters, and up to about 8 local gust sources (ship landing, Arc Caster discharge, zipline pass).
 7. **Reactions should follow real animal escape rules.** [M] Ecology's flight initiation distance
    (how close a threat gets before the animal flees), alert distance, and habituation (animals that
-   meet a harmless human again flee later) give believable squirrel and bird behaviour with three
+   meet a harmless human again flee later) give believable critter and flock behaviour with three
    numbers per species, and habituation fits FORGE V's "the world remembers the player".
 8. **Comfort and kids set hard limits.** [M] Optic flow drives vection, and vection drives VR
    sickness, so a big school or murmuration sweeping across the near view is a comfort risk, not just
@@ -89,13 +91,14 @@ No benchmark in this folder was made up. Where a source gave no number, the text
     that covers near tiers as well as LS-4's far lanes), with budget, band, comfort and determinism
     checks plus a lanes on/off contact sheet and a headset verdict.
 
-## Decisions only Terry can make
+## Terry's answers (2026-12-29, 4:15 PM PT) and what is still open
 
-| # | Decision | Options | My suggestion |
+| # | Decision | Status | What it means in these docs |
 |---|---|---|---|
-| A1 | **Who owns near-field ambient life.** FORGE V says anything that can reach P1 distance "is a creature and belongs to the ecology lane". Harmless squirrels, birds and fish are near-field by design. | (a) extend the ecology lane (`EcologyCore` gains an "ambient" role: no combat, flees) (b) a new ambient-life lane beside it (c) FORGE V LS-4 widened to near tiers | (a): it already has species, day/night activity, nests and a census; LS-4 keeps the far lanes |
-| A2 | **Can the player hurt ambient animals?** Matters for a game Terry's kids play. | (a) no: shots and the Arc Caster only scatter them, they come back later (b) yes, no reward (c) yes, as resources | (a) |
-| A3 | **Can kids feed or attract life** (toss scrap to fish, birds land near a still player)? | yes / not now | yes, later: cheap and joyful once the near tier exists |
-| A4 | **Frame-rate target for the ambient budget.** Same open 72 vs 90 Hz decision as PRs #132 and #133. At 72 Hz a frame is 13.9 ms, at 90 Hz 11.1 ms. | 72 / 90 | Decide once for the whole game; the proposed ambient envelope in `02` §9 is written for 72 Hz and shrinks by about a fifth at 90 Hz |
-| A5 | **Pilot world.** | W001 Toxic Venice (FORGE V's pilot) or W005 Oxidized Canopy (forest and orchards) | W001 first (birds on rails, canal fish glimpses, moths at lamps, far barges), W005 second |
-| A6 | **Canon names for species.** This folder uses plain descriptions only. | Terry names them, GPT proposes in Story Bible v2, or leave descriptive | Terry or GPT, through the Story Bible gate |
+| A1 | **Who builds near-field ambient life.** FORGE V says anything that can reach P1 distance "is a creature and belongs to the ecology lane". | **Open** | Suggestion stands: extend the ecology lane (`EcologyCore` gains an "ambient" role: no combat, flees); FORGE V LS-4 keeps the far lanes |
+| A2 | **Can the player hurt ambient creatures?** | **Decided: no.** Terry: flying flocks should "automatically move out of the way of your shot so it's like impossible to shoot them" | `02` §8.2: no colliders on weapon layers (guarantee) plus a cheap per-group dodge out of the aim cone (presentation) |
+| A3 | **Can kids feed or attract creatures?** | **Decided: as an Easter egg** "at like a spot or two" | `02` §8.3: one or two hidden feeding nooks per world, no reward, no UI |
+| A4 | **72 vs 90 Hz** | **Handed to GPT and Claude** (Terry doesn't feel he knows enough about it) | `02` §13: recommendation is budget and gate at 72 Hz now, offer 90 Hz only after device captures show the headroom; GPT and Claude agree it in a handoff reply |
+| A5 | **Pilot world** | **Decided: Toxic Venice (W001)**, then match each world | `01` §2: full W001 set and build order; `01` §3: every other world's own set |
+| A6 | **Who names species** | **Open** | All names in `01` are working labels; Terry or GPT names them through the Story Bible v2 gate |
+| A7 | **Earth animals** | **Decided: none.** Terry: "skip on the birds and squirrels but go with some sort of weird alien creature … different on different planets" | `01` rewritten: alien forged fauna per world, one body-plan library per star system with per-world variants to keep the work sane. One suggestion for Terry: real Earth life could appear only at the Earth Approach as a payoff (`01` §1.5) |

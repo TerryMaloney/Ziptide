@@ -1,6 +1,7 @@
 # 03 · Where ambient life goes in the Game Forge
 
-Date: 2026-12-29. Read against: `docs/PIPELINE.md` (the 12-stage spine; changes only through its §A
+Date: 2026-12-29, revised the same day with Terry's answers (alien species per world, aim dodge,
+feeding nooks, Toxic Venice pilot; Hz handed to GPT and Claude). Read against: `docs/PIPELINE.md` (the 12-stage spine; changes only through its §A
 amendment log), PR #134 `docs/research/game_forge_growth/` (have/missing map and ranked roadmap),
 PR #135 taste ledger (`docs/production/game_forge/taste/`), PR #136 forge trace
 (`docs/production/game_forge/trace/`), `FORGE_V_LIVING_STAGE.md` (LS-1 to LS-6) and the fidelity
@@ -41,7 +42,8 @@ Ambient life is not one Forge step. It is **one data spec read at three Forge po
 
 **Roadmap position** [I]: ambient life should **not** jump the queue. Proposed order:
 
-1. Now (docs, S): this folder; decisions A1 to A6 in `README.md`.
+1. Now (docs, S): this folder. Terry has answered A2, A3, A5 and A7; A1 and A6 are open; A4 is for
+   GPT and Claude (`README.md`).
 2. With roadmap item 4 (greybox gate): add `habitats` and `quietZones` to the route-card schema
    (GPT owns route cards) and two greybox checks.
 3. With FORGE V LS-4 on W001 (FORGE V's pilot) plus the W001 shortlist in `01`: `WindField`,
@@ -69,8 +71,10 @@ it, otherwise the same fields on a ScriptableObject. Example for W001:
   "wind": { "baseStrength": 0.35, "gustiness": 0.5, "directionDeg": 220, "character": "humid_canal" },
   "species": [
     {
-      "id": "w001_rail_bird",
+      "id": "w001_rust_kite",
+      "workingName": "Rust-kites (placeholder, naming is open)",
       "kind": "flyer",
+      "systemBodyPlan": "lantern.flyer",
       "tiers": ["T0", "T1", "T2"],
       "build": { "T0": "fsm", "T1": "lead_noise", "T2": "path" },
       "groupSize": [6, 14],
@@ -78,15 +82,17 @@ it, otherwise the same fields on a ScriptableObject. Example for W001:
       "escape": { "alertDistanceM": 6, "fleeDistanceM": 3.5, "returnAfterS": 20, "habituationStep": 0.1 },
       "wind": { "shelterAbove": 0.85, "noTakeoffIntoHeadwindAbove": 0.7 },
       "habitats": ["perch_line"],
+      "aimDodge": { "enabled": true, "baseClearanceM": 0.5, "coneSlope": 0.09, "approachHalfAngleDeg": 10, "mode": "flee_perpendicular" },
       "activity": { "day": 0.9, "night": 0.1 },
       "render": { "maxTris": 250, "animation": "procedural_wing_hinge", "lod1": true, "impostor": true },
       "audio": "group_flutter",
       "photoSubject": true,
-      "harmable": false
+      "weaponColliders": false
     }
   ],
   "habitats": [
-    { "id": "canalrow_rail_east", "type": "perch_line", "source": "tag:railing", "district": "CanalRow", "species": ["w001_rail_bird"], "quiet": false }
+    { "id": "canalrow_rail_east", "type": "perch_line", "source": "tag:railing", "district": "CanalRow", "species": ["w001_rust_kite"], "quiet": false },
+    { "id": "canalrow_feeding_nook", "type": "feeding_nook", "district": "CanalRow", "species": ["w001_sludge_skimmer"], "acceptsItemIds": ["scrap"], "cooldownS": 60, "quiet": false }
   ],
   "quietZones": [
     { "id": "market_patrol", "reason": "combat", "shape": "capsule" },
@@ -97,12 +103,16 @@ it, otherwise the same fields on a ScriptableObject. Example for W001:
 }
 ```
 
-Every number above is a placeholder to tune in the headset [I]. The `harmable` field is decision A2.
+Every number above is a placeholder to tune in the headset [I]. `weaponColliders` is always false and
+`aimDodge` is on for every T0–T2 species (Terry: they can't be shot). `systemBodyPlan` points to the
+star system's shared body-plan library (`01` §1.4), so each world's species is a variant, not a new
+model. At most two `feeding_nook` habitats per world (Terry: "a spot or two").
 
 **Validation (the repo's `Validate()` idiom):** ids unique; every species has at least one habitat
 that exists; caps within the world budget; tiers only from T0–T3; T3 only via LS-4 lanes (so LS-4's
 `AMBIENT_LANE_OVERBAND` rule still holds); no habitat inside a quiet zone; FID < alert distance;
-group sizes inside caps.
+group sizes inside caps; `weaponColliders` false; `aimDodge` present for T0–T2 species; ≤2 feeding
+nooks, each off the critical path; every species uses a body plan from its own system's library.
 
 ---
 
@@ -118,13 +128,16 @@ confirms thresholds.
 | Determinism | EditMode | same seed and time give different positions |
 | Band and cap | EditMode | an agent of a far-only species comes inside T2 distance; any cap exceeded |
 | Comfort | EditMode | any agent inside 0.6 m of the head sample points; a group over 30 members inside 5 m crossing the view faster than a set angular speed |
+| Can't be shot | EditMode | any ambient collider sits on a weapon layer; after the settle time a member is still inside the aim clearance cone (`02` §8.2) |
+| Feeding nooks | Python + EditMode | more than two per world; a nook on the critical path or in a quiet zone; a nook species that approaches the player instead of the item |
+| Alien, not Earth | contact sheet + taste record | (human read) a species reads as an Earth bird, fish or mammal, or shares shape language with an enemy |
 | Quiet flag | EditMode / PlayMode | a quiet zone or staged event leaves groups unthinned |
 | Budget audit | build audit | `AMBIENT_*` over 80% (`PERF_BUDGET_WARN`) or over cap |
 | Device capture | PC + headset | ambient-on frame time pushes the golden route past the target |
 | Contact sheets | CI booth | (human/agent read) on/off pair per world; FORGE V LS-4 already asks for it |
 
-The ratchet (`THE_RATCHET.md`) applies: any ambient defect Terry finds in the headset (a bird
-clipping a wall, a school in his face) becomes a new check.
+The ratchet (`THE_RATCHET.md`) applies: any ambient defect Terry finds in the headset (a rust-kite
+clipping a wall, a school in his face, a creature that can still be hit) becomes a new check.
 
 ---
 
@@ -135,7 +148,7 @@ The forge trace reads repo files and links them by hash. Ambient life adds [I]:
 | Node id | Reads | Depends on |
 |---|---|---|
 | `ambient:W001` | `docs/worldspecs/ambient/W001.ambient.json` (path proposal) | `story:world:W001`, `route:W001` (habitats and quiet zones) |
-| `ambient:W001/species:w001_rail_bird` | the species entry | `ambient:W001`, its asset hero/export nodes |
+| `ambient:W001/species:w001_rust_kite` | the species entry | `ambient:W001`, its asset hero/export nodes |
 | `ambient:wind:W001` | the wind block | `ambient:W001`, weather acts when LS-5 exists |
 
 So if Terry changes W001's story beat or the route card moves the Market patrol, the trace marks the
@@ -150,9 +163,9 @@ Ambient life is mostly a taste call ("alive" versus "busy", "cute" versus "creep
 `domain: "ambient_life"`, recorded only from Terry's own words (the ledger's rule), for example:
 
 - keep / reject of a species look from its contact sheet;
-- headset verdicts on density ("too many birds on the Market roofs");
+- headset verdicts on density ("too many rust-kites on the Market roofs");
 - comfort calls on hero schools;
-- the decisions A1 to A6 once he makes them.
+- his answers of 2026-12-29 (A2, A3, A5, A7), recorded from his own words, and A1 and A6 when he makes them.
 
 Retrieval (GPT's `project_context.py`) can then show past ambient calls before the next world's
 species list is generated.
@@ -163,7 +176,7 @@ species list is generated.
 
 | Agent | Next step | Waits on |
 |---|---|---|
-| **Terry** | Decisions A1 to A6 (`README.md`) | — |
-| **GPT** | Map this to Forge V2 categories (which category owns flora layers, which owns fauna, which owns wind); propose canon species for W001 and W005 in the Story Bible v2 gate; add `habitats` and `quietZones` to the route-card format in W001/W002; push them with Forge V2 (PR #134 item 1) | A1, A6 |
-| **PC Claude** | When asked: a W001 spike measuring cost on the Quest (one instanced, vertex-animated bird group + `CullingGroup` bands + `WindField` shader global), ambient on/off, OVR Metrics; check particle GPU instancing in URP 17.2 on device | Terry's go; A4 |
+| **Terry** | Open decisions A1 (who builds near-field life) and A6 (who names species) in `README.md` | — |
+| **GPT** | Map this to Forge V2 categories (which category owns flora layers, which owns fauna, which owns wind); agree the 72/90 Hz call with Claude (`02` §13); if Terry hands naming to you, propose canon species and the system body-plan families (`01` §1.4, §3) through the Story Bible v2 gate; add `habitats` and `quietZones` to the route-card format in W001/W002; push them with Forge V2 (PR #134 item 1) | A1, A6 |
+| **PC Claude** | When asked: a W001 spike measuring cost on the Quest (one instanced, vertex-animated rust-kite group with the aim dodge + `CullingGroup` bands + `WindField` shader global), ambient on/off, OVR Metrics; check particle GPU instancing in URP 17.2 on device | Terry's go |
 | **Cloud Claude** | Schema + `ambient_spec_gate.py` + trace adapter + taste domain, report-only, once the spec shape is accepted | A1, PR #134 decision 1 |
