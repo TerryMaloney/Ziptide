@@ -1,0 +1,41 @@
+{
+ "schema": "ziptide.generated_world/1",
+ "status": "proposal (draft PR, unmerged)",
+ "about": "Output of tools/world_factory/generate.py after validate and repair. Stable ids; every random choice comes from a keyed stream so ids and positions survive edits to other layers.",
+ "topLevel": {
+  "worldId": "",
+  "seed": "",
+  "specHash": "sha256 of the input spec, 16 hex",
+  "generatorVersion": "",
+  "contentVersions": "per-subsystem integer versions",
+  "grid": "{mode: procedural|import, ...}",
+  "regions": "[{id,name,center[x,z],rect,biome,elevation,anchor,pinned}]",
+  "routes": "[{id,a,b,kind street|elevated|bridge|ramp|climb|zipline, widthM, railed, polyline, users, anchor, pinned}]",
+  "hazards": "[{id,kind,rect}]",
+  "footprints": "[{id,kind,region,rect{cx,cz,sx,sz},heightM,anchor,pinned}] solid things on the floor",
+  "resources": "[{id,region,resource,pos,regenPerDay,capacity}]",
+  "utilities": "[{id,kind,region,status online|broken,needs,bootstrap,restoredBy}]",
+  "settlements": "[{id,name,region,population,floorPopulation,occupations[{id,occupation,workers}],buildings}]",
+  "trade": "[{id,from,to,good,capacityPerDay,routes}]",
+  "history": "[{id,era,year,kind,domains,causeIds,rationalised,traces}]",
+  "traces": "[{id,kind,eventId,region,year,pos}] spatial storytelling objects",
+  "species": "[{id,name,bodyPlan,habitats,temperament,dodgesAim,earthAnimal:false}]",
+  "encounters": "[{id,species,region,pos,radiusM,count,hostile,ambient}]",
+  "landmarks": "[{id,kind,region,pos,heightM,main}]",
+  "identity": "{landmark,sky,palette,soundBed,signatureVerb}",
+  "discoveries": "[{id,curiosity,thread,payoff{region,pos,kind,changesObject},clues[{source,region,pos}],earliestChapter}]",
+  "markers": "[{id,region,pos|derivedPos}]",
+  "jobs": "WORLD_DATA \u00a70.1 verbs only: GoToMarker, DisableDrones, Collect, Deliver, ShootTargets",
+  "consequences": "[{id,trigger{flag},effects[{target,field,op,value}],visibleChanges}]",
+  "agents": "[{id,class,path,speedMps,startS,loop,allowInside}] ambient movers for swept-volume checks",
+  "caches": "[{id,itemId,count,region,pos}]",
+  "locks": "",
+  "notes": ""
+ },
+ "labels": {
+  "anchor": "comes from canon or an import",
+  "pinned": "geometry may not move (import mode); repair leaves it and reports instead",
+  "proposal": "generated content inside a canon world; not canon",
+  "addedByRepair": "inserted by repair.py"
+ }
+}

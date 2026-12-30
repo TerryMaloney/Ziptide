@@ -1,0 +1,25 @@
+{
+ "schema": "ziptide.world_spec/1",
+ "worldId": "HX03",
+ "name": "Hollow Bell (HYPOTHETICAL)",
+ "canonStatus": "hypothetical",
+ "about": "Not canon. A low-gravity ice shelf around a resonant ice cathedral; sound carries for kilometres and the signature verb is listening.",
+ "chapter": 8,
+ "archetype": "ice_shelf",
+ "size": 10,
+ "historyDepth": 3,
+ "gravity": 0.4,
+ "abilities": [
+  "walk",
+  "bridge",
+  "climb",
+  "lowgrav_jump"
+ ],
+ "identity": {
+  "landmark": "ice_cathedral",
+  "sky": "aurora_sheet",
+  "palette": "frost_cyan",
+  "soundBed": "ice_groan",
+  "signatureVerb": "map_echoes"
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "dormantCatchUp": {
+  "event": "W002 never visited until day 400: generated, then caught up from day 0",
+  "eventsInRing": 50,
+  "ruleEvaluations": 980,
+  "settlements": {
+   "Pump crew camp (proposal)": {
+    "band": "struggling",
+    "population": 49,
+    "prosperity": 0.0
+   }
+  },
+  "utilities": {
+   "util:cistern_pumps": "broken",
+   "util:power": "online"
+  }
+ },
+ "label": "DEMONSTRATED (prototype run). Settlements and consequences in W001/W002 are PROPOSALS, not canon; only the two completion flags and the pumps-feed-the-city premise come from the READMEs.",
+ "scenariosAtDay60": [
+  {
+   "day": 60,
+   "flags": [],
+   "returnVisitDiff": [
+    "Canal Row scavengers (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Canal Row scavengers (proposal): fewer people (94 -> 26)",
+    "Market quarter (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Market quarter (proposal): more people (190 -> 209)",
+    "Plaza residents (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Shipyard crews (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Shipyard crews (proposal): fewer people (73 -> 42)",
+    "news: families leave at Shipyard crews (proposal) (day 58)",
+    "news: rationing at Plaza residents (proposal) (day 59)",
+    "news: rationing at Shipyard crews (proposal) (day 59)"
+   ],
+   "scenario": "S0 nothing restored",
+   "settlements": {
+    "Canal Row scavengers (proposal)": {
+     "band": "struggling",
+     "population": 26,
+     "prosperity": 0.0
+    },
+    "Market quarter (proposal)": {
+     "band": "struggling",
+     "population": 209,
+     "prosperity": 0.0
+    },
+    "Plaza residents (proposal)": {
+     "band": "struggling",
+     "population": 174,
+     "prosperity": 0.0
+    },
+    "Shipyard crews (proposal)": {
+     "band": "struggling",
+     "population": 42,
+     "prosperity": 0.0
+    }
+   }
+  },
+  {
+   "day": 60,
+   "flags": [
+    "toxiccity_complete"
+   ],
+   "returnVisitDiff": [
+    "Canal Row scavengers (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Canal Row scavengers (proposal): fewer people (94 -> 26)",
+    "Market quarter (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Market quarter (proposal): more people (190 -> 210)",
+    "Plaza residents (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Shipyard crews (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Shipyard crews (proposal): fewer people (73 -> 41)",
+    "news: families leave at Shipyard crews (proposal) (day 58)",
+    "news: rationing at Plaza residents (proposal) (day 59)",
+    "news: rationing at Shipyard crews (proposal) (day 59)"
+   ],
+   "scenario": "S1 relay re-seated (canon job flag)",
+   "settlements": {
+    "Canal Row scavengers (proposal)": {
+     "band": "struggling",
+     "population": 26,
+     "prosperity": 0.0
+    },
+    "Market quarter (proposal)": {
+     "band": "struggling",
+     "population": 210,
+     "prosperity": 0.0
+    },
+    "Plaza residents (proposal)": {
+     "band": "struggling",
+     "population": 174,
+     "prosperity": 0.0
+    },
+    "Shipyard crews (proposal)": {
+     "band": "struggling",
+     "population": 41,
+     "prosperity": 0.0
+    }
+   }
+  },
+  {
+   "day": 60,
+   "flags": [
+    "toxiccity_complete",
+    "@W002_COMPLETE"
+   ],
+   "returnVisitDiff": [
+    "Canal Row scavengers (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Canal Row scavengers (proposal): fewer people (94 -> 26)",
+    "Market quarter (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Market quarter (proposal): more people (190 -> 212)",
+    "Plaza residents (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Shipyard crews (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Shipyard crews (proposal): fewer people (73 -> 38)",
+    "news: families leave at Shipyard crews (proposal) (day 58)",
+    "news: rationing at Plaza residents (proposal) (day 59)",
+    "news: rationing at Shipyard crews (proposal) (day 59)"
+   ],
+   "scenario": "S2 S1 + Dry Cistern pumps restarted (cross-world import, proposal)",
+   "settlements": {
+    "Canal Row scavengers (proposal)": {
+     "band": "struggling",
+     "population": 26,
+     "prosperity": 0.0
+    },
+    "Market quarter (proposal)": {
+     "band": "struggling",
+     "population": 212,
+     "prosperity": 0.0
+    },
+    "Plaza residents (proposal)": {
+     "band": "struggling",
+     "population": 175,
+     "prosperity": 0.0
+    },
+    "Shipyard crews (proposal)": {
+     "band": "struggling",
+     "population": 38,
+     "prosperity": 0.0
+    }
+   }
+  },
+  {
+   "day": 60,
+   "flags": [
+    "toxiccity_complete",
+    "@W002_COMPLETE",
+    "W001_POWER_RESTORED"
+   ],
+   "returnVisitDiff": [
+    "Market quarter (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Market quarter (proposal): fewer people (190 -> 60)",
+    "Plaza residents (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Plaza residents (proposal): fewer people (162 -> 137)",
+    "Shipyard crews (proposal): steady -> struggling (shutters down, fewer lamps lit)",
+    "Shipyard crews (proposal): more people (73 -> 142)",
+    "news: families leave at Shipyard crews (proposal) (day 58)",
+    "news: rationing at Plaza residents (proposal) (day 59)",
+    "news: rationing at Shipyard crews (proposal) (day 59)"
+   ],
+   "scenario": "S3 S2 + local power restored (proposal job)",
+   "settlements": {
+    "Canal Row scavengers (proposal)": {
+     "band": "steady",
+     "population": 96,
+     "prosperity": 0.45
+    },
+    "Market quarter (proposal)": {
+     "band": "struggling",
+     "population": 60,
+     "prosperity": 0.0
+    },
+    "Plaza residents (proposal)": {
+     "band": "struggling",
+     "population": 137,
+     "prosperity": 0.1
+    },
+    "Shipyard crews (proposal)": {
+     "band": "struggling",
+     "population": 142,
+     "prosperity": 0.14
+    }
+   }
+  },
+  {
+   "day": 60,
+   "flags": [
+    "toxiccity_complete",
+    "@W002_COMPLETE",
+    "W001_POWER_RESTORED",
+    "W001_WATER_RESTORED"
+   ],
+   "returnVisitDiff": [
+    "Canal Row scavengers (proposal): steady -> thriving (extra stalls, music, crowd at the market)",
+    "Canal Row scavengers (proposal): more people (94 -> 114)",
+    "Market quarter (proposal): steady -> thriving (extra stalls, music, crowd at the market)",
+    "Market quarter (proposal): more people (190 -> 230)",
+    "Plaza residents (proposal): steady -> thriving (extra stalls, music, crowd at the market)",
+    "Plaza residents (proposal): more people (162 -> 196)",
+    "Shipyard crews (proposal): steady -> thriving (extra stalls, music, crowd at the market)",
+    "Shipyard crews (proposal): more people (73 -> 88)",
+    "news: market day at Shipyard crews (proposal) (day 53)",
+    "news: market day at Plaza residents (proposal) (day 56)",
+    "news: market day at Plaza residents (proposal) (day 59)"
+   ],
+   "scenario": "S4 S3 + local water restored (proposal job)",
+   "settlements": {
+    "Canal Row scavengers (proposal)": {
+     "band": "thriving",
+     "population": 114,
+     "prosperity": 1.0
+    },
+    "Market quarter (proposal)": {
+     "band": "thriving",
+     "population": 230,
+     "prosperity": 1.0
+    },
+    "Plaza residents (proposal)": {
+     "band": "thriving",
+     "population": 196,
+     "prosperity": 1.0
+    },
+    "Shipyard crews (proposal)": {
+     "band": "thriving",
+     "population": 88,
+     "prosperity": 1.0
+    }
+   }
+  }
+ ],
+ "schema": "ziptide.universe_demo/1"
+}

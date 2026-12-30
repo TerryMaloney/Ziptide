@@ -1,0 +1,63 @@
+{
+ "schema": "ziptide.world_spec/1",
+ "status": "proposal (draft PR, unmerged)",
+ "about": "What a world is FOR. The seed says how it rolls. Read by tools/world_factory. Not docs/worldspecs (the Unity-facing WorldSpec law); see worldspec_mapping.json for how a generated world would draft one.",
+ "required": [
+  "schema",
+  "worldId",
+  "name",
+  "canonStatus",
+  "chapter",
+  "archetype"
+ ],
+ "fields": {
+  "worldId": "W### for canon references only; HX## for hypotheticals; T### synthetic tests; FX## fixtures",
+  "canonStatus": "canon_reference | hypothetical | synthetic_test",
+  "canonSources": "required for canon_reference: repo-relative docs the spec summarises (read-only)",
+  "chapter": "1..12; gates abilities and how often hostile temperament is rolled",
+  "archetype": "one of tools/world_factory/tables.py ARCHETYPES",
+  "climate": {
+   "temperature": "0..1",
+   "humidity": "0..1"
+  },
+  "water": "none|underground|canals|ocean|ice",
+  "geology": "tables.RESOURCES_BY_GEOLOGY key",
+  "hazard": "string",
+  "sky": "open|none|dome",
+  "techLevel": "0..1",
+  "historyDepth": "eras, 1..6",
+  "size": "regions, 6..20",
+  "gravity": "g",
+  "abilities": "walk | bridge | climb | zipline | swim | lowgrav_jump (what the player can traverse at this chapter)",
+  "identity": {
+   "landmark": "",
+   "sky": "",
+   "palette": "",
+   "soundBed": "",
+   "signatureVerb": "any axis may be pinned; the catalogue allocator fills the rest"
+  },
+  "resources": "extra resource ids",
+  "utilities": "power | water | signal",
+  "speciesPalette": "optional fixed species list (canon); otherwise alien species are rolled (no Earth animals)",
+  "sites": "optional proposed settlement sites {region, name}; generated content there is labelled proposal",
+  "worldspecImport": "optional repo-relative docs/worldspecs/*.spec.json to import geometry from (read-only, pinned)",
+  "layoutPinned": "false when canon names a place but not its coordinates",
+  "anchors": {
+   "regions": "[{id,name}] canon topology",
+   "routes": "[[a,b]] canon connections",
+   "landmark": "{region,heightM}",
+   "utilities": "[{kind,id,region,status,needs,restoredBy,footprint}]",
+   "markers": "[{id,region}]",
+   "jobs": "WORLD_DATA-shaped jobs, copied verbatim"
+  },
+  "locks": "entity ids only the campaign may change (the simulation never touches them)",
+  "universeLinks": "[{id, triggerFlag, toWorld, good, ratePerDay, visible}] cross-world consequences",
+  "optionalSubsystems": "layers that may be toggled without shifting any other layer (determinism test)",
+  "safeSpawnRadiusM": "no hostile zone closer than this to the landing point (default 15)"
+ },
+ "rules": [
+  "A canon_reference spec never copies story prose and is never written back to canon docs.",
+  "Hypothetical specs must not use a W### id.",
+  "Paths are repo-relative; absolute paths and URLs are refused."
+ ]
+}

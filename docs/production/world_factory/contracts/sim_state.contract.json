@@ -1,0 +1,27 @@
+{
+ "schema": "ziptide.sim_state/1",
+ "status": "proposal (draft PR, unmerged)",
+ "tiers": {
+  "near": "player's region, real time (Unity)",
+  "mid": "other regions of the current world, aggregate per hour (Unity, same rules)",
+  "far": "visited worlds, one aggregate tick per day, run on arrival",
+  "dormant": "never visited: nothing runs; generate from seed and catch up from day 0 on first arrival"
+ },
+ "fields": {
+  "day": "absolute in-game day",
+  "settlements": "{id: {population, prosperity 0..1, stock{good:qty}, lowDays, shortDays, memory[<=8]}}",
+  "utilities": "{id: online|broken}",
+  "resources": "{id: amount}",
+  "species": "{id: abundance >= floor}",
+  "flags": "campaign flags the sim has seen (never written by the sim)",
+  "events": "ring of the last 64 events {id, day, kind, settlement, subject, causes[]}",
+  "imports": "{good: ratePerDay} from other worlds",
+  "ops": "rule evaluations so far (cost proxy)"
+ },
+ "rules": [
+  "Random rolls keyed by (seed, absolute day, subject), so daily stepping composes.",
+  "Absences over 60 days: 7-day macro steps then 14 daily steps (deterministic, approximate; tests bound the error).",
+  "Every resource regenerates; species and settlement populations have floors; the event log and memories are rings.",
+  "Only the campaign sets flags; consequences fire from flags; locked entities never change in the sim."
+ ]
+}

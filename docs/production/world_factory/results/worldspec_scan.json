@@ -1,0 +1,274 @@
+[
+ {
+  "findings": [
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 7.78
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:CanalRow-Dispatch",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 8.4
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:CanalRow-Dispatch",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 6.5
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Colonnade-CanalRow",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 3.5
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Colonnade-CanalRow",
+     "landmark:ColonnadeArch"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 9.47
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Dispatch-Market",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 6.99
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-CanalRow",
+     "hero:RelayVault"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 12.17
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Colonnade",
+     "landmark:GardenTower"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 4.51
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Colonnade",
+     "landmark:ColonnadeArch"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 12.52
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Plaza-Market",
+     "landmark:OligarchTower"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 11.74
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Quay-Shipyard",
+     "landmark:Crane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 4.87
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Quay-Shipyard",
+     "landmark:QuayCrane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 9.49
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "hero:ShipyardOffice"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 1.24
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "landmark:Crane"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "route_through_footprint",
+    "measured": {
+     "insideM": 1.49
+    },
+    "note": "the corridor slab, swept by its half-width, enters a solid footprint",
+    "severity": "fail",
+    "subjects": [
+     "conn:Shipyard-Dispatch",
+     "hero:DispatchHall"
+    ],
+    "threshold": {
+     "maxInsideM": 0.25
+    }
+   },
+   {
+    "anchored": true,
+    "code": "item_off_walkable",
+    "measured": {
+     "pos": [
+      151.6,
+      87.5
+     ]
+    },
+    "note": "not inside any district, region or corridor this layout knows; walkable only if other terrain covers it",
+    "severity": "info",
+    "subjects": [
+     "collectible:artifact_half_b"
+    ],
+    "threshold": {}
+   },
+   {
+    "anchored": true,
+    "code": "item_off_walkable",
+    "measured": {
+     "pos": [
+      148.4,
+      84.6
+     ]
+    },
+    "note": "not inside any district, region or corridor this layout knows; walkable only if other terrain covers it",
+    "severity": "info",
+    "subjects": [
+     "collectible:waker_log_flats"
+    ],
+    "threshold": {}
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "item_off_walkable": 2,
+    "route_through_footprint": 14
+   },
+   "bySeverity": {
+    "fail": 14,
+    "info": 2
+   },
+   "verdict": "fail"
+  },
+  "worldspec": "docs/worldspecs/ToxicCity.spec.json"
+ }
+]

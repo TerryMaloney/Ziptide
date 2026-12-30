@@ -1,0 +1,154 @@
+{
+ "schema": "ziptide.world_finding/1",
+ "status": "proposal (draft PR, unmerged)",
+ "about": "One shape for every finding, matching PR #138/#139 report fields where they overlap (code, severity, subjects, measured, threshold, note).",
+ "fields": {
+  "code": "",
+  "severity": "fail | warn | info",
+  "subjects": "entity ids",
+  "measured": {},
+  "threshold": {},
+  "note": "",
+  "anchored": "true: touches pinned canon or imported data; report-only"
+ },
+ "codes": {
+  "canon_violation": {
+   "severity": "fail",
+   "family": "canon",
+   "repairable": false
+  },
+  "clue_shortage": {
+   "severity": "fail",
+   "family": "content",
+   "repairable": true
+  },
+  "contradictory_event": {
+   "severity": "fail",
+   "family": "history",
+   "repairable": true
+  },
+  "dependency_cycle": {
+   "severity": "fail",
+   "family": "dependencies",
+   "repairable": true
+  },
+  "disconnected_economy": {
+   "severity": "fail",
+   "family": "economy",
+   "repairable": true
+  },
+  "earth_animal": {
+   "severity": "fail",
+   "family": "canon",
+   "repairable": false
+  },
+  "footprint_on_hazard": {
+   "severity": "warn",
+   "family": "spatial",
+   "repairable": true
+  },
+  "footprint_overlap": {
+   "severity": "fail",
+   "family": "spatial",
+   "repairable": true
+  },
+  "hostile_near_spawn": {
+   "severity": "fail",
+   "family": "spatial",
+   "repairable": true
+  },
+  "impossible_dependency": {
+   "severity": "fail",
+   "family": "dependencies",
+   "repairable": true
+  },
+  "item_off_walkable": {
+   "severity": "info",
+   "family": "spatial",
+   "repairable": false
+  },
+  "job_vocabulary": {
+   "severity": "fail",
+   "family": "dependencies",
+   "repairable": false
+  },
+  "landmark_not_visible": {
+   "severity": "warn",
+   "family": "identity",
+   "repairable": true
+  },
+  "low_discovery_density": {
+   "severity": "warn",
+   "family": "content",
+   "repairable": true
+  },
+  "moving_conflict": {
+   "severity": "fail",
+   "family": "spatial",
+   "repairable": true
+  },
+  "no_revisit_change": {
+   "severity": "warn",
+   "family": "content",
+   "repairable": true
+  },
+  "payoff_monotony": {
+   "severity": "warn",
+   "family": "content",
+   "repairable": true
+  },
+  "product_dead_end": {
+   "severity": "info",
+   "family": "economy",
+   "repairable": false
+  },
+  "route_clearance": {
+   "severity": "fail",
+   "family": "spatial",
+   "repairable": true
+  },
+  "route_crosses_hazard_unrailed": {
+   "severity": "warn",
+   "family": "spatial",
+   "repairable": true
+  },
+  "route_through_footprint": {
+   "severity": "fail",
+   "family": "spatial",
+   "repairable": true
+  },
+  "stale_region": {
+   "severity": "warn",
+   "family": "content",
+   "repairable": true
+  },
+  "swept_collision": {
+   "severity": "fail",
+   "family": "spatial",
+   "repairable": true
+  },
+  "unreachable_objective": {
+   "severity": "fail",
+   "family": "reachability",
+   "repairable": true
+  },
+  "unreachable_region": {
+   "severity": "warn",
+   "family": "reachability",
+   "repairable": true
+  },
+  "zone_center_in_hazard": {
+   "severity": "warn",
+   "family": "spatial",
+   "repairable": true
+  }
+ },
+ "batchMetrics": [
+  "pairsAtOrAboveThreshold",
+  "pairsAtOrAbove{0.5,0.6,0.7}",
+  "meanNearestSimilarity",
+  "distinctFullIdentities",
+  "jobStructureDistinct",
+  "jobStructureMostCommonShare"
+ ]
+}

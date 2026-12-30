@@ -1,0 +1,18 @@
+{
+ "schema": "ziptide.world_save/3",
+ "status": "proposal (draft PR, unmerged)",
+ "about": "A save holds the seed, the spec hash, content versions and deltas, never the generated world.",
+ "versions": {
+  "1": "worldId, seed, specHash, generatorVersion, day, playerDeltas[{id,field,value}], sim",
+  "2": "playerDeltas -> deltas with source; sim settlements gain memory",
+  "3": "adds contentVersions (per subsystem) and orphans"
+ },
+ "load": [
+  "migrate v1->v2->v3 (pure functions)",
+  "refuse saves newer than the build",
+  "regenerate the world from seed + spec",
+  "replay deltas by stable id",
+  "deltas or sim entries for vanished ids go to orphans and are reported, never dropped",
+  "a changed subsystem version regenerates only that layer and is logged"
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "schema": "ziptide.world_spec/1",
+ "worldId": "W002",
+ "name": "The Dry Cistern (reference)",
+ "canonStatus": "canon_reference",
+ "canonSources": [
+  "docs/storyboard/W002_DryCistern/README.md"
+ ],
+ "readOnly": true,
+ "about": "Read-only reference. Region names, order, markers, job beats and the pumps come from the README; the README gives no coordinates or counts, so layout is procedural (layoutPinned false) and counts the README leaves open stay null.",
+ "layoutPinned": false,
+ "chapter": 1,
+ "archetype": "underground_works",
+ "abilities": [
+  "walk",
+  "bridge"
+ ],
+ "size": 8,
+ "historyDepth": 4,
+ "resources": [
+  "mineral"
+ ],
+ "utilities": [
+  "water"
+ ],
+ "identity": {
+  "landmark": "light_shaft",
+  "sky": "cavern_glow",
+  "palette": "ink_blue",
+  "soundBed": "cave_echo",
+  "signatureVerb": "restart_pumps"
+ },
+ "speciesPalette": [
+  {
+   "id": "swarm",
+   "name": "swarm (README \u00a710, swarmer archetype)",
+   "bodyPlan": "swarm",
+   "habitats": [
+    "cavern",
+    "flooded_gallery",
+    "crystal_grotto"
+   ],
+   "temperament": "hostile",
+   "radiusM": 0.3,
+   "dodgesAim": false,
+   "earthAnimal": false
+  }
+ ],
+ "sites": [
+  {
+   "region": "PumpFloor",
+   "name": "Pump crew camp (proposal)"
+  }
+ ],
+ "anchors": {
+  "regions": [
+   {
+    "id": "ShaftMouth",
+    "name": "Shaft mouth (spawn)"
+   },
+   {
+    "id": "PumpFloor",
+    "name": "Pump floor"
+   },
+   {
+    "id": "NestCavern",
+    "name": "Nest cavern"
+   },
+   {
+    "id": "ControlRoom",
+    "name": "Control room"
+   },
+   {
+    "id": "DiggerRig",
+    "name": "Flooded digger rig"
+   }
+  ],
+  "routes": [
+   [
+    "ShaftMouth",
+    "PumpFloor"
+   ],
+   [
+    "PumpFloor",
+    "NestCavern"
+   ],
+   [
+    "NestCavern",
+    "ControlRoom"
+   ]
+  ],
+  "landmark": {
+   "region": "ShaftMouth",
+   "heightM": 60
+  },
+  "utilities": [
+   {
+    "kind": "water",
+    "id": "util:cistern_pumps",
+    "region": "PumpFloor",
+    "status": "broken",
+    "needs": [],
+    "restoredBy": "W002_COMPLETE"
+   }
+  ],
+  "markers": [
+   {
+    "id": "pump_floor",
+    "region": "PumpFloor"
+   },
+   {
+    "id": "cistern_control",
+    "region": "ControlRoom"
+   }
+  ],
+  "jobs": [
+   {
+    "jobId": "W002_Contract",
+    "title": "README \u00a711 beats (counts not given in README)",
+    "steps": [
+     {
+      "verb": "GoToMarker",
+      "markerId": "pump_floor"
+     },
+     {
+      "verb": "DisableDrones",
+      "count": null
+     },
+     {
+      "verb": "Collect",
+      "itemId": "mineral",
+      "count": null
+     },
+     {
+      "verb": "GoToMarker",
+      "markerId": "cistern_control"
+     }
+    ],
+    "reward": [
+     {
+      "resourceId": "credits",
+      "amount": null
+     },
+     {
+      "resourceId": "mineral",
+      "amount": null
+     }
+    ],
+    "completionFlag": "W002_COMPLETE"
+   }
+  ]
+ },
+ "locks": [
+  "util:cistern_pumps",
+  "W002_Contract",
+  "pump_floor",
+  "cistern_control"
+ ],
+ "universeLinks": [
+  {
+   "id": "cistern_to_toxic_venice",
+   "triggerFlag": "W002_COMPLETE",
+   "toWorld": "W001",
+   "good": "water",
+   "ratePerDay": 6.0,
+   "visible": "PROPOSAL: canal-side taps run again in Toxic Venice (README \u00a72: the pumps feed Toxic City)"
+  }
+ ]
+}
