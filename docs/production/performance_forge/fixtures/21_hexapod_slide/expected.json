@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "foot_slide"
+ ],
+ "verdict": "fail",
+ "why": "creature foot skate found without authored contacts"
+}

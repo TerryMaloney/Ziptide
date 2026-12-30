@@ -1,0 +1,58 @@
+{
+ "schema": "ziptide.motion_qa_contract/1",
+ "about": "The evidence contract for the Pilot 64 motion check (tools/motion_qa_check.py). Three records: a sampled clip, an optional acceptance file, and the report. Report only. Field names follow PR #138's visual contract (verdict, evidenceTier, findings, subjects, hashed inputs, provisional thresholds, limits) and PR #136 (subjects are trace node ids), so one trace node can carry its visual and motion evidence side by side.",
+ "status": "proposal (draft PR, unmerged)",
+ "records": {
+  "ziptide.motion_clip/1": {
+   "writtenBy": "a Blender export script or a Unity editor bake (whoever owns that tool); synthetic fixtures by tools/performance_forge/fixtures.py",
+   "required": ["schema", "clipId", "fps", "skeleton", "tracks"],
+   "fields": {
+    "clipId": "stable id, e.g. dispatch.clerk.cycle_a",
+    "subject": "PR #136 trace node id of the character or creature",
+    "source": {"kind": "synthetic | blender_export | unity_editor_bake | quest_capture", "tool": "exporter name", "commit": "git sha"},
+    "fps": "sampling rate of the export (30 is normal for authored clips)",
+    "frameCount": "optional cross-check of the track length",
+    "loop": "true means the last frame repeats the first pose (closed loop)",
+    "inPlace": "true when the root does not travel (compare loop poses in world space)",
+    "performer": "performer profile id (contracts/performer_profiles.json) or creature archetype id",
+    "skeleton": {
+     "joints": [{"name": "unique; 'actor:joint' for multi-actor scenes", "parent": "joint name or null", "role": "root, spine, head, shoulder_l, elbow_l, hand_l, hip_l, knee_l, foot_l, toe_l, foot_<leg> ...", "contactOffsetM": "height of the joint above the floor when the foot is flat"}],
+     "hinges": [{"id": "", "joints": ["a", "b", "c"], "minDeg": "", "maxDeg": "", "axisFrom": ["joint", "joint"], "expectSign": "+1 or -1: which way the hinge bends relative to axisFrom"}]
+    },
+    "tracks": {"<joint>": "[[x, y, z] per frame] world space metres, Y up"},
+    "props": {"<prop id>": "[[x, y, z] per frame] the prop's grip origin"},
+    "environment": {"floorY": "number or omitted", "colliders": [{"id": "", "min": "[x,y,z]", "max": "[x,y,z]", "allowJoints": ["joints allowed inside, e.g. a hand in a drawer"]}]},
+    "contacts": [{"id": "", "joint": "", "kind": "plant | grip | touch", "frames": "[start, end]", "target": "{floor: true} | {point: [x,y,z]} | {prop: id, offset: [x,y,z]}", "tolM": "default 0.03", "reachFrom": "optional shoulder or hip joint for the reach check"}],
+    "attachments": [{"prop": "", "joint": "", "frames": "[start, end]", "tolM": "default 0.015"}],
+    "freeProps": [{"prop": "", "frames": "[start, end]", "reason": "thrown, falling, inside a container, sucked into a tube"}],
+    "handoffs": [{"id": "", "prop": "", "from": "joint", "to": "joint", "frame": "", "maxGapM": "default 0.08"}],
+    "allowSlide": [{"joint": "", "frames": "[start, end]"}],
+    "intentWindows": [{"intent": "strike", "frames": "[start, end]"}],
+    "interaction": {"object": "relative path to an interaction object or set", "library": "relative path to the action library", "objectId": "", "slot": "", "objectTransform": {"pos": "[x,y,z]", "yawDeg": ""}, "effectorJoints": {"hand_dominant": "joint"}, "reachFrom": {"hand_dominant": "joint"}, "propTracks": {"<contract prop id>": "<track name>"}, "phaseMarkers": {"step.phase": "[start, end]"}}
+   },
+   "rules": [
+    "Paths are relative; URLs and absolute paths are refused.",
+    "Positions only. Rotations, twist, fingers and mesh-level clipping are out of scope for v1.",
+    "Contacts derived from interaction.phaseMarkers are added to the authored contacts: the contract, not the clip author, says which hand touches what."
+   ]
+  },
+  "ziptide.motion_acceptance/1": {
+   "writtenBy": "proposed by agents, confirmed by Terry",
+   "fields": {"thresholds": "any subset of tools/performance_forge/checks.py DEFAULT_THRESHOLDS; unknown keys are refused", "provisional": "true until calibrated against Terry's calls"}
+  },
+  "ziptide.motion_qa_report/1": {
+   "writtenBy": "tools/motion_qa_check.py check --json",
+   "fields": {
+    "verdict": "pass | warn | fail",
+    "evidenceTier": "synthetic | rendered | real_headset_capture (Pilot 26 PROVENANCE tiers; never human_visual)",
+    "derivedContacts": "how many contacts came from the interaction contract",
+    "findings": [{"code": "see MOTION_QA_CHECK.md", "severity": "fail | warn | info", "clipId": "", "subject": "", "joint": "", "target": "", "frames": "[start, end]", "timeS": "[start, end]", "worstFrame": "", "measured": {}, "threshold": {}, "confidence": "high | medium", "evidence": "offline_clip", "note": ""}],
+    "subjects": "trace node ids, for PR #136 and PR #135 joins",
+    "visualQaBookmarks": [{"viewId": "suggested PR #138 viewId", "frame": "", "timeS": "", "subject": "", "focus": "joint or prop", "reason": "finding code"}],
+    "inputs": [{"path": "", "sha256": "", "role": "clip | interaction_object | action_library"}],
+    "thresholds": "the values used, with provisional: true",
+    "limits": "what the report cannot say"
+   }
+  }
+ }
+}

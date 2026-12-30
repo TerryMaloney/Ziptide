@@ -1,0 +1,90 @@
+{
+ "clipId": "dispatch.clerk.stamp.adult_brisk_veteran",
+ "counts": {
+  "fail": 0,
+  "info": 1,
+  "warn": 0
+ },
+ "derivedContacts": 4,
+ "evidenceTier": "rendered",
+ "findings": [
+  {
+   "clipId": "dispatch.clerk.stamp.adult_brisk_veteran",
+   "code": "foot_skate_ratio",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "measured": {
+    "contactFrames": 248,
+    "ratio": 0.0
+   },
+   "note": "Kimodo-style ratio, for calibration only",
+   "severity": "info",
+   "subject": "w001.dispatch.clerk",
+   "threshold": {
+    "slideSpeedMps": 0.2
+   }
+  }
+ ],
+ "fps": 30.0,
+ "frames": 62,
+ "inputs": [
+  {
+   "path": "adult_brisk_veteran.clip.json",
+   "role": "clip",
+   "sha256": "40e111057f10e6cad062673c0a429feecf6c00a9c6165a30237bba13de8fcc9d"
+  },
+  {
+   "path": "../contracts/dispatch_station.interaction.json",
+   "role": "interaction_object",
+   "sha256": "0f9a69b97a5848906927391dd55f599990de569119b838d55740509e524902f9"
+  },
+  {
+   "path": "../contracts/action_library.json",
+   "role": "action_library",
+   "sha256": "6fef639c887f17cb4e5dbe4a78567ed977fc9ba65eaabab8f4da2388fa2277e6"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No quality score. It answers narrow physical questions (does the planted foot stay put, does the hand reach the handle, does the tool stay in the hand) and says what it measured.",
+  "All thresholds are provisional. Two come from a published foot-skate metric; the rest are inference until calibrated against Terry's calls on real exports.",
+  "Positions only: it cannot see twist, finger poses, mesh-level clipping or skin stretching.",
+  "Timing, weight, appeal, readability of intent and comfort at real distance need eyes in the headset.",
+  "A clean report on a synthetic fixture proves the checker, not any real asset."
+ ],
+ "schema": "ziptide.motion_qa_report/1",
+ "subjects": [
+  "w001.dispatch.clerk"
+ ],
+ "thresholds": {
+  "accelFootMps2": 150.0,
+  "accelHandMps2": 150.0,
+  "accelHeadMps2": 60.0,
+  "accelOtherMps2": 120.0,
+  "accelPropMps2": 200.0,
+  "accelRootMps2": 40.0,
+  "boneStretchRatio": 0.05,
+  "colliderMarginM": 0.01,
+  "contactHeightM": 0.05,
+  "floatHeightM": 0.03,
+  "floatMinFrames": 3,
+  "floorPenetrationM": 0.02,
+  "handoffJumpM": 0.05,
+  "handoffWindowFrames": 2,
+  "hingeStraightDeg": 170.0,
+  "loopSeamM": 0.02,
+  "popRatio": 4.0,
+  "popStepM": 0.1,
+  "propIdleSpeedMps": 0.05,
+  "provisional": true,
+  "reachSlack": 1.0,
+  "reachTolM": 0.02,
+  "slideDriftM": 0.03,
+  "slideSpeedMps": 0.2,
+  "strikeAccelMultiplier": 3.0
+ },
+ "tool": "tools/motion_qa_check.py",
+ "toolVersion": "0.1.0",
+ "verdict": "pass",
+ "visualQaBookmarks": []
+}

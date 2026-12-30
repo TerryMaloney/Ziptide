@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "detached_tool"
+ ],
+ "verdict": "fail",
+ "why": "tool leaves the hand without a release"
+}

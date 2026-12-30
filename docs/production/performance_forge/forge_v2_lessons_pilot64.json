@@ -1,0 +1,77 @@
+{
+ "schema": "ziptide.forge_lessons_proposal/1",
+ "about": "Pilot 64 lessons for GPT's Forge V2 lessons.json (which lives on Terry's PC, not GitHub). Neutral shape; map fields to lessons.json as GPT sees fit. Evidence tiers: measured_local = this PR's prototype on synthetic data or a Blender export; doc = vendor documentation; inference = this research's judgement.",
+ "status": "proposal (draft PR, unmerged)",
+ "lessons": [
+  {
+   "id": "PF64-L1",
+   "rule": "Contacts come from the interaction contract, not the clip.",
+   "check": "motion_qa_check.py derives contacts from interaction.phaseMarkers",
+   "evidence": "fixtures 06-15 derive 17 contacts each from dispatch_station.interaction.json",
+   "tier": "measured_local"
+  },
+  {
+   "id": "PF64-L2",
+   "rule": "Retargeting preserves pose, not contact: solve contact with IK at runtime and re-check with an editor bake.",
+   "check": "missed_contact on a Unity editor bake",
+   "evidence": "fixture 07: 5 of 17 contract contacts missed by 7 to 15 cm after replaying an adult clip on a 1.55 m body",
+   "tier": "measured_local"
+  },
+  {
+   "id": "PF64-L3",
+   "rule": "Every verb phase declares interruptible, checkpoint and ownership changes.",
+   "check": "validate-interaction: no_resume_checkpoint, slow_interrupt_response, ownership_conflict",
+   "evidence": "unit tests in tools/performance_forge/tests",
+   "tier": "measured_local"
+  },
+  {
+   "id": "PF64-L4",
+   "rule": "Validate station reach for every listed body before animating.",
+   "check": "validate-interaction: unreachable_socket, missing_effector, posture_unsupported",
+   "evidence": "the galley exchange was 1 cm out of the tall creature's reach; found before any clip existed",
+   "tier": "measured_local"
+  },
+  {
+   "id": "PF64-L5",
+   "rule": "Test planted feet by accumulated drift, keep the speed ratio for calibration only.",
+   "check": "foot_slide uses slideDriftM",
+   "evidence": "fixture 21: 7.8 cm drift, only 1 of 14 contact frames over 0.2 m/s",
+   "tier": "measured_local"
+  },
+  {
+   "id": "PF64-L6",
+   "rule": "Check the export and the runtime: the first finds authoring errors, the second finds IK and placement errors.",
+   "check": "source.kind blender_export then unity_editor_bake",
+   "evidence": "Blender demo: fingertips inside the counter for 19 frames; IK pole setup left the wrist 12 cm short and the stamp snapped 10 cm",
+   "tier": "measured_local"
+  },
+  {
+   "id": "PF64-L7",
+   "rule": "A body model's licence outranks the code licence: no SMPL-dependent tool in the shipping pipeline without a commercial licence.",
+   "check": "third-party review before adding any motion model",
+   "evidence": "SMPL-X model licence: non-commercial research only; GVHMR licence non-commercial",
+   "tier": "doc"
+  },
+  {
+   "id": "PF64-L8",
+   "rule": "One clip set per verb phase per rig type; personalities change timing, not clips.",
+   "check": "clip count per new station should be zero or near zero",
+   "evidence": "7 trades validated with no new verbs; Blender demo shows 62 vs 80 frames from the same verb by tempo",
+   "tier": "measured_local"
+  },
+  {
+   "id": "PF64-L9",
+   "rule": "Exports keep 0.1 mm precision for contact clips; marginal calls flip with rounding.",
+   "check": "compare reports at export precision",
+   "evidence": "fixture 07 gained a collider_penetration finding at 1 mm rounding",
+   "tier": "measured_local"
+  },
+  {
+   "id": "PF64-L10",
+   "rule": "Physics answers belong to the checker, taste belongs to Terry in the headset.",
+   "check": "reports carry limits; no aesthetic score",
+   "evidence": "same stance as PR #138",
+   "tier": "inference"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "codes": [
+  "handoff_gap",
+  "handoff_prop_jump"
+ ],
+ "verdict": "fail",
+ "why": "prop teleports between hands"
+}

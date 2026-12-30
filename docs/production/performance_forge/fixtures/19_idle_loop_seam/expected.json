@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "loop_seam"
+ ],
+ "verdict": "fail",
+ "why": "loop does not close"
+}

@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "joint_limit"
+ ],
+ "verdict": "fail",
+ "why": "elbow bends the wrong way"
+}

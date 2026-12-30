@@ -1,0 +1,97 @@
+{
+ "schema": "ziptide.movement_archetypes/1",
+ "about": "Reusable movement archetypes for creatures and combat. An archetype is a physical personality (weight, tempo, how it anticipates, how it recovers) plus a locomotion recipe and a combat timing template. A new creature picks one archetype, a body plan from hero_morphology.json (PR #124: biped, quadruped, multi_legged, flying, aquatic; traits mechanical, companion) and its own silhouette; it inherits clips-by-role, procedural layers, QA thresholds and LOD rules. Timings are design starting values [INF] unless a canon reference is given; none is measured on a headset yet.",
+ "status": "proposal (draft PR, unmerged)",
+ "clipRoleAliases": {"note": "Terry-approved aliases from the PR #124 export report, Dec 17", "AimAnticipation": "attack_windup", "Discharge": "attack_strike", "Settle": "attack_recover", "Hit": "hit_react"},
+ "shared": {
+  "personalSpaceMinM": 1.2,
+  "personalSpaceNote": "No creature ends a move inside 1.2 m of the headset (canon: BESTIARY_BODY_CONTRACTS Dredge-Bull 'closest approach 1.2 m'; freedom contract: nothing shoves, grabs or blocks the player).",
+  "telegraphMinS": 0.3,
+  "telegraphNote": "Pose + sound + light before every hit. 0.3 s is the canon Husk-Molter seam-split lead; heavier archetypes lead longer.",
+  "maxSimultaneousAttackers": 2,
+  "attackPhases": ["attack_windup", "attack_strike", "attack_recover"],
+  "reactionLayers": ["hit_react (additive, upper body or whole body by archetype)", "stagger (full body, breaks the current attack)", "stun_loop", "disabled", "recover"]
+ },
+ "archetypes": [
+  {
+   "id": "skittering_swarmer", "bodyPlans": ["multi_legged"], "weightClass": "light",
+   "personality": {"tempo": 1.4, "anticipationScale": 0.6, "overshoot": 0.15, "settleS": 0.08, "idleJitter": "twitchy (head and antennae only)"},
+   "locomotion": {"gait": "alternating tripod", "speedBandsMps": [0.3, 1.2, 2.5], "turn": "in place, body leads legs by 1 frame",
+                  "procedural": ["foot targets by ground raycast", "per-leg two-bone IK", "body height and tilt from the foot plane"],
+                  "surfaces": ["floor", "wall", "ceiling"], "transitions": "wall-to-floor by rotating the body up-vector over 0.2 s"},
+   "combat": {"windupS": [0.3, 0.45], "strikeS": [0.08, 0.15], "recoverS": [0.4, 0.7], "hitReact": "whole body flinch, 2 legs lift",
+              "stagger": "flips onto its back on a heavy hit (stun_loop = legs cycling)", "pursuit": "zig-zag approach, stops at 2.0 m, lunges"},
+   "disable": "legs curl in, slides to a stop, glow out",
+   "lod": {"near": "IK on all legs", "mid": "IK on alternate legs, others play the walk clip", "far": "baked gait, no IK", "statue": "> 40 m, pose frozen"},
+   "qaOverrides": {"slideDriftM": 0.03, "accelFootMps2": 200.0}
+  },
+  {
+   "id": "armored_charger", "bodyPlans": ["quadruped"], "weightClass": "heavy",
+   "canon": "Dredge-Bull (BESTIARY_BODY_CONTRACTS): charger that overshoots past the player, never ends a charge inside personal space",
+   "personality": {"tempo": 0.75, "anticipationScale": 1.6, "overshoot": 0.35, "settleS": 0.6, "idleJitter": "slow breathing, head sway, hoof scrape"},
+   "locomotion": {"gait": "walk / trot / gallop by speed", "speedBandsMps": [0.8, 2.5, 6.0], "turn": "wide arc at speed, pivot on the hind legs when slow",
+                  "procedural": ["foot IK on the near tier only", "spine lean into turns", "head-look clamp 30 deg within 8 m (canon V2.4)"],
+                  "transitions": "braking takes 3 strides; skid allowed (allowSlide windows authored on the brake clip)"},
+   "combat": {"windupS": [0.8, 1.2], "strikeS": [0.6, 1.5], "recoverS": [1.2, 2.0], "hitReact": "additive head toss only (too heavy to flinch)",
+              "stagger": "only from the side or after the charge misses: stumbles, kneels, rises", "pursuit": "lines up, paws, charges in a straight line past the player (motion-warped to a lane that passes at >= 1.2 m)"},
+   "disable": "kneels front first, then rolls onto its side",
+   "lod": {"near": "foot IK + lean", "mid": "lean only", "far": "baked clips", "statue": "> 40 m"},
+   "qaOverrides": {"slideDriftM": 0.05, "accelRootMps2": 30.0}
+  },
+  {
+   "id": "wall_clinger", "bodyPlans": ["multi_legged"], "weightClass": "medium",
+   "canon": "Husk-Molter (BESTIARY_BODY_CONTRACTS): wall-mounted at 0.8 to 1.8 m, does not approach, molts; telegraph = rear seam splits 0.3 s before the squirt-out",
+   "personality": {"tempo": 0.6, "anticipationScale": 1.0, "overshoot": 0.0, "settleS": 0.3, "idleJitter": "near-motionless, single plate flex as idle-break"},
+   "locomotion": {"gait": "slow wall crawl, 12 anchor feet", "speedBandsMps": [0.1, 0.4], "turn": "rotate in the wall plane",
+                  "procedural": ["feet anchored to the wall plane", "body offset from the wall by the mean foot normal"]},
+   "combat": {"windupS": [0.3, 0.3], "strikeS": [0.2, 0.3], "recoverS": [0.8, 1.2], "hitReact": "plate shudder (additive)", "stagger": "soft body only, after the molt", "pursuit": "none: holds position"},
+   "disable": "curls, violet glow out (canon)",
+   "lod": {"near": "anchored feet", "mid": "baked crawl", "far": "static", "statue": "> 40 m"},
+   "qaOverrides": {"floorPenetrationM": 0.02}
+  },
+  {
+   "id": "hover_drone", "bodyPlans": ["flying", "mechanical (trait)"], "weightClass": "light",
+   "personality": {"tempo": 1.1, "anticipationScale": 0.9, "overshoot": 0.2, "settleS": 0.25, "idleJitter": "bob 2 to 4 cm at 0.5 Hz, slight yaw hunting"},
+   "locomotion": {"gait": "none: spring-damper position follow", "speedBandsMps": [0.5, 3.0], "turn": "bank into the turn, nose leads",
+                  "procedural": ["critically damped spring on position", "bank = lateral acceleration", "thruster flicker scales with acceleration"],
+                  "note": "No skinning: rigid parts on pivots (PR #122 droid route)"},
+   "combat": {"windupS": [0.5, 0.8], "strikeS": [0.1, 0.2], "recoverS": [0.5, 0.9], "hitReact": "knocked off the spring target by the hit impulse, wobbles back",
+              "stagger": "spins and drops 0.5 m, recovers altitude", "pursuit": "orbits at 3 to 5 m, never inside 1.2 m"},
+   "disable": "thrusters cut, drops with a bounce (non-lethal: can be restarted)",
+   "lod": {"near": "spring + bank + flicker", "mid": "spring only", "far": "path follow", "statue": "> 40 m"},
+   "qaOverrides": {"accelRootMps2": 60.0}
+  },
+  {
+   "id": "stalking_biped", "bodyPlans": ["biped"], "weightClass": "medium",
+   "canon": "SpikeStalker v03 needs alert, run, stun, defeat and audio_voice (PR #124 review, rejected v03)",
+   "personality": {"tempo": 0.9, "anticipationScale": 1.2, "overshoot": 0.1, "settleS": 0.35, "idleJitter": "weight shifts every 3 to 6 s, head scans"},
+   "locomotion": {"gait": "walk / run with stride matched to speed (distance matching)", "speedBandsMps": [0.6, 1.6, 3.5], "turn": "turn-in-place clips at 90 and 180 deg; head leads torso leads feet",
+                  "procedural": ["foot IK with lock while planted", "hip drop on the planted side", "lean into acceleration"]},
+   "combat": {"windupS": [0.45, 0.7], "strikeS": [0.12, 0.25], "recoverS": [0.6, 1.0], "hitReact": "additive upper-body flinch by hit direction",
+              "stagger": "two-step stumble, breaks the attack", "pursuit": "approaches to 2.5 m, circles, closes for the strike"},
+   "disable": "drops to one knee, then falls; recovers if not finished (non-lethal disable)",
+   "lod": {"near": "foot IK + hip drop + lean", "mid": "baked clips + lean", "far": "baked clips", "statue": "> 40 m"},
+   "qaOverrides": {}
+  },
+  {
+   "id": "glider_flyer", "bodyPlans": ["flying"], "weightClass": "light",
+   "personality": {"tempo": 1.0, "anticipationScale": 0.8, "overshoot": 0.25, "settleS": 0.4, "idleJitter": "wing fold and shake when perched"},
+   "locomotion": {"gait": "flap / glide by climb rate", "speedBandsMps": [2.0, 6.0], "turn": "bank, wings lead", "procedural": ["bank from lateral acceleration", "landing: feet IK to perch, wings brake"],
+                  "transitions": "take-off needs a 2-flap launch; landing warps to the perch over the last 0.4 s"},
+   "combat": {"windupS": [0.6, 0.9], "strikeS": [0.2, 0.3], "recoverS": [0.6, 1.0], "hitReact": "tumble 1 m, wings flare", "stagger": "falls to the ground, flaps back up", "pursuit": "swoops past at >= 1.5 m, never at the face"},
+   "disable": "glides down and lands, folds",
+   "lod": {"near": "bank + feet IK", "mid": "bank", "far": "path follow with flap loop", "statue": "n/a (despawn or perch)"},
+   "qaOverrides": {}
+  },
+  {
+   "id": "slithering_serpent", "bodyPlans": ["serpentine (not yet in hero_morphology: proposed new body plan)"], "weightClass": "medium",
+   "personality": {"tempo": 0.8, "anticipationScale": 1.4, "overshoot": 0.05, "settleS": 0.5, "idleJitter": "head raised, tongue or sensor flick, coil breathing"},
+   "locomotion": {"gait": "lateral undulation: each segment follows the head's path (follow-the-leader chain)", "speedBandsMps": [0.3, 1.5], "turn": "the head turns, the body follows the path",
+                  "procedural": ["path-following chain", "segment ground snap", "body never crosses itself (QA: collider_penetration between segments)"]},
+   "combat": {"windupS": [0.6, 1.0], "strikeS": [0.1, 0.2], "recoverS": [0.8, 1.2], "hitReact": "segment ripple from the hit point", "stagger": "uncoils, rolls", "pursuit": "coils at 2.5 m, strikes, retreats"},
+   "disable": "lies flat, slow ripple",
+   "lod": {"near": "full chain", "mid": "every other segment", "far": "baked loop", "statue": "> 40 m"},
+   "qaOverrides": {}
+  }
+ ]
+}

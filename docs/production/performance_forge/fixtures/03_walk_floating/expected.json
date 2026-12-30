@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "foot_float"
+ ],
+ "verdict": "fail",
+ "why": "authored plant but no ground contact"
+}
