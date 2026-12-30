@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "bone_stretch"
+ ],
+ "verdict": "fail",
+ "why": "IK stretch instead of a lean"
+}

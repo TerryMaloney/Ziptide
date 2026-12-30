@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "accel_spike"
+ ],
+ "verdict": "warn",
+ "why": "jitter shows as acceleration spikes, not foot slide"
+}

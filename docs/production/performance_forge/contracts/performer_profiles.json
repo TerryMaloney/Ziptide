@@ -1,0 +1,31 @@
+{
+ "schema": "ziptide.performer_profiles/1",
+ "about": "Body capabilities the interaction validator checks a slot against. Numbers are design values for static reach checks, not measured anthropometry. A profile is a body, not a character: many characters share one. Personality is a separate layer (tempo, anticipation, overshoot, settle) applied on top of the same verbs.",
+ "status": "proposal (draft PR, unmerged)",
+ "profiles": [
+  {"id": "humanoid_adult", "body": "humanoid", "heightM": 1.75, "shoulderHeightM": 1.42, "shoulderHalfWidthM": 0.19,
+   "armReachM": 0.68, "leanReachM": 0.25, "minReachYM": 0.3, "postureDropM": {"crouch": 0.40, "kneel": 0.55}, "hands": 2, "dominant": "hand_r",
+   "effectors": ["hand_l", "hand_r", "head", "body"], "rig": "humanoid (Unity Avatar)",
+   "note": "Posted worker default. Upper body only is enough for counter work (see standing rejection of walking humanoids)."},
+  {"id": "humanoid_short", "body": "humanoid", "heightM": 1.55, "shoulderHeightM": 1.26, "shoulderHalfWidthM": 0.17,
+   "armReachM": 0.6, "leanReachM": 0.22, "minReachYM": 0.25, "postureDropM": {"crouch": 0.35, "kneel": 0.48}, "hands": 2, "dominant": "hand_r",
+   "effectors": ["hand_l", "hand_r", "head", "body"], "rig": "humanoid (Unity Avatar)",
+   "note": "Same clips as humanoid_adult through Avatar retargeting; contacts are corrected by IK at the sockets. A left-handed variant fails the Dispatch station unless the station is mirrored: the unit tests prove the validator catches that."},
+  {"id": "biped_creature_tall", "body": "biped", "heightM": 2.1, "shoulderHeightM": 1.75, "shoulderHalfWidthM": 0.25,
+   "armReachM": 0.85, "leanReachM": 0.15, "minReachYM": 0.5, "postureDropM": {"crouch": 0.50}, "hands": 2, "dominant": "hand_r",
+   "effectors": ["hand_l", "hand_r", "head", "body", "mouth"], "rig": "generic (own skeleton)",
+   "note": "A non-human resident working the same station. Generic rig: same verbs, its own clips, IK does the socket contact."},
+  {"id": "service_drone_one_arm", "body": "drone", "heightM": 1.3, "shoulderHeightM": 1.3, "shoulderHalfWidthM": 0.0,
+   "armReachM": 0.75, "leanReachM": 0.0, "minReachYM": 0.2, "hands": 1, "dominant": "hand_r",
+   "effectors": ["manipulator", "head"], "rig": "mechanical (rigid parts, no skinning)",
+   "note": "One manipulator. Fully procedural (IK arm, hover bob). Cannot do two-handed verbs: the validator says so."}
+ ],
+ "personalities": [
+  {"id": "brisk_veteran", "tempo": 1.25, "anticipationScale": 0.7, "overshoot": 0.1, "settleS": 0.15, "glanceRate": 0.6,
+   "note": "Economical: small windups, no wasted motion, glances at the player without stopping work."},
+  {"id": "careful_rookie", "tempo": 0.8, "anticipationScale": 1.3, "overshoot": 0.0, "settleS": 0.45, "glanceRate": 1.4,
+   "note": "Double-checks: longer inspect, longer settle, looks at the player more often and for longer."},
+  {"id": "tired_night_shift", "tempo": 0.85, "anticipationScale": 0.9, "overshoot": 0.0, "settleS": 0.6, "glanceRate": 0.4,
+   "note": "Heavy settles, sags between cycles, slow to look up."}
+ ]
+}

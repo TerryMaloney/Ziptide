@@ -1,0 +1,118 @@
+{
+ "clipId": "hexapod_slide",
+ "counts": {
+  "fail": 1,
+  "info": 1,
+  "warn": 0
+ },
+ "derivedContacts": 0,
+ "evidenceTier": "synthetic",
+ "findings": [
+  {
+   "clipId": "hexapod_slide",
+   "code": "foot_slide",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "frames": [
+    23,
+    36
+   ],
+   "joint": "foot_mr",
+   "measured": {
+    "contactFrames": 14,
+    "driftM": 0.0779,
+    "maxSpeedMps": 0.237,
+    "skateFrames": 1
+   },
+   "note": "contact found from foot height",
+   "severity": "fail",
+   "subject": "proto.hexapod_scuttler",
+   "threshold": {
+    "slideDriftM": 0.03,
+    "slideSpeedMps": 0.2
+   },
+   "timeS": [
+    0.767,
+    1.2
+   ],
+   "worstFrame": 36
+  },
+  {
+   "clipId": "hexapod_slide",
+   "code": "foot_skate_ratio",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "measured": {
+    "contactFrames": 240,
+    "ratio": 0.0583
+   },
+   "note": "Kimodo-style ratio, for calibration only",
+   "severity": "info",
+   "subject": "proto.hexapod_scuttler",
+   "threshold": {
+    "slideSpeedMps": 0.2
+   }
+  }
+ ],
+ "fps": 30.0,
+ "frames": 73,
+ "inputs": [
+  {
+   "path": "clip.json",
+   "role": "clip",
+   "sha256": "27a9a40b2033cb87843a89fc4aca522782a2b2dd6731e95ebdf4445cf90cfbb3"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No quality score. It answers narrow physical questions (does the planted foot stay put, does the hand reach the handle, does the tool stay in the hand) and says what it measured.",
+  "All thresholds are provisional. Two come from a published foot-skate metric; the rest are inference until calibrated against Terry's calls on real exports.",
+  "Positions only: it cannot see twist, finger poses, mesh-level clipping or skin stretching.",
+  "Timing, weight, appeal, readability of intent and comfort at real distance need eyes in the headset.",
+  "A clean report on a synthetic fixture proves the checker, not any real asset."
+ ],
+ "schema": "ziptide.motion_qa_report/1",
+ "subjects": [
+  "proto.hexapod_scuttler"
+ ],
+ "thresholds": {
+  "accelFootMps2": 150.0,
+  "accelHandMps2": 150.0,
+  "accelHeadMps2": 60.0,
+  "accelOtherMps2": 120.0,
+  "accelPropMps2": 200.0,
+  "accelRootMps2": 40.0,
+  "boneStretchRatio": 0.05,
+  "colliderMarginM": 0.01,
+  "contactHeightM": 0.05,
+  "floatHeightM": 0.03,
+  "floatMinFrames": 3,
+  "floorPenetrationM": 0.02,
+  "handoffJumpM": 0.05,
+  "handoffWindowFrames": 2,
+  "hingeStraightDeg": 170.0,
+  "loopSeamM": 0.02,
+  "popRatio": 4.0,
+  "popStepM": 0.1,
+  "propIdleSpeedMps": 0.05,
+  "provisional": true,
+  "reachSlack": 1.0,
+  "reachTolM": 0.02,
+  "slideDriftM": 0.03,
+  "slideSpeedMps": 0.2,
+  "strikeAccelMultiplier": 3.0
+ },
+ "tool": "tools/motion_qa_check.py",
+ "toolVersion": "0.1.0",
+ "verdict": "fail",
+ "visualQaBookmarks": [
+  {
+   "focus": "foot_mr",
+   "frame": 36,
+   "reason": "foot_slide",
+   "subject": "proto.hexapod_scuttler",
+   "timeS": 1.2,
+   "viewId": "proto.hexapod_scuttler.foot_slide.36"
+  }
+ ]
+}

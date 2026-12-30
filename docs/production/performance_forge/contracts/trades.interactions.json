@@ -1,0 +1,175 @@
+{
+ "schema": "ziptide.interaction_set/1",
+ "about": "Seven more stations built from the same verbs as Dispatch, to show the system generalises: cooking, welding, salvage, loading, trading, repair and medical assistance. Each object is validated by tools/motion_qa_check.py validate-interaction. Geometry is design values in object space (origin on the floor at the stand point, +Z toward the work, +Y up), not measured from any scene. New verbs needed by these seven: none beyond the shared library.",
+ "status": "proposal (draft PR, unmerged)",
+ "objects": [
+  {
+   "id": "galley.stove", "subject": "trade.cooking.galley_stove", "label": "Galley stove: stir, ladle, plate, serve",
+   "sockets": {
+    "burner": {"kind": "work", "pos": [0.15, 0.95, 0.45], "powered": true},
+    "ladle_dock": {"kind": "tool_dock", "pos": [0.40, 1.05, 0.35]},
+    "bowl_shelf": {"kind": "dock", "pos": [-0.30, 1.10, 0.35]},
+    "plate_spot": {"kind": "surface", "pos": [-0.05, 0.95, 0.40]},
+    "exchange": {"kind": "exchange", "pos": [0.00, 1.00, 0.55]},
+    "exit": {"kind": "exit", "pos": [-1.0, 0.0, -0.6]}
+   },
+   "props": {"bowl": {"dock": "bowl_shelf", "grips": {"grip": [0.0, 0.0, 0.0]}}},
+   "tools": {"ladle": {"dock": "ladle_dock", "hands": 1, "grips": {"handle": [0.0, 0.0, 0.0]}}},
+   "slots": {"cook": {"stand": {"pos": [0, 0, 0], "yawDeg": 0}, "posture": "standing", "exit": "exit",
+                      "profiles": ["humanoid_adult", "humanoid_short"],
+                      "note": "biped_creature_tall was dropped: the validator found its support hand 0.96 m from the exchange (limit 0.95 m). Move the exchange 5 cm toward the cook to add it back."}},
+   "routine": {"slot": "cook", "loop": true, "steps": [
+    {"id": "fetch_ladle", "action": "fetch_tool", "bind": {"tool": "ladle", "dock": "ladle_dock"}},
+    {"id": "stir", "action": "use_tool", "bind": {"tool": "ladle", "work": "burner"}},
+    {"id": "take_bowl", "action": "pick", "bind": {"item": "bowl", "from": "bowl_shelf"}},
+    {"id": "fill", "action": "place", "bind": {"item": "bowl", "to": "plate_spot"}},
+    {"id": "stow_ladle", "action": "stow_tool", "bind": {"tool": "ladle", "dock": "ladle_dock"}},
+    {"id": "lift_bowl", "action": "pick", "bind": {"item": "bowl", "from": "plate_spot"}},
+    {"id": "serve", "action": "hand_over", "bind": {"item": "bowl", "exchange": "exchange"}}
+   ]},
+   "events": {"player_interrupt": {"response": "attend", "maxResponseS": 1.5},
+              "power_fail": {"response": "wait_power", "behaviour": "burner dies: lift the pot off, fan it, glance up"},
+              "leave": {"response": "stow_and_exit"}}
+  },
+  {
+   "id": "workshop.weld_bench", "subject": "trade.welding.weld_bench", "label": "Weld bench: mask on, torch, run the seam, check heat",
+   "sockets": {
+    "mask_hook": {"kind": "tool_dock", "pos": [-0.35, 1.55, 0.30]},
+    "torch_dock": {"kind": "tool_dock", "pos": [0.35, 1.00, 0.35], "powered": true},
+    "seam_start": {"kind": "work", "pos": [-0.15, 0.95, 0.45]},
+    "seam_end": {"kind": "work", "pos": [0.20, 0.95, 0.45]},
+    "seam_mid": {"kind": "work", "pos": [0.02, 0.95, 0.45]},
+    "exit": {"kind": "exit", "pos": [-1.0, 0.0, -0.6]}
+   },
+   "tools": {"mask": {"dock": "mask_hook", "hands": 1, "grips": {"strap": [0.0, 0.0, 0.0]}},
+             "torch": {"dock": "torch_dock", "hands": 1, "grips": {"handle": [0.0, 0.0, 0.0]}}},
+   "slots": {"welder": {"stand": {"pos": [0, 0, 0], "yawDeg": 0}, "posture": "standing", "exit": "exit",
+                        "profiles": ["humanoid_adult", "humanoid_short"]}},
+   "routine": {"slot": "welder", "loop": true, "steps": [
+    {"id": "mask_on", "action": "don", "bind": {"tool": "mask", "dock": "mask_hook"}},
+    {"id": "fetch_torch", "action": "fetch_tool", "bind": {"tool": "torch", "dock": "torch_dock"}},
+    {"id": "run_seam", "action": "weld_seam", "bind": {"tool": "torch", "start": "seam_start", "end": "seam_end"}},
+    {"id": "stow_torch", "action": "stow_tool", "bind": {"tool": "torch", "dock": "torch_dock"}},
+    {"id": "check_heat", "action": "touch_check", "bind": {"site": "seam_mid"}},
+    {"id": "mask_off", "action": "doff", "bind": {"tool": "mask", "dock": "mask_hook"}}
+   ]},
+   "events": {"player_interrupt": {"response": "attend", "maxResponseS": 1.5, "behaviour": "flip the mask up before looking at the player"},
+              "power_fail": {"response": "wait_power", "behaviour": "torch gutters out: shake it, check the hose"},
+              "leave": {"response": "stow_and_exit"}}
+  },
+  {
+   "id": "salvage.scrap_heap", "subject": "trade.salvage.scrap_heap", "label": "Scrap heap: pry a panel loose, lift it, bin it",
+   "sockets": {
+    "bar_dock": {"kind": "tool_dock", "pos": [0.40, 0.90, 0.25]},
+    "seam": {"kind": "work", "pos": [0.00, 0.55, 0.55]},
+    "panel_low": {"kind": "dock", "pos": [0.00, 0.40, 0.50]},
+    "bin": {"kind": "dock", "pos": [-0.45, 0.80, 0.30]},
+    "exit": {"kind": "exit", "pos": [-1.0, 0.0, -0.6]}
+   },
+   "props": {"panel": {"dock": "panel_low", "mass": "heavy", "grips": {"sides": [0.0, 0.0, 0.0]}}},
+   "tools": {"pry_bar": {"dock": "bar_dock", "hands": 1, "grips": {"handle": [0.0, 0.0, 0.0]}}},
+   "slots": {"scrapper": {"stand": {"pos": [0, 0, 0], "yawDeg": 0}, "posture": "crouch", "exit": "exit",
+                          "profiles": ["humanoid_adult", "humanoid_short"]}},
+   "routine": {"slot": "scrapper", "loop": true, "steps": [
+    {"id": "fetch_bar", "action": "fetch_tool", "bind": {"tool": "pry_bar", "dock": "bar_dock"}},
+    {"id": "pry", "action": "use_tool", "bind": {"tool": "pry_bar", "work": "seam"}},
+    {"id": "stow_bar", "action": "stow_tool", "bind": {"tool": "pry_bar", "dock": "bar_dock"}},
+    {"id": "lift_panel", "action": "lift_two_handed", "bind": {"item": "panel", "from": "panel_low"}},
+    {"id": "bin_panel", "action": "set_down_two_handed", "bind": {"item": "panel", "to": "bin"}}
+   ]},
+   "events": {"player_interrupt": {"response": "attend", "maxResponseS": 1.5}, "leave": {"response": "stow_and_exit"}}
+  },
+  {
+   "id": "dock.crate_stack", "subject": "trade.loading.crate_stack", "label": "Loading: brake the cart, lift a crate off the stack, set it on the cart",
+   "note": "One stand point. Carrying a crate between stand points is a travel action on the locomotion layer, not part of this prototype.",
+   "sockets": {
+    "brake": {"kind": "control", "pos": [0.40, 0.65, 0.25]},
+    "stack_top": {"kind": "dock", "pos": [0.00, 0.95, 0.45]},
+    "cart_bed": {"kind": "dock", "pos": [-0.20, 0.80, 0.40]},
+    "exit": {"kind": "exit", "pos": [-1.0, 0.0, -0.6]}
+   },
+   "props": {"crate": {"dock": "stack_top", "mass": "heavy", "grips": {"sides": [0.0, 0.0, 0.0]}}},
+   "slots": {"loader": {"stand": {"pos": [0, 0, 0], "yawDeg": 0}, "posture": "standing", "exit": "exit",
+                        "profiles": ["humanoid_adult", "humanoid_short"]}},
+   "routine": {"slot": "loader", "loop": true, "steps": [
+    {"id": "brake_on", "action": "operate", "bind": {"control": "brake"}},
+    {"id": "lift_crate", "action": "lift_two_handed", "bind": {"item": "crate", "from": "stack_top"}},
+    {"id": "load_crate", "action": "set_down_two_handed", "bind": {"item": "crate", "to": "cart_bed"}},
+    {"id": "brake_off", "action": "operate", "bind": {"control": "brake"}}
+   ]},
+   "events": {"player_interrupt": {"response": "attend", "maxResponseS": 1.5, "behaviour": "a crate in the arms is set down first (lift_two_handed onInterrupt)"},
+              "leave": {"response": "stow_and_exit"}}
+  },
+  {
+   "id": "market.trade_counter", "subject": "trade.trading.counter", "label": "Trade counter: take goods, look them over, shelve them, pay with a chit",
+   "sockets": {
+    "exchange": {"kind": "exchange", "pos": [0.00, 1.05, 0.50]},
+    "inspect_point": {"kind": "work", "pos": [0.00, 1.18, 0.28]},
+    "shelf": {"kind": "dock", "pos": [0.30, 1.20, 0.25]},
+    "till": {"kind": "dock", "pos": [-0.30, 1.00, 0.35]},
+    "exit": {"kind": "exit", "pos": [-1.0, 0.0, -0.6]}
+   },
+   "props": {"goods": {"dock": "shelf", "grips": {"grip": [0.0, 0.0, 0.0], "edge": [0.0, 0.0, 0.0]}},
+             "chit": {"dock": "till", "grips": {"grip": [0.0, 0.0, 0.0]}}},
+   "slots": {"trader": {"stand": {"pos": [0, 0, 0], "yawDeg": 0}, "posture": "standing", "exit": "exit",
+                        "profiles": ["humanoid_adult", "humanoid_short", "biped_creature_tall"]}},
+   "routine": {"slot": "trader", "loop": true, "steps": [
+    {"id": "take_goods", "action": "receive", "bind": {"item": "goods", "exchange": "exchange"}},
+    {"id": "look_over", "action": "inspect", "bind": {"item": "goods", "at": "inspect_point"}},
+    {"id": "shelve", "action": "place", "bind": {"item": "goods", "to": "shelf"}},
+    {"id": "take_chit", "action": "pick", "bind": {"item": "chit", "from": "till"}},
+    {"id": "pay", "action": "hand_over", "bind": {"item": "chit", "exchange": "exchange"}}
+   ]},
+   "events": {"player_interrupt": {"response": "attend", "maxResponseS": 1.5}, "leave": {"response": "stow_and_exit"}}
+  },
+  {
+   "id": "repair.junction_panel", "subject": "trade.repair.junction_panel", "label": "Junction panel: open the latch, tighten a bolt, test the switch",
+   "sockets": {
+    "latch": {"kind": "control", "pos": [0.10, 1.30, 0.40]},
+    "bolt": {"kind": "work", "pos": [0.00, 1.15, 0.45]},
+    "spanner_dock": {"kind": "tool_dock", "pos": [0.40, 1.00, 0.30]},
+    "test_switch": {"kind": "control", "pos": [-0.15, 1.35, 0.40], "powered": true},
+    "exit": {"kind": "exit", "pos": [-1.0, 0.0, -0.6]}
+   },
+   "tools": {"spanner": {"dock": "spanner_dock", "hands": 1, "grips": {"handle": [0.0, 0.0, 0.0]}}},
+   "slots": {"fixer": {"stand": {"pos": [0, 0, 0], "yawDeg": 0}, "posture": "standing", "exit": "exit",
+                       "profiles": ["humanoid_adult", "humanoid_short", "biped_creature_tall", "service_drone_one_arm"]}},
+   "routine": {"slot": "fixer", "loop": true, "steps": [
+    {"id": "open", "action": "operate", "bind": {"control": "latch"}},
+    {"id": "fetch_spanner", "action": "fetch_tool", "bind": {"tool": "spanner", "dock": "spanner_dock"}},
+    {"id": "tighten", "action": "use_tool", "bind": {"tool": "spanner", "work": "bolt"}},
+    {"id": "stow_spanner", "action": "stow_tool", "bind": {"tool": "spanner", "dock": "spanner_dock"}},
+    {"id": "test", "action": "operate", "bind": {"control": "test_switch"}}
+   ]},
+   "events": {"player_interrupt": {"response": "attend", "maxResponseS": 1.5},
+              "power_fail": {"response": "wait_power", "behaviour": "the test light stays dark: knock the panel, look along the cable"},
+              "leave": {"response": "stow_and_exit"}}
+  },
+  {
+   "id": "clinic.cot", "subject": "trade.medical.cot", "label": "Clinic cot: feel a pulse, give a dose, hand over a bandage",
+   "note": "The patient is a second actor lying on the cot. Its wrist, arm and hand sockets ride on the patient's pose; a synchronised pair plays patient reactions on the same phase markers.",
+   "sockets": {
+    "wrist_site": {"kind": "work", "pos": [0.10, 0.55, 0.45]},
+    "arm_site": {"kind": "work", "pos": [0.00, 0.58, 0.50]},
+    "injector_dock": {"kind": "tool_dock", "pos": [0.40, 0.45, 0.20]},
+    "supplies": {"kind": "dock", "pos": [-0.35, 0.45, 0.25]},
+    "patient_hand": {"kind": "exchange", "pos": [0.15, 0.60, 0.55]},
+    "exit": {"kind": "exit", "pos": [-1.0, 0.0, -0.6]}
+   },
+   "props": {"bandage": {"dock": "supplies", "grips": {"grip": [0.0, 0.0, 0.0]}}},
+   "tools": {"injector": {"dock": "injector_dock", "hands": 1, "grips": {"handle": [0.0, 0.0, 0.0]}}},
+   "slots": {"medic": {"stand": {"pos": [0, 0, 0], "yawDeg": 0}, "posture": "kneel", "exit": "exit",
+                       "profiles": ["humanoid_adult", "humanoid_short"]}},
+   "routine": {"slot": "medic", "loop": true, "steps": [
+    {"id": "pulse", "action": "touch_check", "bind": {"site": "wrist_site"}},
+    {"id": "fetch_injector", "action": "fetch_tool", "bind": {"tool": "injector", "dock": "injector_dock"}},
+    {"id": "dose", "action": "use_tool", "bind": {"tool": "injector", "work": "arm_site"}},
+    {"id": "stow_injector", "action": "stow_tool", "bind": {"tool": "injector", "dock": "injector_dock"}},
+    {"id": "take_bandage", "action": "pick", "bind": {"item": "bandage", "from": "supplies"}},
+    {"id": "give_bandage", "action": "hand_over", "bind": {"item": "bandage", "exchange": "patient_hand"}}
+   ]},
+   "events": {"player_interrupt": {"response": "attend", "maxResponseS": 1.5, "behaviour": "a medic mid-dose finishes the dose phase before looking up (dose is interruptible at its checkpoint)"},
+              "leave": {"response": "stow_and_exit"}}
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "clipId": "dispatch_retarget_without_ik",
+ "counts": {
+  "fail": 6,
+  "info": 1,
+  "warn": 0
+ },
+ "derivedContacts": 17,
+ "evidenceTier": "synthetic",
+ "findings": [
+  {
+   "clipId": "dispatch_retarget_without_ik",
+   "code": "discontinuity",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "frames": [
+    86,
+    87
+   ],
+   "measured": {
+    "localMedianStepM": 0.0,
+    "stepM": 0.1179
+   },
+   "note": "",
+   "severity": "fail",
+   "subject": "w001.dispatch.clerk",
+   "target": "stamp",
+   "threshold": {
+    "popRatio": 4.0,
+    "popStepM": 0.1
+   },
+   "timeS": [
+    2.867,
+    2.9
+   ],
+   "worstFrame": 87
+  },
+  {
+   "clipId": "dispatch_retarget_without_ik",
+   "code": "missed_contact",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "frames": [
+    34,
+    40
+   ],
+   "joint": "worker:wrist_l",
+   "measured": {
+    "closestM": 0.0695
+   },
+   "note": "touch must reach the target at least once",
+   "severity": "fail",
+   "subject": "w001.dispatch.clerk",
+   "target": "extract.open:container@cap",
+   "threshold": {
+    "tolM": 0.03
+   },
+   "timeS": [
+    1.133,
+    1.333
+   ],
+   "worstFrame": 37
+  },
+  {
+   "clipId": "dispatch_retarget_without_ik",
+   "code": "missed_contact",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "frames": [
+    47,
+    54
+   ],
+   "joint": "worker:wrist_r",
+   "measured": {
+    "closestM": 0.1081
+   },
+   "note": "touch must reach the target at least once",
+   "severity": "fail",
+   "subject": "w001.dispatch.clerk",
+   "target": "extract.park:park",
+   "threshold": {
+    "tolM": 0.03
+   },
+   "timeS": [
+    1.567,
+    1.8
+   ],
+   "worstFrame": 54
+  },
+  {
+   "clipId": "dispatch_retarget_without_ik",
+   "code": "missed_contact",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "frames": [
+    75,
+    83
+   ],
+   "joint": "worker:wrist_l",
+   "measured": {
+    "closestM": 0.1126
+   },
+   "note": "touch must reach the target at least once",
+   "severity": "fail",
+   "subject": "w001.dispatch.clerk",
+   "target": "stamp.lay:surface",
+   "threshold": {
+    "tolM": 0.03
+   },
+   "timeS": [
+    2.5,
+    2.767
+   ],
+   "worstFrame": 78
+  },
+  {
+   "clipId": "dispatch_retarget_without_ik",
+   "code": "missed_contact",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "frames": [
+    124,
+    131
+   ],
+   "joint": "worker:wrist_l",
+   "measured": {
+    "closestM": 0.0695
+   },
+   "note": "touch must reach the target at least once",
+   "severity": "fail",
+   "subject": "w001.dispatch.clerk",
+   "target": "route.insert:container@cap",
+   "threshold": {
+    "tolM": 0.03
+   },
+   "timeS": [
+    4.133,
+    4.367
+   ],
+   "worstFrame": 129
+  },
+  {
+   "clipId": "dispatch_retarget_without_ik",
+   "code": "missed_contact",
+   "confidence": "medium",
+   "evidence": "offline_clip",
+   "frames": [
+    134,
+    138
+   ],
+   "joint": "worker:wrist_r",
+   "measured": {
+    "closestM": 0.1452
+   },
+   "note": "touch must reach the target at least once",
+   "severity": "fail",
+   "subject": "w001.dispatch.clerk",
+   "target": "route.send:to",
+   "threshold": {
+    "tolM": 0.1
+   },
+   "timeS": [
+    4.467,
+    4.6
+   ],
+   "worstFrame": 136
+  },
+  {
+   "clipId": "dispatch_retarget_without_ik",
+   "code": "foot_skate_ratio",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "measured": {
+    "contactFrames": 604,
+    "ratio": 0.0
+   },
+   "note": "Kimodo-style ratio, for calibration only",
+   "severity": "info",
+   "subject": "w001.dispatch.clerk",
+   "threshold": {
+    "slideSpeedMps": 0.2
+   }
+  }
+ ],
+ "fps": 30.0,
+ "frames": 151,
+ "inputs": [
+  {
+   "path": "clip.json",
+   "role": "clip",
+   "sha256": "c0e597339139ab4939e758b21bbe2bc246d5854da6ebbdd395526abdb373fee5"
+  },
+  {
+   "path": "../../contracts/dispatch_station.interaction.json",
+   "role": "interaction_object",
+   "sha256": "0f9a69b97a5848906927391dd55f599990de569119b838d55740509e524902f9"
+  },
+  {
+   "path": "../../contracts/action_library.json",
+   "role": "action_library",
+   "sha256": "6fef639c887f17cb4e5dbe4a78567ed977fc9ba65eaabab8f4da2388fa2277e6"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No quality score. It answers narrow physical questions (does the planted foot stay put, does the hand reach the handle, does the tool stay in the hand) and says what it measured.",
+  "All thresholds are provisional. Two come from a published foot-skate metric; the rest are inference until calibrated against Terry's calls on real exports.",
+  "Positions only: it cannot see twist, finger poses, mesh-level clipping or skin stretching.",
+  "Timing, weight, appeal, readability of intent and comfort at real distance need eyes in the headset.",
+  "A clean report on a synthetic fixture proves the checker, not any real asset."
+ ],
+ "schema": "ziptide.motion_qa_report/1",
+ "subjects": [
+  "w001.dispatch.clerk"
+ ],
+ "thresholds": {
+  "accelFootMps2": 150.0,
+  "accelHandMps2": 150.0,
+  "accelHeadMps2": 60.0,
+  "accelOtherMps2": 120.0,
+  "accelPropMps2": 200.0,
+  "accelRootMps2": 40.0,
+  "boneStretchRatio": 0.05,
+  "colliderMarginM": 0.01,
+  "contactHeightM": 0.05,
+  "floatHeightM": 0.03,
+  "floatMinFrames": 3,
+  "floorPenetrationM": 0.02,
+  "handoffJumpM": 0.05,
+  "handoffWindowFrames": 2,
+  "hingeStraightDeg": 170.0,
+  "loopSeamM": 0.02,
+  "popRatio": 4.0,
+  "popStepM": 0.1,
+  "propIdleSpeedMps": 0.05,
+  "provisional": true,
+  "reachSlack": 1.0,
+  "reachTolM": 0.02,
+  "slideDriftM": 0.03,
+  "slideSpeedMps": 0.2,
+  "strikeAccelMultiplier": 3.0
+ },
+ "tool": "tools/motion_qa_check.py",
+ "toolVersion": "0.1.0",
+ "verdict": "fail",
+ "visualQaBookmarks": [
+  {
+   "focus": "stamp",
+   "frame": 87,
+   "reason": "discontinuity",
+   "subject": "w001.dispatch.clerk",
+   "timeS": 2.9,
+   "viewId": "w001.dispatch.clerk.discontinuity.87"
+  },
+  {
+   "focus": "worker:wrist_l",
+   "frame": 37,
+   "reason": "missed_contact",
+   "subject": "w001.dispatch.clerk",
+   "timeS": 1.233,
+   "viewId": "w001.dispatch.clerk.missed_contact.37"
+  },
+  {
+   "focus": "worker:wrist_r",
+   "frame": 54,
+   "reason": "missed_contact",
+   "subject": "w001.dispatch.clerk",
+   "timeS": 1.8,
+   "viewId": "w001.dispatch.clerk.missed_contact.54"
+  },
+  {
+   "focus": "worker:wrist_l",
+   "frame": 78,
+   "reason": "missed_contact",
+   "subject": "w001.dispatch.clerk",
+   "timeS": 2.6,
+   "viewId": "w001.dispatch.clerk.missed_contact.78"
+  },
+  {
+   "focus": "worker:wrist_l",
+   "frame": 129,
+   "reason": "missed_contact",
+   "subject": "w001.dispatch.clerk",
+   "timeS": 4.3,
+   "viewId": "w001.dispatch.clerk.missed_contact.129"
+  },
+  {
+   "focus": "worker:wrist_r",
+   "frame": 136,
+   "reason": "missed_contact",
+   "subject": "w001.dispatch.clerk",
+   "timeS": 4.533,
+   "viewId": "w001.dispatch.clerk.missed_contact.136"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "schema": "ziptide.interaction_object/1",
+ "id": "dispatch.tube_station",
+ "subject": "w001.dispatch.tube_station",
+ "label": "Dispatch pneumatic tube station (Pilot 64 worked example)",
+ "status": "proposal (draft PR, unmerged). Positions are object space in metres: origin on the floor at the clerk's stand point, +Z toward the counter, +Y up. Design values for the worked example, not measured from the W001 scene.",
+ "power": {"source": "w001.relay.dispatch", "note": "Tube emitter and receiver die with the relay; the counter, stamp and rack do not."},
+ "sockets": {
+  "tube_out":       {"kind": "emitter",   "pos": [0.35, 1.30, 0.42], "powered": true,  "note": "carrier drops out of the tube mouth here"},
+  "inspect_point":  {"kind": "work",      "pos": [0.00, 1.18, 0.28], "note": "in the lamp, chest height"},
+  "stamp_pad":      {"kind": "surface",   "pos": [0.00, 1.00, 0.38]},
+  "stamp_dock":     {"kind": "tool_dock", "pos": [0.30, 1.00, 0.38]},
+  "carrier_rack":   {"kind": "dock",      "pos": [0.45, 1.00, 0.30]},
+  "route_in":       {"kind": "receiver",  "pos": [0.50, 1.22, 0.35], "powered": true,  "note": "send tube mouth"},
+  "exchange":       {"kind": "exchange",  "pos": [0.05, 1.08, 0.48], "note": "where the player and clerk pass things across the counter"},
+  "tray":           {"kind": "dock",      "pos": [-0.15, 1.00, 0.45]},
+  "exit":           {"kind": "exit",      "pos": [-1.20, 0.00, -0.60], "note": "door behind the counter; leaving never crosses the player's side"}
+ },
+ "props": {
+  "carrier": {"shape": "cylinder", "radiusM": 0.045, "lengthM": 0.30, "dock": "carrier_rack",
+              "grips": {"grip_mid": [0.0, 0.0, 0.0], "cap": [0.0, 0.15, 0.0]},
+              "note": "grip_mid is a cylindrical grip: any roll about the long axis is valid (slippiness 1 in Meta ISDK terms)"},
+  "slip":    {"shape": "card", "sizeM": [0.10, 0.15, 0.002], "dock": "tray", "grips": {"edge": [0.0, 0.0, 0.0], "grip": [0.0, 0.0, 0.0]}}
+ },
+ "tools": {
+  "stamp": {"dock": "stamp_dock", "hands": 1, "grips": {"handle": [0.0, 0.0, 0.0]}, "note": "handle grip frame 0.10 m above the stamp face"}
+ },
+ "slots": {
+  "clerk": {
+   "stand": {"pos": [0.0, 0.0, 0.0], "yawDeg": 0.0},
+   "posture": "standing",
+   "bodyAlign": {"face": "stamp_pad", "maxTorsoYawDeg": 35, "note": "beyond 35 degrees the torso turns before the arm reaches"},
+   "approach": {"from": [-1.2, 0.0, -0.6], "clearanceM": 0.6},
+   "exit": "exit",
+   "profiles": ["humanoid_adult", "humanoid_short", "biped_creature_tall"]
+  }
+ },
+ "routine": {
+  "id": "dispatch_cycle",
+  "slot": "clerk",
+  "loop": true,
+  "steps": [
+   {"id": "catch",   "action": "catch",   "bind": {"prop": "carrier", "from": "tube_out"}},
+   {"id": "extract", "action": "extract", "bind": {"container": "carrier", "item": "slip", "at": "inspect_point", "park": "carrier_rack"}},
+   {"id": "inspect", "action": "inspect", "bind": {"item": "slip", "at": "inspect_point"}},
+   {"id": "stamp",   "action": "stamp",   "bind": {"tool": "stamp", "item": "slip", "surface": "stamp_pad", "dock": "stamp_dock"}},
+   {"id": "route",   "action": "route",   "bind": {"item": "slip", "container": "carrier", "rack": "carrier_rack", "to": "route_in"}}
+  ]
+ },
+ "events": {
+  "player_interrupt": {
+   "response": "attend",
+   "maxResponseS": 1.5,
+   "behaviour": "Finish the current uninterruptible phase (never longer than the budget), glance within 0.3 s, turn head then torso to the player, hold mutual gaze about 2 to 3 s, then look back to the work and resume at the action's checkpoint. If the player offers an item at the exchange, run receive then hand_over.",
+   "evidence": "Gaze hold length from PR #132 04_BELIEVABLE_CHARACTERS (P6, 3.3 s mean preferred mutual gaze on video); response budget is this design's inference."
+  },
+  "power_fail": {
+   "response": "wait_power",
+   "behaviour": "Any action bound to a powered socket stops at its next checkpoint. Held items go to their docks. Idle variant: tap the dead tube, look up at the lights, glance at the player, sag. Resume the interrupted step from its checkpoint when power returns.",
+   "idleClips": ["dispatch.wait_power.tap_tube", "dispatch.wait_power.look_up"]
+  },
+  "leave": {
+   "response": "stow_and_exit",
+   "behaviour": "Finish or abort to the nearest checkpoint, stow every held tool on its dock and every prop on its dock, then walk to the exit socket. Leaving never routes through the player's side of the counter (freedom contract)."
+  },
+  "return": {"response": "resume", "behaviour": "Enter from exit, take the slot, resume the routine at the step after the last completed one."}
+ }
+}

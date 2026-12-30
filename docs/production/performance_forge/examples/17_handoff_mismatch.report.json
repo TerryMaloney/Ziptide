@@ -1,0 +1,148 @@
+{
+ "clipId": "handoff_mismatch",
+ "counts": {
+  "fail": 2,
+  "info": 1,
+  "warn": 0
+ },
+ "derivedContacts": 0,
+ "evidenceTier": "synthetic",
+ "findings": [
+  {
+   "clipId": "handoff_mismatch",
+   "code": "handoff_gap",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "frames": [
+    24,
+    24
+   ],
+   "joint": "worker:wrist_l->player:hand_r",
+   "measured": {
+    "gapM": 0.2943
+   },
+   "note": "slip_to_player",
+   "severity": "fail",
+   "subject": "w001.dispatch.clerk",
+   "target": "slip",
+   "threshold": {
+    "maxGapM": 0.08
+   },
+   "timeS": [
+    0.8,
+    0.8
+   ],
+   "worstFrame": 24
+  },
+  {
+   "clipId": "handoff_mismatch",
+   "code": "handoff_prop_jump",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "frames": [
+    23,
+    25
+   ],
+   "measured": {
+    "stepM": 0.255
+   },
+   "note": "slip_to_player",
+   "severity": "fail",
+   "subject": "w001.dispatch.clerk",
+   "target": "slip",
+   "threshold": {
+    "handoffJumpM": 0.05
+   },
+   "timeS": [
+    0.767,
+    0.833
+   ],
+   "worstFrame": 24
+  },
+  {
+   "clipId": "handoff_mismatch",
+   "code": "foot_skate_ratio",
+   "confidence": "high",
+   "evidence": "offline_clip",
+   "measured": {
+    "contactFrames": 204,
+    "ratio": 0.0
+   },
+   "note": "Kimodo-style ratio, for calibration only",
+   "severity": "info",
+   "subject": "w001.dispatch.clerk",
+   "threshold": {
+    "slideSpeedMps": 0.2
+   }
+  }
+ ],
+ "fps": 30.0,
+ "frames": 51,
+ "inputs": [
+  {
+   "path": "clip.json",
+   "role": "clip",
+   "sha256": "749a6466f08a5742a60e2ae4176488623c82c0e39bd0ae79ea1c168124191e49"
+  }
+ ],
+ "limits": [
+  "Report only: it never blocks a merge, writes no baseline and changes no shared gate.",
+  "No quality score. It answers narrow physical questions (does the planted foot stay put, does the hand reach the handle, does the tool stay in the hand) and says what it measured.",
+  "All thresholds are provisional. Two come from a published foot-skate metric; the rest are inference until calibrated against Terry's calls on real exports.",
+  "Positions only: it cannot see twist, finger poses, mesh-level clipping or skin stretching.",
+  "Timing, weight, appeal, readability of intent and comfort at real distance need eyes in the headset.",
+  "A clean report on a synthetic fixture proves the checker, not any real asset."
+ ],
+ "schema": "ziptide.motion_qa_report/1",
+ "subjects": [
+  "w001.dispatch.clerk"
+ ],
+ "thresholds": {
+  "accelFootMps2": 150.0,
+  "accelHandMps2": 150.0,
+  "accelHeadMps2": 60.0,
+  "accelOtherMps2": 120.0,
+  "accelPropMps2": 200.0,
+  "accelRootMps2": 40.0,
+  "boneStretchRatio": 0.05,
+  "colliderMarginM": 0.01,
+  "contactHeightM": 0.05,
+  "floatHeightM": 0.03,
+  "floatMinFrames": 3,
+  "floorPenetrationM": 0.02,
+  "handoffJumpM": 0.05,
+  "handoffWindowFrames": 2,
+  "hingeStraightDeg": 170.0,
+  "loopSeamM": 0.02,
+  "popRatio": 4.0,
+  "popStepM": 0.1,
+  "propIdleSpeedMps": 0.05,
+  "provisional": true,
+  "reachSlack": 1.0,
+  "reachTolM": 0.02,
+  "slideDriftM": 0.03,
+  "slideSpeedMps": 0.2,
+  "strikeAccelMultiplier": 3.0
+ },
+ "tool": "tools/motion_qa_check.py",
+ "toolVersion": "0.1.0",
+ "verdict": "fail",
+ "visualQaBookmarks": [
+  {
+   "focus": "worker:wrist_l->player:hand_r",
+   "frame": 24,
+   "reason": "handoff_gap",
+   "subject": "w001.dispatch.clerk",
+   "timeS": 0.8,
+   "viewId": "w001.dispatch.clerk.handoff_gap.24"
+  },
+  {
+   "focus": "slip",
+   "frame": 24,
+   "reason": "handoff_prop_jump",
+   "subject": "w001.dispatch.clerk",
+   "timeS": 0.8,
+   "viewId": "w001.dispatch.clerk.handoff_prop_jump.24"
+  }
+ ]
+}

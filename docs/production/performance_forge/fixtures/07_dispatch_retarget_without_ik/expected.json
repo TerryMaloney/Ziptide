@@ -1,0 +1,8 @@
+{
+ "codes": [
+  "discontinuity",
+  "missed_contact"
+ ],
+ "verdict": "fail",
+ "why": "pose survives the retarget, fixed-socket contacts do not; the stamp snaps from its dock into the misplaced hand"
+}

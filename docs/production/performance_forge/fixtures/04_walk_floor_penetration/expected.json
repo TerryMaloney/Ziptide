@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "floor_penetration"
+ ],
+ "verdict": "fail",
+ "why": "foot below the floor"
+}

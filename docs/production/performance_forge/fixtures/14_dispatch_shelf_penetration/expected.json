@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "collider_penetration"
+ ],
+ "verdict": "fail",
+ "why": "arm passes through set dressing"
+}

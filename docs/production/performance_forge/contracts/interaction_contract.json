@@ -1,0 +1,43 @@
+{
+ "schema": "ziptide.interaction_contract/1",
+ "about": "Index of the Pilot 64 universal interaction records. Verbs, bodies and objects are separate files so each varies independently. Validated by `python3 tools/motion_qa_check.py validate-interaction`.",
+ "status": "proposal (draft PR, unmerged)",
+ "records": {
+  "ziptide.action_library/1": {
+   "file": "action_library.json",
+   "holds": "19 verbs: phases with contacts, gaze, durationS, interruptible, checkpoint, takes/releases/transfers, at, tags; params typed socket/prop/tool; requiresHeld; onInterrupt policy and resumeFrom"
+  },
+  "ziptide.performer_profiles/1": {
+   "file": "performer_profiles.json",
+   "holds": "4 bodies (shoulder height, half width, arm reach, lean reach, lowest reach, posture drops, hands, dominant side, effectors) and 3 personalities (tempo, anticipation scale, overshoot, settle, glance rate)"
+  },
+  "ziptide.interaction_object/1": {
+   "file": "dispatch_station.interaction.json",
+   "holds": "sockets (object space), props and tools with grip frames and docks, slots (stand, posture, approach, exit, bodies), routine of bound verb steps, events (player_interrupt with maxResponseS, power_fail, leave, return)"
+  },
+  "ziptide.interaction_set/1": {
+   "file": "trades.interactions.json",
+   "holds": "7 more objects: cooking, welding, salvage, loading, trading, repair, medical"
+  },
+  "ziptide.movement_archetypes/1": {
+   "file": "movement_archetypes.json",
+   "holds": "7 creature archetypes: personality, locomotion recipe, combat timing, disable, LOD, QA overrides"
+  }
+ },
+ "validatorCodes": {
+  "unknown_action": "a step names a verb not in the library",
+  "unbound_param / bad_binding": "a verb param is missing or bound to the wrong kind",
+  "unknown_target / unknown_grip / unknown_effector": "a phase contact cannot resolve",
+  "unreachable_socket": "a listed body cannot reach a contact from the slot (arm + lean below shoulder, x0.95)",
+  "missing_effector": "the body lacks the hands or manipulator a verb needs",
+  "posture_unsupported": "the slot's posture (crouch, kneel) is not in the body's posture drops",
+  "slow_interrupt_response": "uninterruptible phases in a row exceed events.player_interrupt.maxResponseS",
+  "no_resume_checkpoint": "a verb has no checkpoint phase, or resumeFrom is not a phase",
+  "ownership_conflict": "an item is taken while held, released or transferred while not held",
+  "tool_not_held": "a verb that requires a held tool runs before anyone fetched it",
+  "tool_without_dock / unknown_socket": "a tool or prop has no dock to stow on leave",
+  "missing_power_fail_branch": "a step uses a powered socket but the object has no power_fail response",
+  "no_exit / unknown_slot / unknown_profile / missing_event_response": "structural gaps",
+  "item_still_held (warn)": "a looping routine ends while still holding something"
+ }
+}

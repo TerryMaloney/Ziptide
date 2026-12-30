@@ -1,0 +1,258 @@
+{
+ "schema": "ziptide.action_library/1",
+ "about": "Semantic verbs shared by every worker, trader, medic and creature that operates equipment. A verb is phases; a phase says which effector touches which bound target, where the head looks, whether the player can interrupt it, how long it may take, and what the performer takes, releases or passes between hands. Clips are looked up by verb.phase plus performer profile, so one clip set serves every station that uses the verb. Proposal, Pilot 64, unmerged.",
+ "status": "proposal (draft PR, unmerged)",
+ "conventions": {
+  "target": "'param' is a bound socket; 'param@grip' is a grip frame on the bound prop or tool. 'at' names the socket where a prop or tool target is reached, for the static reach check.",
+  "effectors": "hand_dominant, hand_support, hands_both, head, body, mouth, manipulator. Performer profiles map them to joints.",
+  "durationS": "[min, max] at tempo 1.0; personality tempo scales both.",
+  "interruptible": "false = the phase finishes before the performer turns to the player (keep these short: the object's events.player_interrupt.maxResponseS budget is checked).",
+  "checkpoint": "a phase the performer can resume from after an interruption, power failure or return",
+  "ownership": "takes / releases / transfers keep a single owner per item; the validator simulates them across the routine",
+  "tags": "animation intent for the clip author and the procedural layer: anticipation, contact, impact, follow_through, settle, glance"
+ },
+ "actions": {
+  "catch": {
+   "summary": "Catch an object arriving from an emitter (tube, chute, thrown by the player).",
+   "params": {"prop": "prop", "from": "socket"},
+   "effectors": ["hand_dominant"],
+   "phases": [
+    {"id": "anticipate", "gaze": "from", "interruptible": true, "durationS": [0.3, 0.9], "tags": ["anticipation", "glance"], "contacts": []},
+    {"id": "receive", "gaze": "prop", "interruptible": false, "durationS": [0.12, 0.3], "at": "from", "tags": ["contact", "impact"],
+     "contacts": [{"effector": "hand_dominant", "target": "prop@grip_mid", "kind": "grip"}], "takes": ["prop"], "holder": "hand_dominant"},
+    {"id": "settle", "gaze": "prop", "interruptible": true, "checkpoint": true, "durationS": [0.2, 0.5], "at": "from", "tags": ["follow_through", "settle"],
+     "contacts": [{"effector": "hand_dominant", "target": "prop@grip_mid", "kind": "grip"}]}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "settle"}
+  },
+  "extract": {
+   "summary": "Open a container held in one hand and pull an item out with the other; park the container.",
+   "params": {"container": "prop", "item": "prop", "at": "socket", "park": "socket"},
+   "effectors": ["hand_dominant", "hand_support"],
+   "phases": [
+    {"id": "present", "gaze": "container", "interruptible": true, "durationS": [0.25, 0.5], "at": "at",
+     "contacts": [{"effector": "hand_dominant", "target": "container@grip_mid", "kind": "grip"}]},
+    {"id": "open", "gaze": "container", "interruptible": true, "durationS": [0.2, 0.45], "at": "at", "tags": ["contact"],
+     "contacts": [{"effector": "hand_support", "target": "container@cap", "kind": "touch"}]},
+    {"id": "pull", "gaze": "item", "interruptible": false, "durationS": [0.2, 0.4], "at": "at", "tags": ["contact"],
+     "contacts": [{"effector": "hand_support", "target": "item@edge", "kind": "grip"}], "takes": ["item"], "holder": "hand_support"},
+    {"id": "park", "gaze": "park", "interruptible": true, "checkpoint": true, "durationS": [0.3, 0.6], "at": "park", "tags": ["settle"],
+     "contacts": [{"effector": "hand_dominant", "target": "park", "kind": "touch"}], "releases": ["container"]}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "park"}
+  },
+  "inspect": {
+   "summary": "Raise an item into the light and read it. The phase where personality shows most (squint, tilt, tap).",
+   "params": {"item": "prop", "at": "socket"},
+   "effectors": ["hand_support", "head"],
+   "phases": [
+    {"id": "raise", "gaze": "item", "interruptible": true, "durationS": [0.25, 0.5], "at": "at",
+     "contacts": [{"effector": "hand_support", "target": "item@edge", "kind": "grip"}]},
+    {"id": "read", "gaze": "item", "interruptible": true, "checkpoint": true, "durationS": [0.6, 1.6], "at": "at", "tags": ["glance"],
+     "contacts": [{"effector": "hand_support", "target": "item@edge", "kind": "grip"}]}
+   ],
+   "onInterrupt": {"policy": "pause_and_attend", "resumeFrom": "read"}
+  },
+  "stamp": {
+   "summary": "Lay an item on a surface, fetch a stamp, strike it, stow the stamp, pick the item back up.",
+   "params": {"tool": "tool", "item": "prop", "surface": "socket", "dock": "socket"},
+   "effectors": ["hand_dominant", "hand_support"],
+   "phases": [
+    {"id": "lay", "gaze": "surface", "interruptible": true, "durationS": [0.2, 0.4], "at": "surface",
+     "contacts": [{"effector": "hand_support", "target": "surface", "kind": "touch"}], "releases": ["item"]},
+    {"id": "fetch", "gaze": "dock", "interruptible": true, "durationS": [0.25, 0.5], "at": "dock",
+     "contacts": [{"effector": "hand_dominant", "target": "tool@handle", "kind": "grip"}], "takes": ["tool"], "holder": "hand_dominant"},
+    {"id": "windup", "gaze": "surface", "interruptible": true, "durationS": [0.15, 0.35], "tags": ["anticipation"], "contacts": []},
+    {"id": "press", "gaze": "surface", "interruptible": false, "durationS": [0.08, 0.2], "at": "surface", "tags": ["impact", "contact"],
+     "contacts": [{"effector": "hand_dominant", "target": "tool@handle", "kind": "grip"}, {"effector": "hand_dominant", "target": "surface", "kind": "touch", "tolM": 0.14}]},
+    {"id": "lift", "gaze": "surface", "interruptible": true, "checkpoint": true, "durationS": [0.15, 0.35], "tags": ["follow_through"], "contacts": []},
+    {"id": "stow", "gaze": "dock", "interruptible": true, "durationS": [0.25, 0.5], "at": "dock",
+     "contacts": [{"effector": "hand_dominant", "target": "dock", "kind": "touch", "tolM": 0.12}], "releases": ["tool"]},
+    {"id": "pick", "gaze": "item", "interruptible": true, "checkpoint": true, "durationS": [0.2, 0.4], "at": "surface",
+     "contacts": [{"effector": "hand_support", "target": "item@edge", "kind": "grip"}], "takes": ["item"], "holder": "hand_support"}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "lift"}
+  },
+  "route": {
+   "summary": "Load an item into a container and send it into a receiver (tube, hatch, chute).",
+   "params": {"item": "prop", "container": "prop", "rack": "socket", "to": "socket"},
+   "effectors": ["hand_dominant", "hand_support"],
+   "phases": [
+    {"id": "grab", "gaze": "rack", "interruptible": true, "durationS": [0.25, 0.5], "at": "rack",
+     "contacts": [{"effector": "hand_dominant", "target": "container@grip_mid", "kind": "grip"}], "takes": ["container"], "holder": "hand_dominant"},
+    {"id": "insert", "gaze": "container", "interruptible": true, "durationS": [0.25, 0.5], "tags": ["contact"],
+     "contacts": [{"effector": "hand_support", "target": "container@cap", "kind": "touch"}], "releases": ["item"]},
+    {"id": "send", "gaze": "to", "interruptible": false, "durationS": [0.15, 0.35], "at": "to", "tags": ["impact"],
+     "contacts": [{"effector": "hand_dominant", "target": "to", "kind": "touch", "tolM": 0.1}], "releases": ["container"]},
+    {"id": "watch", "gaze": "to", "interruptible": true, "checkpoint": true, "durationS": [0.3, 0.8], "tags": ["follow_through", "settle"], "contacts": []}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "watch"}
+  },
+  "fetch_tool": {
+   "summary": "Take a tool from its dock.",
+   "params": {"tool": "tool", "dock": "socket"},
+   "effectors": ["hand_dominant"],
+   "phases": [
+    {"id": "reach", "gaze": "dock", "interruptible": true, "durationS": [0.2, 0.5], "at": "dock",
+     "contacts": [{"effector": "hand_dominant", "target": "tool@handle", "kind": "grip"}], "takes": ["tool"], "holder": "hand_dominant"},
+    {"id": "ready", "gaze": "tool", "interruptible": true, "checkpoint": true, "durationS": [0.15, 0.4], "tags": ["settle"], "contacts": []}
+   ],
+   "onInterrupt": {"policy": "pause_and_attend", "resumeFrom": "ready"}
+  },
+  "stow_tool": {
+   "summary": "Return a held tool to its dock.",
+   "params": {"tool": "tool", "dock": "socket"},
+   "effectors": ["hand_dominant"],
+   "phases": [
+    {"id": "return", "gaze": "dock", "interruptible": true, "checkpoint": true, "durationS": [0.25, 0.5], "at": "dock",
+     "contacts": [{"effector": "hand_dominant", "target": "dock", "kind": "touch", "tolM": 0.12}], "releases": ["tool"]}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "return"}
+  },
+  "use_tool": {
+   "summary": "Apply a held tool at a work point (stir a pot, turn a bolt, inject a dose). Requires the tool held.",
+   "params": {"tool": "tool", "work": "socket"},
+   "effectors": ["hand_dominant"],
+   "requiresHeld": ["tool"],
+   "phases": [
+    {"id": "approach", "gaze": "work", "interruptible": true, "durationS": [0.2, 0.5], "tags": ["anticipation"], "contacts": []},
+    {"id": "work", "gaze": "work", "interruptible": true, "checkpoint": true, "durationS": [0.8, 3.0], "at": "work", "tags": ["contact"],
+     "contacts": [{"effector": "hand_dominant", "target": "tool@handle", "kind": "grip"}, {"effector": "hand_dominant", "target": "work", "kind": "touch", "tolM": 0.25}]},
+    {"id": "check", "gaze": "work", "interruptible": true, "checkpoint": true, "durationS": [0.3, 0.8], "tags": ["glance"], "contacts": []}
+   ],
+   "onInterrupt": {"policy": "pause_and_attend", "resumeFrom": "work"}
+  },
+  "weld_seam": {
+   "summary": "Run a held torch along a seam from start to end. The bead must not stop mid-run, so the run is uninterruptible but short.",
+   "params": {"tool": "tool", "start": "socket", "end": "socket"},
+   "effectors": ["hand_dominant", "hand_support"],
+   "requiresHeld": ["tool"],
+   "phases": [
+    {"id": "aim", "gaze": "start", "interruptible": true, "durationS": [0.3, 0.6], "at": "start", "tags": ["anticipation"],
+     "contacts": [{"effector": "hand_dominant", "target": "tool@handle", "kind": "grip"}]},
+    {"id": "run", "gaze": "end", "interruptible": false, "durationS": [0.6, 1.2], "at": "end", "tags": ["contact"],
+     "contacts": [{"effector": "hand_dominant", "target": "tool@handle", "kind": "grip"}, {"effector": "hand_support", "target": "end", "kind": "touch", "tolM": 0.2}]},
+    {"id": "lift_off", "gaze": "end", "interruptible": true, "checkpoint": true, "durationS": [0.2, 0.5], "tags": ["follow_through"], "contacts": []}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "lift_off"}
+  },
+  "don": {
+   "summary": "Put on a wearable (welding mask, respirator) from a hook. The head becomes its holder.",
+   "params": {"tool": "tool", "dock": "socket"},
+   "effectors": ["hand_support", "head"],
+   "phases": [
+    {"id": "take", "gaze": "dock", "interruptible": true, "durationS": [0.25, 0.5], "at": "dock",
+     "contacts": [{"effector": "hand_support", "target": "tool@strap", "kind": "grip"}], "takes": ["tool"], "holder": "hand_support"},
+    {"id": "wear", "gaze": "none", "interruptible": true, "checkpoint": true, "durationS": [0.4, 0.8],
+     "contacts": [], "transfers": [{"item": "tool", "to": "head"}]}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "wear"}
+  },
+  "doff": {
+   "summary": "Take a wearable off and hang it back on its hook.",
+   "params": {"tool": "tool", "dock": "socket"},
+   "effectors": ["hand_support"],
+   "phases": [
+    {"id": "remove", "gaze": "none", "interruptible": true, "durationS": [0.3, 0.6], "contacts": [], "transfers": [{"item": "tool", "to": "hand_support"}]},
+    {"id": "hang", "gaze": "dock", "interruptible": true, "checkpoint": true, "durationS": [0.25, 0.5], "at": "dock",
+     "contacts": [{"effector": "hand_support", "target": "dock", "kind": "touch", "tolM": 0.12}], "releases": ["tool"]}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "hang"}
+  },
+  "pick": {
+   "summary": "Pick up a small item with the support hand (the dominant hand may be busy with a tool).",
+   "params": {"item": "prop", "from": "socket"},
+   "effectors": ["hand_support"],
+   "phases": [
+    {"id": "reach", "gaze": "from", "interruptible": true, "durationS": [0.2, 0.5], "at": "from",
+     "contacts": [{"effector": "hand_support", "target": "item@grip", "kind": "grip"}], "takes": ["item"], "holder": "hand_support"},
+    {"id": "hold", "gaze": "item", "interruptible": true, "checkpoint": true, "durationS": [0.1, 0.3], "contacts": []}
+   ],
+   "onInterrupt": {"policy": "pause_and_attend", "resumeFrom": "hold"}
+  },
+  "place": {
+   "summary": "Set a held item down at a socket.",
+   "params": {"item": "prop", "to": "socket"},
+   "effectors": ["hand_support"],
+   "phases": [
+    {"id": "set", "gaze": "to", "interruptible": true, "checkpoint": true, "durationS": [0.25, 0.5], "at": "to", "tags": ["contact", "settle"],
+     "contacts": [{"effector": "hand_support", "target": "to", "kind": "touch", "tolM": 0.12}], "releases": ["item"]}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "set"}
+  },
+  "lift_two_handed": {
+   "summary": "Squat or lean, grip a heavy item with both hands, rise with weight shift. Heavy items need a visible load phase.",
+   "params": {"item": "prop", "from": "socket"},
+   "effectors": ["hands_both", "body"],
+   "phases": [
+    {"id": "brace", "gaze": "item", "interruptible": true, "durationS": [0.3, 0.7], "at": "from", "tags": ["anticipation"],
+     "contacts": [{"effector": "hands_both", "target": "item@sides", "kind": "grip"}]},
+    {"id": "load", "gaze": "item", "interruptible": false, "durationS": [0.3, 0.8], "at": "from", "tags": ["contact", "impact"],
+     "contacts": [{"effector": "hands_both", "target": "item@sides", "kind": "grip"}], "takes": ["item"], "holder": "hands_both"},
+    {"id": "rise", "gaze": "ahead", "interruptible": true, "checkpoint": true, "durationS": [0.4, 0.9], "tags": ["follow_through", "settle"], "contacts": []}
+   ],
+   "onInterrupt": {"policy": "set_down_then_attend", "resumeFrom": "brace"}
+  },
+  "set_down_two_handed": {
+   "summary": "Lower a heavy held item onto a socket with both hands.",
+   "params": {"item": "prop", "to": "socket"},
+   "effectors": ["hands_both"],
+   "phases": [
+    {"id": "lower", "gaze": "to", "interruptible": true, "durationS": [0.4, 0.9], "at": "to", "tags": ["anticipation"],
+     "contacts": [{"effector": "hands_both", "target": "item@sides", "kind": "grip"}]},
+    {"id": "release", "gaze": "to", "interruptible": true, "checkpoint": true, "durationS": [0.2, 0.4], "at": "to", "tags": ["settle"],
+     "contacts": [], "releases": ["item"]}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "release"}
+  },
+  "operate": {
+   "summary": "Throw a lever, press a button, turn a valve, open a latch.",
+   "params": {"control": "socket"},
+   "effectors": ["hand_dominant"],
+   "phases": [
+    {"id": "reach", "gaze": "control", "interruptible": true, "durationS": [0.2, 0.5], "tags": ["anticipation"], "contacts": []},
+    {"id": "actuate", "gaze": "control", "interruptible": false, "durationS": [0.1, 0.4], "at": "control", "tags": ["contact", "impact"],
+     "contacts": [{"effector": "hand_dominant", "target": "control", "kind": "touch", "tolM": 0.05}]},
+    {"id": "check", "gaze": "control", "interruptible": true, "checkpoint": true, "durationS": [0.3, 0.8], "tags": ["glance"], "contacts": []}
+   ],
+   "onInterrupt": {"policy": "finish_phase_then_attend", "resumeFrom": "check"}
+  },
+  "receive": {
+   "summary": "Take an item the player offers across a counter or by hand.",
+   "params": {"item": "prop", "exchange": "socket"},
+   "effectors": ["hand_support"],
+   "phases": [
+    {"id": "offer_hand", "gaze": "player", "interruptible": true, "durationS": [0.3, 2.5], "at": "exchange", "tags": ["glance"], "contacts": []},
+    {"id": "take", "gaze": "item", "interruptible": false, "durationS": [0.15, 0.35], "at": "exchange", "tags": ["contact"],
+     "contacts": [{"effector": "hand_support", "target": "item@grip", "kind": "grip"}], "takes": ["item"], "holder": "hand_support"},
+    {"id": "acknowledge", "gaze": "player", "interruptible": true, "checkpoint": true, "durationS": [0.3, 0.7], "tags": ["glance", "settle"], "contacts": []}
+   ],
+   "onInterrupt": {"policy": "pause_and_attend", "resumeFrom": "acknowledge"}
+  },
+  "hand_over": {
+   "summary": "Offer a held item to the player at the exchange socket and let go only when the player grips it.",
+   "params": {"item": "prop", "exchange": "socket"},
+   "effectors": ["hand_support"],
+   "phases": [
+    {"id": "offer", "gaze": "player", "interruptible": true, "durationS": [0.3, 0.6], "at": "exchange", "tags": ["glance"],
+     "contacts": [{"effector": "hand_support", "target": "item@grip", "kind": "grip"}]},
+    {"id": "wait_grip", "gaze": "player", "interruptible": true, "durationS": [0.0, 6.0], "at": "exchange",
+     "contacts": [{"effector": "hand_support", "target": "item@grip", "kind": "grip"}]},
+    {"id": "let_go", "gaze": "player", "interruptible": true, "checkpoint": true, "durationS": [0.15, 0.4], "at": "exchange", "tags": ["settle"],
+     "contacts": [], "releases": ["item"]}
+   ],
+   "onInterrupt": {"policy": "keep_offering", "resumeFrom": "let_go"}
+  },
+  "touch_check": {
+   "summary": "A diagnostic touch: feel a pulse, test a pipe for heat, tap a gauge.",
+   "params": {"site": "socket"},
+   "effectors": ["hand_support", "head"],
+   "phases": [
+    {"id": "reach", "gaze": "site", "interruptible": true, "durationS": [0.25, 0.6], "tags": ["anticipation"], "contacts": []},
+    {"id": "feel", "gaze": "site", "interruptible": true, "checkpoint": true, "durationS": [0.8, 2.0], "at": "site", "tags": ["contact", "glance"],
+     "contacts": [{"effector": "hand_support", "target": "site", "kind": "touch", "tolM": 0.05}]}
+   ],
+   "onInterrupt": {"policy": "pause_and_attend", "resumeFrom": "feel"}
+  }
+ }
+}

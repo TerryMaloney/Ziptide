@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "unreachable_grip"
+ ],
+ "verdict": "fail",
+ "why": "catch window starts with the carrier beyond arm reach"
+}

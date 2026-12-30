@@ -1,0 +1,7 @@
+{
+ "codes": [
+  "discontinuity"
+ ],
+ "verdict": "fail",
+ "why": "single-frame pop"
+}
