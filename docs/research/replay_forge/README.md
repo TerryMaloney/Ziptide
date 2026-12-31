@@ -59,11 +59,20 @@ See [04 Level 1 walk](04_LEVEL1_WALK.md).
 ## Found while checking the first hour: the order trap
 
 Holstering a tool before the tutorial asks for it stalls the tutorial for the rest of that save, on `main` and on PR 119.
-The game stays playable, but RILL stops teaching. See [05 First hour order](05_FIRST_HOUR_ORDER.md).
+The game stays playable, but RILL stops teaching. A fix that adds nothing to the save works in the model,
+and also frees saves that are already stuck. See [05 First hour order](05_FIRST_HOUR_ORDER.md).
+
+## Found while checking the walk home: comfort
+
+- The console's turning choice does nothing: all three presets give the same smooth turning, although the default promises snap turning.
+- The lit walk home crosses acid that flashes the whole view about 40 times.
+- The boot scene's setup step fails quietly in CI.
+
+All three are read from code and logs. See [06 Comfort checks](06_COMFORT_CHECKS.md).
 
 ## Read next
 
-[01 Family saves](01_FAMILY_SAVES.md) · [02 Pull and catch](02_PULL_AND_CATCH.md) · [03 Route and vault](03_ROUTE_AND_VAULT.md) · [04 Level 1 walk](04_LEVEL1_WALK.md) · [05 First hour order](05_FIRST_HOUR_ORDER.md) ·
+[01 Family saves](01_FAMILY_SAVES.md) · [02 Pull and catch](02_PULL_AND_CATCH.md) · [03 Route and vault](03_ROUTE_AND_VAULT.md) · [04 Level 1 walk](04_LEVEL1_WALK.md) · [05 First hour order](05_FIRST_HOUR_ORDER.md) · [06 Comfort checks](06_COMFORT_CHECKS.md) ·
 [Layout candidates](../../production/replay_forge/results/LAYOUT_CANDIDATES.md) · [Forge lessons](../../production/replay_forge/forge_lessons.json) ·
 handoffs for [GPT](../../handoffs/for_gpt/2026-12-31_pilot66_replay_forge.md) and [PC Claude](../../handoffs/for_pc_claude/2026-12-31_pilot66_replay_forge.md)
 

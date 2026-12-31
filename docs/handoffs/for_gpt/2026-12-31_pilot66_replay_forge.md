@@ -50,8 +50,20 @@ Read `docs/research/replay_forge/05_FIRST_HOUR_ORDER.md`. PR 119 is yours and al
 
 1. Reproduce: New Game, walk to the ship's rack, holster a tool **before** looking at RILL. Then play the opening in order.
    Expected if the model is right: `FIRST_HOUR_BEAT` logs stop, with `next=FH_HOLSTER_FIRST_ITEM`.
-2. Decide the fix with Terry. The candidate in the doc needs a small saved record, so it touches saves: no change before a yes.
+2. Candidate fix: read state the game already has when each beat arrives, as your `ReconcileCityJob` does. **No new save record.**
+   Terry left this choice to cloud Claude on 2026-12-31. Building it is still yours to schedule.
 3. Whatever the fix, keep the trap test: the ship's own repair job must never count as the city repair.
+
+## 1d. Comfort checks (added later on 2026-12-31)
+
+Read `docs/research/replay_forge/06_COMFORT_CHECKS.md`. Look only; changes need Terry's yes.
+
+1. **Turning.** Pick Standard at the console, then push the turn stick. Expected if the reading is right: smooth turning, and the log
+   says `TURN_MODE ... snapEnabled=false`. The console sets snap 30°.
+2. **Do not remove the spare smooth-turn component on its own.** On paper that leaves Cozy and Standard with no stick turning.
+3. **Acid.** Walk the lit bridge from the relay to Dispatch. Count the `PLAYER_STUN` lines: about 40 are expected.
+   Do not repeat this if flashing lights affect you.
+4. **Boot setup.** In `ScenePatcherBoot.cs:49`, log the whole exception instead of its message, to find the line that fails.
 
 ## 2. The one Unity experiment, when Terry sequences it: `PullBench`
 

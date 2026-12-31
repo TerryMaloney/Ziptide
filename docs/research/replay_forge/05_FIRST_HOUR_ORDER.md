@@ -27,21 +27,32 @@ repair but never for a scan. RILL does hint at the scan, once, after a wait.
 
 ## What would fix it, in the model
 
+**Recommended, and it adds nothing to the save.** When a beat arrives, check whether the game already shows it was done.
+PR 119 does this for the city job (`ReconcileCityJob`). Extend it:
+
 1. Land PR 119's changes to these two files.
-2. Remember one-shot actions that come early, and credit them when their beat arrives. `JobRuntime` already does this for repairs.
-3. Remember them **only in their own world**. The ship's gate-coupler job sends the same signals as the city job. Remembering
-   everything credited the ship's job as the city reward.
-4. Count an already repaired relay as scanned, since a repaired machine cannot be scanned.
+2. **Holster:** done if the save already has the `FIRST_HOLSTER` flag.
+3. **Keepsake:** done if it was already grabbed on this visit to the ship.
+4. **Relay:** done up to whatever stage the city's relay is at. A repaired relay counts as scanned.
+5. **Reward:** done if the save already has the city-done flag.
 
-With all four, every order of actions can finish without leaving and redoing anything. Any three leave a stall or a false credit.
+In the model every order of actions can then finish without leaving or redoing anything. The ship's own repair job is never counted as
+the city repair. **It also frees players who are already stuck:** all 20 different stuck saves the model can reach on `main` can finish.
 
-**Needs Terry's yes:** step 2 must survive quitting, so it adds a small record to the save. Step 4 skips a lesson for players who
-already did the repair. Saves already stuck by an early holster can be spotted by the `FIRST_HOLSTER` flag without the beat's own flag.
+The cost is that a player who already did something is not taught it again.
+
+An earlier version of this page proposed remembering early actions in a new saved record. That also works, but it touches saves for no gain.
+
+## Seeing the changed ship
+
+- On `main` the "changed ship" moment can be sent before the tutorial is ready for it, and is then lost until the app restarts.
+  PR 119 fixes that.
+- With PR 119 it completes about a quarter of a second after the player gets home, **whether or not they looked**. The change is a 0.3 m plate on
+  the outside of the hull, about 20 m from where they arrive. Consider waiting until they look at it, or putting it in view.
 
 ## Limits
 
 - The model covers order only. It ignores timing, distances, hints and whether each object works.
-- Two more problems on `main` are outside it: the ship payoff can report too early, and quitting in the city can lose the "flew out" fact.
-  PR 119 has code for both.
+- One more problem on `main` is outside it: quitting in the city can lose the "flew out" fact. PR 119 has code for it.
 - It assumes the ship job saves its progress and the city job does not, as the authoring code has it. If the city job gets the same
   one-time saving, its repair and reward could also become once per save, which makes those stalls permanent.

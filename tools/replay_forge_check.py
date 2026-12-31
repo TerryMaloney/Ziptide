@@ -6,7 +6,7 @@
   python3 tools/replay_forge_check.py verify            recompute a sample and compare with committed results
   python3 tools/replay_forge_check.py seed cone walls 7 show one pull trial, step by step
 
-Sections: saves pull route vault layout walk vectors first_hour flats
+Sections: saves pull route vault layout walk vectors first_hour flats comfort
 """
 import csv
 import io
@@ -16,10 +16,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from replay_forge import first_hour, flats, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
+from replay_forge import comfort, first_hour, flats, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "docs/production/replay_forge/results"
-SECTIONS = ("saves", "pull", "route", "vault", "layout", "walk", "vectors", "first_hour", "flats")
+SECTIONS = ("saves", "pull", "route", "vault", "layout", "walk", "vectors", "first_hour", "flats", "comfort")
 
 
 def _put(name, text):
@@ -49,6 +49,7 @@ def run(sections):
         elif s == "walk":
             doc = walk.report()
             doc["zipline"] = {"as_built": walk.zipline(), "level_line_no_sag_on_handle": walk.zipline(0.0, 2.2, 2.2)}
+            doc["acid"] = walk.acid()
             doc["olderBake"] = scene.boxes(r"RelayVault_(Floor|Wall_.*)|ElevatedWalkway_.*|Bridge_.*|Railing_[LR]|Marker_relay_node")
             _put("walk.json", _json(doc))
         elif s == "vectors":
@@ -57,6 +58,8 @@ def run(sections):
             _put("first_hour.json", _json(first_hour.report(OUT.parents[3])))
         elif s == "flats":
             _put("flats.json", _json(flats.report(OUT.parents[3])))
+        elif s == "comfort":
+            _put("comfort.json", _json(comfort.report(OUT.parents[3])))
         elif s == "saves":
             _put("saves.json", _json(saves.report()))
         elif s == "pull":
@@ -80,6 +83,8 @@ def verify():
         bad.append("pull_vectors.json differs")
     if (OUT / "first_hour.json").read_text(encoding="utf-8") != _json(first_hour.report(OUT.parents[3])):
         bad.append("first_hour.json differs (did the beat list change?)")
+    if (OUT / "comfort.json").read_text(encoding="utf-8") != _json(comfort.report(OUT.parents[3])):
+        bad.append("comfort.json differs (did the turn code or presets change?)")
     committed = json.loads((OUT / "vault.json").read_text(encoding="utf-8"))
     if committed["machine"] != vault.explore():
         bad.append("vault.json state machine differs")

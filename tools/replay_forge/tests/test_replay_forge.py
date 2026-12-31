@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from replay_forge import first_hour, flats, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
+from replay_forge import comfort, first_hour, flats, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 
 class Saves(unittest.TestCase):
@@ -215,6 +215,48 @@ class Walk(unittest.TestCase):
         self.assertGreater(deck["maxXYZ"][2], floor["minXYZ"][2])
 
 
+class Acid(unittest.TestCase):
+    root = Path(__file__).resolve().parents[3]
+
+    def test_only_the_last_lit_leg_crosses_acid_and_a_dry_way_exists(self):
+        doc = walk.acid()
+        self.assertEqual(["CanalRow to Dispatch"], list(doc["litLegsThroughHazards"]))
+        self.assertTrue(all(doc["dryWalkRelayToDispatchM"].values()))
+
+    def test_flash_sums(self):
+        self.assertEqual(0, walk.flood(0)["fullViewFlashes"])
+        self.assertAlmostEqual(3 * 0.35 * 10, 10.5)
+        self.assertAlmostEqual(10, walk.flood(10.5)["seconds"], delta=.1)
+
+    def test_source_still_flashes_on_every_tick(self):
+        base = self.root / "Ziptide/Assets/Ziptide/Gameplay/Runtime"
+        self.assertIn("Tick(0.4f, () => _stun?.ApplyStun(0.6f, 0.35f))", (base / "World/HazardZoneRuntime.cs").read_text(encoding="utf-8"))
+        self.assertIn("_flashTimer = FlashDuration;", (base / "Player/PlayerStunReceiver.cs").read_text(encoding="utf-8"))
+
+
+class Comfort(unittest.TestCase):
+    root = Path(__file__).resolve().parents[3]
+
+    def test_snap_is_promised_and_never_happens(self):
+        doc = comfort.report(self.root)
+        self.assertEqual({"Cozy": "snap 45", "Standard": "snap 30", "Bold": "smooth 120"}, doc["promised"])
+        self.assertFalse([1 for rig in doc["happens"].values() for v in rig.values() if v.startswith("snap")])
+
+    def test_removing_the_spare_component_alone_would_stop_turning(self):
+        one = comfort.report(self.root)["happens"]["one_smooth_as_the_build_contract_asks"]
+        self.assertEqual("no turning at all", one["Standard"])
+
+    def test_the_candidate_keeps_every_promise(self):
+        doc = comfort.report(self.root)
+        self.assertEqual(doc["promised"], doc["happensIfAuthorityServesThePreset"])
+
+    def test_saved_rig_and_source_are_as_modelled(self):
+        self.assertEqual(dict(smooth=2, snap=1), comfort.saved_rig(self.root))
+        text = next((self.root / comfort.BASE).rglob("PlayerSafetyRuntime.cs")).read_text(encoding="utf-8")
+        self.assertIn("if (snap[i] != null) snap[i].enabled = false;", text)
+        self.assertIn("provider.turnSpeed = DefaultSmoothTurnSpeed;", text)
+
+
 class Vectors(unittest.TestCase):
     def test_both_outcomes_are_covered(self):
         doc = vectors.export()
@@ -245,10 +287,15 @@ class FirstHour(unittest.TestCase):
             self.assertIn("FH_FIRST_JOB_REWARD", v["mustLeaveAndRedo"])
         self.assertNotIn("FH_OBSERVE_SIGNATURE_CREATURE", self.report["variants"]["pr119"]["mustLeaveAndRedo"])
 
-    def test_only_the_full_candidate_is_clean(self):
+    def test_two_candidates_are_clean_and_one_needs_no_save_record(self):
         clean = [n for n, v in self.report["variants"].items()
                  if not (v["cannotEverFinish"] or v["mustLeaveAndRedo"] or v["creditedWrongly"])]
-        self.assertEqual(["pr119_remember_own_world_and_repaired_counts_as_scanned"], clean)
+        self.assertEqual(["pr119_remember_own_world_and_repaired_counts_as_scanned", "pr119_read_existing_state"], clean)
+
+    def test_reading_existing_state_frees_every_stuck_save(self):
+        r = self.report["rescue"]
+        self.assertGreater(r["differentSaves"], 0)
+        self.assertEqual(r["differentSaves"], r["canFinishAfterUpdate"])
 
     def test_source_still_says_what_the_model_assumes(self):
         base = self.root / "Ziptide/Assets/Ziptide"

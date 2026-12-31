@@ -3,9 +3,15 @@
  "boardFollower": {
   "main": "FH_SCAN_FAULT",
   "pr119": "FH_SCAN_FAULT",
+  "pr119_read_existing_state": "FH_SHOOT_PRACTICE_TARGET",
   "pr119_remember_everything": "FH_SCAN_FAULT",
   "pr119_remember_own_world": "FH_SCAN_FAULT",
   "pr119_remember_own_world_and_repaired_counts_as_scanned": "FH_SHOOT_PRACTICE_TARGET"
+ },
+ "rescue": {
+  "canFinishAfterUpdate": 20,
+  "differentSaves": 20,
+  "stuckStates": 380
  },
  "variants": {
   "main": {
@@ -209,6 +215,13 @@
     ]
    },
    "states": 980
+  },
+  "pr119_read_existing_state": {
+   "cannotEverFinish": {},
+   "creditedWrongly": {},
+   "finishable": true,
+   "mustLeaveAndRedo": {},
+   "states": 878
   },
   "pr119_remember_everything": {
    "cannotEverFinish": {},

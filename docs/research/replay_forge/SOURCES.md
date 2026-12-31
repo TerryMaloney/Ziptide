@@ -17,5 +17,7 @@ text was seen, because the site was unreachable; check the page before relying o
 | RF10 | Near-misses in Candy Crush — https://pmc.ncbi.nlm.nih.gov/articles/PMC5445157 | Extract | More frustration *and* more urge to continue. A reason not to engineer them |
 | RF11 | Pan and Niemeyer, IEEE VR 2017, Disney Research, catching a real ball in VR | Extract | About 95% caught seeing only the ball; showing the landing point made hands arrive earlier |
 | RF12 | Meta VRC accessibility guidance — https://developers.meta.com/horizon/resources/vrc-quest-accessibility-9/ | Extract | Seated play must not need reaching the floor; do not rely on distance grab alone |
+| RF13 | Meta locomotion guidance — https://developers.meta.com/horizon/design/locomotion-best-practices/ and https://developers.meta.com/horizon/design/locomotion-user-preferences/ | Extract | Offer smooth turning as opt-in; snap turning is the comfort option |
+| RF14 | WCAG 2.2, 2.3.1 — https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold | Extract | No more than three flashes in any one second. Written for web pages, used here as a yardstick |
 
 **Not found:** any VR pointing study with seven-year-olds, or any measured replay rate for a pull-and-catch action. No claim is made on either.

@@ -1,4 +1,21 @@
 {
+ "acid": {
+  "dryWalkRelayToDispatchM": {
+   "any solid ground": 67.0,
+   "authored ground only": 184.3
+  },
+  "litLegsThroughHazards": {
+   "CanalRow to Dispatch": {
+    "fullViewFlashes": 40,
+    "hazard": "Acid_CanalRow",
+    "kind": 2,
+    "metres": 16.8,
+    "mostInOneSecond": 3,
+    "seconds": 16.0,
+    "secondsWithoutAcid": 5.6
+   }
+  }
+ },
  "advisory": true,
  "olderBake": [
   {

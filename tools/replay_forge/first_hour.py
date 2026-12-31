@@ -18,6 +18,7 @@ VARIANTS = {
     "pr119_remember_everything": dict(pr119=True, bank="all", fixed_done=False),
     "pr119_remember_own_world": dict(pr119=True, bank="own_world", fixed_done=False),
     "pr119_remember_own_world_and_repaired_counts_as_scanned": dict(pr119=True, bank="own_world", fixed_done=True),
+    "pr119_read_existing_state": dict(pr119=True, bank=None, fixed_done=True, read_state=True),
 }
 # Signals worth remembering: physical things the player did that cannot simply be done again.
 ONE_SHOT = ("NAMED_BUNK_OBJECT_GRABBED", "ITEM_HOLSTERED", "FIRST_JOB_ACCEPTED", "FIRST_MACHINE_ACCESS_OPENED",
@@ -38,10 +39,10 @@ class Game:
     """State: (beat, world, bunk, accepted, repair 0-3, observed, paid | holstered, coupler, city done | bank)
     The first group after `world` resets on every scene load; the second lasts for the save."""
 
-    def __init__(self, beat_list, pr119, bank, fixed_done):
+    def __init__(self, beat_list, pr119, bank, fixed_done, read_state=False):
         self.signals = [s for _, s, _ in beat_list]
         self.ids = [i for i, _, _ in beat_list]
-        self.pr119, self.bank, self.fixed_done = pr119, bank, fixed_done
+        self.pr119, self.bank, self.fixed_done, self.read_state = pr119, bank, fixed_done, read_state
         self.start = (SKIP, SHIP, 0, 0, 0, 0, 0, 0, 0, 0, frozenset())
         self.end = len(self.signals)
 
@@ -56,7 +57,13 @@ class Game:
                     bank = bank | {sig}
             while beat < self.end:
                 now = self.signals[beat]
-                if now in bank:
+                # Facts the game already holds: two saved flags, and the machine and keepsake in this scene.
+                known = {"ITEM_HOLSTERED": hol, "NAMED_BUNK_OBJECT_GRABBED": bunk, "FIRST_JOB_REWARD_ROUTED": done,
+                         REPAIR[0]: world == CITY and rep >= 1, REPAIR[1]: world == CITY and rep >= 2,
+                         REPAIR[2]: world == CITY and rep >= 3}
+                if self.read_state and known.get(now):
+                    pass
+                elif now in bank:
                     bank = bank - {now}
                 elif not (now == "FIRST_MACHINE_FAULT_SCANNED" and self.fixed_done and world == CITY and rep == 3):
                     break
@@ -110,9 +117,10 @@ class Game:
 NAMES = ("beat", "world", "bunk", "acc", "rep", "obs", "paid", "hol", "coup", "done", "bank")
 
 
-def explore(game):
+def explore(game, starts=None):
     """All reachable states, the shortest way to each, and how each can still advance."""
-    how, queue, edges = {game.start: None}, deque([game.start]), {}
+    starts = starts or [game.start]
+    how, queue, edges = {s: None for s in starts}, deque(starts), {}
     while queue:
         s = queue.popleft()
         edges[s] = game.moves(s)
@@ -154,6 +162,17 @@ def needs_replay(game, edges, s):
     return True
 
 
+def rescue(bl, old="main", new="pr119_read_existing_state"):
+    """Take every tutorial that is stuck for good under `old`, load that save aboard the ship under `new`: can it finish?"""
+    how, _, can = explore(Game(bl, **VARIANTS[old]))
+    end = len(bl)
+    # A load keeps the beat, the holster flag, the coupler and the city-done flag. The rest starts again.
+    stuck = sorted({(s[0], SHIP, 0, 0, 0, 0, 0, *s[7:10], frozenset()) for s in how if s[0] < end and s not in can})
+    _, _, ok = explore(Game(bl, **VARIANTS[new]), stuck)
+    return dict(stuckStates=sum(s[0] < end and s not in can for s in how), differentSaves=len(stuck),
+                canFinishAfterUpdate=sum(s in ok for s in stuck))
+
+
 def report(root):
     bl = beats(root)
     out = {}
@@ -177,7 +196,7 @@ def report(root):
         out[name] = dict(states=len(how), cannotEverFinish=dead, mustLeaveAndRedo=replay, creditedWrongly=wrong,
                          finishable=any(s[0] == g.end for s in how))
     return dict(about="Every order of player actions against the first-hour beat list. A stall stops the tutorial, not the game.",
-                variants=out, boardFollower={n: follower(bl, c) for n, c in VARIANTS.items()})
+                variants=out, rescue=rescue(bl), boardFollower={n: follower(bl, c) for n, c in VARIANTS.items()})
 
 
 FOLLOWER = ("look around / move", "choose a comfort preset", "look around / move", "grab the bunk keepsake", "holster a tool",

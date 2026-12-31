@@ -20,12 +20,19 @@ WALKS = {"dispatch_to_relay": (DISPATCH, RELAY), "relay_to_dispatch": ((-42.0, -
          "quay_to_shipyard": (QUAY, SHIPYARD), "shipyard_to_dispatch": (SHIPYARD, DISPATCH)}
 
 
+def rect(h):
+    """Ground footprint of a hazard. HazardZoneRuntime tests the rig root plus 0.5 m against a box this wide."""
+    c, s = h["center"], h["size"]
+    return c["x"] - s["x"] / 2, c["z"] - s["z"] / 2, c["x"] + s["x"] / 2, c["z"] + s["z"] / 2
+
+
 class City:
-    def __init__(self, root=L.ROOT, rails="as_built", radius=RADII[1]):
+    def __init__(self, root=L.ROOT, rails="as_built", radius=RADII[1], avoid_acid=False):
         self.r = radius
         spec = json.loads((root / L.SPEC).read_text(encoding="utf-8"))
         self.walls, self.rails, self.slabs = [], [], []
         self.canals = [(c["center"]["x"], c["center"]["z"], c["size"]["x"] / 2, c["size"]["y"] / 2) for c in spec["canals"]]
+        self.acid = [rect(h) for h in spec["hazards"]] if avoid_acid else []
         at = {d["id"]: (d["anchor"]["x"], d["anchor"]["z"]) for d in spec["districts"]}
         self.pads = {d["id"]: (*at[d["id"]], d["bounds"]["x"] / 2, d["bounds"]["y"] / 2) for d in spec["districts"]}
         berth = spec["shipyard"]    # the berth deck is authored ground too
@@ -77,6 +84,8 @@ class City:
         for x0, z0, x1, z1 in self.walls:
             if math.hypot(max(x0 - p[0], 0, p[0] - x1), max(z0 - p[1], 0, p[1] - z1)) < self.r:
                 return False
+        if any(x0 <= p[0] <= x1 and z0 <= p[1] <= z1 for x0, z0, x1, z1 in self.acid):
+            return False
         if any(self._gap(p, a, b) < self.r + .04 for a, b in self.rails):
             return False
         if self.on_pad(p) or any(self._gap(p, a, b) <= h for a, b, h in self.slabs):
@@ -124,6 +133,45 @@ def zipline(sag=0.04, start_y=2.2, end_y=1.0, n=20):
         out.append(dict(t=round(t, 2), x=round(b[0] * t, 2), z=round(a[2] + 6 * t, 2),
                         handleY=round(y - 0.28, 2), feetY=round(y - a[1], 2)))
     return out
+
+
+JOB_ROUTE = ("Quay", "Shipyard", "Dispatch", "Market", "Plaza", "Colonnade", "CanalRow", "Dispatch")   # the lantern walk
+
+
+def flood(metres, speed=3.0, hz=72):
+    """Walk straight through a Flood hazard at the default speed. Every 0.4 s it stuns for 0.6 s at 0.35 speed, and
+    each stun restarts a 0.4 s full-view flash that fades from 55% (HazardZoneRuntime, PlayerStunReceiver)."""
+    x = t = tick = stun = 0.0
+    flashes = []
+    while x < metres:
+        tick -= 1 / hz
+        stun = max(0.0, stun - 1 / hz)
+        if tick <= 0:
+            tick, stun = 0.4, max(stun, 0.6)
+            flashes.append(t)
+        x += speed * (0.35 if stun > 0 else 1.0) / hz
+        t += 1 / hz
+    worst = max((sum(a <= b < a + 1 for b in flashes) for a in flashes), default=0)
+    return dict(metres=round(metres, 1), seconds=round(t, 1), secondsWithoutAcid=round(metres / speed, 1),
+                fullViewFlashes=len(flashes), mostInOneSecond=worst)
+
+
+def acid():
+    """Which lit legs run through a hazard, and is there a dry way round?"""
+    spec = json.loads((L.ROOT / L.SPEC).read_text(encoding="utf-8"))
+    at = {d["id"]: (d["anchor"]["x"], d["anchor"]["z"]) for d in spec["districts"]}
+    legs = {}
+    for a, b in zip(JOB_ROUTE, JOB_ROUTE[1:]):
+        p, q, n = at[a], at[b], 5000
+        for h in spec["hazards"]:
+            x0, z0, x1, z1 = rect(h)
+            pts = ((p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n) for i in range(n))
+            inside = sum(x0 <= x <= x1 and z0 <= z <= z1 for x, z in pts) / n * math.dist(p, q)
+            if inside:
+                legs["%s to %s" % (a, b)] = dict(hazard=h["id"], kind=h["kind"], **flood(inside))
+    start, goal = WALKS["relay_to_dispatch"]
+    dry = {("authored ground only" if g else "any solid ground"): City(avoid_acid=True).walk(start, goal, g) for g in (True, False)}
+    return dict(litLegsThroughHazards=legs, dryWalkRelayToDispatchM=dry)
 
 
 def _one(a):

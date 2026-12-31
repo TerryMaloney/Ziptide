@@ -25,6 +25,11 @@
   "first_hour": [
    {"id": "RF66-F1", "rule": "If an event can fire only once, never drop it for being early: remember it, or read the owner's state later.", "check": "first_hour.explore", "tier": "prototype"},
    {"id": "RF66-F2", "rule": "Remember an early event only in its own world; the same signal can come from a different machine.", "check": "first_hour variant pr119_remember_everything", "tier": "prototype"}
+  ],
+  "comfort": [
+   {"id": "RF66-C1", "rule": "When two scripts drive one setting, test them together: pick the option, let the other script run, then read the result.", "check": "comfort.report", "tier": "prototype"},
+   {"id": "RF66-C2", "rule": "Renewing a slow must not restart its full-view flash.", "check": "walk.acid", "tier": "prototype"},
+   {"id": "RF66-C3", "rule": "A caught build error must be counted somewhere; a warning in a green build is not seen.", "check": "CI log line D2 patcher warning", "tier": "observed in CI"}
   ]
  }
 }
