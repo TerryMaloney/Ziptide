@@ -78,4 +78,3 @@ def report(root=Path(__file__).resolve().parents[2]):
                 dialsNothingReads=unread_dials(root), ziplineCapReappliedOnArrival=reapplied_on_arrival(root),
                 savedBootRigTurnComponents=saved_rig(root),
                 happens={r: {n: stick(c, d, speed) for n, d in dials.items()} for r, c in RIGS.items()})
-
