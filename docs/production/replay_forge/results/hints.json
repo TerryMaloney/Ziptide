@@ -1,0 +1,41 @@
+{
+ "bunk": {
+  "actualName": "Landmark_Bunk",
+  "bunkTopM": 2.5,
+  "found": false,
+  "keepsakeAt": [
+   0.9,
+   0.9,
+   0.8
+  ],
+  "keepsakeHeightIfNameFixedM": 2.59,
+  "keepsakeToBunkM": 6.2,
+  "looksFor": "Bunk",
+  "papersToBunkM": 5.0
+ },
+ "city": {
+  "kioskToRelayM": 50.9,
+  "relayToTargetM": 45.9,
+  "scanCooldownS": 60.0,
+  "scanHintAfterS": 10,
+  "scanHoldS": 3.0,
+  "scanRangeM": 30.0
+ },
+ "lines": {
+  "TUT_ACCEPT_FIRST_JOB": "The kiosk has our contract. Take it and we are working.",
+  "TUT_COMFORT_CONSOLE": "The console by the bunk sets how you move. Pick what your stomach likes; you can change it whenever.",
+  "TUT_COUNTER_CREATURE": "You saw its tell. Answer it. We disable; we do not kill.",
+  "TUT_GRAB_BUNK_OBJECT": "Your papers are on the bunk. Reach out and take them \u2014 properly, with your hand.",
+  "TUT_HOLSTER_ITEM": "Put it on your hip. Anything holstered comes with us; anything loose stays where the world left it.",
+  "TUT_INTERACT_HELM": "The helm is lit. Tell it where we are going.",
+  "TUT_LOOK_RILL": "Over here. Small, floating, opinionated \u2014 that is me.",
+  "TUT_MOVE_QUARTERS": "Walk it off. The compartment is small and nothing in it bites.",
+  "TUT_OBSERVE_CREATURE": "Do not close. Watch it \u2014 everything out here tells you what it is about to do, if you let it.",
+  "TUT_PUNCH_IT": "Coupler is green. When you are ready \u2014 punch it.",
+  "TUT_REPAIR_ACCESS": "Panel first. Nothing inside is live until you open it.",
+  "TUT_RETURN_HOME": "That is the contract closed. The ship is where we left it.",
+  "TUT_SCAN_FAULT": "Scan it. Your wrist will show you what is wrong faster than I can describe it.",
+  "TUT_SHOOT_PRACTICE": "That target is there to be discharged. Better here than somewhere it matters.",
+  "TUT_ZIPLINE": "Take the line. It is quicker than the long way round, and the long way round is flooded."
+ }
+}

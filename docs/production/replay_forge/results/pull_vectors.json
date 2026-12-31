@@ -1,0 +1,3367 @@
+{
+ "choose": [
+  {
+   "aim": [
+    -0.4733,
+    -0.0088,
+    0.8809
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7802,
+      2.2729
+     ],
+     "radius": 0.0801
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6419,
+      1.1045,
+      2.2729
+     ],
+     "radius": 0.0844
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.311,
+      0.7658,
+      2.2729
+     ],
+     "radius": 0.0657
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.0643,
+      0.7844,
+      2.2729
+     ],
+     "radius": 0.0843
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.2282,
+      1.0957,
+      2.2729
+     ],
+     "radius": 0.0756
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.5111,
+      0.7842,
+      2.2729
+     ],
+     "radius": 0.0841
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.8215,
+      0.7699,
+      2.2729
+     ],
+     "radius": 0.0698
+    }
+   ],
+   "ray": "p0",
+   "scenario": "standing",
+   "seed": 0,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5419,
+      1.02,
+      2.3729
+     ],
+     "min": [
+      -0.7419,
+      0.7,
+      2.1729
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.3282,
+      1.02,
+      2.3729
+     ],
+     "min": [
+      0.1282,
+      0.7,
+      2.1729
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      2.5229
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.0229
+     ]
+    }
+   },
+   "target": "p0"
+  },
+  {
+   "aim": [
+    -0.4422,
+    -0.0088,
+    0.8969
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": "p0",
+   "scenario": "standing",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p0"
+  },
+  {
+   "aim": [
+    -0.3624,
+    -0.0088,
+    0.932
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "standing",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p0"
+  },
+  {
+   "aim": [
+    0.0325,
+    -0.0436,
+    0.9985
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p4",
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7736,
+      2.7206
+     ],
+     "radius": 0.0735
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6663,
+      1.0973,
+      2.7206
+     ],
+     "radius": 0.0772
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.3656,
+      0.7464,
+      2.7206
+     ],
+     "radius": 0.0463
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.0302,
+      0.7707,
+      2.7206
+     ],
+     "radius": 0.0706
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.2389,
+      1.0943,
+      2.7206
+     ],
+     "radius": 0.0742
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.5203,
+      0.7567,
+      2.7206
+     ],
+     "radius": 0.0566
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.7698,
+      0.7579,
+      2.7206
+     ],
+     "radius": 0.0578
+    }
+   ],
+   "ray": "p4",
+   "scenario": "standing",
+   "seed": 1,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5663,
+      1.02,
+      2.8206
+     ],
+     "min": [
+      -0.7663,
+      0.7,
+      2.6206
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.3389,
+      1.02,
+      2.8206
+     ],
+     "min": [
+      0.1389,
+      0.7,
+      2.6206
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      2.9706
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.4706
+     ]
+    }
+   },
+   "target": "p4"
+  },
+  {
+   "aim": [
+    0.0674,
+    -0.0436,
+    0.9968
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p4",
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "standing",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p4"
+  },
+  {
+   "aim": [
+    0.154,
+    -0.0436,
+    0.9871
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "standing",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p4"
+  },
+  {
+   "aim": [
+    -0.307,
+    -0.0678,
+    0.9493
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p1",
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.76,
+      2.7804
+     ],
+     "radius": 0.0599
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6422,
+      1.0828,
+      2.7804
+     ],
+     "radius": 0.0627
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.3998,
+      0.7509,
+      2.7804
+     ],
+     "radius": 0.0508
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.1211,
+      0.7736,
+      2.7804
+     ],
+     "radius": 0.0735
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.1772,
+      1.0892,
+      2.7804
+     ],
+     "radius": 0.0691
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.4211,
+      0.7471,
+      2.7804
+     ],
+     "radius": 0.047
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.6955,
+      0.7636,
+      2.7804
+     ],
+     "radius": 0.0635
+    }
+   ],
+   "ray": "p1",
+   "scenario": "standing",
+   "seed": 2,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5422,
+      1.02,
+      2.8804
+     ],
+     "min": [
+      -0.7422,
+      0.7,
+      2.6804
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.2772,
+      1.02,
+      2.8804
+     ],
+     "min": [
+      0.0772,
+      0.7,
+      2.6804
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      3.0304
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.5304
+     ]
+    }
+   },
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.2737,
+    -0.0678,
+    0.9594
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p1",
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "standing",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.189,
+    -0.0678,
+    0.9796
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "standing",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.348,
+    -0.0053,
+    0.9375
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.784,
+      3.1551
+     ],
+     "radius": 0.0839
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6349,
+      1.0963,
+      3.1551
+     ],
+     "radius": 0.0762
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.3784,
+      0.747,
+      3.1551
+     ],
+     "radius": 0.0469
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.1447,
+      0.7482,
+      3.1551
+     ],
+     "radius": 0.0481
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.1708,
+      1.0776,
+      3.1551
+     ],
+     "radius": 0.0575
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.5074,
+      0.7563,
+      3.1551
+     ],
+     "radius": 0.0562
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.8418,
+      0.7549,
+      3.1551
+     ],
+     "radius": 0.0548
+    }
+   ],
+   "ray": null,
+   "scenario": "walls",
+   "seed": 0,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "post": {
+     "max": [
+      -0.1932,
+      2.2,
+      1.6276
+     ],
+     "min": [
+      -0.4332,
+      0,
+      1.5276
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5349,
+      1.02,
+      3.2551
+     ],
+     "min": [
+      -0.7349,
+      0.7,
+      3.0551
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.2708,
+      1.02,
+      3.2551
+     ],
+     "min": [
+      0.0708,
+      0.7,
+      3.0551
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      3.4051
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.9051
+     ]
+    }
+   },
+   "target": "p0"
+  },
+  {
+   "aim": [
+    -0.3151,
+    -0.0053,
+    0.949
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "walls",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p0"
+  },
+  {
+   "aim": [
+    -0.2312,
+    -0.0053,
+    0.9729
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": "p2",
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "walls",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p0"
+  },
+  {
+   "aim": [
+    0.2484,
+    -0.2025,
+    0.9473
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p6",
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7833,
+      2.424
+     ],
+     "radius": 0.0832
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6764,
+      1.0887,
+      2.424
+     ],
+     "radius": 0.0686
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.3831,
+      0.7463,
+      2.424
+     ],
+     "radius": 0.0462
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.1485,
+      0.758,
+      2.424
+     ],
+     "radius": 0.0579
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.1447,
+      1.0845,
+      2.424
+     ],
+     "radius": 0.0644
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.4534,
+      0.7653,
+      2.424
+     ],
+     "radius": 0.0652
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.7169,
+      0.746,
+      2.424
+     ],
+     "radius": 0.0459
+    }
+   ],
+   "ray": "p6",
+   "scenario": "walls",
+   "seed": 1,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "post": {
+     "max": [
+      0.1683,
+      2.2,
+      1.262
+     ],
+     "min": [
+      -0.0717,
+      0,
+      1.162
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5764,
+      1.02,
+      2.524
+     ],
+     "min": [
+      -0.7764,
+      0.7,
+      2.324
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.2447,
+      1.02,
+      2.524
+     ],
+     "min": [
+      0.0447,
+      0.7,
+      2.324
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      2.674
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.174
+     ]
+    }
+   },
+   "target": "p6"
+  },
+  {
+   "aim": [
+    0.2813,
+    -0.2025,
+    0.938
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p6",
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "walls",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p6"
+  },
+  {
+   "aim": [
+    0.362,
+    -0.2025,
+    0.9099
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "walls",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p6"
+  },
+  {
+   "aim": [
+    -0.0315,
+    -0.0613,
+    0.9976
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7715,
+      2.9088
+     ],
+     "radius": 0.0714
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6244,
+      1.0889,
+      2.9088
+     ],
+     "radius": 0.0688
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.3646,
+      0.7565,
+      2.9088
+     ],
+     "radius": 0.0564
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.144,
+      0.7562,
+      2.9088
+     ],
+     "radius": 0.0561
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.0775,
+      1.0996,
+      2.9088
+     ],
+     "radius": 0.0795
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.3572,
+      0.7646,
+      2.9088
+     ],
+     "radius": 0.0645
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.6893,
+      0.7612,
+      2.9088
+     ],
+     "radius": 0.0611
+    }
+   ],
+   "ray": null,
+   "scenario": "walls",
+   "seed": 2,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "post": {
+     "max": [
+      0.1278,
+      2.2,
+      1.5044
+     ],
+     "min": [
+      -0.1122,
+      0,
+      1.4044
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5244,
+      1.02,
+      3.0088
+     ],
+     "min": [
+      -0.7244,
+      0.7,
+      2.8088
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.1775,
+      1.02,
+      3.0088
+     ],
+     "min": [
+      -0.0225,
+      0.7,
+      2.8088
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      3.1588
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.6588
+     ]
+    }
+   },
+   "target": "p4"
+  },
+  {
+   "aim": [
+    0.0033,
+    -0.0613,
+    0.9981
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "walls",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p4"
+  },
+  {
+   "aim": [
+    0.0903,
+    -0.0613,
+    0.994
+   ],
+   "arcLiftForTarget": null,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "walls",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p4"
+  },
+  {
+   "aim": [
+    -0.26,
+    0.0881,
+    0.9616
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p1",
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": true,
+     "pos": [
+      -0.9,
+      0.7581,
+      3.4037
+     ],
+     "radius": 0.058
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6793,
+      1.0845,
+      3.4037
+     ],
+     "radius": 0.0644
+    },
+    {
+     "id": "p2",
+     "owned": true,
+     "pos": [
+      -0.3663,
+      0.7796,
+      3.4037
+     ],
+     "radius": 0.0795
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.1337,
+      0.7557,
+      3.4037
+     ],
+     "radius": 0.0556
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.1841,
+      1.0722,
+      3.4037
+     ],
+     "radius": 0.0521
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.4934,
+      0.7695,
+      3.4037
+     ],
+     "radius": 0.0694
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.8233,
+      0.7598,
+      3.4037
+     ],
+     "radius": 0.0597
+    },
+    {
+     "id": "npc",
+     "owned": true,
+     "pos": [
+      -1.0,
+      1.1,
+      2.8037
+     ],
+     "radius": 0.07
+    }
+   ],
+   "ray": "p1",
+   "scenario": "contested",
+   "seed": 0,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5793,
+      1.02,
+      3.5037
+     ],
+     "min": [
+      -0.7793,
+      0.7,
+      3.3037
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.2841,
+      1.02,
+      3.5037
+     ],
+     "min": [
+      0.0841,
+      0.7,
+      3.3037
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      3.6537
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      3.1537
+     ]
+    }
+   },
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.2263,
+    0.0881,
+    0.9701
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p1",
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "contested",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.1409,
+    0.0881,
+    0.9861
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "contested",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p1"
+  },
+  {
+   "aim": [
+    0.0388,
+    -0.0435,
+    0.9983
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p4",
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7834,
+      2.8879
+     ],
+     "radius": 0.0833
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.5826,
+      1.0696,
+      2.8879
+     ],
+     "radius": 0.0495
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.3198,
+      0.7595,
+      2.8879
+     ],
+     "radius": 0.0594
+    },
+    {
+     "id": "p3",
+     "owned": true,
+     "pos": [
+      -0.0588,
+      0.747,
+      2.8879
+     ],
+     "radius": 0.0469
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.2605,
+      1.0872,
+      2.8879
+     ],
+     "radius": 0.0671
+    },
+    {
+     "id": "p5",
+     "owned": true,
+     "pos": [
+      0.4861,
+      0.7453,
+      2.8879
+     ],
+     "radius": 0.0452
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.7399,
+      0.7498,
+      2.8879
+     ],
+     "radius": 0.0497
+    },
+    {
+     "id": "npc",
+     "owned": true,
+     "pos": [
+      1.0,
+      1.1,
+      2.2879
+     ],
+     "radius": 0.07
+    }
+   ],
+   "ray": "p4",
+   "scenario": "contested",
+   "seed": 1,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.4826,
+      1.02,
+      2.9879
+     ],
+     "min": [
+      -0.6826,
+      0.7,
+      2.7879
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.3605,
+      1.02,
+      2.9879
+     ],
+     "min": [
+      0.1605,
+      0.7,
+      2.7879
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      3.1379
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.6379
+     ]
+    }
+   },
+   "target": "p4"
+  },
+  {
+   "aim": [
+    0.0736,
+    -0.0435,
+    0.9963
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p4",
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "contested",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p4"
+  },
+  {
+   "aim": [
+    0.1601,
+    -0.0435,
+    0.9861
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "contested",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p4"
+  },
+  {
+   "aim": [
+    -0.3592,
+    -0.0806,
+    0.9298
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p1",
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": true,
+     "pos": [
+      -0.9,
+      0.781,
+      2.2418
+     ],
+     "radius": 0.0809
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.5901,
+      1.0916,
+      2.2418
+     ],
+     "radius": 0.0715
+    },
+    {
+     "id": "p2",
+     "owned": true,
+     "pos": [
+      -0.3085,
+      0.7511,
+      2.2418
+     ],
+     "radius": 0.051
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      0.0135,
+      0.7802,
+      2.2418
+     ],
+     "radius": 0.0801
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.3113,
+      1.0731,
+      2.2418
+     ],
+     "radius": 0.053
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.587,
+      0.7791,
+      2.2418
+     ],
+     "radius": 0.079
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.8607,
+      0.7792,
+      2.2418
+     ],
+     "radius": 0.0791
+    },
+    {
+     "id": "npc",
+     "owned": true,
+     "pos": [
+      1.0,
+      1.1,
+      1.6418
+     ],
+     "radius": 0.07
+    }
+   ],
+   "ray": "p1",
+   "scenario": "contested",
+   "seed": 2,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.4901,
+      1.02,
+      2.3418
+     ],
+     "min": [
+      -0.6901,
+      0.7,
+      2.1418
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.4113,
+      1.02,
+      2.3418
+     ],
+     "min": [
+      0.2113,
+      0.7,
+      2.1418
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      2.4918
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      1.9918
+     ]
+    }
+   },
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.3265,
+    -0.0806,
+    0.9418
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p1",
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "contested",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.2432,
+    -0.0806,
+    0.9666
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "contested",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.0623,
+    -0.0095,
+    0.998
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.768,
+      3.2494
+     ],
+     "radius": 0.0679
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6276,
+      1.0942,
+      3.2494
+     ],
+     "radius": 0.0741
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.2994,
+      0.7751,
+      3.2494
+     ],
+     "radius": 0.075
+    },
+    {
+     "id": "p3",
+     "owned": true,
+     "pos": [
+      -0.024,
+      0.7718,
+      3.2494
+     ],
+     "radius": 0.0717
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.2354,
+      1.072,
+      3.2494
+     ],
+     "radius": 0.0519
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.5599,
+      0.7464,
+      3.2494
+     ],
+     "radius": 0.0463
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.8314,
+      0.7681,
+      3.2494
+     ],
+     "radius": 0.068
+    }
+   ],
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 0,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5276,
+      1.02,
+      3.3494
+     ],
+     "min": [
+      -0.7276,
+      0.7,
+      3.1494
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.3354,
+      1.02,
+      3.3494
+     ],
+     "min": [
+      0.1354,
+      0.7,
+      3.1494
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      3.4994
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.9994
+     ]
+    }
+   },
+   "target": "p3"
+  },
+  {
+   "aim": [
+    -0.0274,
+    -0.0095,
+    0.9996
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p3"
+  },
+  {
+   "aim": [
+    0.0598,
+    -0.0095,
+    0.9982
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p5",
+   "hand": [
+    0.16,
+    0.8,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p3"
+  },
+  {
+   "aim": [
+    0.1882,
+    -0.2157,
+    0.9582
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7538,
+      2.297
+     ],
+     "radius": 0.0537
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.661,
+      1.0663,
+      2.297
+     ],
+     "radius": 0.0462
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.4201,
+      0.7531,
+      2.297
+     ],
+     "radius": 0.053
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.1132,
+      0.7584,
+      2.297
+     ],
+     "radius": 0.0583
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.2254,
+      1.1003,
+      2.297
+     ],
+     "radius": 0.0802
+    },
+    {
+     "id": "p5",
+     "owned": true,
+     "pos": [
+      0.5522,
+      0.7504,
+      2.297
+     ],
+     "radius": 0.0503
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.8867,
+      0.7524,
+      2.297
+     ],
+     "radius": 0.0523
+    }
+   ],
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 1,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.561,
+      1.02,
+      2.397
+     ],
+     "min": [
+      -0.761,
+      0.7,
+      2.197
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.3254,
+      1.02,
+      2.397
+     ],
+     "min": [
+      0.1254,
+      0.7,
+      2.197
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      2.547
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.047
+     ]
+    }
+   },
+   "target": "p5"
+  },
+  {
+   "aim": [
+    0.2215,
+    -0.2157,
+    0.951
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p5"
+  },
+  {
+   "aim": [
+    0.3035,
+    -0.2157,
+    0.9281
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p6",
+   "hand": [
+    0.16,
+    1.2,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p5"
+  },
+  {
+   "aim": [
+    -0.3926,
+    -0.1842,
+    0.9011
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": true,
+     "pos": [
+      -0.9,
+      0.7626,
+      2.7326
+     ],
+     "radius": 0.0625
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6337,
+      1.0924,
+      2.7326
+     ],
+     "radius": 0.0723
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.4118,
+      0.7474,
+      2.7326
+     ],
+     "radius": 0.0473
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.1655,
+      0.7782,
+      2.7326
+     ],
+     "radius": 0.0781
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.1044,
+      1.0785,
+      2.7326
+     ],
+     "radius": 0.0584
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.3829,
+      0.7553,
+      2.7326
+     ],
+     "radius": 0.0552
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.6158,
+      0.7721,
+      2.7326
+     ],
+     "radius": 0.072
+    }
+   ],
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 2,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5337,
+      1.02,
+      2.8326
+     ],
+     "min": [
+      -0.7337,
+      0.7,
+      2.6326
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.2044,
+      1.02,
+      2.8326
+     ],
+     "min": [
+      0.0044,
+      0.7,
+      2.6326
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      2.9826
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.4826
+     ]
+    }
+   },
+   "target": "p0"
+  },
+  {
+   "aim": [
+    -0.3609,
+    -0.1842,
+    0.9142
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p0"
+  },
+  {
+   "aim": [
+    -0.2799,
+    -0.1842,
+    0.9422
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p2",
+   "hand": [
+    0.16,
+    1.26,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "owned_target",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p0"
+  },
+  {
+   "aim": [
+    -0.0986,
+    0.109,
+    0.9891
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p3",
+   "hand": [
+    0.16,
+    0.42,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7641,
+      3.331
+     ],
+     "radius": 0.064
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.648,
+      1.0929,
+      3.331
+     ],
+     "radius": 0.0728
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.4243,
+      0.7698,
+      3.331
+     ],
+     "radius": 0.0697
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.1422,
+      0.7541,
+      3.331
+     ],
+     "radius": 0.054
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.0835,
+      1.0814,
+      3.331
+     ],
+     "radius": 0.0613
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.3927,
+      0.7833,
+      3.331
+     ],
+     "radius": 0.0832
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.7037,
+      0.7772,
+      3.331
+     ],
+     "radius": 0.0771
+    }
+   ],
+   "ray": "p3",
+   "scenario": "seated",
+   "seed": 0,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.548,
+      1.02,
+      3.431
+     ],
+     "min": [
+      -0.748,
+      0.7,
+      3.231
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.1835,
+      1.02,
+      3.431
+     ],
+     "min": [
+      -0.0165,
+      0.7,
+      3.231
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      3.581
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      3.081
+     ]
+    }
+   },
+   "target": "p3"
+  },
+  {
+   "aim": [
+    -0.064,
+    0.109,
+    0.992
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p3",
+   "hand": [
+    0.16,
+    0.42,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "seated",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p3"
+  },
+  {
+   "aim": [
+    0.0227,
+    0.109,
+    0.9938
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p5",
+   "hand": [
+    0.16,
+    0.42,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "seated",
+   "seed": 0,
+   "solids": "same as previous",
+   "target": "p3"
+  },
+  {
+   "aim": [
+    -0.3212,
+    0.1154,
+    0.94
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p1",
+   "hand": [
+    0.16,
+    0.82,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7825,
+      2.6019
+     ],
+     "radius": 0.0824
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6266,
+      1.1026,
+      2.6019
+     ],
+     "radius": 0.0825
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.3243,
+      0.7832,
+      2.6019
+     ],
+     "radius": 0.0831
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.0706,
+      0.7582,
+      2.6019
+     ],
+     "radius": 0.0581
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.1895,
+      1.0707,
+      2.6019
+     ],
+     "radius": 0.0506
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.4707,
+      0.7546,
+      2.6019
+     ],
+     "radius": 0.0545
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.7469,
+      0.7658,
+      2.6019
+     ],
+     "radius": 0.0657
+    }
+   ],
+   "ray": "p1",
+   "scenario": "seated",
+   "seed": 1,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5266,
+      1.02,
+      2.7019
+     ],
+     "min": [
+      -0.7266,
+      0.7,
+      2.5019
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.2895,
+      1.02,
+      2.7019
+     ],
+     "min": [
+      0.0895,
+      0.7,
+      2.5019
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      2.8519
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.3519
+     ]
+    }
+   },
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.2882,
+    0.1154,
+    0.9506
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p1",
+   "hand": [
+    0.16,
+    0.82,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "seated",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.2043,
+    0.1154,
+    0.9721
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": null,
+   "hand": [
+    0.16,
+    0.82,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "seated",
+   "seed": 1,
+   "solids": "same as previous",
+   "target": "p1"
+  },
+  {
+   "aim": [
+    -0.075,
+    -0.0363,
+    0.9965
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p3",
+   "hand": [
+    0.16,
+    0.88,
+    0.3
+   ],
+   "items": [
+    {
+     "id": "p0",
+     "owned": false,
+     "pos": [
+      -0.9,
+      0.7714,
+      3.0839
+     ],
+     "radius": 0.0713
+    },
+    {
+     "id": "p1",
+     "owned": false,
+     "pos": [
+      -0.6492,
+      1.0903,
+      3.0839
+     ],
+     "radius": 0.0702
+    },
+    {
+     "id": "p2",
+     "owned": false,
+     "pos": [
+      -0.3835,
+      0.7814,
+      3.0839
+     ],
+     "radius": 0.0813
+    },
+    {
+     "id": "p3",
+     "owned": false,
+     "pos": [
+      -0.0496,
+      0.7785,
+      3.0839
+     ],
+     "radius": 0.0784
+    },
+    {
+     "id": "p4",
+     "owned": false,
+     "pos": [
+      0.2888,
+      1.0957,
+      3.0839
+     ],
+     "radius": 0.0756
+    },
+    {
+     "id": "p5",
+     "owned": false,
+     "pos": [
+      0.5146,
+      0.7764,
+      3.0839
+     ],
+     "radius": 0.0763
+    },
+    {
+     "id": "p6",
+     "owned": false,
+     "pos": [
+      0.806,
+      0.7514,
+      3.0839
+     ],
+     "radius": 0.0513
+    }
+   ],
+   "ray": "p3",
+   "scenario": "seated",
+   "seed": 2,
+   "solids": {
+    "floor": {
+     "max": [
+      20,
+      0,
+      20
+     ],
+     "min": [
+      -20,
+      -1,
+      -20
+     ]
+    },
+    "riser1": {
+     "max": [
+      -0.5492,
+      1.02,
+      3.1839
+     ],
+     "min": [
+      -0.7492,
+      0.7,
+      2.9839
+     ]
+    },
+    "riser4": {
+     "max": [
+      0.3888,
+      1.02,
+      3.1839
+     ],
+     "min": [
+      0.1888,
+      0.7,
+      2.9839
+     ]
+    },
+    "shelf": {
+     "max": [
+      1.4,
+      0.7,
+      3.3339
+     ],
+     "min": [
+      -1.4,
+      0.0,
+      2.8339
+     ]
+    }
+   },
+   "target": "p3"
+  },
+  {
+   "aim": [
+    -0.0402,
+    -0.0363,
+    0.9985
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p3",
+   "hand": [
+    0.16,
+    0.88,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "seated",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p3"
+  },
+  {
+   "aim": [
+    0.047,
+    -0.0363,
+    0.9982
+   ],
+   "arcLiftForTarget": 0.18,
+   "coneFresh": "p5",
+   "hand": [
+    0.16,
+    0.88,
+    0.3
+   ],
+   "items": "same as previous",
+   "ray": null,
+   "scenario": "seated",
+   "seed": 2,
+   "solids": "same as previous",
+   "target": "p3"
+  }
+ ],
+ "nearMetres": 0.3,
+ "rangeMetres": 5.0,
+ "schema": "ziptide.pull_vectors/1",
+ "sweepSphereBox": [
+  {
+   "a": [
+    -1.87,
+    -1.57,
+    -0.26
+   ],
+   "b": [
+    -0.02,
+    -1.43,
+    -0.15
+   ],
+   "boxMax": [
+    0.48,
+    0.99,
+    0.47
+   ],
+   "boxMin": [
+    -1.09,
+    -0.48,
+    -0.16
+   ],
+   "hitT": null,
+   "radius": 0.0
+  },
+  {
+   "a": [
+    1.75,
+    -0.74,
+    0.79
+   ],
+   "b": [
+    0.48,
+    -1.87,
+    1.0
+   ],
+   "boxMax": [
+    0.54,
+    0.34,
+    0.13
+   ],
+   "boxMin": [
+    -1.17,
+    -1.18,
+    -0.33
+   ],
+   "hitT": null,
+   "radius": 0.1
+  },
+  {
+   "a": [
+    -0.03,
+    -1.35,
+    -1.48
+   ],
+   "b": [
+    1.1,
+    -1.74,
+    1.86
+   ],
+   "boxMax": [
+    1.08,
+    0.78,
+    0.54
+   ],
+   "boxMin": [
+    -0.62,
+    -1.07,
+    -0.45
+   ],
+   "hitT": null,
+   "radius": 0.04
+  },
+  {
+   "a": [
+    0.8,
+    1.51,
+    0.17
+   ],
+   "b": [
+    -1.99,
+    0.52,
+    -1.34
+   ],
+   "boxMax": [
+    0.51,
+    0.15,
+    1.08
+   ],
+   "boxMin": [
+    -0.62,
+    -0.63,
+    -0.29
+   ],
+   "hitT": null,
+   "radius": 0.06
+  },
+  {
+   "a": [
+    -1.67,
+    -0.15,
+    -1.01
+   ],
+   "b": [
+    0.58,
+    -1.67,
+    1.26
+   ],
+   "boxMax": [
+    0.32,
+    0.43,
+    0.67
+   ],
+   "boxMin": [
+    -0.68,
+    -0.25,
+    -0.28
+   ],
+   "hitT": null,
+   "radius": 0.04
+  },
+  {
+   "a": [
+    -1.91,
+    -1.06,
+    1.03
+   ],
+   "b": [
+    -0.73,
+    0.88,
+    -1.9
+   ],
+   "boxMax": [
+    0.24,
+    0.67,
+    1.06
+   ],
+   "boxMin": [
+    -0.06,
+    -0.95,
+    -0.66
+   ],
+   "hitT": null,
+   "radius": 0.08
+  },
+  {
+   "a": [
+    1.84,
+    0.08,
+    1.85
+   ],
+   "b": [
+    0.36,
+    -1.25,
+    0.87
+   ],
+   "boxMax": [
+    0.97,
+    0.91,
+    0.32
+   ],
+   "boxMin": [
+    -1.09,
+    -0.28,
+    -0.64
+   ],
+   "hitT": null,
+   "radius": 0.12
+  },
+  {
+   "a": [
+    -0.62,
+    -0.9,
+    1.62
+   ],
+   "b": [
+    0.91,
+    0.42,
+    -1.15
+   ],
+   "boxMax": [
+    0.36,
+    1.05,
+    0.18
+   ],
+   "boxMin": [
+    -0.91,
+    -0.95,
+    -0.65
+   ],
+   "hitT": 0.505415,
+   "radius": 0.04
+  },
+  {
+   "a": [
+    1.81,
+    -0.06,
+    0.06
+   ],
+   "b": [
+    1.56,
+    -0.34,
+    -1.29
+   ],
+   "boxMax": [
+    0.51,
+    1.0,
+    1.0
+   ],
+   "boxMin": [
+    -0.48,
+    -0.65,
+    -0.12
+   ],
+   "hitT": null,
+   "radius": 0.09
+  },
+  {
+   "a": [
+    0.86,
+    -1.9,
+    1.17
+   ],
+   "b": [
+    1.44,
+    0.1,
+    1.0
+   ],
+   "boxMax": [
+    0.47,
+    0.35,
+    0.21
+   ],
+   "boxMin": [
+    -0.19,
+    -0.34,
+    -1.04
+   ],
+   "hitT": null,
+   "radius": 0.19
+  },
+  {
+   "a": [
+    -1.39,
+    -0.16,
+    1.15
+   ],
+   "b": [
+    0.36,
+    -1.02,
+    -1.08
+   ],
+   "boxMax": [
+    1.08,
+    0.96,
+    0.78
+   ],
+   "boxMin": [
+    -0.35,
+    -0.01,
+    -0.78
+   ],
+   "hitT": null,
+   "radius": 0.07
+  },
+  {
+   "a": [
+    -0.27,
+    -1.88,
+    -0.57
+   ],
+   "b": [
+    1.88,
+    -1.47,
+    -0.77
+   ],
+   "boxMax": [
+    0.25,
+    0.55,
+    0.13
+   ],
+   "boxMin": [
+    -0.84,
+    -0.14,
+    -0.48
+   ],
+   "hitT": null,
+   "radius": 0.15
+  },
+  {
+   "a": [
+    0.62,
+    0.17,
+    1.51
+   ],
+   "b": [
+    -0.99,
+    1.24,
+    -0.71
+   ],
+   "boxMax": [
+    1.01,
+    0.14,
+    0.91
+   ],
+   "boxMin": [
+    -0.73,
+    -0.86,
+    -0.86
+   ],
+   "hitT": null,
+   "radius": 0.04
+  },
+  {
+   "a": [
+    -1.05,
+    -1.8,
+    1.0
+   ],
+   "b": [
+    -0.13,
+    -0.16,
+    -0.92
+   ],
+   "boxMax": [
+    0.17,
+    0.46,
+    0.8
+   ],
+   "boxMin": [
+    -0.99,
+    -0.14,
+    -0.15
+   ],
+   "hitT": null,
+   "radius": 0.01
+  },
+  {
+   "a": [
+    -0.88,
+    -0.92,
+    1.73
+   ],
+   "b": [
+    -0.6,
+    0.57,
+    1.0
+   ],
+   "boxMax": [
+    0.4,
+    1.11,
+    0.87
+   ],
+   "boxMin": [
+    -0.35,
+    -1.08,
+    -0.72
+   ],
+   "hitT": null,
+   "radius": 0.07
+  },
+  {
+   "a": [
+    -1.9,
+    -0.61,
+    -1.58
+   ],
+   "b": [
+    1.43,
+    1.96,
+    1.0
+   ],
+   "boxMax": [
+    0.75,
+    0.44,
+    0.79
+   ],
+   "boxMin": [
+    -0.1,
+    -1.03,
+    -0.28
+   ],
+   "hitT": null,
+   "radius": 0.1
+  },
+  {
+   "a": [
+    -1.66,
+    0.25,
+    -0.51
+   ],
+   "b": [
+    0.57,
+    -0.88,
+    1.83
+   ],
+   "boxMax": [
+    0.79,
+    0.41,
+    0.62
+   ],
+   "boxMin": [
+    -0.59,
+    -0.83,
+    -1.07
+   ],
+   "hitT": 0.41704,
+   "radius": 0.14
+  },
+  {
+   "a": [
+    -0.59,
+    -1.38,
+    0.82
+   ],
+   "b": [
+    0.76,
+    -1.77,
+    1.34
+   ],
+   "boxMax": [
+    1.17,
+    0.55,
+    1.14
+   ],
+   "boxMin": [
+    -1.02,
+    -0.8,
+    -0.78
+   ],
+   "hitT": null,
+   "radius": 0.05
+  },
+  {
+   "a": [
+    -1.38,
+    1.34,
+    0.9
+   ],
+   "b": [
+    -0.72,
+    -1.93,
+    1.86
+   ],
+   "boxMax": [
+    0.47,
+    0.29,
+    0.66
+   ],
+   "boxMin": [
+    -0.6,
+    -0.2,
+    -0.26
+   ],
+   "hitT": null,
+   "radius": 0.08
+  },
+  {
+   "a": [
+    -0.15,
+    1.44,
+    0.35
+   ],
+   "b": [
+    -0.78,
+    1.34,
+    -0.33
+   ],
+   "boxMax": [
+    0.75,
+    0.45,
+    0.56
+   ],
+   "boxMin": [
+    -0.29,
+    -0.16,
+    -1.0
+   ],
+   "hitT": null,
+   "radius": 0.08
+  },
+  {
+   "a": [
+    -0.51,
+    0.12,
+    1.52
+   ],
+   "b": [
+    -1.24,
+    -1.27,
+    1.98
+   ],
+   "boxMax": [
+    0.62,
+    1.03,
+    0.33
+   ],
+   "boxMin": [
+    -0.79,
+    -1.1,
+    -0.81
+   ],
+   "hitT": null,
+   "radius": 0.07
+  },
+  {
+   "a": [
+    1.09,
+    1.96,
+    0.79
+   ],
+   "b": [
+    1.73,
+    0.93,
+    -0.88
+   ],
+   "boxMax": [
+    0.18,
+    0.36,
+    0.14
+   ],
+   "boxMin": [
+    -0.07,
+    -1.0,
+    -0.89
+   ],
+   "hitT": null,
+   "radius": 0.01
+  },
+  {
+   "a": [
+    -1.74,
+    2.0,
+    0.27
+   ],
+   "b": [
+    0.23,
+    -0.83,
+    0.92
+   ],
+   "boxMax": [
+    0.91,
+    0.48,
+    1.18
+   ],
+   "boxMin": [
+    -0.47,
+    -0.19,
+    -0.58
+   ],
+   "hitT": 0.548223,
+   "radius": 0.19
+  },
+  {
+   "a": [
+    0.21,
+    -0.18,
+    1.74
+   ],
+   "b": [
+    -1.46,
+    1.61,
+    -0.93
+   ],
+   "boxMax": [
+    0.45,
+    0.19,
+    0.47
+   ],
+   "boxMin": [
+    -0.1,
+    -0.22,
+    -1.08
+   ],
+   "hitT": null,
+   "radius": 0.11
+  }
+ ],
+ "tolerance": 0.0001,
+ "tuning": {
+  "catch_r": 0.16,
+  "cone": 5.0,
+  "dwell": 0.35,
+  "early": 0.12,
+  "flight": 0.55,
+  "lifts": [
+   0.18,
+   0.0,
+   0.45,
+   0.8
+  ],
+  "lookback": 0.1,
+  "owned_blocks": true
+ }
+}

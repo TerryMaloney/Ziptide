@@ -1,0 +1,53 @@
+{
+ "about": "What the console promises against what the stick does. Read from code, not run in Unity.",
+ "dialsNothingReads": [
+  "flightRollEnabled",
+  "flightYawRepeatSeconds",
+  "useShippedFlightBoost",
+  "flightBoostCeiling"
+ ],
+ "happens": {
+  "one_smooth_as_the_build_contract_asks": {
+   "Bold": "smooth 75",
+   "Cozy": "no turning at all",
+   "Standard": "no turning at all"
+  },
+  "saved_boot_rig": {
+   "Bold": "smooth 75",
+   "Cozy": "smooth 75",
+   "Standard": "smooth 75"
+  },
+  "saved_boot_rig_other_order": {
+   "Bold": "smooth 75",
+   "Cozy": "smooth 75",
+   "Standard": "smooth 75"
+  }
+ },
+ "promised": {
+  "Bold": "smooth 120",
+  "Cozy": "snap 45",
+  "Standard": "snap 30"
+ },
+ "savedBootRigTurnComponents": {
+  "smooth": 2,
+  "snap": 1
+ },
+ "smoothNormCandidate": {
+  "one_smooth_as_the_build_contract_asks": {
+   "Bold": "smooth 120",
+   "Cozy": "snap 45",
+   "Standard": "smooth 75"
+  },
+  "saved_boot_rig": {
+   "Bold": "smooth 120",
+   "Cozy": "snap 45",
+   "Standard": "smooth 75"
+  },
+  "saved_boot_rig_other_order": {
+   "Bold": "smooth 120",
+   "Cozy": "snap 45",
+   "Standard": "smooth 75"
+  }
+ },
+ "ziplineCapReappliedOnArrival": false
+}

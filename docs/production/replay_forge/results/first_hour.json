@@ -1,0 +1,282 @@
+{
+ "about": "Every order of player actions against the first-hour beat list. A stall stops the tutorial, not the game.",
+ "boardFollower": {
+  "main": "FH_SCAN_FAULT",
+  "pr119": "FH_SCAN_FAULT",
+  "pr119_read_existing_state": "FH_SHOOT_PRACTICE_TARGET",
+  "pr119_remember_everything": "FH_SCAN_FAULT",
+  "pr119_remember_own_world": "FH_SCAN_FAULT",
+  "pr119_remember_own_world_and_repaired_counts_as_scanned": "FH_SHOOT_PRACTICE_TARGET"
+ },
+ "rescue": {
+  "canFinishAfterUpdate": 20,
+  "differentSaves": 20,
+  "stuckStates": 380
+ },
+ "variants": {
+  "main": {
+   "cannotEverFinish": {
+    "FH_COMFORT_CONSOLE": [
+     "holster a tool",
+     "look around / move"
+    ],
+    "FH_GRAB_BUNK_OBJECT": [
+     "holster a tool",
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move"
+    ],
+    "FH_HOLSTER_FIRST_ITEM": [
+     "holster a tool",
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake"
+    ],
+    "FH_LOOK_AT_RILL": [
+     "holster a tool"
+    ],
+    "FH_MOVE_IN_QUARTERS": [
+     "holster a tool",
+     "look around / move",
+     "choose a comfort preset"
+    ]
+   },
+   "creditedWrongly": {},
+   "finishable": true,
+   "mustLeaveAndRedo": {
+    "FH_ACCEPT_FIRST_JOB": [
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "holster a tool",
+     "choose the city at the helm",
+     "fly to the city",
+     "accept the job",
+     "look around / move"
+    ],
+    "FH_FIRST_JOB_REWARD": [
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "holster a tool",
+     "choose the city at the helm",
+     "fly to the city",
+     "look around / move",
+     "accept the job",
+     "scan the machine",
+     "open the panel",
+     "seat the part",
+     "press power",
+     "shoot a target",
+     "watch the creature",
+     "disable the creature",
+     "finish the job",
+     "ride the zipline"
+    ],
+    "FH_GRAB_BUNK_OBJECT": [
+     "look around / move",
+     "choose a comfort preset",
+     "grab the bunk keepsake",
+     "look around / move"
+    ],
+    "FH_OBSERVE_SIGNATURE_CREATURE": [
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "holster a tool",
+     "choose the city at the helm",
+     "fly to the city",
+     "look around / move",
+     "watch the creature",
+     "accept the job",
+     "scan the machine",
+     "open the panel",
+     "seat the part",
+     "press power",
+     "shoot a target"
+    ],
+    "FH_REPAIR_ACCESS": [
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "holster a tool",
+     "choose the city at the helm",
+     "fly to the city",
+     "look around / move",
+     "open the panel",
+     "accept the job",
+     "scan the machine"
+    ],
+    "FH_SCAN_FAULT": [
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "holster a tool",
+     "choose the city at the helm",
+     "fly to the city",
+     "look around / move",
+     "open the panel",
+     "seat the part",
+     "press power",
+     "accept the job"
+    ]
+   },
+   "states": 1762
+  },
+  "pr119": {
+   "cannotEverFinish": {
+    "FH_COMFORT_CONSOLE": [
+     "holster a tool",
+     "look around / move"
+    ],
+    "FH_GRAB_BUNK_OBJECT": [
+     "holster a tool",
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move"
+    ],
+    "FH_HOLSTER_FIRST_ITEM": [
+     "holster a tool",
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake"
+    ],
+    "FH_LOOK_AT_RILL": [
+     "holster a tool"
+    ],
+    "FH_MOVE_IN_QUARTERS": [
+     "holster a tool",
+     "look around / move",
+     "choose a comfort preset"
+    ]
+   },
+   "creditedWrongly": {},
+   "finishable": true,
+   "mustLeaveAndRedo": {
+    "FH_FIRST_JOB_REWARD": [
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "holster a tool",
+     "choose the city at the helm",
+     "fly to the city",
+     "look around / move",
+     "accept the job",
+     "scan the machine",
+     "open the panel",
+     "seat the part",
+     "press power",
+     "shoot a target",
+     "watch the creature",
+     "disable the creature",
+     "finish the job",
+     "ride the zipline"
+    ],
+    "FH_GRAB_BUNK_OBJECT": [
+     "look around / move",
+     "choose a comfort preset",
+     "grab the bunk keepsake",
+     "look around / move"
+    ],
+    "FH_REPAIR_ACCESS": [
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "holster a tool",
+     "choose the city at the helm",
+     "fly to the city",
+     "look around / move",
+     "open the panel",
+     "accept the job",
+     "scan the machine"
+    ],
+    "FH_SCAN_FAULT": [
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "holster a tool",
+     "choose the city at the helm",
+     "fly to the city",
+     "look around / move",
+     "open the panel",
+     "seat the part",
+     "press power",
+     "accept the job"
+    ]
+   },
+   "states": 980
+  },
+  "pr119_read_existing_state": {
+   "cannotEverFinish": {},
+   "creditedWrongly": {},
+   "finishable": true,
+   "mustLeaveAndRedo": {},
+   "states": 878
+  },
+  "pr119_remember_everything": {
+   "cannotEverFinish": {},
+   "creditedWrongly": {
+    "ship job remembered as city work": [
+     "FIRST_JOB_REWARD_ROUTED"
+    ]
+   },
+   "finishable": true,
+   "mustLeaveAndRedo": {
+    "FH_SCAN_FAULT": [
+     "holster a tool",
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "choose the city at the helm",
+     "do the ship's own repair job",
+     "fly to the city",
+     "look around / move",
+     "open the panel",
+     "seat the part",
+     "press power"
+    ]
+   },
+   "states": 1616
+  },
+  "pr119_remember_own_world": {
+   "cannotEverFinish": {},
+   "creditedWrongly": {},
+   "finishable": true,
+   "mustLeaveAndRedo": {
+    "FH_SCAN_FAULT": [
+     "holster a tool",
+     "look around / move",
+     "choose a comfort preset",
+     "look around / move",
+     "grab the bunk keepsake",
+     "choose the city at the helm",
+     "fly to the city",
+     "look around / move",
+     "open the panel",
+     "seat the part",
+     "press power",
+     "accept the job"
+    ]
+   },
+   "states": 2250
+  },
+  "pr119_remember_own_world_and_repaired_counts_as_scanned": {
+   "cannotEverFinish": {},
+   "creditedWrongly": {},
+   "finishable": true,
+   "mustLeaveAndRedo": {},
+   "states": 2240
+  }
+ }
+}

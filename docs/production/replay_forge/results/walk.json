@@ -1,0 +1,660 @@
+{
+ "acid": {
+  "dryWalkRelayToDispatchM": {
+   "any solid ground": 67.0,
+   "authored ground only": 184.3
+  },
+  "litLegsThroughHazards": {
+   "CanalRow to Dispatch": {
+    "fullViewFlashes": 40,
+    "hazard": "Acid_CanalRow",
+    "kind": 2,
+    "metres": 16.8,
+    "mostInOneSecond": 3,
+    "seconds": 16.0,
+    "secondsWithoutAcid": 5.6
+   }
+  }
+ },
+ "advisory": true,
+ "olderBake": [
+  {
+   "maxXYZ": [
+    -1.29,
+    1.1,
+    5.9
+   ],
+   "minXYZ": [
+    -27.33,
+    0.0,
+    -10.16
+   ],
+   "name": "Railing_L",
+   "parent": "Bridge_Dispatch_CanalRow",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    1.33,
+    1.1,
+    10.16
+   ],
+   "minXYZ": [
+    -24.71,
+    0.0,
+    -5.9
+   ],
+   "name": "Railing_R",
+   "parent": "Bridge_Dispatch_CanalRow",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    1.31,
+    0.0,
+    10.13
+   ],
+   "minXYZ": [
+    -27.31,
+    -1.0,
+    -10.13
+   ],
+   "name": "Bridge_Dispatch_CanalRow",
+   "parent": "Connections",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    1.52,
+    3.0,
+    29.98
+   ],
+   "minXYZ": [
+    -27.52,
+    2.0,
+    6.02
+   ],
+   "name": "ElevatedWalkway_Plaza_CanalRow",
+   "parent": "Connections",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    1.55,
+    4.1,
+    26.05
+   ],
+   "minXYZ": [
+    -24.5,
+    3.0,
+    5.99
+   ],
+   "name": "Railing_L",
+   "parent": "ElevatedWalkway_Plaza_CanalRow",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    -1.5,
+    4.1,
+    30.01
+   ],
+   "minXYZ": [
+    -27.55,
+    3.0,
+    9.95
+   ],
+   "name": "Railing_R",
+   "parent": "ElevatedWalkway_Plaza_CanalRow",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    -25.5,
+    0.7,
+    8.5
+   ],
+   "minXYZ": [
+    -26.5,
+    -0.3,
+    7.5
+   ],
+   "name": "Marker_relay_node",
+   "parent": "Hero_RelayVault",
+   "solid": false
+  },
+  {
+   "maxXYZ": [
+    -21.5,
+    0.1,
+    12.0
+   ],
+   "minXYZ": [
+    -30.5,
+    0.0,
+    4.0
+   ],
+   "name": "RelayVault_Floor",
+   "parent": "Hero_RelayVault",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    -30.35,
+    5.0,
+    12.0
+   ],
+   "minXYZ": [
+    -30.65,
+    0.0,
+    4.0
+   ],
+   "name": "RelayVault_Wall_Xn",
+   "parent": "Hero_RelayVault",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    -21.35,
+    5.0,
+    12.0
+   ],
+   "minXYZ": [
+    -21.65,
+    0.0,
+    4.0
+   ],
+   "name": "RelayVault_Wall_Xp",
+   "parent": "Hero_RelayVault",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    -26.7,
+    5.0,
+    4.15
+   ],
+   "minXYZ": [
+    -30.5,
+    0.0,
+    3.85
+   ],
+   "name": "RelayVault_Wall_Zn_a",
+   "parent": "Hero_RelayVault",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    -21.5,
+    5.0,
+    4.15
+   ],
+   "minXYZ": [
+    -25.3,
+    0.0,
+    3.85
+   ],
+   "name": "RelayVault_Wall_Zn_b",
+   "parent": "Hero_RelayVault",
+   "solid": true
+  },
+  {
+   "maxXYZ": [
+    -21.5,
+    5.0,
+    12.15
+   ],
+   "minXYZ": [
+    -30.5,
+    0.0,
+    11.85
+   ],
+   "name": "RelayVault_Wall_Zp",
+   "parent": "Hero_RelayVault",
+   "solid": true
+  }
+ ],
+ "unit": "metres walked; null = no way through on that ground",
+ "walks": {
+  "colonnade_to_relay": {
+   "as_built": {
+    "any solid ground, body radius 0.10": 48.7,
+    "any solid ground, body radius 0.25": 49.4,
+    "authored ground only, body radius 0.10": 48.7,
+    "authored ground only, body radius 0.25": 49.4
+   },
+   "none": {
+    "any solid ground, body radius 0.10": 47.9,
+    "any solid ground, body radius 0.25": 48.3,
+    "authored ground only, body radius 0.10": 47.9,
+    "authored ground only, body radius 0.25": 48.3
+   },
+   "stop_at_pads": {
+    "any solid ground, body radius 0.10": 47.9,
+    "any solid ground, body radius 0.25": 48.3,
+    "authored ground only, body radius 0.10": 47.9,
+    "authored ground only, body radius 0.25": 48.3
+   }
+  },
+  "dispatch_to_market": {
+   "as_built": {
+    "any solid ground, body radius 0.10": 62.7,
+    "any solid ground, body radius 0.25": 62.7,
+    "authored ground only, body radius 0.10": 62.7,
+    "authored ground only, body radius 0.25": 62.7
+   },
+   "none": {
+    "any solid ground, body radius 0.10": 62.7,
+    "any solid ground, body radius 0.25": 62.7,
+    "authored ground only, body radius 0.10": 62.7,
+    "authored ground only, body radius 0.25": 62.7
+   },
+   "stop_at_pads": {
+    "any solid ground, body radius 0.10": 62.7,
+    "any solid ground, body radius 0.25": 62.7,
+    "authored ground only, body radius 0.10": 62.7,
+    "authored ground only, body radius 0.25": 62.7
+   }
+  },
+  "dispatch_to_relay": {
+   "as_built": {
+    "any solid ground, body radius 0.10": 68.6,
+    "any solid ground, body radius 0.25": 69.2,
+    "authored ground only, body radius 0.10": 185.7,
+    "authored ground only, body radius 0.25": 186.7
+   },
+   "none": {
+    "any solid ground, body radius 0.10": 57.1,
+    "any solid ground, body radius 0.25": 57.2,
+    "authored ground only, body radius 0.10": 57.1,
+    "authored ground only, body radius 0.25": 57.2
+   },
+   "stop_at_pads": {
+    "any solid ground, body radius 0.10": 57.1,
+    "any solid ground, body radius 0.25": 57.2,
+    "authored ground only, body radius 0.10": 57.1,
+    "authored ground only, body radius 0.25": 57.2
+   }
+  },
+  "plaza_to_colonnade": {
+   "as_built": {
+    "any solid ground, body radius 0.10": 56.6,
+    "any solid ground, body radius 0.25": 56.6,
+    "authored ground only, body radius 0.10": 57.9,
+    "authored ground only, body radius 0.25": 58.0
+   },
+   "none": {
+    "any solid ground, body radius 0.10": 56.6,
+    "any solid ground, body radius 0.25": 56.6,
+    "authored ground only, body radius 0.10": 57.9,
+    "authored ground only, body radius 0.25": 58.0
+   },
+   "stop_at_pads": {
+    "any solid ground, body radius 0.10": 56.6,
+    "any solid ground, body radius 0.25": 56.6,
+    "authored ground only, body radius 0.10": 57.9,
+    "authored ground only, body radius 0.25": 58.0
+   }
+  },
+  "quay_to_shipyard": {
+   "as_built": {
+    "any solid ground, body radius 0.10": 30.4,
+    "any solid ground, body radius 0.25": 36.7,
+    "authored ground only, body radius 0.10": 30.4,
+    "authored ground only, body radius 0.25": null
+   },
+   "none": {
+    "any solid ground, body radius 0.10": 30.4,
+    "any solid ground, body radius 0.25": 30.4,
+    "authored ground only, body radius 0.10": 30.4,
+    "authored ground only, body radius 0.25": 30.4
+   },
+   "stop_at_pads": {
+    "any solid ground, body radius 0.10": 30.4,
+    "any solid ground, body radius 0.25": 30.4,
+    "authored ground only, body radius 0.10": 30.4,
+    "authored ground only, body radius 0.25": 30.4
+   }
+  },
+  "relay_to_dispatch": {
+   "as_built": {
+    "any solid ground, body radius 0.10": 66.3,
+    "any solid ground, body radius 0.25": 67.0,
+    "authored ground only, body radius 0.10": 183.3,
+    "authored ground only, body radius 0.25": 184.3
+   },
+   "none": {
+    "any solid ground, body radius 0.10": 54.6,
+    "any solid ground, body radius 0.25": 54.7,
+    "authored ground only, body radius 0.10": 54.6,
+    "authored ground only, body radius 0.25": 54.7
+   },
+   "stop_at_pads": {
+    "any solid ground, body radius 0.10": 54.6,
+    "any solid ground, body radius 0.25": 54.7,
+    "authored ground only, body radius 0.10": 54.6,
+    "authored ground only, body radius 0.25": 54.7
+   }
+  },
+  "shipyard_to_dispatch": {
+   "as_built": {
+    "any solid ground, body radius 0.10": 64.1,
+    "any solid ground, body radius 0.25": 64.1,
+    "authored ground only, body radius 0.10": 64.1,
+    "authored ground only, body radius 0.25": 64.1
+   },
+   "none": {
+    "any solid ground, body radius 0.10": 64.1,
+    "any solid ground, body radius 0.25": 64.1,
+    "authored ground only, body radius 0.10": 64.1,
+    "authored ground only, body radius 0.25": 64.1
+   },
+   "stop_at_pads": {
+    "any solid ground, body radius 0.10": 64.1,
+    "any solid ground, body radius 0.25": 64.1,
+    "authored ground only, body radius 0.10": 64.1,
+    "authored ground only, body radius 0.25": 64.1
+   }
+  }
+ },
+ "zipline": {
+  "as_built": [
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.0,
+    "x": -0.0,
+    "z": -30.0
+   },
+   {
+    "feetY": -0.38,
+    "handleY": 1.54,
+    "t": 0.05,
+    "x": -2.1,
+    "z": -29.7
+   },
+   {
+    "feetY": -0.73,
+    "handleY": 1.19,
+    "t": 0.1,
+    "x": -4.2,
+    "z": -29.4
+   },
+   {
+    "feetY": -1.05,
+    "handleY": 0.87,
+    "t": 0.15,
+    "x": -6.3,
+    "z": -29.1
+   },
+   {
+    "feetY": -1.33,
+    "handleY": 0.59,
+    "t": 0.2,
+    "x": -8.4,
+    "z": -28.8
+   },
+   {
+    "feetY": -1.57,
+    "handleY": 0.35,
+    "t": 0.25,
+    "x": -10.5,
+    "z": -28.5
+   },
+   {
+    "feetY": -1.79,
+    "handleY": 0.13,
+    "t": 0.3,
+    "x": -12.6,
+    "z": -28.2
+   },
+   {
+    "feetY": -1.96,
+    "handleY": -0.04,
+    "t": 0.35,
+    "x": -14.7,
+    "z": -27.9
+   },
+   {
+    "feetY": -2.11,
+    "handleY": -0.19,
+    "t": 0.4,
+    "x": -16.8,
+    "z": -27.6
+   },
+   {
+    "feetY": -2.22,
+    "handleY": -0.3,
+    "t": 0.45,
+    "x": -18.9,
+    "z": -27.3
+   },
+   {
+    "feetY": -2.3,
+    "handleY": -0.38,
+    "t": 0.5,
+    "x": -21.0,
+    "z": -27.0
+   },
+   {
+    "feetY": -2.34,
+    "handleY": -0.42,
+    "t": 0.55,
+    "x": -23.1,
+    "z": -26.7
+   },
+   {
+    "feetY": -2.35,
+    "handleY": -0.43,
+    "t": 0.6,
+    "x": -25.2,
+    "z": -26.4
+   },
+   {
+    "feetY": -2.32,
+    "handleY": -0.4,
+    "t": 0.65,
+    "x": -27.3,
+    "z": -26.1
+   },
+   {
+    "feetY": -2.27,
+    "handleY": -0.35,
+    "t": 0.7,
+    "x": -29.4,
+    "z": -25.8
+   },
+   {
+    "feetY": -2.17,
+    "handleY": -0.25,
+    "t": 0.75,
+    "x": -31.5,
+    "z": -25.5
+   },
+   {
+    "feetY": -2.05,
+    "handleY": -0.13,
+    "t": 0.8,
+    "x": -33.6,
+    "z": -25.2
+   },
+   {
+    "feetY": -1.89,
+    "handleY": 0.03,
+    "t": 0.85,
+    "x": -35.7,
+    "z": -24.9
+   },
+   {
+    "feetY": -1.69,
+    "handleY": 0.23,
+    "t": 0.9,
+    "x": -37.8,
+    "z": -24.6
+   },
+   {
+    "feetY": -1.46,
+    "handleY": 0.46,
+    "t": 0.95,
+    "x": -39.9,
+    "z": -24.3
+   },
+   {
+    "feetY": -1.2,
+    "handleY": 0.72,
+    "t": 1.0,
+    "x": -42.0,
+    "z": -24.0
+   }
+  ],
+  "level_line_no_sag_on_handle": [
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.0,
+    "x": -0.0,
+    "z": -30.0
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.05,
+    "x": -2.1,
+    "z": -29.7
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.1,
+    "x": -4.2,
+    "z": -29.4
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.15,
+    "x": -6.3,
+    "z": -29.1
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.2,
+    "x": -8.4,
+    "z": -28.8
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.25,
+    "x": -10.5,
+    "z": -28.5
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.3,
+    "x": -12.6,
+    "z": -28.2
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.35,
+    "x": -14.7,
+    "z": -27.9
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.4,
+    "x": -16.8,
+    "z": -27.6
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.45,
+    "x": -18.9,
+    "z": -27.3
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.5,
+    "x": -21.0,
+    "z": -27.0
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.55,
+    "x": -23.1,
+    "z": -26.7
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.6,
+    "x": -25.2,
+    "z": -26.4
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.65,
+    "x": -27.3,
+    "z": -26.1
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.7,
+    "x": -29.4,
+    "z": -25.8
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.75,
+    "x": -31.5,
+    "z": -25.5
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.8,
+    "x": -33.6,
+    "z": -25.2
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.85,
+    "x": -35.7,
+    "z": -24.9
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.9,
+    "x": -37.8,
+    "z": -24.6
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 0.95,
+    "x": -39.9,
+    "z": -24.3
+   },
+   {
+    "feetY": 0.0,
+    "handleY": 1.92,
+    "t": 1.0,
+    "x": -42.0,
+    "z": -24.0
+   }
+  ]
+ }
+}

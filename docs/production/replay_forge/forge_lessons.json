@@ -1,0 +1,35 @@
+{
+ "schema": "ziptide.forge_lessons_proposal/1",
+ "about": "Pilot 66 lessons, 2 to 4 per experiment, for GPT to map into Forge lessons.json. Tier prototype = shown in this PR's offline model, not on a device.",
+ "status": "proposal (draft PR, unmerged)",
+ "experiments": {
+  "saves": [
+   {"id": "RF66-S1", "rule": "One backup generation is not an undo: the next autosave replaces it.", "check": "saves.overwrite", "tier": "prototype"},
+   {"id": "RF66-S2", "rule": "Never let a corrupt main become the backup, and never treat unreadable as empty.", "check": "saves.fuzz with rule demote or unreadable removed", "tier": "prototype"},
+   {"id": "RF66-S3", "rule": "A reward needs a receipt in the same save as the payment.", "check": "saves.cache_reload, saves.rollback_rewards", "tier": "prototype"}
+  ],
+  "pull": [
+   {"id": "RF66-P1", "rule": "Read the target about 0.1 s before the press.", "check": "sweep what_makes_the_difference", "tier": "prototype"},
+   {"id": "RF66-P2", "rule": "Someone else's prop blocks the choice; never fall through to its neighbour.", "check": "sweep pointing_at_a_prop_someone_else_owns", "tier": "prototype"},
+   {"id": "RF66-P3", "rule": "Keep pullable props at least 20 cm apart when targeting uses a cone.", "check": "sweep packed_shelf_for_players_who_ignore_the_highlight", "tier": "prototype"},
+   {"id": "RF66-P4", "rule": "Accept a hold as well as a tap for the catch.", "check": "sweep catch_help_for_the_smallest_player", "tier": "prototype"}
+  ],
+  "route_and_vault": [
+   {"id": "RF66-R1", "rule": "Restart is one action from any state and touches only route-owned props.", "check": "route.fuzz_one", "tier": "prototype"},
+   {"id": "RF66-R2", "rule": "Explore every encounter state for softlocks, bypass, double pay and climax overlap before building it.", "check": "vault.explore", "tier": "prototype"}
+  ],
+  "layout": [
+   {"id": "RF66-L1", "rule": "Measure a rotated slab exactly; growing the building by half the width overstates diagonals.", "check": "layout.export compared with PR 140", "tier": "prototype"},
+   {"id": "RF66-L2", "rule": "Check railings and raised decks, not only the slab outline.", "check": "railingInsideM and lookAt in layout_candidates.json", "tier": "prototype"}
+  ],
+  "first_hour": [
+   {"id": "RF66-F1", "rule": "If an event can fire only once, never drop it for being early: remember it, or read the owner's state later.", "check": "first_hour.explore", "tier": "prototype"},
+   {"id": "RF66-F2", "rule": "Remember an early event only in its own world; the same signal can come from a different machine.", "check": "first_hour variant pr119_remember_everything", "tier": "prototype"}
+  ],
+  "comfort": [
+   {"id": "RF66-C1", "rule": "When two scripts drive one setting, test them together: pick the option, let the other script run, then read the result.", "check": "comfort.report", "tier": "prototype"},
+   {"id": "RF66-C2", "rule": "Renewing a slow must not restart its full-view flash.", "check": "walk.acid", "tier": "prototype"},
+   {"id": "RF66-C3", "rule": "A caught build error must be counted somewhere; a warning in a green build is not seen.", "check": "CI log line D2 patcher warning", "tier": "observed in CI"}
+  ]
+ }
+}

@@ -1,0 +1,1219 @@
+{
+ "advisory": true,
+ "candidates": [
+  {
+   "evidence": {
+    "centrelineInsideM": 0.3,
+    "clearLeftM": 0,
+    "clearRightM": 2.36,
+    "overlapAlongSlabM": 5.72,
+    "overlapAreaM2": 7.54,
+    "pr140InsideM": 7.78,
+    "railingInsideM": 5.72,
+    "railingWallCrossings": [
+     "Railing_L x DispatchHall_Wall_Zn_b",
+     "Railing_L x DispatchHall_Wall_Xn"
+    ],
+    "specLines": [
+     928,
+     344
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the building stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Dispatch's own ground pad, where buildings are expected",
+    "2.4 m of the slab's own width stays clear beside it"
+   ],
+   "id": "W001-CONN-CanalRow-Dispatch-X-DispatchHall",
+   "lookAt": [
+    "5.7 m of 1.1 m high railing lies inside the footprint"
+   ],
+   "obstacle": "Hero_DispatchHall",
+   "obstacleBounds": {
+    "maxXYZ": [
+     4.0,
+     4.5,
+     -48.5
+    ],
+    "minXYZ": [
+     -4.0,
+     0,
+     -55.5
+    ]
+   },
+   "obstacleType": "hero",
+   "prediction": "look first",
+   "sceneObject": "Bridge_CanalRow_Dispatch",
+   "slab": {
+    "centreXYZ": [
+     -21.0,
+     -0.5,
+     -44.0
+    ],
+    "cornersXZ": [
+     [
+      -40.61,
+      -27.92
+     ],
+     [
+      1.39,
+      -55.92
+     ],
+     [
+      -1.39,
+      -60.08
+     ],
+     [
+      -43.39,
+      -32.08
+     ]
+    ],
+    "fromXZ": [
+     -42,
+     -30
+    ],
+    "railed": true,
+    "sizeXYZ": [
+     5,
+     1.0,
+     50.478
+    ],
+    "toXZ": [
+     0,
+     -58
+    ],
+    "topY": 0.0,
+    "yawDegrees": 123.69
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 5.41,
+    "clearLeftM": 0,
+    "clearRightM": 0,
+    "overlapAlongSlabM": 5.96,
+    "overlapAreaM2": 24.03,
+    "pr140InsideM": 8.4,
+    "railingInsideM": 7.2,
+    "railingWallCrossings": [
+     "Railing_L x RelayVault_Wall_Xp",
+     "Railing_R x RelayVault_Wall_Zn_b"
+    ],
+    "specLines": [
+     928,
+     642
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the building stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on CanalRow's own ground pad, where buildings are expected",
+    "up to 9.0 m of district ground is clear on one side of it"
+   ],
+   "id": "W001-CONN-CanalRow-Dispatch-X-RelayVault",
+   "lookAt": [
+    "7.2 m of 1.1 m high railing lies inside the footprint"
+   ],
+   "obstacle": "Hero_RelayVault",
+   "obstacleBounds": {
+    "maxXYZ": [
+     -37.5,
+     5,
+     -26.0
+    ],
+    "minXYZ": [
+     -46.5,
+     0,
+     -34.0
+    ]
+   },
+   "obstacleType": "hero",
+   "prediction": "look first",
+   "sceneObject": "Bridge_CanalRow_Dispatch",
+   "slab": {
+    "centreXYZ": [
+     -21.0,
+     -0.5,
+     -44.0
+    ],
+    "cornersXZ": [
+     [
+      -40.61,
+      -27.92
+     ],
+     [
+      1.39,
+      -55.92
+     ],
+     [
+      -1.39,
+      -60.08
+     ],
+     [
+      -43.39,
+      -32.08
+     ]
+    ],
+    "fromXZ": [
+     -42,
+     -30
+    ],
+    "railed": true,
+    "sizeXYZ": [
+     5,
+     1.0,
+     50.478
+    ],
+    "toXZ": [
+     0,
+     -58
+    ],
+    "topY": 0.0,
+    "yawDegrees": 123.69
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 1.0,
+    "clearLeftM": 1.5,
+    "clearRightM": 1.45,
+    "overlapAlongSlabM": 1.05,
+    "overlapAreaM2": 2.0,
+    "pr140InsideM": 3.5,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     921,
+     869
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the landmark stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Colonnade's own ground pad, where buildings are expected",
+    "1.5 m of the slab's own width stays clear beside it"
+   ],
+   "id": "W001-CONN-Colonnade-CanalRow-X-ColonnadeArch",
+   "lookAt": [],
+   "obstacle": "Landmark_ColonnadeArch",
+   "obstacleBounds": {
+    "maxXYZ": [
+     -43.0,
+     8,
+     7.0
+    ],
+    "minXYZ": [
+     -45.0,
+     0,
+     5.0
+    ]
+   },
+   "obstacleType": "landmark",
+   "prediction": "probably harmless, blocks the straight line",
+   "sceneObject": "GroundStreet_Colonnade_CanalRow",
+   "slab": {
+    "centreXYZ": [
+     -43.0,
+     -0.5,
+     -12.0
+    ],
+    "cornersXZ": [
+     [
+      -41.5,
+      6.14
+     ],
+     [
+      -39.5,
+      -29.86
+     ],
+     [
+      -44.5,
+      -30.14
+     ],
+     [
+      -46.5,
+      5.86
+     ]
+    ],
+    "fromXZ": [
+     -44,
+     6
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     5,
+     1.0,
+     36.056
+    ],
+    "toXZ": [
+     -42,
+     -30
+    ],
+    "topY": 0.0,
+    "yawDegrees": 176.82
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 4.01,
+    "clearLeftM": 0,
+    "clearRightM": 0,
+    "overlapAlongSlabM": 4.15,
+    "overlapAreaM2": 20.03,
+    "pr140InsideM": 6.5,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     921,
+     642
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the building stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on CanalRow's own ground pad, where buildings are expected",
+    "up to 9.0 m of district ground is clear on one side of it",
+    "it is an enterable building with a 1.4 m door on its Zn wall"
+   ],
+   "id": "W001-CONN-Colonnade-CanalRow-X-RelayVault",
+   "lookAt": [],
+   "obstacle": "Hero_RelayVault",
+   "obstacleBounds": {
+    "maxXYZ": [
+     -37.5,
+     5,
+     -26.0
+    ],
+    "minXYZ": [
+     -46.5,
+     0,
+     -34.0
+    ]
+   },
+   "obstacleType": "hero",
+   "prediction": "probably harmless, blocks the straight line",
+   "sceneObject": "GroundStreet_Colonnade_CanalRow",
+   "slab": {
+    "centreXYZ": [
+     -43.0,
+     -0.5,
+     -12.0
+    ],
+    "cornersXZ": [
+     [
+      -41.5,
+      6.14
+     ],
+     [
+      -39.5,
+      -29.86
+     ],
+     [
+      -44.5,
+      -30.14
+     ],
+     [
+      -46.5,
+      5.86
+     ]
+    ],
+    "fromXZ": [
+     -44,
+     6
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     5,
+     1.0,
+     36.056
+    ],
+    "toXZ": [
+     -42,
+     -30
+    ],
+    "topY": 0.0,
+    "yawDegrees": 176.82
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 1.71,
+    "clearLeftM": 0,
+    "clearRightM": 2.15,
+    "overlapAlongSlabM": 7.73,
+    "overlapAreaM2": 14.89,
+    "pr140InsideM": 9.47,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     900,
+     344
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the building stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Dispatch's own ground pad, where buildings are expected",
+    "2.1 m of the slab's own width stays clear beside it",
+    "it is an enterable building with a 1.4 m door on its Zn wall"
+   ],
+   "id": "W001-CONN-Dispatch-Market-X-DispatchHall",
+   "lookAt": [],
+   "obstacle": "Hero_DispatchHall",
+   "obstacleBounds": {
+    "maxXYZ": [
+     4.0,
+     4.5,
+     -48.5
+    ],
+    "minXYZ": [
+     -4.0,
+     0,
+     -55.5
+    ]
+   },
+   "obstacleType": "hero",
+   "prediction": "probably harmless, blocks the straight line",
+   "sceneObject": "GroundStreet_Dispatch_Market",
+   "slab": {
+    "centreXYZ": [
+     23.0,
+     -0.5,
+     -37.0
+    ],
+    "cornersXZ": [
+     [
+      -2.02,
+      -55.78
+     ],
+     [
+      43.98,
+      -13.78
+     ],
+     [
+      48.02,
+      -18.22
+     ],
+     [
+      2.02,
+      -60.22
+     ]
+    ],
+    "fromXZ": [
+     0,
+     -58
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     6,
+     1.0,
+     62.29
+    ],
+    "toXZ": [
+     46,
+     -16
+    ],
+    "topY": 0.0,
+    "yawDegrees": 47.6
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 4.5,
+    "clearLeftM": 0,
+    "clearRightM": 0,
+    "overlapAlongSlabM": 4.5,
+    "overlapAreaM2": 22.5,
+    "pr140InsideM": 6.99,
+    "railingInsideM": 9.0,
+    "railingWallCrossings": [
+     "Railing_L x RelayVault_Wall_Xp",
+     "Railing_R x RelayVault_Wall_Xp"
+    ],
+    "specLines": [
+     935,
+     642
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab runs anchor to anchor, and its last stretch lies on CanalRow's own ground pad, where buildings are expected",
+    "up to 9.0 m of district ground is clear on one side of it"
+   ],
+   "id": "W001-CONN-Plaza-CanalRow-X-RelayVault",
+   "lookAt": [
+    "the raised slab (y 2.0 to 3.0) passes through the building's volume (y 0 to 5.0)",
+    "9.0 m of 1.1 m high railing lies inside the footprint"
+   ],
+   "obstacle": "Hero_RelayVault",
+   "obstacleBounds": {
+    "maxXYZ": [
+     -37.5,
+     5,
+     -26.0
+    ],
+    "minXYZ": [
+     -46.5,
+     0,
+     -34.0
+    ]
+   },
+   "obstacleType": "hero",
+   "prediction": "look first",
+   "sceneObject": "ElevatedWalkway_Plaza_CanalRow",
+   "slab": {
+    "centreXYZ": [
+     -21.0,
+     2.5,
+     -30.0
+    ],
+    "cornersXZ": [
+     [
+      0.0,
+      -32.5
+     ],
+     [
+      -42.0,
+      -32.5
+     ],
+     [
+      -42.0,
+      -27.5
+     ],
+     [
+      0.0,
+      -27.5
+     ]
+    ],
+    "fromXZ": [
+     0,
+     -30
+    ],
+    "railed": true,
+    "sizeXYZ": [
+     5,
+     1.0,
+     42.0
+    ],
+    "toXZ": [
+     -42,
+     -30
+    ],
+    "topY": 3.0,
+    "yawDegrees": -90.0
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 1.29,
+    "clearLeftM": 1.21,
+    "clearRightM": 1.09,
+    "overlapAlongSlabM": 1.41,
+    "overlapAreaM2": 2.0,
+    "pr140InsideM": 4.51,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     914,
+     869
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the landmark stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Colonnade's own ground pad, where buildings are expected",
+    "1.2 m of the slab's own width stays clear beside it"
+   ],
+   "id": "W001-CONN-Plaza-Colonnade-X-ColonnadeArch",
+   "lookAt": [],
+   "obstacle": "Landmark_ColonnadeArch",
+   "obstacleBounds": {
+    "maxXYZ": [
+     -43.0,
+     8,
+     7.0
+    ],
+    "minXYZ": [
+     -45.0,
+     0,
+     5.0
+    ]
+   },
+   "obstacleType": "landmark",
+   "prediction": "probably harmless, blocks the straight line",
+   "sceneObject": "GroundStreet_Plaza_Colonnade",
+   "slab": {
+    "centreXYZ": [
+     -22.0,
+     -0.5,
+     -12.0
+    ],
+    "cornersXZ": [
+     [
+      -1.58,
+      -31.93
+     ],
+     [
+      -45.58,
+      4.07
+     ],
+     [
+      -42.42,
+      7.93
+     ],
+     [
+      1.58,
+      -28.07
+     ]
+    ],
+    "fromXZ": [
+     0,
+     -30
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     5,
+     1.0,
+     56.851
+    ],
+    "toXZ": [
+     -44,
+     6
+    ],
+    "topY": 0.0,
+    "yawDegrees": -50.71
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 5.02,
+    "clearLeftM": 0.0,
+    "clearRightM": 0.04,
+    "overlapAlongSlabM": 7.04,
+    "overlapAreaM2": 20.61,
+    "pr140InsideM": 12.17,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     914,
+     455
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the landmark stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Plaza's own ground pad, where buildings are expected",
+    "up to 18.5 m of district ground is clear on one side of it"
+   ],
+   "id": "W001-CONN-Plaza-Colonnade-X-GardenTower",
+   "lookAt": [],
+   "obstacle": "Landmark_GardenTower",
+   "obstacleBounds": {
+    "maxXYZ": [
+     -6.5,
+     18,
+     -21.5
+    ],
+    "minXYZ": [
+     -11.5,
+     0,
+     -26.5
+    ]
+   },
+   "obstacleType": "landmark",
+   "prediction": "probably harmless, blocks the straight line",
+   "sceneObject": "GroundStreet_Plaza_Colonnade",
+   "slab": {
+    "centreXYZ": [
+     -22.0,
+     -0.5,
+     -12.0
+    ],
+    "cornersXZ": [
+     [
+      -1.58,
+      -31.93
+     ],
+     [
+      -45.58,
+      4.07
+     ],
+     [
+      -42.42,
+      7.93
+     ],
+     [
+      1.58,
+      -28.07
+     ]
+    ],
+    "fromXZ": [
+     0,
+     -30
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     5,
+     1.0,
+     56.851
+    ],
+    "toXZ": [
+     -44,
+     6
+    ],
+    "topY": 0.0,
+    "yawDegrees": -50.71
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 2.24,
+    "clearLeftM": 0,
+    "clearRightM": 2.38,
+    "overlapAlongSlabM": 6.84,
+    "overlapAreaM2": 17.25,
+    "pr140InsideM": 12.52,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     907,
+     444
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the landmark stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Plaza's own ground pad, where buildings are expected",
+    "2.4 m of the slab's own width stays clear beside it"
+   ],
+   "id": "W001-CONN-Plaza-Market-X-OligarchTower",
+   "lookAt": [],
+   "obstacle": "Landmark_OligarchTower",
+   "obstacleBounds": {
+    "maxXYZ": [
+     12.0,
+     40,
+     -21.0
+    ],
+    "minXYZ": [
+     6.0,
+     0,
+     -27.0
+    ]
+   },
+   "obstacleType": "landmark",
+   "prediction": "probably harmless, blocks the straight line",
+   "sceneObject": "GroundStreet_Plaza_Market",
+   "slab": {
+    "centreXYZ": [
+     23.0,
+     -0.5,
+     -23.0
+    ],
+    "cornersXZ": [
+     [
+      -0.87,
+      -27.13
+     ],
+     [
+      45.13,
+      -13.13
+     ],
+     [
+      46.87,
+      -18.87
+     ],
+     [
+      0.87,
+      -32.87
+     ]
+    ],
+    "fromXZ": [
+     0,
+     -30
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     6,
+     1.0,
+     48.083
+    ],
+    "toXZ": [
+     46,
+     -16
+    ],
+    "topY": 0.0,
+    "yawDegrees": 73.07
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 4.48,
+    "clearLeftM": 0,
+    "clearRightM": 0.35,
+    "overlapAlongSlabM": 6.3,
+    "overlapAreaM2": 17.41,
+    "pr140InsideM": 11.74,
+    "railingInsideM": 3.44,
+    "railingWallCrossings": [],
+    "specLines": [
+     886,
+     230
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the landmark stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Shipyard's own ground pad, where buildings are expected",
+    "up to 13.8 m of district ground is clear on one side of it"
+   ],
+   "id": "W001-CONN-Quay-Shipyard-X-Crane",
+   "lookAt": [
+    "3.4 m of 1.1 m high railing lies inside the footprint"
+   ],
+   "obstacle": "Landmark_Crane",
+   "obstacleBounds": {
+    "maxXYZ": [
+     7.25,
+     16,
+     -126.75
+    ],
+    "minXYZ": [
+     2.75,
+     0,
+     -131.25
+    ]
+   },
+   "obstacleType": "landmark",
+   "prediction": "look first",
+   "sceneObject": "Bridge_Quay_Shipyard",
+   "slab": {
+    "centreXYZ": [
+     12.0,
+     -0.5,
+     -133.0
+    ],
+    "cornersXZ": [
+     [
+      22.5,
+      -144.0
+     ],
+     [
+      -1.5,
+      -126.0
+     ],
+     [
+      1.5,
+      -122.0
+     ],
+     [
+      25.5,
+      -140.0
+     ]
+    ],
+    "fromXZ": [
+     24,
+     -142
+    ],
+    "railed": true,
+    "sizeXYZ": [
+     5,
+     1.0,
+     30.0
+    ],
+    "toXZ": [
+     0,
+     -124
+    ],
+    "topY": 0.0,
+    "yawDegrees": -53.13
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 0.0,
+    "clearLeftM": 0,
+    "clearRightM": 3.65,
+    "overlapAlongSlabM": 2.81,
+    "overlapAreaM2": 1.9,
+    "pr140InsideM": 4.87,
+    "railingInsideM": 2.81,
+    "railingWallCrossings": [],
+    "specLines": [
+     886,
+     742
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the landmark stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Quay's own ground pad, where buildings are expected",
+    "3.6 m of the slab's own width stays clear beside it"
+   ],
+   "id": "W001-CONN-Quay-Shipyard-X-QuayCrane",
+   "lookAt": [
+    "2.8 m of 1.1 m high railing lies inside the footprint"
+   ],
+   "obstacle": "Landmark_QuayCrane",
+   "obstacleBounds": {
+    "maxXYZ": [
+     19.75,
+     12,
+     -140.25
+    ],
+    "minXYZ": [
+     16.25,
+     0,
+     -143.75
+    ]
+   },
+   "obstacleType": "landmark",
+   "prediction": "look first",
+   "sceneObject": "Bridge_Quay_Shipyard",
+   "slab": {
+    "centreXYZ": [
+     12.0,
+     -0.5,
+     -133.0
+    ],
+    "cornersXZ": [
+     [
+      22.5,
+      -144.0
+     ],
+     [
+      -1.5,
+      -126.0
+     ],
+     [
+      1.5,
+      -122.0
+     ],
+     [
+      25.5,
+      -140.0
+     ]
+    ],
+    "fromXZ": [
+     24,
+     -142
+    ],
+    "railed": true,
+    "sizeXYZ": [
+     5,
+     1.0,
+     30.0
+    ],
+    "toXZ": [
+     0,
+     -124
+    ],
+    "topY": 0.0,
+    "yawDegrees": -53.13
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 0.0,
+    "clearLeftM": 8.0,
+    "clearRightM": 8.0,
+    "overlapAlongSlabM": 0.0,
+    "overlapAreaM2": 0.0,
+    "pr140InsideM": 1.24,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     893,
+     230
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the landmark stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Shipyard's own ground pad, where buildings are expected",
+    "8.0 m of the slab's own width stays clear beside it"
+   ],
+   "id": "W001-CONN-Shipyard-Dispatch-X-Crane",
+   "lookAt": [],
+   "obstacle": "Landmark_Crane",
+   "obstacleBounds": {
+    "maxXYZ": [
+     7.25,
+     16,
+     -126.75
+    ],
+    "minXYZ": [
+     2.75,
+     0,
+     -131.25
+    ]
+   },
+   "obstacleType": "landmark",
+   "prediction": "likely false alarm",
+   "sceneObject": "GroundStreet_Shipyard_Dispatch",
+   "slab": {
+    "centreXYZ": [
+     0.0,
+     -0.5,
+     -91.0
+    ],
+    "cornersXZ": [
+     [
+      -4.0,
+      -124.0
+     ],
+     [
+      -4.0,
+      -58.0
+     ],
+     [
+      4.0,
+      -58.0
+     ],
+     [
+      4.0,
+      -124.0
+     ]
+    ],
+    "fromXZ": [
+     0,
+     -124
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     8,
+     1.0,
+     66.0
+    ],
+    "toXZ": [
+     0,
+     -58
+    ],
+    "topY": 0.0,
+    "yawDegrees": 0.0
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 0.0,
+    "clearLeftM": 8.0,
+    "clearRightM": 8.0,
+    "overlapAlongSlabM": 0.0,
+    "overlapAreaM2": 0.0,
+    "pr140InsideM": 1.49,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     893,
+     344
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the building stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Dispatch's own ground pad, where buildings are expected",
+    "8.0 m of the slab's own width stays clear beside it",
+    "it is an enterable building with a 1.4 m door on its Zn wall"
+   ],
+   "id": "W001-CONN-Shipyard-Dispatch-X-DispatchHall",
+   "lookAt": [],
+   "obstacle": "Hero_DispatchHall",
+   "obstacleBounds": {
+    "maxXYZ": [
+     4.0,
+     4.5,
+     -48.5
+    ],
+    "minXYZ": [
+     -4.0,
+     0,
+     -55.5
+    ]
+   },
+   "obstacleType": "hero",
+   "prediction": "likely false alarm",
+   "sceneObject": "GroundStreet_Shipyard_Dispatch",
+   "slab": {
+    "centreXYZ": [
+     0.0,
+     -0.5,
+     -91.0
+    ],
+    "cornersXZ": [
+     [
+      -4.0,
+      -124.0
+     ],
+     [
+      -4.0,
+      -58.0
+     ],
+     [
+      4.0,
+      -58.0
+     ],
+     [
+      4.0,
+      -124.0
+     ]
+    ],
+    "fromXZ": [
+     0,
+     -124
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     8,
+     1.0,
+     66.0
+    ],
+    "toXZ": [
+     0,
+     -58
+    ],
+    "topY": 0.0,
+    "yawDegrees": 0.0
+   },
+   "status": "advisory"
+  },
+  {
+   "evidence": {
+    "centrelineInsideM": 0.0,
+    "clearLeftM": 0,
+    "clearRightM": 7.5,
+    "overlapAlongSlabM": 5.5,
+    "overlapAreaM2": 2.75,
+    "pr140InsideM": 9.49,
+    "railingInsideM": 0.0,
+    "railingWallCrossings": [],
+    "specLines": [
+     893,
+     243
+    ]
+   },
+   "expectedFalsePositive": [
+    "the slab's top is ground level (y 0.0), so it is the floor the building stands on, not a solid cutting it",
+    "the slab runs anchor to anchor, and its last stretch lies on Shipyard's own ground pad, where buildings are expected",
+    "7.5 m of the slab's own width stays clear beside it",
+    "it is an enterable building with a 1.4 m door on its Zn wall"
+   ],
+   "id": "W001-CONN-Shipyard-Dispatch-X-ShipyardOffice",
+   "lookAt": [],
+   "obstacle": "Hero_ShipyardOffice",
+   "obstacleBounds": {
+    "maxXYZ": [
+     -3.5,
+     4,
+     -118.5
+    ],
+    "minXYZ": [
+     -10.5,
+     0,
+     -125.5
+    ]
+   },
+   "obstacleType": "hero",
+   "prediction": "likely false alarm",
+   "sceneObject": "GroundStreet_Shipyard_Dispatch",
+   "slab": {
+    "centreXYZ": [
+     0.0,
+     -0.5,
+     -91.0
+    ],
+    "cornersXZ": [
+     [
+      -4.0,
+      -124.0
+     ],
+     [
+      -4.0,
+      -58.0
+     ],
+     [
+      4.0,
+      -58.0
+     ],
+     [
+      4.0,
+      -124.0
+     ]
+    ],
+    "fromXZ": [
+     0,
+     -124
+    ],
+    "railed": false,
+    "sizeXYZ": [
+     8,
+     1.0,
+     66.0
+    ],
+    "toXZ": [
+     0,
+     -58
+    ],
+    "topY": 0.0,
+    "yawDegrees": 0.0
+   },
+   "status": "advisory"
+  },
+  {
+   "bounds": "a point: the spec gives no size",
+   "evidence": {
+    "heightAboveMudflatM": 1.45,
+    "mudflatRadiusM": 190.0,
+    "mudflatTopY": -0.05,
+    "radiusFromCityCentreM": 175.04,
+    "specLines": [
+     1191
+    ]
+   },
+   "expectedFalsePositive": [
+    "RingCityBuilder builds a 190 m mudflat disc with a collider under this point; the spec scan cannot see it",
+    "FlatsSiteAuthor puts the crashed skiff at radius 175 m, bearing 30 degrees, on purpose (docs/HANDOFF.md, B5)"
+   ],
+   "id": "W001-ITEM-artifact_half_b",
+   "lookAt": [],
+   "positionXYZ": [
+    151.6,
+    1.4,
+    87.5
+   ],
+   "prediction": "likely false alarm",
+   "sceneObject": "artifact_half_b",
+   "status": "advisory"
+  },
+  {
+   "bounds": "a point: the spec gives no size",
+   "evidence": {
+    "heightAboveMudflatM": 0.45,
+    "mudflatRadiusM": 190.0,
+    "mudflatTopY": -0.05,
+    "radiusFromCityCentreM": 170.82,
+    "specLines": [
+     1207
+    ]
+   },
+   "expectedFalsePositive": [
+    "RingCityBuilder builds a 190 m mudflat disc with a collider under this point; the spec scan cannot see it",
+    "FlatsSiteAuthor puts the crashed skiff at radius 175 m, bearing 30 degrees, on purpose (docs/HANDOFF.md, B5)"
+   ],
+   "id": "W001-ITEM-waker_log_flats",
+   "lookAt": [],
+   "positionXYZ": [
+    148.4,
+    0.4,
+    84.6
+   ],
+   "prediction": "likely false alarm",
+   "sceneObject": "waker_log_flats",
+   "status": "advisory"
+  }
+ ],
+ "count": 16,
+ "frame": "world metres, city root at origin",
+ "schema": "ziptide.layout_candidates.v1",
+ "source": "PR 140 at 88bcac3a",
+ "spec": "docs/worldspecs/ToxicCity.spec.json"
+}

@@ -1,0 +1,157 @@
+diff --git a/Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs b/Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs
+index 2c7b8eee..b9c455dd 100644
+--- a/Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs
++++ b/Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs
+@@ -155,6 +155,9 @@ namespace Ziptide.Gameplay
+
+         private bool _published;
+
++        /// <summary>True once it has been picked up on this visit, even before the tutorial asked.</summary>
++        public bool WasGrabbed => _published;
++
+         private void Start()
+         {
+             if (GetComponent<Collider>() == null) gameObject.AddComponent<BoxCollider>();
+diff --git a/Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs b/Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs
+index 2e1ecc0d..882b4e98 100644
+--- a/Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs
++++ b/Ziptide/Assets/Ziptide/Gameplay/Runtime/Tutorial/FirstHourDirector.cs
+@@ -35,6 +35,8 @@ namespace Ziptide.Gameplay
+         /// <summary>The contract's own name for "the tutorial is finished".</summary>
+         public const string ContractDoneFlag = "TUTORIAL_DONE";
+
++        private const string CityRelayMachineId = "signal_relay";
++
+         private const float RebindDelaySeconds = 0.5f;
+
+         public static FirstHourDirector Instance { get; private set; }
+@@ -48,6 +50,7 @@ namespace Ziptide.Gameplay
+         private readonly List<RepairableMachine> _machines = new List<RepairableMachine>();
+         private readonly List<ZiplineRuntime> _ziplines = new List<ZiplineRuntime>();
+         private readonly List<TargetRuntime> _targets = new List<TargetRuntime>();
++        private FirstHourBunkObjectRuntime _bunkObject;
+         private JobRuntime _job;
+         private bool _jobWasLive;
+
+@@ -244,6 +247,8 @@ namespace Ziptide.Gameplay
+                 if (_targets[i] != null && _targets[i].OnHit != null)
+                     _targets[i].OnHit.AddListener(OnPracticeTargetHit);
+
++            _bunkObject = FindObjectOfType<FirstHourBunkObjectRuntime>();
++
+             var director = FindObjectOfType<JobDirector>();
+             _job = director != null ? director.Runtime : null;
+             _jobWasLive = _job != null && _job.Definition != null;
+@@ -272,6 +277,7 @@ namespace Ziptide.Gameplay
+                 if (_targets[i] != null && _targets[i].OnHit != null)
+                     _targets[i].OnHit.RemoveListener(OnPracticeTargetHit);
+             _targets.Clear();
++            _bunkObject = null;
+
+             if (_job != null)
+             {
+@@ -354,6 +360,47 @@ namespace Ziptide.Gameplay
+                 Accept("FIRST_JOB_ACCEPTED");
+         }
+
++        /// <summary>
++        /// Some owners report only once, so doing the thing before its beat used to stall the tutorial,
++        /// for good in the holster's case. When a beat arrives, ask whether the game already shows it
++        /// was done. Reads existing state only; nothing new is saved.
++        /// </summary>
++        public static bool AlreadyDone(string signal, PlayerProfile profile, bool bunkObjectGrabbed,
++            RepairStage? cityRelay)
++        {
++            switch (signal)
++            {
++                case "NAMED_BUNK_OBJECT_GRABBED": return bunkObjectGrabbed;
++                case "ITEM_HOLSTERED": return profile != null && profile.HasFlag(ZiptideFlags.FIRST_HOLSTER);
++                case "FIRST_JOB_REWARD_ROUTED": return profile != null && profile.HasFlag(ZiptideFlags.W001_COMPLETE);
++                case "FIRST_MACHINE_ACCESS_OPENED": return cityRelay >= RepairStage.Part;
++                case "FIRST_REPAIR_PART_SEATED": return cityRelay >= RepairStage.Power;
++                // A running machine can no longer be scanned, so a finished repair counts for both.
++                case "FIRST_MACHINE_FAULT_SCANNED":
++                case "FIRST_MACHINE_POWERED": return cityRelay >= RepairStage.Running;
++                default: return false;
++            }
++        }
++
++        /// <summary>The city relay's stage, or null anywhere else. The ship's coupler never counts.</summary>
++        private RepairStage? CityRelayStage()
++        {
++            if (SceneManager.GetActiveScene().name != ZiptideConstants.SceneToxicCity) return null;
++            for (int i = 0; i < _machines.Count; i++)
++                if (_machines[i] != null && _machines[i].MachineId == CityRelayMachineId)
++                    return _machines[i].CurrentStage;
++            return null;
++        }
++
++        private void CreditEarlierAction()
++        {
++            string signal = _core.CurrentSignalId;
++            if (string.IsNullOrEmpty(signal)) return;
++            if (!AlreadyDone(signal, _profile, _bunkObject != null && _bunkObject.WasGrabbed, CityRelayStage())) return;
++            Debug.Log("ZIPTIDE: FIRST_HOUR_ALREADY_DONE signal=" + signal);
++            Accept(signal);
++        }
++
+         internal bool IsWaitingFor(string signal)
+         {
+             RefreshProfile();
+@@ -474,6 +521,7 @@ namespace Ziptide.Gameplay
+
+             if (_jobWasLive && _core.CurrentSignalId == "FIRST_JOB_ACCEPTED")
+                 ReconcileCityJob(SceneManager.GetActiveScene().name);
++            CreditEarlierAction();
+
+             // The beat can change without a signal we heard (a save restore, a blocked prerequisite
+             // clearing), so keep the hesitation clock honest.
+diff --git a/Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourProfileLifecycleTests.cs b/Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourProfileLifecycleTests.cs
+index 5cab95ff..3dd8910e 100644
+--- a/Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourProfileLifecycleTests.cs
++++ b/Ziptide/Assets/Ziptide/Tests/EditMode/FirstHourProfileLifecycleTests.cs
+@@ -174,6 +174,44 @@ namespace Ziptide.Tests.EditMode
+             Assert.IsTrue(Core.IsComplete);
+         }
+
++        [Test]
++        public void EarlyHolster_IsCreditedWhenItsBeatArrives()
++        {
++            AddBeat("holster", "ITEM_HOLSTERED");
++            var early = CompletedThrough(4); Profile(early); Call("RefreshProfile");
++            Call("CreditEarlierAction");
++            Assert.AreEqual("holster", Core.CurrentBeatId, "nothing holstered yet");
++            early.SetFlag(ZiptideFlags.FIRST_HOLSTER);
++            Call("CreditEarlierAction");
++            Assert.IsTrue(Core.IsComplete);
++            Assert.IsTrue(early.HasFlag(FirstHourDirector.BeatFlagPrefix + "holster"));
++        }
++
++        [TestCase(null, false, false, false, false)]
++        [TestCase(RepairStage.Panel, false, false, false, false)]
++        [TestCase(RepairStage.Part, false, true, false, false)]
++        [TestCase(RepairStage.Power, false, true, true, false)]
++        [TestCase(RepairStage.Running, true, true, true, true)]
++        public void RelayStage_CreditsOnlyWhatWasDone(RepairStage? stage, bool scan, bool panel, bool part, bool power)
++        {
++            Func<string, bool> Done = signal => FirstHourDirector.AlreadyDone(signal, null, false, stage);
++            Assert.AreEqual(scan, Done("FIRST_MACHINE_FAULT_SCANNED"));
++            Assert.AreEqual(panel, Done("FIRST_MACHINE_ACCESS_OPENED"));
++            Assert.AreEqual(part, Done("FIRST_REPAIR_PART_SEATED"));
++            Assert.AreEqual(power, Done("FIRST_MACHINE_POWERED"));
++        }
++
++        [Test]
++        public void AlreadyDone_IgnoresSignalsThatCanSimplyBeRepeated()
++        {
++            var p = ProfileSerializer.NewProfile();
++            p.SetFlag(ZiptideFlags.FIRST_HOLSTER); p.SetFlag(ZiptideFlags.W001_COMPLETE);
++            foreach (string s in new[] { "FIRST_JOB_ZIPLINE_USED", "FIRST_PRACTICE_TARGET_HIT", "TRAVEL_W001_TO_W000_COMPLETE" })
++                Assert.IsFalse(FirstHourDirector.AlreadyDone(s, p, true, RepairStage.Running), s);
++            Assert.IsTrue(FirstHourDirector.AlreadyDone("NAMED_BUNK_OBJECT_GRABBED", p, true, null));
++            Assert.IsFalse(FirstHourDirector.AlreadyDone("NAMED_BUNK_OBJECT_GRABBED", p, false, null));
++        }
++
+         [Test]
+         public void ProfileSwap_ReopensCreatureAndShipObservationsWithoutCarryingDwell()
+         {

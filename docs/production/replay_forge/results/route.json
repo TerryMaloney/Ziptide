@@ -1,0 +1,122 @@
+{
+ "fuzz": {
+  "examples": [],
+  "failures": 0,
+  "seeds": 1000
+ },
+ "mutants": {
+  "lose_away": 197,
+  "restart_clock": 200,
+  "save_score": 1
+ },
+ "runs": [
+  {
+   "finishedPct": 0,
+   "maxSeconds": 90.0,
+   "medianBinned": 2,
+   "medianSeconds": 90.0,
+   "method": "ray",
+   "minSeconds": 90.0,
+   "n": 15,
+   "of": 24,
+   "timed": true,
+   "who": "small"
+  },
+  {
+   "finishedPct": 7,
+   "maxSeconds": 90.0,
+   "medianBinned": 14,
+   "medianSeconds": 90.0,
+   "method": "ray",
+   "minSeconds": 89.6,
+   "n": 15,
+   "of": 24,
+   "timed": true,
+   "who": "teen"
+  },
+  {
+   "finishedPct": 0,
+   "maxSeconds": 90.0,
+   "medianBinned": 11,
+   "medianSeconds": 90.0,
+   "method": "ray",
+   "minSeconds": 90.0,
+   "n": 15,
+   "of": 24,
+   "timed": true,
+   "who": "adult"
+  },
+  {
+   "finishedPct": 87,
+   "maxSeconds": 90.0,
+   "medianBinned": 24,
+   "medianSeconds": 81.3,
+   "method": "cone",
+   "minSeconds": 78.2,
+   "n": 30,
+   "of": 24,
+   "timed": true,
+   "who": "small"
+  },
+  {
+   "finishedPct": 100,
+   "maxSeconds": 61.3,
+   "medianBinned": 24,
+   "medianSeconds": 58.9,
+   "method": "cone",
+   "minSeconds": 55.7,
+   "n": 30,
+   "of": 24,
+   "timed": true,
+   "who": "teen"
+  },
+  {
+   "finishedPct": 100,
+   "maxSeconds": 63.0,
+   "medianBinned": 24,
+   "medianSeconds": 61.0,
+   "method": "cone",
+   "minSeconds": 57.4,
+   "n": 30,
+   "of": 24,
+   "timed": true,
+   "who": "adult"
+  },
+  {
+   "finishedPct": 100,
+   "maxSeconds": 95.6,
+   "medianBinned": 24,
+   "medianSeconds": 81.3,
+   "method": "cone",
+   "minSeconds": 78.2,
+   "n": 30,
+   "of": 24,
+   "timed": false,
+   "who": "small"
+  },
+  {
+   "finishedPct": 100,
+   "maxSeconds": 61.3,
+   "medianBinned": 24,
+   "medianSeconds": 58.9,
+   "method": "cone",
+   "minSeconds": 55.7,
+   "n": 30,
+   "of": 24,
+   "timed": false,
+   "who": "teen"
+  },
+  {
+   "finishedPct": 100,
+   "maxSeconds": 63.0,
+   "medianBinned": 24,
+   "medianSeconds": 61.0,
+   "method": "cone",
+   "minSeconds": 57.4,
+   "n": 30,
+   "of": 24,
+   "timed": false,
+   "who": "adult"
+  }
+ ]
+}
