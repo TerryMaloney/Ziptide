@@ -115,4 +115,8 @@ Evidence: `docs/research/replay_forge/07_HINTS.md`. Proposals only; Terry approv
 
 ## Tutorial stall: patch ready (added 2026-12-31)
 
-`patches/first_hour_already_done.patch` applies on top of PR 119. Notes and checks: `patches/README.md`. Terry has not approved it yet.
+`patches/first_hour_already_done.patch` applies on top of PR 119. Notes and checks: `patches/README.md`. Terry approved it on
+2026-12-31.
+
+Two more patches wait for approval: `comfort_turning.patch` and `rill_hints_and_keepsake.patch`. The second one's lines replace the
+suggested wording above.

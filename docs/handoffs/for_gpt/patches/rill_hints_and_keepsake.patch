@@ -1,0 +1,92 @@
+diff --git a/Ziptide/Assets/Ziptide/Editor/Patching/FirstHourSurfaceAuthor.cs b/Ziptide/Assets/Ziptide/Editor/Patching/FirstHourSurfaceAuthor.cs
+index 0cece126..128c3c27 100644
+--- a/Ziptide/Assets/Ziptide/Editor/Patching/FirstHourSurfaceAuthor.cs
++++ b/Ziptide/Assets/Ziptide/Editor/Patching/FirstHourSurfaceAuthor.cs
+@@ -15,6 +15,9 @@ namespace Ziptide.Editor
+     {
+         public const string ComfortMarker = "__FIRST_HOUR_COMFORT_CONSOLE";
+         public const string BunkMarker = "__FIRST_HOUR_BUNK_OBJECT";
++        public const string BunkShelfMarker = "__FIRST_HOUR_BUNK_SHELF";
++        /// <summary>Low enough to reach while seated.</summary>
++        public const float KeepsakeShelfTop = 0.9f;
+         public const string HelmMarker = "__FIRST_HOUR_FIRST_HELM";
+         public const string PortholeMarker = "__FIRST_HOUR_PORTHOLE";
+         public const string W000ScenePath = "Assets/Ziptide/Scenes/Generated/W000_DriftIn.unity";
+@@ -63,18 +66,19 @@ namespace Ziptide.Editor
+                 rotation);
+             EnsureComponent<ComfortConsoleRuntime>(comfort);
+
+-            // The keepsake belongs ON the bunk, not hovering 90 cm off the floor beside it. The
+-            // BunkBay district authors a landmark literally named "Bunk"; if it is there, sit the
+-            // object on its top face so "pick up the thing by your bed" is a place, not a coordinate.
++            // The keepsake belongs BY the bunk. CityBuilder names that landmark "Landmark_Bunk" and it
++            // is a solid block 2.5 m tall, so its top face is out of reach: hang a small shelf on the
++            // side facing the player instead.
+             Vector3 keepsakeAt = origin + right * 0.9f + forward * 0.8f + Vector3.up * 0.9f;
+-            Transform bunkLandmark = FindNamedTransform(scene, "Bunk");
++            Transform bunkLandmark = FindNamedTransform(scene, "Landmark_Bunk");
+             if (bunkLandmark != null)
+             {
+-                Collider surface = bunkLandmark.GetComponentInChildren<Collider>();
+-                Vector3 top = surface != null
+-                    ? new Vector3(bunkLandmark.position.x, surface.bounds.max.y, bunkLandmark.position.z)
+-                    : bunkLandmark.position;
+-                keepsakeAt = top + Vector3.up * 0.09f;   // half the keepsake's height, so it rests
++                // Scale, not Collider.bounds: the block is one unrotated unit cube and physics may not
++                // have synced yet while scenes are being authored.
++                Vector3 at = bunkLandmark.position;
++                float face = at.z + bunkLandmark.lossyScale.z * 0.5f;
++                EnsureBunkShelf(scene, new Vector3(at.x, KeepsakeShelfTop - 0.025f, face + 0.2f));
++                keepsakeAt = new Vector3(at.x, KeepsakeShelfTop + 0.06f, face + 0.2f);   // half its height, so it rests
+             }
+             GameObject bunk = EnsureMarker(scene, BunkMarker, keepsakeAt, rotation);
+             EnsureBunkVisual(bunk);
+@@ -139,6 +143,18 @@ namespace Ziptide.Editor
+             return existing != null ? existing : go.AddComponent<T>();
+         }
+
++        private static void EnsureBunkShelf(Scene scene, Vector3 position)
++        {
++            GameObject shelf = EnsureMarker(scene, BunkShelfMarker, position, Quaternion.identity);
++            if (shelf.transform.Find("ShelfVisual") != null) return;
++
++            var visual = GameObject.CreatePrimitive(PrimitiveType.Cube);
++            visual.name = "ShelfVisual";
++            visual.transform.SetParent(shelf.transform, false);
++            visual.transform.localScale = new Vector3(0.6f, 0.05f, 0.4f);
++            Patching.PatchMaterials.Paint(visual, new Color(0.3f, 0.32f, 0.36f));
++        }
++
+         private static void EnsureBunkVisual(GameObject bunk)
+         {
+             Transform existing = bunk.transform.Find("KeepsakeVisual");
+diff --git a/Ziptide/Assets/Ziptide/Editor/Patching/RillLineAuthor.cs b/Ziptide/Assets/Ziptide/Editor/Patching/RillLineAuthor.cs
+index c264b368..274bfbcb 100644
+--- a/Ziptide/Assets/Ziptide/Editor/Patching/RillLineAuthor.cs
++++ b/Ziptide/Assets/Ziptide/Editor/Patching/RillLineAuthor.cs
+@@ -187,8 +187,8 @@ namespace Ziptide.Editor.Patching
+             Cue("TUT_LOOK_RILL",        "Over here. Small, floating, opinionated — that is me.");
+             Cue("TUT_COMFORT_CONSOLE",  "The console by the bunk sets how you move. Pick what your stomach likes; you can change it whenever.");
+             Cue("TUT_MOVE_QUARTERS",    "Walk it off. The compartment is small and nothing in it bites.");
+-            Cue("TUT_GRAB_BUNK_OBJECT", "Your papers are on the bunk. Reach out and take them — properly, with your hand.");
+-            Cue("TUT_HOLSTER_ITEM",     "Put it on your hip. Anything holstered comes with us; anything loose stays where the world left it.");
++            Cue("TUT_GRAB_BUNK_OBJECT", "The orange box by the bunk is yours. Reach out and take it — properly, with your hand.");
++            Cue("TUT_HOLSTER_ITEM",     "Take a tool from the rack and put it on your hip. Anything holstered comes with us; anything loose stays where the world left it.");
+             Cue("TUT_INTERACT_HELM",    "The helm is lit. Tell it where we are going.");
+
+             // THE ARMOURY (⚖ Terry: the ship is where weapons live, and the ramp does not open until
+@@ -204,11 +204,11 @@ namespace Ziptide.Editor.Patching
+
+             Cue("ARM_YOURSELF",         "Rack by the hatch. Take something before the ramp opens — out there is not a place you go empty-handed.");
+             Cue("BELT_IT",              "In your fist does you no good on a ladder. Put it on your hip, then the ramp is yours.");
+-            Cue("TUT_PUNCH_IT",         "Coupler is green. When you are ready — punch it.");
++            Cue("TUT_PUNCH_IT",         "Destination is set. If the coupler is green — punch it.");
+             Cue("TUT_ACCEPT_FIRST_JOB", "The kiosk has our contract. Take it and we are working.");
+-            Cue("TUT_SCAN_FAULT",       "Scan it. Your wrist will show you what is wrong faster than I can describe it.");
++            Cue("TUT_SCAN_FAULT",       "Find the broken relay, then scan it. Your wrist will show you what is wrong faster than I can describe it.");
+             Cue("TUT_REPAIR_ACCESS",    "Panel first. Nothing inside is live until you open it.");
+-            Cue("TUT_SHOOT_PRACTICE",   "That target is there to be discharged. Better here than somewhere it matters.");
++            Cue("TUT_SHOOT_PRACTICE",   "There is a practice target back where we came in. Better there than somewhere it matters.");
+             Cue("TUT_OBSERVE_CREATURE", "Do not close. Watch it — everything out here tells you what it is about to do, if you let it.");
+             Cue("TUT_COUNTER_CREATURE", "You saw its tell. Answer it. We disable; we do not kill.");
+             Cue("TUT_ZIPLINE",          "Take the line. It is quicker than the long way round, and the long way round is flooded.");

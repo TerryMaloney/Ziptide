@@ -24,6 +24,8 @@ goes to its fallback spot.
 
 ## Suggested fixes, smallest first
 
+A patch for points 1 and 3 is in `docs/handoffs/for_gpt/patches/`. It rewords the scan and coupler lines, so point 2 can wait.
+
 1. Reword four lines in `RillLineAuthor.cs`. Suggested wording is in the GPT handoff; Terry decides RILL's voice.
 2. Hold the scan line until the relay is in scan range, and the coupler line until the coupler is repaired.
 3. Set the keepsake on a low surface by the bunk, at about 0.9 m.

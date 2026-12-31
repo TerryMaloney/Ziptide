@@ -1,0 +1,206 @@
+diff --git a/Ziptide/Assets/Ziptide/Core/Runtime/ComfortSettings.cs b/Ziptide/Assets/Ziptide/Core/Runtime/ComfortSettings.cs
+index 2ef81048..d8f48e38 100644
+--- a/Ziptide/Assets/Ziptide/Core/Runtime/ComfortSettings.cs
++++ b/Ziptide/Assets/Ziptide/Core/Runtime/ComfortSettings.cs
+@@ -122,9 +122,11 @@ namespace Ziptide.Core
+
+                 default:
+                     return new ComfortDialSet(
+-                        smoothTurn: false,
+-                        snapTurnAngle: 30f,
+-                        smoothTurnSpeed: 0f,
++                        // Smooth turning is the norm (Terry, 2026-12-31). A player who gets motion
++                        // sick picks Cozy, which snaps. Same number as TurnModeCore's floor.
++                        smoothTurn: true,
++                        snapTurnAngle: 0f,
++                        smoothTurnSpeed: 75f,
+                         vignetteStrength: 0.6f,
+                         slideBoost: 1.35f,
+                         slideSeconds: 0.8f,
+diff --git a/Ziptide/Assets/Ziptide/Gameplay/Runtime/Locomotion/LocomotionDirector.cs b/Ziptide/Assets/Ziptide/Gameplay/Runtime/Locomotion/LocomotionDirector.cs
+index 42b5fb8c..7bc0a46f 100644
+--- a/Ziptide/Assets/Ziptide/Gameplay/Runtime/Locomotion/LocomotionDirector.cs
++++ b/Ziptide/Assets/Ziptide/Gameplay/Runtime/Locomotion/LocomotionDirector.cs
+@@ -75,19 +75,9 @@ namespace Ziptide.Gameplay
+         /// </summary>
+         public void ApplyComfortSettings(ComfortDialSet settings)
+         {
+-            var smoothTurn = GetComponentInChildren<ActionBasedContinuousTurnProvider>(true);
+-            var snapTurn = GetComponentInChildren<ActionBasedSnapTurnProvider>(true);
+-
+-            if (smoothTurn != null)
+-            {
+-                smoothTurn.turnSpeed = settings.smoothTurnSpeed;
+-                smoothTurn.gameObject.SetActive(settings.smoothTurn);
+-            }
+-            if (snapTurn != null)
+-            {
+-                snapTurn.turnAmount = settings.snapTurnAngle;
+-                snapTurn.gameObject.SetActive(!settings.smoothTurn);
+-            }
++            // Turning has one owner. TurnModeRuntimeAuthority repeats this every 0.1 s with the saved
++            // preset; calling it here makes a console press take effect at once.
++            TurnModeCore.ApplyWhenReady(transform, settings);
+
+             var dash = GetComponentInChildren<DashLocomotion>(true);
+             if (dash != null)
+diff --git a/Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerSafetyRuntime.cs b/Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerSafetyRuntime.cs
+index 342db2f5..678407ef 100644
+--- a/Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerSafetyRuntime.cs
++++ b/Ziptide/Assets/Ziptide/Gameplay/Runtime/Player/PlayerSafetyRuntime.cs
+@@ -7,12 +7,13 @@ using UnityEngine.InputSystem;
+ using UnityEngine.SceneManagement;
+ using UnityEngine.XR;
+ using UnityEngine.XR.Interaction.Toolkit;
++using Ziptide.Core;
+
+ namespace Ziptide.Gameplay
+ {
+     /// <summary>
+-    /// Runtime turn-mode policy. Snap remains disabled for the Golden route. Continuous turn is enabled
+-    /// only after its InputAction can safely resolve and read a Vector2. This prevents XRI from calling
++    /// Runtime turn-mode policy. The comfort preset picks smooth or snap; smooth is the default. The
++    /// chosen provider is enabled only after its InputAction can safely resolve and read a Vector2. This prevents XRI from calling
+     /// ReadValue during action-map/device rebinding windows at scene transitions.
+     /// </summary>
+     public static class TurnModeCore
+@@ -20,13 +21,18 @@ namespace Ziptide.Gameplay
+         /// <summary>
+         /// Degrees per second for continuous turn. ⚖ Terry, 2026-08-01 device pass: *"turning is just
+         /// slightly too slow. just slightly."* — 60 was comfortable but sluggish to aim with, so this
+-        /// is one notch up, not a jump. Comfort presets in LocomotionProfile still override per player;
+-        /// this is the safety floor the rig is forced to when no profile has spoken.
++        /// is one notch up, not a jump. This is the Standard preset's speed and what the build contract
++        /// authors; Cozy and Bold replace it at runtime.
+         /// M0SystemicDeviceRegressionTests pins it inside 45..75 so nobody can nudge it into nausea.
+         /// </summary>
+         public const float DefaultSmoothTurnSpeed = 75f;
+
+-        public static bool ApplySmoothOnlyWhenReady(Transform rigRoot)
++        /// <summary>
++        /// Turn on exactly one turn provider: the kind the player's comfort preset asks for, and only
++        /// once its input can be read. Two live smooth providers would each turn the rig in the same
++        /// frame, so every other provider is switched off. Returns false while nothing is ready.
++        /// </summary>
++        public static bool ApplyWhenReady(Transform rigRoot, ComfortDialSet dials)
+         {
+             if (rigRoot == null) return false;
+             ActionBasedContinuousTurnProvider[] smooth =
+@@ -34,21 +40,31 @@ namespace Ziptide.Gameplay
+             ActionBasedSnapTurnProvider[] snap =
+                 rigRoot.GetComponentsInChildren<ActionBasedSnapTurnProvider>(true);
+
+-            for (int i = 0; i < snap.Length; i++)
+-                if (snap[i] != null) snap[i].enabled = false;
++            Behaviour chosen = null;
++            for (int i = 0; dials.smoothTurn && chosen == null && i < smooth.Length; i++)
++                if (smooth[i] != null && (IsTurnActionReady(smooth[i].leftHandTurnAction.action)
++                    || IsTurnActionReady(smooth[i].rightHandTurnAction.action)))
++                {
++                    smooth[i].turnSpeed = dials.smoothTurnSpeed;
++                    chosen = smooth[i];
++                }
++            for (int i = 0; !dials.smoothTurn && chosen == null && i < snap.Length; i++)
++                if (snap[i] != null && (IsTurnActionReady(snap[i].leftHandSnapTurnAction.action)
++                    || IsTurnActionReady(snap[i].rightHandSnapTurnAction.action)))
++                {
++                    snap[i].turnAmount = dials.snapTurnAngle;
++                    chosen = snap[i];
++                }
+
+-            int readyCount = 0;
+             for (int i = 0; i < smooth.Length; i++)
+-            {
+-                ActionBasedContinuousTurnProvider provider = smooth[i];
+-                if (provider == null) continue;
+-                provider.turnSpeed = DefaultSmoothTurnSpeed;
+-                bool ready = IsTurnActionReady(provider.leftHandTurnAction.action)
+-                    || IsTurnActionReady(provider.rightHandTurnAction.action);
+-                provider.enabled = ready;
+-                if (ready) readyCount++;
+-            }
+-            return readyCount > 0;
++                if (smooth[i] != null && smooth[i] != chosen) smooth[i].enabled = false;
++            for (int i = 0; i < snap.Length; i++)
++                if (snap[i] != null && snap[i] != chosen) snap[i].enabled = false;
++
++            if (chosen == null) return false;
++            if (!chosen.gameObject.activeSelf) chosen.gameObject.SetActive(true);
++            chosen.enabled = true;
++            return true;
+         }
+
+         public static bool IsTurnActionReady(InputAction action)
+@@ -70,8 +86,8 @@ namespace Ziptide.Gameplay
+     }
+
+     /// <summary>
+-    /// Executes before XRI's default-order turn provider. It continuously enforces snap-off and gates
+-    /// smooth turn on a usable action. State changes are logged once rather than every probe.
++    /// Executes before XRI's default-order turn provider. It continuously enforces the player's comfort
++    /// preset and gates turning on a usable action. State changes are logged once rather than every probe.
+     /// </summary>
+     [DefaultExecutionOrder(-10000)]
+     [DisallowMultipleComponent]
+@@ -80,6 +96,7 @@ namespace Ziptide.Gameplay
+         private const float ProbeInterval = 0.10f;
+         private float _nextProbe;
+         private bool? _lastReady;
++        private ComfortPreset _lastPreset;
+
+         public static TurnModeRuntimeAuthority EnsureOnRig(GameObject rig)
+         {
+@@ -107,12 +124,17 @@ namespace Ziptide.Gameplay
+
+         private void Probe(string reason)
+         {
+-            bool ready = TurnModeCore.ApplySmoothOnlyWhenReady(transform);
+-            if (_lastReady.HasValue && _lastReady.Value == ready) return;
++            ComfortPreset preset = ComfortSettings.CurrentPreset;
++            ComfortDialSet dials = ComfortSettings.Resolve(preset);
++            bool ready = TurnModeCore.ApplyWhenReady(transform, dials);
++            if (_lastReady.HasValue && _lastReady.Value == ready && _lastPreset == preset) return;
+             _lastReady = ready;
+-            Debug.Log("ZIPTIDE: TURN_MODE smoothReady=" + ready
+-                + " snapEnabled=false speed=" + TurnModeCore.DefaultSmoothTurnSpeed.ToString("0")
+-                + " reason=" + reason);
++            _lastPreset = preset;
++            Debug.Log("ZIPTIDE: TURN_MODE smoothReady=" + (ready && dials.smoothTurn)
++                + " snapEnabled=" + (ready && !dials.smoothTurn)
++                + " speed=" + dials.smoothTurnSpeed.ToString("0")
++                + " angle=" + dials.snapTurnAngle.ToString("0")
++                + " preset=" + preset + " reason=" + reason);
+         }
+     }
+
+diff --git a/Ziptide/Assets/Ziptide/Tests/EditMode/ComfortSettingsTests.cs b/Ziptide/Assets/Ziptide/Tests/EditMode/ComfortSettingsTests.cs
+index 088ae297..691c3a12 100644
+--- a/Ziptide/Assets/Ziptide/Tests/EditMode/ComfortSettingsTests.cs
++++ b/Ziptide/Assets/Ziptide/Tests/EditMode/ComfortSettingsTests.cs
+@@ -30,9 +30,9 @@ namespace Ziptide.Tests.EditMode
+             Assert.AreEqual(ComfortPreset.Standard, ComfortSettings.CurrentPreset);
+
+             ComfortDialSet d = ComfortSettings.Resolve(ComfortPreset.Standard);
+-            Assert.IsFalse(d.smoothTurn);
+-            Assert.AreEqual(30f, d.snapTurnAngle);
+-            Assert.AreEqual(0f, d.smoothTurnSpeed);
++            Assert.IsTrue(d.smoothTurn, "smooth turning is the norm (Terry, 2026-12-31)");
++            Assert.AreEqual(0f, d.snapTurnAngle);
++            Assert.AreEqual(Ziptide.Gameplay.TurnModeCore.DefaultSmoothTurnSpeed, d.smoothTurnSpeed);
+             Assert.AreEqual(0.6f, d.vignetteStrength);
+             Assert.AreEqual(1.35f, d.slideBoost);
+             Assert.AreEqual(0.8f, d.slideSeconds);
+diff --git a/Ziptide/Assets/Ziptide/Tests/EditMode/M0SystemicDeviceRegressionTests.cs b/Ziptide/Assets/Ziptide/Tests/EditMode/M0SystemicDeviceRegressionTests.cs
+index 556037ec..8f395c8d 100644
+--- a/Ziptide/Assets/Ziptide/Tests/EditMode/M0SystemicDeviceRegressionTests.cs
++++ b/Ziptide/Assets/Ziptide/Tests/EditMode/M0SystemicDeviceRegressionTests.cs
+@@ -66,7 +66,8 @@ namespace Ziptide.Tests.EditMode
+                 ActionBasedSnapTurnProvider snap = rig.AddComponent<ActionBasedSnapTurnProvider>();
+                 snap.enabled = true;
+
+-                bool ready = TurnModeCore.ApplySmoothOnlyWhenReady(rig.transform);
++                bool ready = TurnModeCore.ApplyWhenReady(
++                    rig.transform, Ziptide.Core.ComfortSettings.Resolve(Ziptide.Core.ComfortPreset.Standard));
+
+                 Assert.IsFalse(ready, "An unbound turn action is not device-ready.");
+                 Assert.IsFalse(smooth.enabled, "XRI must not ReadValue from an unready action.");

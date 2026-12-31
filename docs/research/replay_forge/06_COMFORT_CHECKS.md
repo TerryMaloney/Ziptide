@@ -30,6 +30,8 @@ A player who needs it changes the setting. So the setting has to work, and today
 The 0.1 s check keeps guarding unready input, but serves the chosen preset. In the model this works on every version of the rig.
 Whether Cozy should snap, or only turn more slowly, is worth one headset try.
 
+**Ready patch:** `docs/handoffs/for_gpt/patches/comfort_turning.patch`. Its notes name a second trap in the build contract.
+
 **What this costs:** `COMFORT_AND_ACCESSIBILITY.md:87` uses default snap turning to argue for a "Moderate" store rating. That argument needs
 rewriting, and the rating may change.
 
