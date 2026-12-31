@@ -6,7 +6,7 @@ Numbers: `docs/production/replay_forge/results/walk.json`.
 
 ## 1. The required zipline may pull the player below ground
 
-`FH_USE_JOB_ZIPLINE` is a required beat. The line runs from the Plaza at 2.2 m to CanalRow at 1.0 m, 42 m long.
+`FH_USE_JOB_ZIPLINE` is a required *tutorial* beat; the job itself can be finished without the ride (see [05](05_FIRST_HOUR_ORDER.md)). The line runs from the Plaza at 2.2 m to CanalRow at 1.0 m, 42 m long.
 
 - The cable sags by 4% of its length: 1.7 m here. A comment calls the sag visual only, but `PlaceHandle` puts the
   *handle* on the sagged cable, and the rig moves by the handle's delta (`ZiplineRuntime.cs:139`, `:214-217`).

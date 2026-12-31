@@ -56,9 +56,14 @@ Three paper findings on the road to the relay, all needing an editor look: the r
 ground, the direct bridge may miss the relay room's door, and a raised walkway runs into that room.
 See [04 Level 1 walk](04_LEVEL1_WALK.md).
 
+## Found while checking the first hour: the order trap
+
+Holstering a tool before the tutorial asks for it stalls the tutorial for the rest of that save, on `main` and on PR 119.
+The game stays playable, but RILL stops teaching. See [05 First hour order](05_FIRST_HOUR_ORDER.md).
+
 ## Read next
 
-[01 Family saves](01_FAMILY_SAVES.md) · [02 Pull and catch](02_PULL_AND_CATCH.md) · [03 Route and vault](03_ROUTE_AND_VAULT.md) · [04 Level 1 walk](04_LEVEL1_WALK.md) ·
+[01 Family saves](01_FAMILY_SAVES.md) · [02 Pull and catch](02_PULL_AND_CATCH.md) · [03 Route and vault](03_ROUTE_AND_VAULT.md) · [04 Level 1 walk](04_LEVEL1_WALK.md) · [05 First hour order](05_FIRST_HOUR_ORDER.md) ·
 [Layout candidates](../../production/replay_forge/results/LAYOUT_CANDIDATES.md) · [Forge lessons](../../production/replay_forge/forge_lessons.json) ·
 handoffs for [GPT](../../handoffs/for_gpt/2026-12-31_pilot66_replay_forge.md) and [PC Claude](../../handoffs/for_pc_claude/2026-12-31_pilot66_replay_forge.md)
 

@@ -43,6 +43,15 @@ Read `docs/research/replay_forge/04_LEVEL1_WALK.md`. In a fresh ToxicCity bake, 
 2. Walk the bridge from Dispatch to CanalRow. Can you reach the relay room's door without going back?
 3. Stand at the relay. Is `ElevatedWalkway_Plaza_CanalRow` inside the room?
 
+## 1c. First-hour order trap (added later on 2026-12-31)
+
+Read `docs/research/replay_forge/05_FIRST_HOUR_ORDER.md`. PR 119 is yours and already fixes two of these; three remain.
+
+1. Reproduce: New Game, walk to the ship's rack, holster a tool **before** looking at RILL. Then play the opening in order.
+   Expected if the model is right: `FIRST_HOUR_BEAT` logs stop, with `next=FH_HOLSTER_FIRST_ITEM`.
+2. Decide the fix with Terry. The candidate in the doc needs a small saved record, so it touches saves: no change before a yes.
+3. Whatever the fix, keep the trap test: the ship's own repair job must never count as the city repair.
+
 ## 2. The one Unity experiment, when Terry sequences it: `PullBench`
 
 Sandbox scene only. Spec and thresholds: `README.md`. Tuning to copy from `TUNING` in `tools/replay_forge/pull.py`.

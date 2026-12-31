@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from replay_forge import layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
+from replay_forge import first_hour, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 
 class Saves(unittest.TestCase):
@@ -221,6 +221,46 @@ class Vectors(unittest.TestCase):
         self.assertEqual({True, False}, {s["hitT"] is None for s in doc["sweepSphereBox"]})
         self.assertEqual({True, False}, {c["coneFresh"] is None for c in doc["choose"]})
         self.assertTrue(any(c["ray"] != c["coneFresh"] for c in doc["choose"]))
+
+
+class FirstHour(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(__file__).resolve().parents[3]
+        cls.report = first_hour.report(cls.root)
+        cls.beats = first_hour.beats(cls.root)
+
+    def test_intended_order_finishes_everywhere(self):
+        acts = first_hour.FOLLOWER[:9] + (
+            "scan the machine", "open the panel", "seat the part", "press power", "shoot a target", "watch the creature",
+            "disable the creature", "ride the zipline", "finish the job", "fly home", "see the changed ship")
+        for name, cfg in first_hour.VARIANTS.items():
+            self.assertEqual("complete", first_hour.follower(self.beats, cfg, acts), name)
+
+    def test_early_holster_can_never_finish_on_main_or_pr119(self):
+        for name in ("main", "pr119"):
+            v = self.report["variants"][name]
+            self.assertEqual(["holster a tool"], v["cannotEverFinish"]["FH_LOOK_AT_RILL"])
+            self.assertIn("FH_SCAN_FAULT", v["mustLeaveAndRedo"])
+            self.assertIn("FH_FIRST_JOB_REWARD", v["mustLeaveAndRedo"])
+        self.assertNotIn("FH_OBSERVE_SIGNATURE_CREATURE", self.report["variants"]["pr119"]["mustLeaveAndRedo"])
+
+    def test_only_the_full_candidate_is_clean(self):
+        clean = [n for n, v in self.report["variants"].items()
+                 if not (v["cannotEverFinish"] or v["mustLeaveAndRedo"] or v["creditedWrongly"])]
+        self.assertEqual(["pr119_remember_own_world_and_repaired_counts_as_scanned"], clean)
+
+    def test_source_still_says_what_the_model_assumes(self):
+        base = self.root / "Ziptide/Assets/Ziptide"
+        for rel, needle in (
+            ("Gameplay/Runtime/Inventory/FirstHourHolsterSignal.cs", "profile.HasFlag(ZiptideFlags.FIRST_HOLSTER)"),
+            ("Gameplay/Runtime/Tutorial/FirstDestinationHelmRuntime.cs", "if (_published) return;"),
+            ("Core/Runtime/Tutorial/FirstHourProgressCore.cs", "FirstHourSignalResultCode.Early"),
+            ("Gameplay/Runtime/Tutorial/FirstHourDirector.cs", "machine != null && !machine.IsRepaired"),
+            ("Gameplay/Runtime/Story/RepairableMachine.cs", "if (_stage != RepairStage.Panel) return;"),
+        ):
+            hits = list(base.rglob(Path(rel).name))
+            self.assertTrue(hits and needle in hits[0].read_text(encoding="utf-8"), rel)
 
 
 if __name__ == "__main__":
