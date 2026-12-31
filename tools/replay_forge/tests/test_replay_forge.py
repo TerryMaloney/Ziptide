@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from replay_forge import first_hour, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
+from replay_forge import first_hour, flats, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 
 class Saves(unittest.TestCase):
@@ -261,6 +261,23 @@ class FirstHour(unittest.TestCase):
         ):
             hits = list(base.rglob(Path(rel).name))
             self.assertTrue(hits and needle in hits[0].read_text(encoding="utf-8"), rel)
+
+
+class Flats(unittest.TestCase):
+    root = Path(__file__).resolve().parents[3]
+
+    def test_generator_matches_known_dotnet_values(self):
+        self.assertAlmostEqual(0.7262432699679598, flats.NetRandom(0).next_double(), 14)
+        self.assertAlmostEqual(0.24866858415709278, flats.NetRandom(1).next_double(), 14)
+
+    def test_expedition_is_open_and_nothing_is_buried(self):
+        r = flats.report(self.root)
+        self.assertEqual({"artifact_half_b": {}, "waker_log_flats": {}}, {p["item"]: p["insideByM"] for p in r["pickups"]})
+        self.assertGreater(min(r["nearestWreckM"].values()), 40)
+
+    def test_hover_is_still_in_the_source(self):
+        text = (self.root / "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.cs").read_text(encoding="utf-8")
+        self.assertIn("c.localPosition + Vector3.up * 0.9f", text)
 
 
 if __name__ == "__main__":

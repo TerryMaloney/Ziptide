@@ -6,7 +6,7 @@
   python3 tools/replay_forge_check.py verify            recompute a sample and compare with committed results
   python3 tools/replay_forge_check.py seed cone walls 7 show one pull trial, step by step
 
-Sections: saves pull route vault layout walk vectors first_hour
+Sections: saves pull route vault layout walk vectors first_hour flats
 """
 import csv
 import io
@@ -16,10 +16,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from replay_forge import first_hour, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
+from replay_forge import first_hour, flats, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "docs/production/replay_forge/results"
-SECTIONS = ("saves", "pull", "route", "vault", "layout", "walk", "vectors", "first_hour")
+SECTIONS = ("saves", "pull", "route", "vault", "layout", "walk", "vectors", "first_hour", "flats")
 
 
 def _put(name, text):
@@ -55,6 +55,8 @@ def run(sections):
             _put("pull_vectors.json", _json(vectors.export()))
         elif s == "first_hour":
             _put("first_hour.json", _json(first_hour.report(OUT.parents[3])))
+        elif s == "flats":
+            _put("flats.json", _json(flats.report(OUT.parents[3])))
         elif s == "saves":
             _put("saves.json", _json(saves.report()))
         elif s == "pull":

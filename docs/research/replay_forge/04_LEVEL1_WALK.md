@@ -43,3 +43,14 @@ let the walker step through railings; the grid is now finer than the thinnest ra
 railings enter the room there too. The builder behaves this way; the current layout still needs a look. The connection builds no stairs of its own.
 
 **Idea for both 2 and 3:** end railings and raised decks at the edge of a district's ground, not at its centre.
+
+## 4. The expedition outside the wall: not blocked, one small thing to look at
+
+Checked because the job needs it (`results/flats.json`):
+
+- **Open.** The seeded beached wrecks land 225 m from the site and 53 m from the breach. The model reproduces .NET's seeded
+  random numbers and matches known values.
+- **Nothing is buried.** The first run said artifact half B was inside the hull. That was wrong: the game lifts every pickup by 0.9 m.
+- **Look at it:** half B floats just above the skiff's deck, 2.6 m above the mud and 2.4 m from the cage it is meant to be in.
+  A short or seated player on the ground cannot touch it. They would need the ray, or to walk up the hull from its low end.
+- The code comment says the skiff went nose-down; the numbers put the nose up. Looks only.

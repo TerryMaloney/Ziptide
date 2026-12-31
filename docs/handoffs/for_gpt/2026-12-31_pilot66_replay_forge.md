@@ -35,13 +35,14 @@ temporary folder. Do not enter Play Mode with real data: `RecoverySaveFileBackup
 On a headset, use a separate test app id. Expected on `main`: after New Game B plus one more save, neither file holds A.
 The open question is which `File.Replace` path a Quest build takes.
 
-## 1b. Three Level 1 checks in the editor (added later on 2026-12-31)
+## 1b. Four Level 1 checks in the editor (added later on 2026-12-31)
 
 Read `docs/research/replay_forge/04_LEVEL1_WALK.md`. In a fresh ToxicCity bake, report yes or no; fix nothing yet:
 
 1. Ride `__FIRST_HOUR_JOB_ZIPLINE` and watch the rig's Y. Does it go below the plaza floor? `FH_USE_JOB_ZIPLINE` is required.
 2. Walk the bridge from Dispatch to CanalRow. Can you reach the relay room's door without going back?
 3. Stand at the relay. Is `ElevatedWalkway_Plaza_CanalRow` inside the room?
+4. At the flats, can a seated player get artifact half B? On paper it floats 2.6 m above the mud, away from its cage.
 
 ## 1c. First-hour order trap (added later on 2026-12-31)
 
