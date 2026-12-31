@@ -112,3 +112,7 @@ Evidence: `docs/research/replay_forge/07_HINTS.md`. Proposals only; Terry approv
 - `TUT_SCAN_FAULT` needs timing, not words: hold it until the relay is within 30 m.
 - Keepsake: `FirstHourSurfaceAuthor.cs` searches for `Bunk`; the object is `Landmark_Bunk`. Fixing only the name puts the keepsake at 2.59 m.
 - Nothing sets `FIRST_DRONE_DOWN`, `FIRST_ZIPTIDE_RIDDEN` or `VEX_NOTICED`, so five written lines never play.
+
+## Tutorial stall: patch ready (added 2026-12-31)
+
+`patches/first_hour_already_done.patch` applies on top of PR 119. Notes and checks: `patches/README.md`. Terry has not approved it yet.

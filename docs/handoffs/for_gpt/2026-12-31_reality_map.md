@@ -1,9 +1,9 @@
 # For GPT: reality map fixes
 
-Evidence: `docs/research/reality_map/README.md`. Nothing here has been changed or run in Unity. Rows 1, 4 and 7 change scene travel, so
-they need Terry's go-ahead first.
+Evidence: `docs/research/reality_map/README.md`. Nothing here has been changed or run in Unity. **Terry approved row 1 on
+2026-12-31.** Rows 2 and 5 also change scene travel and still need Terry's go-ahead.
 
-1. **Helm (do first).** `CityBuilder.CollectDestinationPacks` sorts every pack by `packId`; `ShipBoardingStation.RebuildHelmRows` stops at
+1. **Helm (do first, approved).** Patch ready: `patches/helm_story_rows.patch`, with notes in `patches/README.md`. `CityBuilder.CollectDestinationPacks` sorts every pack by `packId`; `ShipBoardingStation.RebuildHelmRows` stops at
    12. Leave out the test and side scenes: `D0_City`, `SandboxTestLab`, `StarterWorld`, `PvP_Arena01`, the `_Boot` pack,
    `SpaceLane_Trial`, `W011_Undercroft`. The story worlds then fit exactly: 13 worlds minus the one you're parked in. The warp board
    still reaches the rest. This also hides the Sandbox and PvP rows players see today.

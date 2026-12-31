@@ -43,6 +43,8 @@ The cost is that a player who already did something is not taught it again.
 
 An earlier version of this page proposed remembering early actions in a new saved record. That also works, but it touches saves for no gain.
 
+A ready patch for points 2 to 5 is in `docs/handoffs/for_gpt/patches/`.
+
 ## Seeing the changed ship
 
 - On `main` the "changed ship" moment can be sent before the tutorial is ready for it, and is then lost until the app restarts.
