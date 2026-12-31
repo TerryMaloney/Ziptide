@@ -100,7 +100,7 @@ Save-lane approval, comfort per device or per slot, the age question, and go-ahe
 
 ## RILL's teaching lines (added 2026-12-31)
 
-Evidence: `docs/research/replay_forge/07_HINTS.md`. Proposals only; Terry approves wording.
+Evidence: `docs/research/replay_forge/07_HINTS.md`. Use the approved wording in `patches/rill_hints_and_keepsake.patch`, not this table.
 
 | Line in `RillLineAuthor.cs` | Suggested wording |
 |---|---|
@@ -118,5 +118,5 @@ Evidence: `docs/research/replay_forge/07_HINTS.md`. Proposals only; Terry approv
 `patches/first_hour_already_done.patch` applies on top of PR 119. Notes and checks: `patches/README.md`. Terry approved it on
 2026-12-31.
 
-Two more patches wait for approval: `comfort_turning.patch` and `rill_hints_and_keepsake.patch`. The second one's lines replace the
+Terry also approved `comfort_turning.patch` and `rill_hints_and_keepsake.patch` that day. The second one's lines replace the
 suggested wording above.

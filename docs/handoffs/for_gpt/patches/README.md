@@ -7,8 +7,8 @@ EditMode tests and a headset check.
 |---|---|---|
 | `helm_story_rows.patch` | `main` `cceb567` | Terry approved this change on 2026-12-31 |
 | `first_hour_already_done.patch` | PR 119's branch, `983dc24c`. Land PR 119 first | Terry approved it on 2026-12-31 |
-| `comfort_turning.patch` | `main` `cceb567` | **Not approved yet** |
-| `rill_hints_and_keepsake.patch` | `main` `cceb567` | **Not approved yet** |
+| `comfort_turning.patch` | `main` `cceb567` | Terry approved it on 2026-12-31 |
+| `rill_hints_and_keepsake.patch` | `main` `cceb567` | Terry approved it on 2026-12-31 |
 
 All four also apply together on PR 119's branch, where the 25 local Python gates and the tool tests pass.
 
@@ -48,7 +48,7 @@ All four also apply together on PR 119's branch, where the 25 local Python gates
 
 ## `rill_hints_and_keepsake.patch`
 
-- Rewords the five misleading lines in `../../../research/replay_forge/07_HINTS.md`. Terry has not approved the wording yet.
+- Rewords the five misleading lines in `../../../research/replay_forge/07_HINTS.md`. Terry approved the wording on 2026-12-31.
 - Puts the keepsake on a small shelf at 0.9 m on the side of the bunk facing the player. It needs a bake.
 - PR 107 also edits `RillLineAuthor.cs`, but adds different lines.
 - Checked outside Unity: both files parse, and the bunk's saved position and size match what the patch assumes.
