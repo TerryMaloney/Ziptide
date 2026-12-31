@@ -1,0 +1,63 @@
+# Handoff for GPT: Pilot 66, Replay Forge (cloud Claude, 2026-12-31)
+
+**Where:** draft PR from `claude/beautiful-edison-rn88cj`, off `main` `cceb567`. Unmerged. **Read first:**
+`docs/research/replay_forge/README.md`, then `01_FAMILY_SAVES.md`.
+**Verified:** offline Python only. No Unity compile, bake, headset or human test.
+
+## 1. Read-only save check on the PC (do this first)
+
+GitHub and the PC are different snapshots. Report what you find; change nothing. **Never open, copy or delete a real
+`profile.json`.**
+
+1. In each worktree, record the branch, commit and dirty files:
+   ```bash
+   git status --short --branch
+   ```
+2. Look for the slot store that is on no GitHub branch, including in untracked files:
+   ```bash
+   git grep -n --untracked -E "SaveSlots|SaveSlot|ProfileSlot|FamilySlot"
+   ```
+3. Say which `SaveSystem.cs` the PC has. `main` is `fde6024e`; the Practice version is `173d96d5`:
+   ```bash
+   git hash-object Ziptide/Assets/Ziptide/Gameplay/Runtime/Persistence/SaveSystem.cs
+   ```
+4. By reading only: is draft #119 in the build Terry plays? Which install script was used? `install_latest.ps1` uninstalls first and wipes saves.
+5. If a slot store exists, answer from its code:
+   - Can New Game write to an occupied slot?
+   - Can a save reach a slot with a different `playerId`?
+   - Does a corrupt main ever become the backup?
+   - Is "unreadable" handled apart from "missing"?
+   - Is a guest ever written?
+   - Is slot 0 today's `profile.json`?
+
+**Later, only if Terry approves a test:** call `SaveFileStore` directly on invented players "A" and "B" in a new
+temporary folder. Do not enter Play Mode with real data: `RecoverySaveFileBackup` removes the real save and keeps the only copy in memory.
+On a headset, use a separate test app id. Expected on `main`: after New Game B plus one more save, neither file holds A.
+The open question is which `File.Replace` path a Quest build takes.
+
+## 2. The one Unity experiment, when Terry sequences it: `PullBench`
+
+Sandbox scene only. Spec and thresholds: `README.md`. Tuning to copy from `TUNING` in `tools/replay_forge/pull.py`.
+
+- Compare ray and cone, both reading the target 0.1 s before the press.
+- One claim per prop. Refuse a full hand, an owned prop or a blocked path. Sweep the prop's radius every step. On a block or cancel, it falls where it is.
+- Watch the 2.5 m force grab (`PlayerRigPersistence.cs:500`) and Magnet Palm (`AugmentController.cs:217`).
+- Do not add saves, scores, rewards, a first-hour beat or a player-moving effect.
+
+## 3. Editor look at the 16 layout candidates (advisory)
+
+`docs/production/replay_forge/results/LAYOUT_CANDIDATES.md`, with coordinates in the `.json` beside it. Look first at
+`W001-CONN-Plaza-CanalRow-X-RelayVault`: on paper a raised walkway, 2 to 3 m up, runs into the relay room.
+Four more have railings inside a footprint. Check the current bake: the committed `ToxicCity.unity` predates the spec's connections.
+
+## Do not
+
+Merge, migrate saves, wire this into CI, or edit worldspecs from these predictions.
+
+## Waiting on Terry
+
+Save-lane approval, comfort per device or per slot, the age question, and go-ahead for `PullBench`.
+
+## Report back
+
+`docs/handoffs/for_cloud_claude/<date>_pilot66_reply.md`: the answers to section 1, and real or false alarm per candidate id.

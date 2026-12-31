@@ -1,0 +1,1937 @@
+{
+ "mutants": {
+  "dupe": {
+   "caught": 58,
+   "firstSeeds": [
+    "standing/1",
+    "standing/2"
+   ],
+   "kinds": [
+    "duplicate"
+   ],
+   "of": 60
+  },
+  "full": {
+   "caught": 58,
+   "firstSeeds": [
+    "full_hands/0",
+    "full_hands/1"
+   ],
+   "kinds": [
+    "hand_mismatch"
+   ],
+   "of": 60
+  },
+  "move_player": {
+   "caught": 58,
+   "firstSeeds": [
+    "standing/1",
+    "standing/2"
+   ],
+   "kinds": [
+    "player_moved"
+   ],
+   "of": 60
+  },
+  "owner": {
+   "caught": 58,
+   "firstSeeds": [
+    "owned_target/0",
+    "owned_target/1"
+   ],
+   "kinds": [
+    "owned_moved",
+    "stole_owned"
+   ],
+   "of": 60
+  },
+  "sweep": {
+   "caught": 15,
+   "firstSeeds": [
+    "walls/3",
+    "walls/7",
+    "shutter/11",
+    "shutter/48"
+   ],
+   "kinds": [
+    "crossed_solid",
+    "inside_solid"
+   ],
+   "of": 120
+  },
+  "token": {
+   "caught": 58,
+   "firstSeeds": [
+    "two_hands/0",
+    "two_hands/1"
+   ],
+   "kinds": [
+    "two_hands_one_item"
+   ],
+   "of": 60
+  }
+ },
+ "paired": {
+  "both": 1443,
+  "coneFailsSeeds": [
+   "full_hands/135",
+   "full_hands/159"
+  ],
+  "coneOnly": 1001,
+  "neither": 2,
+  "rayOnly": 0,
+  "rayOnlySeeds": [],
+  "seeds": 2446
+ },
+ "scenarios": {
+  "cancel": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.708,
+      "missedCatchPer100Trials": 1.5,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.833,
+      "missedCatchPer100Trials": 4.5,
+      "n": 66,
+      "successWhenPossible": 88.9
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 2.167,
+      "missedCatchPer100Trials": 10.4,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 6.528,
+      "missedCatchPer100Trials": 1.5,
+      "n": 67,
+      "successWhenPossible": 23.4
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.681,
+      "missedCatchPer100Trials": 3.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.264,
+      "missedCatchPer100Trials": 0.0,
+      "n": 67,
+      "successWhenPossible": 96.9
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 6.4,
+    "firstTryWrong": 1.0,
+    "medianSeconds": 1.792,
+    "missedCatchPer100Trials": 5.0,
+    "n": 200,
+    "p90Seconds": 2.333,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 9,
+    "success": 95.5,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.5
+   },
+   "ray": {
+    "blockedPer100Presses": 10.1,
+    "emptyPer100Presses": 67.8,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 2.583,
+    "missedCatchPer100Trials": 2.0,
+    "n": 200,
+    "p90Seconds": 6.222,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 9,
+    "success": 66.5,
+    "successWhenPossible": 69.6,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "carrier": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.042,
+      "missedCatchPer100Trials": 3.0,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.403,
+      "missedCatchPer100Trials": 1.5,
+      "n": 66,
+      "successWhenPossible": 88.9
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.403,
+      "missedCatchPer100Trials": 26.9,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 5.5,
+      "missedCatchPer100Trials": 4.5,
+      "n": 67,
+      "successWhenPossible": 25.8
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.028,
+      "missedCatchPer100Trials": 9.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 1.736,
+      "missedCatchPer100Trials": 6.0,
+      "n": 67,
+      "successWhenPossible": 90.6
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 3.8,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 1.083,
+    "missedCatchPer100Trials": 13.0,
+    "n": 200,
+    "p90Seconds": 2.389,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 11,
+    "success": 97.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 5.0
+   },
+   "ray": {
+    "blockedPer100Presses": 3.2,
+    "emptyPer100Presses": 76.0,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 2.292,
+    "missedCatchPer100Trials": 4.0,
+    "n": 200,
+    "p90Seconds": 6.153,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 11,
+    "success": 67.0,
+    "successWhenPossible": 68.8,
+    "violations": 0,
+    "wrongPer100Presses": 0.3
+   }
+  },
+  "contested": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.056,
+      "missedCatchPer100Trials": 6.1,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.014,
+      "missedCatchPer100Trials": 6.1,
+      "n": 66,
+      "successWhenPossible": 95.4
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.375,
+      "missedCatchPer100Trials": 25.4,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 6.667,
+      "missedCatchPer100Trials": 3.0,
+      "n": 67,
+      "successWhenPossible": 18.8
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.014,
+      "missedCatchPer100Trials": 6.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.056,
+      "missedCatchPer100Trials": 6.0,
+      "n": 67,
+      "successWhenPossible": 95.5
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 6.8,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 1.083,
+    "missedCatchPer100Trials": 12.5,
+    "n": 200,
+    "p90Seconds": 2.431,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 5,
+    "success": 97.5,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   "ray": {
+    "blockedPer100Presses": 5.1,
+    "emptyPer100Presses": 73.9,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 2.292,
+    "missedCatchPer100Trials": 5.0,
+    "n": 200,
+    "p90Seconds": 6.653,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 5,
+    "success": 68.5,
+    "successWhenPossible": 70.3,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "crossing": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.056,
+      "missedCatchPer100Trials": 1.5,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.556,
+      "missedCatchPer100Trials": 1.5,
+      "n": 66,
+      "successWhenPossible": 93.9
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.347,
+      "missedCatchPer100Trials": 17.9,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 6.111,
+      "missedCatchPer100Trials": 7.5,
+      "n": 67,
+      "successWhenPossible": 37.3
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.014,
+      "missedCatchPer100Trials": 6.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.361,
+      "missedCatchPer100Trials": 6.0,
+      "n": 67,
+      "successWhenPossible": 98.5
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 2.3,
+    "firstTryWrong": 0.5,
+    "medianSeconds": 1.083,
+    "missedCatchPer100Trials": 8.5,
+    "n": 200,
+    "p90Seconds": 1.667,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 99.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.9
+   },
+   "ray": {
+    "blockedPer100Presses": 2.3,
+    "emptyPer100Presses": 75.0,
+    "firstTryWrong": 1.5,
+    "medianSeconds": 2.639,
+    "missedCatchPer100Trials": 5.0,
+    "n": 200,
+    "p90Seconds": 7.972,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 75.5,
+    "successWhenPossible": 76.3,
+    "violations": 0,
+    "wrongPer100Presses": 0.7
+   }
+  },
+  "dropped": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 2.444,
+      "missedCatchPer100Trials": 98.5,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 3.222,
+      "missedCatchPer100Trials": 43.9,
+      "n": 66,
+      "successWhenPossible": 93.8
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 2.75,
+      "missedCatchPer100Trials": 104.5,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 5.208,
+      "missedCatchPer100Trials": 14.9,
+      "n": 67,
+      "successWhenPossible": 24.6
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 2.389,
+      "missedCatchPer100Trials": 98.5,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.75,
+      "missedCatchPer100Trials": 50.7,
+      "n": 67,
+      "successWhenPossible": 100.0
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 2.7,
+    "firstTryWrong": 0.5,
+    "medianSeconds": 2.458,
+    "missedCatchPer100Trials": 100.5,
+    "n": 200,
+    "p90Seconds": 2.833,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 4,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.5
+   },
+   "ray": {
+    "blockedPer100Presses": 3.7,
+    "emptyPer100Presses": 66.3,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 2.972,
+    "missedCatchPer100Trials": 36.5,
+    "n": 200,
+    "p90Seconds": 5.917,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 4,
+    "success": 71.5,
+    "successWhenPossible": 73.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "full_hands": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.861,
+      "missedCatchPer100Trials": 4.5,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 4.139,
+      "missedCatchPer100Trials": 4.5,
+      "n": 66,
+      "successWhenPossible": 79.7
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 2.389,
+      "missedCatchPer100Trials": 28.4,
+      "n": 67,
+      "successWhenPossible": 97.0
+     },
+     "ray": {
+      "medianSeconds": 10.611,
+      "missedCatchPer100Trials": 0.0,
+      "n": 67,
+      "successWhenPossible": 4.5
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.736,
+      "missedCatchPer100Trials": 3.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 3.569,
+      "missedCatchPer100Trials": 3.0,
+      "n": 67,
+      "successWhenPossible": 93.9
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 1.4,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 1.861,
+    "missedCatchPer100Trials": 12.0,
+    "n": 200,
+    "p90Seconds": 2.722,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 3,
+    "success": 97.5,
+    "successWhenPossible": 99.0,
+    "violations": 0,
+    "wrongPer100Presses": 3.1
+   },
+   "ray": {
+    "blockedPer100Presses": 1.5,
+    "emptyPer100Presses": 66.8,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 3.722,
+    "missedCatchPer100Trials": 2.5,
+    "n": 200,
+    "p90Seconds": 8.903,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 3,
+    "success": 58.0,
+    "successWhenPossible": 58.9,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "jitter": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.069,
+      "missedCatchPer100Trials": 1.5,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 6.722,
+      "missedCatchPer100Trials": 1.5,
+      "n": 66,
+      "successWhenPossible": 7.8
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.833,
+      "missedCatchPer100Trials": 28.4,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 8.458,
+      "missedCatchPer100Trials": 1.5,
+      "n": 67,
+      "successWhenPossible": 3.1
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 0.986,
+      "missedCatchPer100Trials": 9.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 5.111,
+      "missedCatchPer100Trials": 1.5,
+      "n": 67,
+      "successWhenPossible": 12.5
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 8.4,
+    "firstTryWrong": 2.5,
+    "medianSeconds": 1.125,
+    "missedCatchPer100Trials": 13.0,
+    "n": 200,
+    "p90Seconds": 2.861,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 7,
+    "success": 96.5,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 3.6
+   },
+   "ray": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 96.6,
+    "firstTryWrong": 0.5,
+    "medianSeconds": 5.111,
+    "missedCatchPer100Trials": 1.5,
+    "n": 200,
+    "p90Seconds": 8.736,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 7,
+    "success": 7.5,
+    "successWhenPossible": 7.8,
+    "violations": 0,
+    "wrongPer100Presses": 0.9
+   }
+  },
+  "owned_target": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": null,
+      "missedCatchPer100Trials": 0.0,
+      "n": 66,
+      "successWhenPossible": 0.0
+     },
+     "ray": {
+      "medianSeconds": null,
+      "missedCatchPer100Trials": 0.0,
+      "n": 66,
+      "successWhenPossible": 0.0
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": null,
+      "missedCatchPer100Trials": 0.0,
+      "n": 67,
+      "successWhenPossible": 0.0
+     },
+     "ray": {
+      "medianSeconds": null,
+      "missedCatchPer100Trials": 0.0,
+      "n": 67,
+      "successWhenPossible": 0.0
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": null,
+      "missedCatchPer100Trials": 0.0,
+      "n": 67,
+      "successWhenPossible": 0.0
+     },
+     "ray": {
+      "medianSeconds": null,
+      "missedCatchPer100Trials": 0.0,
+      "n": 67,
+      "successWhenPossible": 0.0
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 99.5,
+    "firstTryWrong": 0.5,
+    "medianSeconds": null,
+    "missedCatchPer100Trials": 0.0,
+    "n": 200,
+    "p90Seconds": null,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 0,
+    "success": 0.0,
+    "successWhenPossible": 0.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.5
+   },
+   "ray": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 100.0,
+    "firstTryWrong": 0.0,
+    "medianSeconds": null,
+    "missedCatchPer100Trials": 0.0,
+    "n": 200,
+    "p90Seconds": null,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 0,
+    "success": 0.0,
+    "successWhenPossible": 0.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "seated": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.042,
+      "missedCatchPer100Trials": 3.0,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.597,
+      "missedCatchPer100Trials": 3.0,
+      "n": 66,
+      "successWhenPossible": 92.3
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.319,
+      "missedCatchPer100Trials": 34.3,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 8.347,
+      "missedCatchPer100Trials": 6.0,
+      "n": 67,
+      "successWhenPossible": 12.9
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.0,
+      "missedCatchPer100Trials": 9.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.181,
+      "missedCatchPer100Trials": 9.0,
+      "n": 67,
+      "successWhenPossible": 97.0
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 7.8,
+    "firstTryWrong": 0.5,
+    "medianSeconds": 1.069,
+    "missedCatchPer100Trials": 15.5,
+    "n": 200,
+    "p90Seconds": 2.417,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 7,
+    "success": 96.5,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 1.2
+   },
+   "ray": {
+    "blockedPer100Presses": 5.5,
+    "emptyPer100Presses": 74.1,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 2.514,
+    "missedCatchPer100Trials": 6.0,
+    "n": 200,
+    "p90Seconds": 5.931,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 7,
+    "success": 66.0,
+    "successWhenPossible": 68.4,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "short_reach": {
+   "byPlayer": {
+    "small": {
+     "cone": {
+      "medianSeconds": 1.361,
+      "missedCatchPer100Trials": 28.5,
+      "n": 200,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 6.722,
+      "missedCatchPer100Trials": 8.5,
+      "n": 200,
+      "successWhenPossible": 29.3
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 2.3,
+    "firstTryWrong": 0.5,
+    "medianSeconds": 1.361,
+    "missedCatchPer100Trials": 28.5,
+    "n": 200,
+    "p90Seconds": 2.847,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 99.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.4
+   },
+   "ray": {
+    "blockedPer100Presses": 0.3,
+    "emptyPer100Presses": 88.9,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 6.722,
+    "missedCatchPer100Trials": 8.5,
+    "n": 200,
+    "p90Seconds": 10.681,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 29.0,
+    "successWhenPossible": 29.3,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "shutter": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.042,
+      "missedCatchPer100Trials": 4.5,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 1.278,
+      "missedCatchPer100Trials": 3.0,
+      "n": 66,
+      "successWhenPossible": 36.9
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.292,
+      "missedCatchPer100Trials": 17.9,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 1.819,
+      "missedCatchPer100Trials": 0.0,
+      "n": 67,
+      "successWhenPossible": 4.5
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.0,
+      "missedCatchPer100Trials": 7.5,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 1.583,
+      "missedCatchPer100Trials": 4.5,
+      "n": 67,
+      "successWhenPossible": 59.1
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 4.4,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 1.083,
+    "missedCatchPer100Trials": 10.0,
+    "n": 200,
+    "p90Seconds": 2.375,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 3,
+    "success": 98.5,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   "ray": {
+    "blockedPer100Presses": 0.9,
+    "emptyPer100Presses": 85.8,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 1.472,
+    "missedCatchPer100Trials": 2.5,
+    "n": 200,
+    "p90Seconds": 3.222,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 3,
+    "success": 33.0,
+    "successWhenPossible": 33.5,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "standing": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.028,
+      "missedCatchPer100Trials": 0.0,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.667,
+      "missedCatchPer100Trials": 0.0,
+      "n": 66,
+      "successWhenPossible": 95.3
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.292,
+      "missedCatchPer100Trials": 31.3,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 4.514,
+      "missedCatchPer100Trials": 7.5,
+      "n": 67,
+      "successWhenPossible": 24.2
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.014,
+      "missedCatchPer100Trials": 4.5,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 1.889,
+      "missedCatchPer100Trials": 4.5,
+      "n": 67,
+      "successWhenPossible": 98.5
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.2,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 1.083,
+    "missedCatchPer100Trials": 12.0,
+    "n": 200,
+    "p90Seconds": 2.403,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 4,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   "ray": {
+    "blockedPer100Presses": 3.6,
+    "emptyPer100Presses": 76.3,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 2.292,
+    "missedCatchPer100Trials": 4.0,
+    "n": 200,
+    "p90Seconds": 6.417,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 4,
+    "success": 71.0,
+    "successWhenPossible": 72.4,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "two_hands": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.069,
+      "missedCatchPer100Trials": 3.0,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.083,
+      "missedCatchPer100Trials": 3.0,
+      "n": 66,
+      "successWhenPossible": 95.4
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.278,
+      "missedCatchPer100Trials": 29.9,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 6.764,
+      "missedCatchPer100Trials": 4.5,
+      "n": 67,
+      "successWhenPossible": 22.7
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 0.986,
+      "missedCatchPer100Trials": 4.5,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 1.972,
+      "missedCatchPer100Trials": 3.0,
+      "n": 67,
+      "successWhenPossible": 92.3
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.2,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 1.083,
+    "missedCatchPer100Trials": 12.5,
+    "n": 200,
+    "p90Seconds": 2.458,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 4,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   "ray": {
+    "blockedPer100Presses": 4.7,
+    "emptyPer100Presses": 75.5,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 2.125,
+    "missedCatchPer100Trials": 3.5,
+    "n": 200,
+    "p90Seconds": 6.931,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 4,
+    "success": 69.5,
+    "successWhenPossible": 69.9,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  },
+  "walls": {
+   "byPlayer": {
+    "adult": {
+     "cone": {
+      "medianSeconds": 1.056,
+      "missedCatchPer100Trials": 4.5,
+      "n": 66,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.597,
+      "missedCatchPer100Trials": 4.5,
+      "n": 66,
+      "successWhenPossible": 91.2
+     }
+    },
+    "small": {
+     "cone": {
+      "medianSeconds": 1.361,
+      "missedCatchPer100Trials": 16.4,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 5.375,
+      "missedCatchPer100Trials": 7.5,
+      "n": 67,
+      "successWhenPossible": 40.0
+     }
+    },
+    "teen": {
+     "cone": {
+      "medianSeconds": 1.042,
+      "missedCatchPer100Trials": 3.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     },
+     "ray": {
+      "medianSeconds": 2.347,
+      "missedCatchPer100Trials": 3.0,
+      "n": 67,
+      "successWhenPossible": 100.0
+     }
+    }
+   },
+   "cone": {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 68.4,
+    "firstTryWrong": 1.5,
+    "medianSeconds": 1.069,
+    "missedCatchPer100Trials": 8.0,
+    "n": 200,
+    "p90Seconds": 2.458,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 31,
+    "success": 53.5,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 1.9
+   },
+   "ray": {
+    "blockedPer100Presses": 20.9,
+    "emptyPer100Presses": 70.6,
+    "firstTryWrong": 0.0,
+    "medianSeconds": 2.736,
+    "missedCatchPer100Trials": 5.0,
+    "n": 200,
+    "p90Seconds": 8.083,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 31,
+    "success": 41.5,
+    "successWhenPossible": 77.6,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  }
+ },
+ "sweeps": {
+  "catch_help_for_the_smallest_player": [
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 2.4,
+    "firstTryWrong": 1.0,
+    "label": "tap, 0.10 s hover",
+    "medianSeconds": 2.444,
+    "method": "cone",
+    "missedCatchPer100Trials": 144.0,
+    "n": 100,
+    "p90Seconds": 6.222,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.4
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 3.7,
+    "firstTryWrong": 1.0,
+    "label": "tap, 0.20 s hover",
+    "medianSeconds": 1.361,
+    "method": "cone",
+    "missedCatchPer100Trials": 59.0,
+    "n": 100,
+    "p90Seconds": 3.944,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.6
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 4.5,
+    "firstTryWrong": 1.0,
+    "label": "tap, 0.35 s hover",
+    "medianSeconds": 1.333,
+    "method": "cone",
+    "missedCatchPer100Trials": 30.0,
+    "n": 100,
+    "p90Seconds": 2.847,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.7
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 4.6,
+    "firstTryWrong": 1.0,
+    "label": "tap, 0.60 s hover",
+    "medianSeconds": 1.333,
+    "method": "cone",
+    "missedCatchPer100Trials": 27.0,
+    "n": 100,
+    "p90Seconds": 3.069,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.8
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 4.6,
+    "firstTryWrong": 1.0,
+    "label": "tap, 1.00 s hover",
+    "medianSeconds": 1.333,
+    "method": "cone",
+    "missedCatchPer100Trials": 27.0,
+    "n": 100,
+    "p90Seconds": 3.472,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.8
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.6,
+    "firstTryWrong": 1.0,
+    "label": "tap or hold, 0.35 s hover",
+    "medianSeconds": 1.236,
+    "method": "cone",
+    "missedCatchPer100Trials": 3.0,
+    "n": 100,
+    "p90Seconds": 1.597,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.9
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.7,
+    "firstTryWrong": 1.0,
+    "label": "tap or hold, 0.60 s hover",
+    "medianSeconds": 1.236,
+    "method": "cone",
+    "missedCatchPer100Trials": 0.0,
+    "n": 100,
+    "p90Seconds": 1.5,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 1.0
+   }
+  ],
+  "cone_size_for_players_who_ignore_the_highlight": [
+   {
+    "blockedPer100Presses": 3.7,
+    "emptyPer100Presses": 80.8,
+    "firstTryWrong": 0.0,
+    "label": "cone 1.5 deg",
+    "medianSeconds": 2.444,
+    "method": "ray",
+    "missedCatchPer100Trials": 9.0,
+    "n": 100,
+    "p90Seconds": 7.208,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 82.0,
+    "successWhenPossible": 83.7,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 32.4,
+    "firstTryWrong": 0.0,
+    "label": "cone 1.5 deg",
+    "medianSeconds": 1.167,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.889,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 3.7,
+    "emptyPer100Presses": 80.8,
+    "firstTryWrong": 0.0,
+    "label": "cone 3.0 deg",
+    "medianSeconds": 2.444,
+    "method": "ray",
+    "missedCatchPer100Trials": 9.0,
+    "n": 100,
+    "p90Seconds": 7.208,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 82.0,
+    "successWhenPossible": 83.7,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 23.4,
+    "firstTryWrong": 1.0,
+    "label": "cone 3.0 deg",
+    "medianSeconds": 1.083,
+    "method": "cone",
+    "missedCatchPer100Trials": 18.0,
+    "n": 100,
+    "p90Seconds": 2.667,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 1.3
+   },
+   {
+    "blockedPer100Presses": 3.7,
+    "emptyPer100Presses": 80.8,
+    "firstTryWrong": 0.0,
+    "label": "cone 5.0 deg",
+    "medianSeconds": 2.444,
+    "method": "ray",
+    "missedCatchPer100Trials": 9.0,
+    "n": 100,
+    "p90Seconds": 7.208,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 82.0,
+    "successWhenPossible": 83.7,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 22.9,
+    "firstTryWrong": 1.0,
+    "label": "cone 5.0 deg",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 18.0,
+    "n": 100,
+    "p90Seconds": 2.667,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 1.3
+   },
+   {
+    "blockedPer100Presses": 3.7,
+    "emptyPer100Presses": 80.8,
+    "firstTryWrong": 0.0,
+    "label": "cone 8.0 deg",
+    "medianSeconds": 2.444,
+    "method": "ray",
+    "missedCatchPer100Trials": 9.0,
+    "n": 100,
+    "p90Seconds": 7.208,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 82.0,
+    "successWhenPossible": 83.7,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 21.2,
+    "firstTryWrong": 1.0,
+    "label": "cone 8.0 deg",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 18.0,
+    "n": 100,
+    "p90Seconds": 2.667,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 2.0
+   },
+   {
+    "blockedPer100Presses": 3.7,
+    "emptyPer100Presses": 80.8,
+    "firstTryWrong": 0.0,
+    "label": "cone 12.0 deg",
+    "medianSeconds": 2.444,
+    "method": "ray",
+    "missedCatchPer100Trials": 9.0,
+    "n": 100,
+    "p90Seconds": 7.208,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 82.0,
+    "successWhenPossible": 83.7,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 16.4,
+    "firstTryWrong": 3.0,
+    "label": "cone 12.0 deg",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 18.0,
+    "n": 100,
+    "p90Seconds": 2.667,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 4.1
+   }
+  ],
+  "packed_shelf_for_players_who_ignore_the_highlight": [
+   {
+    "blockedPer100Presses": 3.7,
+    "emptyPer100Presses": 80.8,
+    "firstTryWrong": 0.0,
+    "label": "spacing x1.0",
+    "medianSeconds": 2.444,
+    "method": "ray",
+    "missedCatchPer100Trials": 9.0,
+    "n": 100,
+    "p90Seconds": 7.208,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 82.0,
+    "successWhenPossible": 83.7,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 22.9,
+    "firstTryWrong": 1.0,
+    "label": "spacing x1.0",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 18.0,
+    "n": 100,
+    "p90Seconds": 2.667,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 1.3
+   },
+   {
+    "blockedPer100Presses": 1.9,
+    "emptyPer100Presses": 90.1,
+    "firstTryWrong": 1.0,
+    "label": "spacing x0.6",
+    "medianSeconds": 2.972,
+    "method": "ray",
+    "missedCatchPer100Trials": 5.0,
+    "n": 100,
+    "p90Seconds": 7.542,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 7,
+    "success": 63.0,
+    "successWhenPossible": 67.7,
+    "violations": 0,
+    "wrongPer100Presses": 0.1
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 44.9,
+    "firstTryWrong": 11.0,
+    "label": "spacing x0.6",
+    "medianSeconds": 1.097,
+    "method": "cone",
+    "missedCatchPer100Trials": 19.0,
+    "n": 100,
+    "p90Seconds": 2.764,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 7,
+    "success": 93.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 7.5
+   },
+   {
+    "blockedPer100Presses": 2.9,
+    "emptyPer100Presses": 92.5,
+    "firstTryWrong": 3.0,
+    "label": "spacing x0.4",
+    "medianSeconds": 3.125,
+    "method": "ray",
+    "missedCatchPer100Trials": 6.0,
+    "n": 100,
+    "p90Seconds": 8.528,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 22,
+    "success": 44.0,
+    "successWhenPossible": 57.1,
+    "violations": 0,
+    "wrongPer100Presses": 0.4
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 63.3,
+    "firstTryWrong": 37.0,
+    "label": "spacing x0.4",
+    "medianSeconds": 1.181,
+    "method": "cone",
+    "missedCatchPer100Trials": 22.0,
+    "n": 100,
+    "p90Seconds": 3.069,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 22,
+    "success": 77.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 15.6
+   }
+  ],
+  "pointing_at_a_prop_someone_else_owns": [
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 99.4,
+    "firstTryWrong": 0.0,
+    "label": "their prop blocks the choice",
+    "medianSeconds": null,
+    "method": "cone",
+    "missedCatchPer100Trials": 0.0,
+    "n": 100,
+    "p90Seconds": null,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 0,
+    "success": 0.0,
+    "successWhenPossible": 0.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.6
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 88.9,
+    "firstTryWrong": 21.0,
+    "label": "their prop is skipped over",
+    "medianSeconds": null,
+    "method": "cone",
+    "missedCatchPer100Trials": 1.0,
+    "n": 100,
+    "p90Seconds": null,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 0,
+    "success": 0.0,
+    "successWhenPossible": 0.0,
+    "violations": 0,
+    "wrongPer100Presses": 11.1
+   }
+  ],
+  "steadier_or_shakier_hands": [
+   {
+    "blockedPer100Presses": 31.0,
+    "emptyPer100Presses": 1.8,
+    "firstTryWrong": 0.0,
+    "label": "tremor x0.0",
+    "medianSeconds": 1.292,
+    "method": "ray",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 3.028,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 0.0,
+    "label": "tremor x0.0",
+    "medianSeconds": 1.083,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.639,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 28.7,
+    "emptyPer100Presses": 7.7,
+    "firstTryWrong": 0.0,
+    "label": "tremor x0.25",
+    "medianSeconds": 1.444,
+    "method": "ray",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 3.319,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 0.0,
+    "label": "tremor x0.25",
+    "medianSeconds": 1.083,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.639,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 18.4,
+    "emptyPer100Presses": 34.3,
+    "firstTryWrong": 0.0,
+    "label": "tremor x0.5",
+    "medianSeconds": 1.736,
+    "method": "ray",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 5.042,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 96.0,
+    "successWhenPossible": 98.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 0.0,
+    "label": "tremor x0.5",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.639,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 4.7,
+    "emptyPer100Presses": 76.1,
+    "firstTryWrong": 0.0,
+    "label": "tremor x1.0",
+    "medianSeconds": 2.514,
+    "method": "ray",
+    "missedCatchPer100Trials": 4.0,
+    "n": 100,
+    "p90Seconds": 8.056,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 69.0,
+    "successWhenPossible": 70.4,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 0.0,
+    "label": "tremor x1.0",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.639,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.8,
+    "emptyPer100Presses": 93.0,
+    "firstTryWrong": 0.0,
+    "label": "tremor x2.0",
+    "medianSeconds": 3.708,
+    "method": "ray",
+    "missedCatchPer100Trials": 1.0,
+    "n": 100,
+    "p90Seconds": 7.986,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 22.0,
+    "successWhenPossible": 22.4,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 1.0,
+    "label": "tremor x2.0",
+    "medianSeconds": 1.083,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.833,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.8
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 97.1,
+    "firstTryWrong": 1.0,
+    "label": "tremor x4.0",
+    "medianSeconds": 9.806,
+    "method": "ray",
+    "missedCatchPer100Trials": 2.0,
+    "n": 100,
+    "p90Seconds": 9.875,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 4.0,
+    "successWhenPossible": 4.1,
+    "violations": 0,
+    "wrongPer100Presses": 1.3
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 3.2,
+    "firstTryWrong": 5.0,
+    "label": "tremor x4.0",
+    "medianSeconds": 1.278,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 3.583,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 5.6
+   }
+  ],
+  "what_makes_the_difference": [
+   {
+    "blockedPer100Presses": 4.7,
+    "emptyPer100Presses": 76.1,
+    "firstTryWrong": 0.0,
+    "label": "as designed",
+    "medianSeconds": 2.514,
+    "method": "ray",
+    "missedCatchPer100Trials": 4.0,
+    "n": 100,
+    "p90Seconds": 8.056,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 69.0,
+    "successWhenPossible": 70.4,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 0.0,
+    "label": "as designed",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.639,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 18.1,
+    "emptyPer100Presses": 20.9,
+    "firstTryWrong": 0.0,
+    "label": "ray also reads before the press",
+    "medianSeconds": 1.819,
+    "method": "ray",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 7.722,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 94.0,
+    "successWhenPossible": 95.9,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 0.0,
+    "label": "ray also reads before the press",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.639,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 4.7,
+    "emptyPer100Presses": 76.1,
+    "firstTryWrong": 0.0,
+    "label": "cone reads at the press",
+    "medianSeconds": 2.514,
+    "method": "ray",
+    "missedCatchPer100Trials": 4.0,
+    "n": 100,
+    "p90Seconds": 8.056,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 69.0,
+    "successWhenPossible": 70.4,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 4.9,
+    "firstTryWrong": 5.0,
+    "label": "cone reads at the press",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.667,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 4.1
+   },
+   {
+    "blockedPer100Presses": 4.7,
+    "emptyPer100Presses": 76.1,
+    "firstTryWrong": 0.0,
+    "label": "cone without stickiness",
+    "medianSeconds": 2.514,
+    "method": "ray",
+    "missedCatchPer100Trials": 4.0,
+    "n": 100,
+    "p90Seconds": 8.056,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 69.0,
+    "successWhenPossible": 70.4,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 0.0,
+    "label": "cone without stickiness",
+    "medianSeconds": 1.083,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.667,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 17.4,
+    "emptyPer100Presses": 27.9,
+    "firstTryWrong": 0.0,
+    "label": "no press wobble at all",
+    "medianSeconds": 1.819,
+    "method": "ray",
+    "missedCatchPer100Trials": 15.0,
+    "n": 100,
+    "p90Seconds": 5.306,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 89.0,
+    "successWhenPossible": 90.8,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   },
+   {
+    "blockedPer100Presses": 0.0,
+    "emptyPer100Presses": 5.0,
+    "firstTryWrong": 0.0,
+    "label": "no press wobble at all",
+    "medianSeconds": 1.069,
+    "method": "cone",
+    "missedCatchPer100Trials": 17.0,
+    "n": 100,
+    "p90Seconds": 2.639,
+    "reachableByHand": 0.0,
+    "seenButNoPath": 2,
+    "success": 98.0,
+    "successWhenPossible": 100.0,
+    "violations": 0,
+    "wrongPer100Presses": 0.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,196 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from replay_forge import layout, pull, route, saves, vault  # noqa: E402
+
+
+class Saves(unittest.TestCase):
+    def test_todays_design_loses_a_player_in_each_named_case(self):
+        for name in ("overwrite", "wrong_player", "corrupt_primary", "transient_unreadable",
+                     "interruption", "first_hour_leak"):
+            self.assertTrue(saves.SCENARIOS[name]("current")["lost"], name)
+
+    def test_the_proposal_survives_every_named_case(self):
+        for name, fn in saves.SCENARIOS.items():
+            self.assertFalse(fn("proposed")["lost"], name)
+
+    def test_new_game_alone_keeps_the_old_save_but_the_next_autosave_removes_it(self):
+        self.assertIn("after New Game: 5, after the next autosave: None", saves.overwrite("current")["detail"])
+
+    def test_healthy_main_survives_any_single_crash_today(self):
+        self.assertFalse([c for c in saves.interruption("current")["lostCases"] if "/healthy/" in c])
+
+    def test_rollback_does_not_pay_twice_with_a_receipt_but_does_without(self):
+        self.assertFalse(saves.rollback_rewards("current")["lost"])
+        self.assertTrue(saves.rollback_rewards("current", receipt=False)["lost"])
+
+    def test_scene_reload_cache_leak(self):
+        self.assertTrue(saves.cache_reload(False)["lost"])
+        self.assertFalse(saves.cache_reload(True)["lost"])
+
+    def test_fuzz(self):
+        self.assertEqual(0, saves.fuzz("proposed", range(400))["gone"])
+        self.assertGreater(saves.fuzz("current", range(100))["losses"], 50)
+
+    def test_known_limit_two_corruptions_one_save_apart_step_back_further(self):
+        got = saves.fuzz_one("proposed", 1979)
+        self.assertEqual(("behind", 0, 1), (got["kind"], got["have"], got["acked"]))
+
+    def test_each_rule_matters(self):
+        for rule, seeds in (("demote", 300), ("unreadable", 100), ("owner+anyslot", 200)):
+            self.assertTrue(saves.fuzz("proposed", range(seeds), rule.split("+"))["losses"], rule)
+
+    def test_owner_check_blocks_a_stray_write(self):
+        fs = saves.MemFS()
+        store = saves.ProposedStore(fs)
+        store.write(saves.new_profile("A"))
+        with self.assertRaises(saves.Refused):
+            store.write(saves.new_profile("B"))
+
+    def test_guest_is_never_written(self):
+        fs = saves.MemFS()
+        g = saves.ProposedGame(fs)
+        g.play_guest()
+        g.play()
+        self.assertFalse(g.save())
+        self.assertEqual({}, fs.files)
+
+    def test_a_fifth_player_becomes_a_guest_and_nobody_is_overwritten(self):
+        fs = saves.MemFS()
+        g = saves.ProposedGame(fs)
+        for who in "ABCD":
+            self.assertTrue(g.new_game(who))
+        before = dict(fs.files)
+        self.assertFalse(g.new_game("E"))
+        self.assertEqual(before, fs.files)
+
+
+class Pull(unittest.TestCase):
+    def test_same_seed_same_result(self):
+        for m in pull.CHOOSERS:
+            self.assertEqual(pull.trial(m, "crossing", 5), pull.trial(m, "crossing", 5))
+
+    def test_no_rule_is_ever_broken(self):
+        rows = pull.run_many([(m, s, i) for m in pull.CHOOSERS for s in pull.SCENARIOS for i in range(12)])
+        self.assertEqual([], [(r["method"], r["scenario"], r["seed"], r["violations"]) for r in rows if r["violations"]])
+
+    def test_someone_elses_prop_is_never_caught(self):
+        self.assertFalse(any(pull.trial(m, "owned_target", i)["held"] for m in pull.CHOOSERS for i in range(12)))
+
+    def test_every_removed_rule_is_noticed(self):
+        for rule, scens in pull.MUTANTS.items():
+            rows = [pull.trial("cone", s, i, None, (rule,)) for s in scens for i in range(16 if rule == "sweep" else 4)]
+            self.assertTrue(any(r["violations"] for r in rows), rule)
+
+    def world(self):
+        w = pull.World(dict(pull.TUNING))
+        w.solids["floor"] = pull.FLOOR
+        w.items.append(pull.Item("a", (0, 1.0, 3.0), 0.06))
+        return w
+
+    def test_cancel_drops_it_where_it_is_and_it_can_be_pulled_again(self):
+        w = self.world()
+        self.assertEqual("pulling", w.start_pull("R", w.by_id("a")))
+        for _ in range(15):
+            w.step()
+        w.let_go(w.by_id("a"), "cancelled")
+        for _ in range(80):
+            w.step()
+        self.assertEqual("rest", w.by_id("a").state)
+        self.assertEqual("pulling", w.start_pull("R", w.by_id("a")))
+        self.assertEqual([], w.violations)
+
+    def test_full_hand_refuses_and_changes_nothing(self):
+        w = self.world()
+        extra = pull.Item("b", w.hand_pos["R"], 0.05)
+        w.items.append(extra)
+        w.catch("R", extra)
+        self.assertEqual("full_hands", w.start_pull("R", w.by_id("a")))
+        self.assertEqual("rest", w.by_id("a").state)
+
+    def test_two_hands_cannot_share_one_prop(self):
+        w = self.world()
+        self.assertEqual(["pulling", "taken"], [w.start_pull(h, w.by_id("a")) for h in "RL"])
+
+    def test_wall_refuses_the_pull(self):
+        w = self.world()
+        w.solids["wall"] = ((-3, 0, 1.4), (3, 4, 1.6))
+        self.assertEqual("blocked", w.start_pull("R", w.by_id("a")))
+
+    def test_wall_arriving_mid_flight_drops_the_prop_on_its_own_side(self):
+        w = self.world()
+        w.start_pull("R", w.by_id("a"))
+        for _ in range(8):
+            w.step()
+        w.solids["wall"] = ((-3, 0, 1.0), (3, 4, 1.2))
+        for _ in range(120):
+            w.step()
+        self.assertEqual("rest", w.by_id("a").state)
+        self.assertGreater(w.by_id("a").pos[2], 1.2)
+        self.assertEqual([], w.violations)
+
+
+class Route(unittest.TestCase):
+    def test_fuzz_and_mutants(self):
+        self.assertEqual([], [f for f in map(route.fuzz_one, range(200)) if f])
+        for rule in ("lose_away", "restart_clock"):
+            self.assertTrue(any(route.fuzz_one(s, (rule,)) for s in range(20)), rule)
+
+    def test_untimed_never_ends_by_itself(self):
+        r = route.Route()
+        r.set_timed(False)
+        r.pull(0)
+        r.tick(10000)
+        self.assertEqual("running", r.state)
+
+    def test_restart_is_one_call_and_best_dies_with_the_session(self):
+        r = route.Route()
+        for p in range(route.PIECES):
+            r.pull(p)
+            r.tick(1)
+            r.stow()
+        self.assertEqual("done", r.state)
+        r.restart()
+        self.assertEqual(("ready", 0.0), (r.state, r.clock))
+        self.assertTrue(r.best)
+        self.assertEqual({}, route.Route().best)
+
+
+class Vault(unittest.TestCase):
+    def test_every_reachable_state_keeps_every_promise(self):
+        self.assertEqual([], vault.explore()["problems"])
+
+    def test_removed_rules_are_noticed(self):
+        want = {"sleep_in_relay": "awake_during_relay_climax", "receipt": "paid_more_than_once",
+                "retry": "softlock_cannot_open", "bare_hands": "softlock_cannot_open"}
+        for rule, problem in want.items():
+            self.assertIn(problem, vault.explore((rule,))["problems"])
+
+    def test_timed_runs(self):
+        for w in range(3):
+            for s in range(8):
+                r = vault.run(s, w)
+                self.assertTrue(r["opened"])
+                self.assertFalse(r["lootThroughDoor"])
+                self.assertGreaterEqual(r["closest"], 1.9)
+
+
+class Layout(unittest.TestCase):
+    def test_sixteen_stable_ids(self):
+        doc = layout.export()
+        ids = [c["id"] for c in doc["candidates"]]
+        self.assertEqual((16, 16), (len(ids), len(set(ids))))
+        self.assertEqual(14, sum(i.startswith("W001-CONN-") for i in ids))
+        self.assertTrue(all(c["status"] == "advisory" and c["expectedFalsePositive"] for c in doc["candidates"]))
+
+    def test_exact_length_is_never_more_than_pr_140(self):
+        for c in layout.export()["candidates"]:
+            e = c["evidence"]
+            if "pr140InsideM" in e:
+                self.assertLessEqual(e["centrelineInsideM"], e["pr140InsideM"] + 0.02)
+
+
+if __name__ == "__main__":
+    unittest.main()
