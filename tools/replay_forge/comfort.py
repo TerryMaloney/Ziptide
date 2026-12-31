@@ -19,9 +19,9 @@ RIGS = {
     "one_smooth_as_the_build_contract_asks": [("SnapTurn", "snap"), ("SmoothTurn", "smooth")],
 }
 
-# Terry, 2026-12-31: no snap turning. Standard is the speed on the headset today, Bold is the console's own number,
-# and 60 was called comfortable but sluggish on the headset, which suits Cozy.
-ALL_SMOOTH = {"Cozy": ("smooth", 60.0), "Standard": ("smooth", 75.0), "Bold": ("smooth", 120.0)}
+# Terry, 2026-12-31: smooth turning is the norm; a player who gets motion sick changes the setting.
+# Standard is the speed on the headset today. Bold and Cozy are the console's own numbers.
+SMOOTH_NORM = {"Cozy": ("snap", 45.0), "Standard": ("smooth", 75.0), "Bold": ("smooth", 120.0)}
 
 
 def presets(root):
@@ -46,8 +46,8 @@ def stick(rig, dial, speed, obey_preset=False):
     first = lambda k: next(o for o, c in rig if c == k)
     active[first("smooth")] = kind == "smooth"          # same order as ApplyComfortSettings: smooth, then snap
     active[first("snap")] = kind == "snap"
-    if obey_preset:                                     # candidate: snap stays off, but the speed comes from the preset
-        speed = amount
+    if obey_preset:                                     # candidate: still guards input, but serves the preset's kind and speed
+        return "%s %g" % (kind, amount) if any(active[o] for o, c in rig if c == kind) else "no turning at all"
     return "smooth %g" % speed if any(active[o] for o, c in rig if c == "smooth") else "no turning at all"
 
 
@@ -78,7 +78,7 @@ def report(root=Path(__file__).resolve().parents[2]):
     dials, speed = presets(root), authority_speed(root)
     return dict(about="What the console promises against what the stick does. Read from code, not run in Unity.",
                 promised={n: "%s %g" % d for n, d in dials.items()},
-                allSmoothCandidate={r: {n: stick(c, d, speed, True) for n, d in ALL_SMOOTH.items()} for r, c in RIGS.items()},
+                smoothNormCandidate={r: {n: stick(c, d, speed, True) for n, d in SMOOTH_NORM.items()} for r, c in RIGS.items()},
                 dialsNothingReads=unread_dials(root), ziplineCapReappliedOnArrival=reapplied_on_arrival(root),
                 savedBootRigTurnComponents=saved_rig(root),
                 happens={r: {n: stick(c, d, speed) for n, d in dials.items()} for r, c in RIGS.items()})

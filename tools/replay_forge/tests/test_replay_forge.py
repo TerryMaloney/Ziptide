@@ -251,9 +251,9 @@ class Comfort(unittest.TestCase):
                          comfort.unread_dials(self.root))
         self.assertFalse(comfort.reapplied_on_arrival(self.root))
 
-    def test_all_smooth_presets_work_on_every_rig_and_remove_the_trap(self):
-        for rig in comfort.report(self.root)["allSmoothCandidate"].values():
-            self.assertEqual({"Cozy": "smooth 60", "Standard": "smooth 75", "Bold": "smooth 120"}, rig)
+    def test_smooth_norm_with_opt_in_snap_works_on_every_rig(self):
+        for rig in comfort.report(self.root)["smoothNormCandidate"].values():
+            self.assertEqual({"Cozy": "snap 45", "Standard": "smooth 75", "Bold": "smooth 120"}, rig)
 
     def test_saved_rig_and_source_are_as_modelled(self):
         self.assertEqual(dict(smooth=2, snap=1), comfort.saved_rig(self.root))
