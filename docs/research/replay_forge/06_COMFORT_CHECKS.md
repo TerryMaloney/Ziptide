@@ -26,6 +26,18 @@ its own would leave Cozy and Standard with **no stick turning at all**, because 
 **Candidate:** the 0.1 s check keeps guarding unready input, but serves the chosen preset. In the model all three presets then do what
 they say. It touches input, so it is GPT's to make, with Terry's yes and a headset check.
 
+### The other settings on the console
+
+| Setting | Does the preset reach it? |
+|---|---|
+| Vignette, slide | yes |
+| Zipline top speed (Cozy 5.5 m/s) | only on ziplines in the scene where the preset is picked. The console is on the ship, so the city zipline keeps its default of 8 m/s |
+| Flight roll off, slower flight turning, lower flight boost (Cozy) | **no.** Nothing in the game reads these |
+| Seated mode (+0.35 m), planned in the same document | not built |
+
+For the zipline, the method that would fix it exists (`ComfortConsoleRuntime.ApplyCurrentToScene`), but nothing calls it.
+So Cozy today means a stronger vignette and no slide boost. A player who gets sick easily is promised more than that.
+
 ## 2. The lit walk home goes through acid that flashes the whole view
 
 `Acid_CanalRow` covers 16.8 m of the bridge from the relay back to Dispatch. That is the last lit leg of the job route, and the only

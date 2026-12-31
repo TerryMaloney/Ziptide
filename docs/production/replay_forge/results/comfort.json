@@ -1,5 +1,11 @@
 {
  "about": "What the console promises against what the stick does. Read from code, not run in Unity.",
+ "dialsNothingReads": [
+  "flightRollEnabled",
+  "flightYawRepeatSeconds",
+  "useShippedFlightBoost",
+  "flightBoostCeiling"
+ ],
  "happens": {
   "one_smooth_as_the_build_contract_asks": {
    "Bold": "smooth 75",
@@ -30,5 +36,6 @@
  "savedBootRigTurnComponents": {
   "smooth": 2,
   "snap": 1
- }
+ },
+ "ziplineCapReappliedOnArrival": false
 }

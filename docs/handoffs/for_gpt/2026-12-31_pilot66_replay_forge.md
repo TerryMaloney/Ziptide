@@ -61,6 +61,7 @@ Read `docs/research/replay_forge/06_COMFORT_CHECKS.md`. Look only; changes need 
 1. **Turning.** Pick Standard at the console, then push the turn stick. Expected if the reading is right: smooth turning, and the log
    says `TURN_MODE ... snapEnabled=false`. The console sets snap 30°.
 2. **Do not remove the spare smooth-turn component on its own.** On paper that leaves Cozy and Standard with no stick turning.
+   Also pick Cozy on the ship and time the city zipline. Expected: up to 8 m/s, not Cozy's 5.5.
 3. **Acid.** Walk the lit bridge from the relay to Dispatch. Count the `PLAYER_STUN` lines: about 40 are expected.
    Do not repeat this if flashing lights affect you.
 4. **Boot setup.** In `ScenePatcherBoot.cs:49`, log the whole exception instead of its message, to find the line that fails.

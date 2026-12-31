@@ -246,6 +246,11 @@ class Comfort(unittest.TestCase):
         one = comfort.report(self.root)["happens"]["one_smooth_as_the_build_contract_asks"]
         self.assertEqual("no turning at all", one["Standard"])
 
+    def test_other_dials_that_do_not_arrive(self):
+        self.assertEqual(["flightRollEnabled", "flightYawRepeatSeconds", "useShippedFlightBoost", "flightBoostCeiling"],
+                         comfort.unread_dials(self.root))
+        self.assertFalse(comfort.reapplied_on_arrival(self.root))
+
     def test_the_candidate_keeps_every_promise(self):
         doc = comfort.report(self.root)
         self.assertEqual(doc["promised"], doc["happensIfAuthorityServesThePreset"])

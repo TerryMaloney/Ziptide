@@ -54,11 +54,28 @@ def saved_rig(root):
                 snap=pre.count("m_TurnAmount:") + len(re.findall(r"^  m_TurnAmount:", boot, re.M)))
 
 
+def unread_dials(root):
+    """Dials in the preset table that no other game script ever reads, so choosing a preset cannot change them."""
+    base = root / BASE
+    table = (base / "Core/Runtime/ComfortSettings.cs").read_text(encoding="utf-8")
+    dials = re.findall(r"public readonly \w+ (\w+);", table)
+    code = [f.read_text(encoding="utf-8", errors="ignore") for f in base.rglob("*.cs")
+            if "/Tests/" not in f.as_posix() and f.name != "ComfortSettings.cs"]
+    return [d for d in dials if not any(re.search(r"\.%s\b" % d, c) for c in code)]
+
+
+def reapplied_on_arrival(root):
+    """Does anything call ApplyCurrentToScene, the method that would give a new scene's ziplines the preset cap?"""
+    return any(re.search(r"(?<!void )ApplyCurrentToScene\(\)", f.read_text(encoding="utf-8", errors="ignore"))
+               for f in (root / BASE).rglob("*.cs") if "/Tests/" not in f.as_posix())
+
+
 def report(root=Path(__file__).resolve().parents[2]):
     dials, speed = presets(root), authority_speed(root)
     return dict(about="What the console promises against what the stick does. Read from code, not run in Unity.",
                 promised={n: "%s %g" % d for n, d in dials.items()},
                 happensIfAuthorityServesThePreset={n: stick(RIGS["saved_boot_rig"], d, speed, True) for n, d in dials.items()},
+                dialsNothingReads=unread_dials(root), ziplineCapReappliedOnArrival=reapplied_on_arrival(root),
                 savedBootRigTurnComponents=saved_rig(root),
                 happens={r: {n: stick(c, d, speed) for n, d in dials.items()} for r, c in RIGS.items()})
 

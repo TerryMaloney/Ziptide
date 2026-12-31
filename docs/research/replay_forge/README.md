@@ -65,6 +65,7 @@ and also frees saves that are already stuck. See [05 First hour order](05_FIRST_
 ## Found while checking the walk home: comfort
 
 - The console's turning choice does nothing: all three presets give the same smooth turning, although the default promises snap turning.
+  Cozy's flight limits are never read, and its zipline limit does not reach the city.
 - The lit walk home crosses acid that flashes the whole view about 40 times.
 - The boot scene's setup step fails quietly in CI.
 
