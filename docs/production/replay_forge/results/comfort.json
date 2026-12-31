@@ -1,5 +1,22 @@
 {
  "about": "What the console promises against what the stick does. Read from code, not run in Unity.",
+ "allSmoothCandidate": {
+  "one_smooth_as_the_build_contract_asks": {
+   "Bold": "smooth 120",
+   "Cozy": "smooth 60",
+   "Standard": "smooth 75"
+  },
+  "saved_boot_rig": {
+   "Bold": "smooth 120",
+   "Cozy": "smooth 60",
+   "Standard": "smooth 75"
+  },
+  "saved_boot_rig_other_order": {
+   "Bold": "smooth 120",
+   "Cozy": "smooth 60",
+   "Standard": "smooth 75"
+  }
+ },
  "dialsNothingReads": [
   "flightRollEnabled",
   "flightYawRepeatSeconds",
@@ -22,11 +39,6 @@
    "Cozy": "smooth 75",
    "Standard": "smooth 75"
   }
- },
- "happensIfAuthorityServesThePreset": {
-  "Bold": "smooth 120",
-  "Cozy": "snap 45",
-  "Standard": "snap 30"
  },
  "promised": {
   "Bold": "smooth 120",

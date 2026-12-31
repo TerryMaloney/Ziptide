@@ -56,11 +56,14 @@ Read `docs/research/replay_forge/05_FIRST_HOUR_ORDER.md`. PR 119 is yours and al
 
 ## 1d. Comfort checks (added later on 2026-12-31)
 
-Read `docs/research/replay_forge/06_COMFORT_CHECKS.md`. Look only; changes need Terry's yes.
+Read `docs/research/replay_forge/06_COMFORT_CHECKS.md`. Look only, except where Terry has decided.
 
 1. **Turning.** Pick Standard at the console, then push the turn stick. Expected if the reading is right: smooth turning, and the log
    says `TURN_MODE ... snapEnabled=false`. The console sets snap 30°.
-2. **Do not remove the spare smooth-turn component on its own.** On paper that leaves Cozy and Standard with no stick turning.
+   **Terry decided on 2026-12-31: no snap turning.** Do not turn it on. Candidate: three smooth presets at 60, 75 and 120, with the
+   0.1 s check taking its speed from the preset. `ComfortSettingsTests` and `COMFORT_AND_ACCESSIBILITY.md` change with it.
+2. **Do not remove the spare smooth-turn component on its own.** Until the presets are all smooth, that would leave Cozy and Standard
+   with no stick turning, on paper.
    Also pick Cozy on the ship and time the city zipline. Expected: up to 8 m/s, not Cozy's 5.5.
 3. **Acid.** Walk the lit bridge from the relay to Dispatch. Count the `PLAYER_STUN` lines: about 40 are expected.
    Do not repeat this if flashing lights affect you.

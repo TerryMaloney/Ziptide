@@ -23,8 +23,15 @@ Numbers: `docs/production/replay_forge/results/comfort.json` and the `acid` part
 its own would leave Cozy and Standard with **no stick turning at all**, because the preset switches the last smooth one off while the
 0.1 s check keeps snap off.
 
-**Candidate:** the 0.1 s check keeps guarding unready input, but serves the chosen preset. In the model all three presets then do what
-they say. It touches input, so it is GPT's to make, with Terry's yes and a headset check.
+**Decision (Terry, 2026-12-31): no snap turning.** Smooth turning stays. The presets and the document should change to match.
+
+**Candidate:** make all three presets smooth and differ in speed: Cozy 60, Standard 75 (today's speed), Bold 120° a second.
+The 0.1 s check keeps snap off and keeps guarding unready input, but takes its speed from the preset. In the model this works on every
+version of the rig, and it removes the trap above, because no preset switches smooth turning off any more.
+Cozy's 60 is a starting guess for a headset check. Vignette strength still differs by preset.
+
+**What this costs:** `COMFORT_AND_ACCESSIBILITY.md:87` uses snap turning to argue for a "Moderate" store rating. That argument needs rewriting,
+and the rating may change. Some players feel sick with smooth turning, so Cozy's slower speed and full vignette matter more.
 
 ### The other settings on the console
 

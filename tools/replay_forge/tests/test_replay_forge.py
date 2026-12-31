@@ -251,9 +251,9 @@ class Comfort(unittest.TestCase):
                          comfort.unread_dials(self.root))
         self.assertFalse(comfort.reapplied_on_arrival(self.root))
 
-    def test_the_candidate_keeps_every_promise(self):
-        doc = comfort.report(self.root)
-        self.assertEqual(doc["promised"], doc["happensIfAuthorityServesThePreset"])
+    def test_all_smooth_presets_work_on_every_rig_and_remove_the_trap(self):
+        for rig in comfort.report(self.root)["allSmoothCandidate"].values():
+            self.assertEqual({"Cozy": "smooth 60", "Standard": "smooth 75", "Bold": "smooth 120"}, rig)
 
     def test_saved_rig_and_source_are_as_modelled(self):
         self.assertEqual(dict(smooth=2, snap=1), comfort.saved_rig(self.root))
