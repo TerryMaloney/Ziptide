@@ -1,0 +1,1332 @@
+{
+ "code": {
+  "classes": 451,
+  "components": 203,
+  "methodsNeverCalled": {
+   "ArenaMatchConfig": [
+    "Reset"
+   ],
+   "AudioMixCore": [
+    "DuckMultiplier"
+   ],
+   "AudioMixSettings": [
+    "Get",
+    "Publish",
+    "ResetToDefaults",
+    "Set"
+   ],
+   "AugmentLoadout": [
+    "Has"
+   ],
+   "BeltFloorRuntime": [
+    "AuthorSource",
+    "PlaceBeltFromHand"
+   ],
+   "BeltLattice": [
+    "HandPlaceItem",
+    "OccupantAt",
+    "PlacePort"
+   ],
+   "BuildMineResult": [
+    "Fail"
+   ],
+   "CanalStalkerBehavior": [
+    "ResetRideHistory"
+   ],
+   "CanalStalkerCore": [
+    "Contacts"
+   ],
+   "ComfortConsoleRuntime": [
+    "ApplyCurrentToScene"
+   ],
+   "CosmeticLocker": [
+    "IsLockerFlag"
+   ],
+   "CraneHookCore": [
+    "IsCalm",
+    "PeakSpeed"
+   ],
+   "DifficultyScale": [
+    "DamageMult",
+    "ScaledDamage"
+   ],
+   "EcologyCore": [
+    "CapToBudget",
+    "PacksFor"
+   ],
+   "FirstHourProgressCore": [
+    "IsBeatComplete"
+   ],
+   "ForgePalettes": [
+    "IsAllowed",
+    "IsAmber",
+    "IsCoolWhite",
+    "IsGold",
+    "IsNearBlack",
+    "IsTeal",
+    "Max3",
+    "Min3"
+   ],
+   "GamePool": [
+    "LogStats",
+    "Prewarm"
+   ],
+   "GardenService": [
+    "CrossPlots"
+   ],
+   "HarvestResult": [
+    "Fail"
+   ],
+   "HolsterAssignmentCore": [
+    "PreferredSocket"
+   ],
+   "HolsterPoseCore": [
+    "Resolve"
+   ],
+   "IPvpTransport": [
+    "SendFire",
+    "SendHit",
+    "SendScore",
+    "SendWall"
+   ],
+   "LocatorState": [
+    "AfterglowRemaining",
+    "ForTier",
+    "InAfterglow"
+   ],
+   "MatchStatsCore": [
+    "Downs"
+   ],
+   "MeleeGripCore": [
+    "BladeDirectionInHandSpace",
+    "IsUsefulBladeRake"
+   ],
+   "PhotoAlbum": [
+    "RemoveAt"
+   ],
+   "PlantGenetics": [
+    "Cross",
+    "Inherit",
+    "RollWild"
+   ],
+   "PlayerProfile": [
+    "ClearFlag"
+   ],
+   "PortholeStarfieldCore": [
+    "CountBright"
+   ],
+   "PvpMatch": [
+    "TeamOf"
+   ],
+   "PvpRoundLogic": [
+    "ResolveDeath"
+   ],
+   "ReactiveProp": [
+    "ResetReactionState"
+   ],
+   "ReactivePropState": [
+    "CanReact",
+    "TryReact"
+   ],
+   "RecoveryBuildProfile": [
+    "ResolveKind"
+   ],
+   "RecoveryExposureProfiles": [
+    "Diagnostic",
+    "IsApprovedDiagnostic"
+   ],
+   "RecoveryRuntimeGate": [
+    "SetActiveProfile"
+   ],
+   "RepairStageSignals": [
+    "ContainsDesignatedMachine",
+    "TryPublishDesignatedMachineScan"
+   ],
+   "ResourceLedger": [
+    "Explain",
+    "SumFor"
+   ],
+   "ShipArmouryCore": [
+    "SlotLocalX"
+   ],
+   "ShipArmouryRuntime": [
+    "Configure",
+    "CountReachable",
+    "Update"
+   ],
+   "ShipDeckCore": [
+    "IsInsideRails"
+   ],
+   "SuitAvatar": [
+    "BindLocal",
+    "SetTrackedPose",
+    "Snap"
+   ],
+   "VfxLibrary": [
+    "All"
+   ],
+   "WeaponCharge": [
+    "RechargeProgress"
+   ],
+   "WeaponOwnership": [
+    "Owns"
+   ],
+   "WorldDebrisBudget": [
+    "ClearAll"
+   ],
+   "WorldLabelFacing": [
+    "IsReadableFrom"
+   ],
+   "ZiplineRuntime": [
+    "IsDesignatedArrival"
+   ]
+  },
+  "neverCreated": [
+   "DevMenu",
+   "InventoryPersistence",
+   "JobCollectible",
+   "ShipArmouryRuntime"
+  ],
+  "neverUsed": [
+   "BalanceConfig",
+   "BiomeDefinition",
+   "CelestialBodyDef",
+   "CreatureBehaviorReadabilityCatalog",
+   "CreatureBehaviorReadabilityProfile",
+   "CreatureBehaviorStateEvidence",
+   "DefinitionRegistry",
+   "DeliverToSocketStepDefinition",
+   "Entry",
+   "FirstHourBeatDefinition",
+   "FirstHourContractReference",
+   "ForgeStaleness",
+   "GridReachability",
+   "HarvestService",
+   "InputMutationSettleCore",
+   "InputMutationSettleStep",
+   "MachineDefinition",
+   "MachineNodeState",
+   "MiningService",
+   "ProductionGraph",
+   "RecipeService",
+   "ResourceNode",
+   "ResourceNodeDefinition",
+   "SharedChargePool",
+   "ShipDefinition",
+   "ShipSlotDef",
+   "ShootTargetsCountStepDefinition",
+   "WorldImprovementModuleSpec",
+   "WorldImprovementSceneExemption"
+  ]
+ },
+ "content": {
+  "helm": {
+   "ToxicCity": {
+    "dropped": [
+     "starter_world",
+     "test_room",
+     "the_hum",
+     "tidal_array",
+     "w000_drift_in"
+    ],
+    "shown": [
+     "broadcast_tomb",
+     "chitinwall",
+     "d0_city",
+     "dry_cistern",
+     "glass_shelf",
+     "maras_last_jump",
+     "mirror_flats",
+     "oxidized_canopy",
+     "pvp_arena01",
+     "sable_station",
+     "sandbox",
+     "sealed_archive"
+    ]
+   },
+   "W000_DriftIn": {
+    "dropped": [
+     "starter_world",
+     "test_room",
+     "the_hum",
+     "tidal_array",
+     "toxic_city"
+    ],
+    "shown": [
+     "broadcast_tomb",
+     "chitinwall",
+     "d0_city",
+     "dry_cistern",
+     "glass_shelf",
+     "maras_last_jump",
+     "mirror_flats",
+     "oxidized_canopy",
+     "pvp_arena01",
+     "sable_station",
+     "sandbox",
+     "sealed_archive"
+    ]
+   },
+   "W002_DryCistern": {
+    "dropped": [
+     "test_room",
+     "the_hum",
+     "tidal_array",
+     "toxic_city",
+     "w000_drift_in"
+    ],
+    "shown": [
+     "broadcast_tomb",
+     "chitinwall",
+     "d0_city",
+     "glass_shelf",
+     "maras_last_jump",
+     "mirror_flats",
+     "oxidized_canopy",
+     "pvp_arena01",
+     "sable_station",
+     "sandbox",
+     "sealed_archive",
+     "starter_world"
+    ]
+   },
+   "W003_GlassShelf": {
+    "dropped": [
+     "test_room",
+     "the_hum",
+     "tidal_array",
+     "toxic_city",
+     "w000_drift_in"
+    ],
+    "shown": [
+     "broadcast_tomb",
+     "chitinwall",
+     "d0_city",
+     "dry_cistern",
+     "maras_last_jump",
+     "mirror_flats",
+     "oxidized_canopy",
+     "pvp_arena01",
+     "sable_station",
+     "sandbox",
+     "sealed_archive",
+     "starter_world"
+    ]
+   },
+   "W004_BroadcastTomb": {
+    "dropped": [
+     "test_room",
+     "the_hum",
+     "tidal_array",
+     "toxic_city",
+     "w000_drift_in"
+    ],
+    "shown": [
+     "chitinwall",
+     "d0_city",
+     "dry_cistern",
+     "glass_shelf",
+     "maras_last_jump",
+     "mirror_flats",
+     "oxidized_canopy",
+     "pvp_arena01",
+     "sable_station",
+     "sandbox",
+     "sealed_archive",
+     "starter_world"
+    ]
+   }
+  },
+  "items": {
+   "artifact_half_a": {
+    "code": [
+     "ArtifactJoinRuntime.cs",
+     "SpaceSalvageItemRuntime.cs"
+    ],
+    "packs": [],
+    "scenes": []
+   },
+   "artifact_half_b": {
+    "code": [
+     "ArtifactJoinRuntime.cs"
+    ],
+    "packs": [
+     "ToxicCity_WorldPack"
+    ],
+    "scenes": []
+   },
+   "artifact_key": {
+    "code": [
+     "ArtifactJoinRuntime.cs"
+    ],
+    "packs": [],
+    "scenes": []
+   },
+   "breaker_blade": {
+    "code": [],
+    "packs": [],
+    "scenes": [
+     "W000_DriftIn",
+     "W002_DryCistern",
+     "W005_OxidizedCanopy",
+     "W009_Chitinwall"
+    ]
+   },
+   "gravity_gun": {
+    "code": [
+     "QuartersRoom.cs",
+     "ShipBoardingStation.cs",
+     "WeaponPadRuntime.cs"
+    ],
+    "packs": [],
+    "scenes": [
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void"
+    ]
+   },
+   "pistol": {
+    "code": [],
+    "packs": [],
+    "scenes": [
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void"
+    ]
+   },
+   "prism_beam": {
+    "code": [],
+    "packs": [],
+    "scenes": [
+     "Arena_MirrorFlats",
+     "Arena_Void"
+    ]
+   },
+   "relay_cell": {
+    "code": [],
+    "packs": [
+     "ToxicCity_WorldPack"
+    ],
+    "scenes": []
+   },
+   "sonic_thumper": {
+    "code": [],
+    "packs": [],
+    "scenes": [
+     "Arena_Chitinwall"
+    ]
+   },
+   "static_net": {
+    "code": [],
+    "packs": [],
+    "scenes": [
+     "Arena_Cistern",
+     "Arena_Tidal"
+    ]
+   },
+   "taser_dart_gun": {
+    "code": [
+     "QuartersRoom.cs",
+     "ShipBoardingStation.cs",
+     "WeaponPadRuntime.cs"
+    ],
+    "packs": [],
+    "scenes": [
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void"
+    ]
+   },
+   "tide_pike": {
+    "code": [],
+    "packs": [],
+    "scenes": []
+   },
+   "waker_log_flats": {
+    "code": [],
+    "packs": [
+     "ToxicCity_WorldPack"
+    ],
+    "scenes": []
+   }
+  },
+  "jobs": [
+   {
+    "step": 1,
+    "text": "Report to the Dockmaster at Dispatch",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "ToxicCity"
+   },
+   {
+    "step": 2,
+    "text": "Clear the feral maintenance drones",
+    "waitsFor": "DisableDronesCount",
+    "walkOnly": false,
+    "world": "ToxicCity"
+   },
+   {
+    "step": 3,
+    "text": "Find the downed signal relay",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "ToxicCity"
+   },
+   {
+    "step": 4,
+    "text": "Seat the relay cell and bring the signal back online",
+    "waitsFor": "RepairMachineCount",
+    "walkOnly": false,
+    "world": "ToxicCity"
+   },
+   {
+    "step": 5,
+    "text": "Return to your berth at the shipyard",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "ToxicCity"
+   },
+   {
+    "step": 1,
+    "text": "Go to helm",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W000_DriftIn"
+   },
+   {
+    "step": 2,
+    "text": "Collect 1 guild manifest",
+    "waitsFor": "CollectItemIdCount",
+    "walkOnly": false,
+    "world": "W000_DriftIn"
+   },
+   {
+    "step": 3,
+    "text": "Repair the gate coupler",
+    "waitsFor": "RepairMachineCount",
+    "walkOnly": false,
+    "world": "W000_DriftIn"
+   },
+   {
+    "step": 1,
+    "text": "Reach the gallery camp",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W002_DryCistern"
+   },
+   {
+    "step": 2,
+    "text": "Disable 3 drones",
+    "waitsFor": "DisableDronesCount",
+    "walkOnly": false,
+    "world": "W002_DryCistern"
+   },
+   {
+    "step": 3,
+    "text": "Collect 3 mineral sample",
+    "waitsFor": "CollectItemIdCount",
+    "walkOnly": false,
+    "world": "W002_DryCistern"
+   },
+   {
+    "step": 4,
+    "text": "Reach the pump works",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W002_DryCistern"
+   },
+   {
+    "step": 5,
+    "text": "Repair the cistern pump",
+    "waitsFor": "RepairMachineCount",
+    "walkOnly": false,
+    "world": "W002_DryCistern"
+   },
+   {
+    "step": 6,
+    "text": "Reach the old basin heart",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W002_DryCistern"
+   },
+   {
+    "step": 1,
+    "text": "Reach the mesa base camp",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W003_GlassShelf"
+   },
+   {
+    "step": 2,
+    "text": "Raise baffle relay one",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W003_GlassShelf"
+   },
+   {
+    "step": 3,
+    "text": "Raise baffle relay two",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W003_GlassShelf"
+   },
+   {
+    "step": 4,
+    "text": "Reach the shelf's edge shrine",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W003_GlassShelf"
+   },
+   {
+    "step": 1,
+    "text": "Trace the dead junction",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W004_BroadcastTomb"
+   },
+   {
+    "step": 2,
+    "text": "Follow the spine underground",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W004_BroadcastTomb"
+   },
+   {
+    "step": 3,
+    "text": "Reach the broadcast core",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W004_BroadcastTomb"
+   },
+   {
+    "step": 4,
+    "text": "Collect 1 transmission fragment",
+    "waitsFor": "CollectItemIdCount",
+    "walkOnly": false,
+    "world": "W004_BroadcastTomb"
+   },
+   {
+    "step": 1,
+    "text": "Reach the canopy grove",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W005_OxidizedCanopy"
+   },
+   {
+    "step": 2,
+    "text": "Disable 4 drones",
+    "waitsFor": "DisableDronesCount",
+    "walkOnly": false,
+    "world": "W005_OxidizedCanopy"
+   },
+   {
+    "step": 3,
+    "text": "Restart the spore scrubber",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W005_OxidizedCanopy"
+   },
+   {
+    "step": 4,
+    "text": "Reach the overgrown gate",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W005_OxidizedCanopy"
+   },
+   {
+    "step": 1,
+    "text": "Align prism tower one",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W006_MirrorFlats"
+   },
+   {
+    "step": 2,
+    "text": "Align prism tower two",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W006_MirrorFlats"
+   },
+   {
+    "step": 3,
+    "text": "Find the buried reflector",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W006_MirrorFlats"
+   },
+   {
+    "step": 4,
+    "text": "Reach the beam collector",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W006_MirrorFlats"
+   },
+   {
+    "step": 1,
+    "text": "Reach the crash perimeter",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W007_SableStation"
+   },
+   {
+    "step": 2,
+    "text": "Repair the fuel rig",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W007_SableStation"
+   },
+   {
+    "step": 3,
+    "text": "Reach the observation deck",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W007_SableStation"
+   },
+   {
+    "step": 1,
+    "text": "Find the vault door",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W008_SealedArchive"
+   },
+   {
+    "step": 2,
+    "text": "Restart the power core",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W008_SealedArchive"
+   },
+   {
+    "step": 3,
+    "text": "Enter the reader hall",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W008_SealedArchive"
+   },
+   {
+    "step": 1,
+    "text": "Reach the wall gate camp",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W009_Chitinwall"
+   },
+   {
+    "step": 2,
+    "text": "Disable 6 drones",
+    "waitsFor": "DisableDronesCount",
+    "walkOnly": false,
+    "world": "W009_Chitinwall"
+   },
+   {
+    "step": 3,
+    "text": "Clear the second nest",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W009_Chitinwall"
+   },
+   {
+    "step": 4,
+    "text": "Raise the pylon array",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W009_Chitinwall"
+   },
+   {
+    "step": 1,
+    "text": "Reach the shore camp",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W010_TidalArray"
+   },
+   {
+    "step": 2,
+    "text": "Restart turbine one",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W010_TidalArray"
+   },
+   {
+    "step": 3,
+    "text": "Restart turbine two",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W010_TidalArray"
+   },
+   {
+    "step": 4,
+    "text": "Reach the salt works",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W010_TidalArray"
+   },
+   {
+    "step": 1,
+    "text": "Enter the tunnel mouth",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W011_TheHum"
+   },
+   {
+    "step": 2,
+    "text": "Tune resonator bank one",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W011_TheHum"
+   },
+   {
+    "step": 3,
+    "text": "Tune resonator bank two",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W011_TheHum"
+   },
+   {
+    "step": 4,
+    "text": "Reach the miners' camp",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W011_TheHum"
+   },
+   {
+    "step": 1,
+    "text": "Reach the launch gantry",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W012_MarasLastJump"
+   },
+   {
+    "step": 2,
+    "text": "Stabilize gate core one",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W012_MarasLastJump"
+   },
+   {
+    "step": 3,
+    "text": "Stabilize gate core two",
+    "waitsFor": "GoToMarker",
+    "walkOnly": true,
+    "world": "W012_MarasLastJump"
+   },
+   {
+    "step": 4,
+    "text": "Reach Mara's launch point",
+    "waitsFor": "GoToMarker",
+    "walkOnly": false,
+    "world": "W012_MarasLastJump"
+   }
+  ],
+  "lines": {
+   "byTrigger": {
+    "FlagSet": 34,
+    "FollowUp": 4,
+    "GateDeparture": 11,
+    "WorldEnter": 22
+   },
+   "count": 71,
+   "flagsReached": [
+    "C1_W001_ARRIVED",
+    "C1_W001_JOB_COMPLETE",
+    "C1_W001_RILL_BOOT",
+    "C1_W004_RILL_ASKED_CARGO",
+    "C1_WAKE_GUILD_INTRO",
+    "C2_ARCHITECTS_NAMED",
+    "C2_W005_JOB_COMPLETE",
+    "C2_W009_RILL_MISIDENTIFIED",
+    "C4_SABLE_INTRO",
+    "FIRST_TRAVEL",
+    "FRAGMENT_T1_FOUND",
+    "SIGNAL_THRESHOLD_1",
+    "TUTORIAL_COMPLETE",
+    "W001_COMPLETE",
+    "W002_COMPLETE",
+    "W003_COMPLETE",
+    "W004_COMPLETE",
+    "W005_COMPLETE",
+    "W006_COMPLETE",
+    "W007_COMPLETE",
+    "W008_COMPLETE",
+    "W009_COMPLETE",
+    "toxiccity_complete"
+   ],
+   "neverSetOff": [
+    {
+     "chapter": 3,
+     "id": "beat04_shard",
+     "needs": "C3_W013_MEMORY_SHARD"
+    },
+    {
+     "chapter": 3,
+     "id": "beat05_refusal",
+     "needs": "C3_W019_RILL_REFUSED"
+    },
+    {
+     "chapter": 4,
+     "id": "beat06_color",
+     "needs": "C4_W024_COLOR_NAMED"
+    },
+    {
+     "chapter": 4,
+     "id": "beat07_unprompted",
+     "needs": "C4_W028_NO_JOB"
+    },
+    {
+     "chapter": 5,
+     "id": "beat08_staredown",
+     "needs": "C5_W037_WARDEN_STANDOFF"
+    },
+    {
+     "chapter": 6,
+     "id": "beat09_pattern",
+     "needs": "C6_W039_PATTERN_WARNING"
+    },
+    {
+     "chapter": 6,
+     "id": "beat10_name",
+     "needs": "C6_W051_RILL_NAMED"
+    },
+    {
+     "chapter": 8,
+     "id": "beat11_revelation",
+     "needs": "C8_W062_REVELATION"
+    },
+    {
+     "chapter": 12,
+     "id": "beat12_endA",
+     "needs": "C12_W063_ENDING_A"
+    },
+    {
+     "chapter": 12,
+     "id": "beat12_endB",
+     "needs": "C12_W063_ENDING_B"
+    },
+    {
+     "chapter": 12,
+     "id": "beat12_endC",
+     "needs": "C12_W063_ENDING_C"
+    },
+    {
+     "chapter": 12,
+     "id": "beat12_endD",
+     "needs": "C12_W063_ENDING_D"
+    },
+    {
+     "chapter": 3,
+     "id": "cal_react_shard",
+     "needs": "C3_W013_MEMORY_SHARD"
+    },
+    {
+     "chapter": 3,
+     "id": "cal_react_refusal",
+     "needs": "C3_W019_RILL_REFUSED"
+    },
+    {
+     "chapter": 4,
+     "id": "cal_react_color",
+     "needs": "C4_W024_COLOR_NAMED"
+    },
+    {
+     "chapter": 5,
+     "id": "cal_react_standoff",
+     "needs": "C5_W037_WARDEN_STANDOFF"
+    },
+    {
+     "chapter": 6,
+     "id": "cal_react_pattern",
+     "needs": "C6_W039_PATTERN_WARNING"
+    },
+    {
+     "chapter": 6,
+     "id": "cal_react_named",
+     "needs": "C6_W051_RILL_NAMED"
+    },
+    {
+     "chapter": null,
+     "id": "cal_react_confess",
+     "needs": "W053_COMPLETE"
+    },
+    {
+     "chapter": 8,
+     "id": "cal_react_revelation",
+     "needs": "C8_W062_REVELATION"
+    },
+    {
+     "chapter": 12,
+     "id": "cal_react_branch",
+     "needs": "C12_W063_BRANCH"
+    },
+    {
+     "chapter": 12,
+     "id": "cal_end_a",
+     "needs": "C12_W063_ENDING_A"
+    },
+    {
+     "chapter": 12,
+     "id": "cal_end_b",
+     "needs": "C12_W063_ENDING_B"
+    },
+    {
+     "chapter": 12,
+     "id": "cal_end_c",
+     "needs": "C12_W063_ENDING_C"
+    },
+    {
+     "chapter": 12,
+     "id": "cal_end_d",
+     "needs": "C12_W063_ENDING_D"
+    },
+    {
+     "chapter": 3,
+     "id": "followup_refused",
+     "needs": "C3_W019_RILL_REFUSED"
+    }
+   ],
+   "voiced": 0
+  },
+  "money": {
+   "earned": [
+    "carapace",
+    "credits",
+    "crystal",
+    "data_chip",
+    "fuel_cell",
+    "jump_core",
+    "memory_shard",
+    "mineral",
+    "prism",
+    "resonator",
+    "salt",
+    "scrap",
+    "spore"
+   ],
+   "sockets": {
+    "40 credits": 11
+   },
+   "spendCalls": {
+    "BuildSocketRuntime.cs": [
+     "\"credits\""
+    ],
+    "RecipeService.cs": [
+     "c.resourceId"
+    ]
+   }
+  },
+  "soundFiles": [
+   "Zerogravity_Bloom_Favorite_1.wav"
+  ],
+  "travel": {
+   "asBuilt": {
+    "missed": [
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void",
+     "StarterWorld",
+     "W010_TidalArray",
+     "W011_TheHum",
+     "W012_MarasLastJump"
+    ],
+    "reached": {
+     "D0_City": "helm from ToxicCity",
+     "MilestoneA_GrabCube": "door from PvP_Arena01",
+     "PvP_Arena01": "helm from ToxicCity",
+     "SandboxTestLab": "helm from ToxicCity",
+     "SpaceLane_Trial": "cast-off from W000_DriftIn",
+     "ToxicCity": "door from W000_DriftIn",
+     "W000_DriftIn": "start",
+     "W002_DryCistern": "helm from ToxicCity",
+     "W003_GlassShelf": "helm from ToxicCity",
+     "W004_BroadcastTomb": "helm from ToxicCity",
+     "W005_OxidizedCanopy": "helm from ToxicCity",
+     "W006_MirrorFlats": "helm from ToxicCity",
+     "W007_SableStation": "helm from ToxicCity",
+     "W008_SealedArchive": "helm from ToxicCity",
+     "W009_Chitinwall": "helm from ToxicCity"
+    }
+   },
+   "bothFixes": {
+    "missed": [
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void",
+     "PvP_Arena01",
+     "SandboxTestLab",
+     "StarterWorld"
+    ],
+    "reached": {
+     "D0_City": "door from MilestoneA_GrabCube",
+     "MilestoneA_GrabCube": "door from W002_DryCistern",
+     "SpaceLane_Trial": "cast-off from W000_DriftIn",
+     "ToxicCity": "door from W000_DriftIn",
+     "W000_DriftIn": "start",
+     "W002_DryCistern": "helm from ToxicCity",
+     "W003_GlassShelf": "helm from ToxicCity",
+     "W004_BroadcastTomb": "helm from ToxicCity",
+     "W005_OxidizedCanopy": "helm from ToxicCity",
+     "W006_MirrorFlats": "helm from ToxicCity",
+     "W007_SableStation": "helm from ToxicCity",
+     "W008_SealedArchive": "helm from ToxicCity",
+     "W009_Chitinwall": "helm from ToxicCity",
+     "W010_TidalArray": "helm from ToxicCity",
+     "W011_TheHum": "helm from ToxicCity",
+     "W012_MarasLastJump": "helm from ToxicCity"
+    }
+   },
+   "helmMoreRows": {
+    "missed": [
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void"
+    ],
+    "reached": {
+     "D0_City": "helm from ToxicCity",
+     "MilestoneA_GrabCube": "door from PvP_Arena01",
+     "PvP_Arena01": "helm from ToxicCity",
+     "SandboxTestLab": "helm from ToxicCity",
+     "SpaceLane_Trial": "helm from ToxicCity",
+     "StarterWorld": "helm from ToxicCity",
+     "ToxicCity": "door from W000_DriftIn",
+     "W000_DriftIn": "start",
+     "W002_DryCistern": "helm from ToxicCity",
+     "W003_GlassShelf": "helm from ToxicCity",
+     "W004_BroadcastTomb": "helm from ToxicCity",
+     "W005_OxidizedCanopy": "helm from ToxicCity",
+     "W006_MirrorFlats": "helm from ToxicCity",
+     "W007_SableStation": "helm from ToxicCity",
+     "W008_SealedArchive": "helm from ToxicCity",
+     "W009_Chitinwall": "helm from ToxicCity",
+     "W010_TidalArray": "helm from ToxicCity",
+     "W011_TheHum": "helm from ToxicCity",
+     "W012_MarasLastJump": "helm from ToxicCity"
+    }
+   },
+   "helmStoryWorldsOnly": {
+    "missed": [
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void",
+     "PvP_Arena01",
+     "SandboxTestLab",
+     "StarterWorld"
+    ],
+    "reached": {
+     "D0_City": "door from MilestoneA_GrabCube",
+     "MilestoneA_GrabCube": "door from W002_DryCistern",
+     "SpaceLane_Trial": "cast-off from W000_DriftIn",
+     "ToxicCity": "door from W000_DriftIn",
+     "W000_DriftIn": "start",
+     "W002_DryCistern": "helm from ToxicCity",
+     "W003_GlassShelf": "helm from ToxicCity",
+     "W004_BroadcastTomb": "helm from ToxicCity",
+     "W005_OxidizedCanopy": "helm from ToxicCity",
+     "W006_MirrorFlats": "helm from ToxicCity",
+     "W007_SableStation": "helm from ToxicCity",
+     "W008_SealedArchive": "helm from ToxicCity",
+     "W009_Chitinwall": "helm from ToxicCity",
+     "W010_TidalArray": "helm from ToxicCity",
+     "W011_TheHum": "helm from ToxicCity",
+     "W012_MarasLastJump": "helm from ToxicCity"
+    }
+   },
+   "withStrategyTable": {
+    "missed": [
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void",
+     "StarterWorld"
+    ],
+    "reached": {
+     "D0_City": "helm from ToxicCity",
+     "MilestoneA_GrabCube": "door from PvP_Arena01",
+     "PvP_Arena01": "helm from ToxicCity",
+     "SandboxTestLab": "helm from ToxicCity",
+     "SpaceLane_Trial": "cast-off from W000_DriftIn",
+     "ToxicCity": "door from W000_DriftIn",
+     "W000_DriftIn": "start",
+     "W002_DryCistern": "helm from ToxicCity",
+     "W003_GlassShelf": "helm from ToxicCity",
+     "W004_BroadcastTomb": "helm from ToxicCity",
+     "W005_OxidizedCanopy": "helm from ToxicCity",
+     "W006_MirrorFlats": "helm from ToxicCity",
+     "W007_SableStation": "helm from ToxicCity",
+     "W008_SealedArchive": "strategy table from SandboxTestLab",
+     "W009_Chitinwall": "strategy table from SandboxTestLab",
+     "W010_TidalArray": "strategy table from SandboxTestLab",
+     "W011_TheHum": "strategy table from SandboxTestLab",
+     "W012_MarasLastJump": "strategy table from SandboxTestLab"
+    }
+   }
+  },
+  "wayOut": {
+   "Arena_Chitinwall": {
+    "doors": [
+     "MilestoneA_GrabCube",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void"
+    ],
+    "ship": false
+   },
+   "Arena_Cistern": {
+    "doors": [
+     "MilestoneA_GrabCube",
+     "Arena_Chitinwall",
+     "Arena_MirrorFlats",
+     "Arena_Tidal",
+     "Arena_Void"
+    ],
+    "ship": false
+   },
+   "Arena_MirrorFlats": {
+    "doors": [
+     "MilestoneA_GrabCube",
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_Tidal",
+     "Arena_Void"
+    ],
+    "ship": false
+   },
+   "Arena_Tidal": {
+    "doors": [
+     "MilestoneA_GrabCube",
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Void"
+    ],
+    "ship": false
+   },
+   "Arena_Void": {
+    "doors": [
+     "MilestoneA_GrabCube",
+     "Arena_Chitinwall",
+     "Arena_Cistern",
+     "Arena_MirrorFlats",
+     "Arena_Tidal"
+    ],
+    "ship": false
+   },
+   "D0_City": {
+    "doors": [
+     "_Boot"
+    ],
+    "ship": false
+   },
+   "MilestoneA_GrabCube": {
+    "doors": [
+     "D0_City"
+    ],
+    "ship": false
+   },
+   "PvP_Arena01": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   },
+   "SandboxTestLab": {
+    "doors": [],
+    "ship": false
+   },
+   "StarterWorld": {
+    "doors": [],
+    "ship": false
+   },
+   "ToxicCity": {
+    "doors": [
+     "W000_DriftIn"
+    ],
+    "ship": true
+   },
+   "W000_DriftIn": {
+    "doors": [
+     "ToxicCity"
+    ],
+    "ship": true
+   },
+   "W002_DryCistern": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": true
+   },
+   "W003_GlassShelf": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": true
+   },
+   "W004_BroadcastTomb": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": true
+   },
+   "W005_OxidizedCanopy": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   },
+   "W006_MirrorFlats": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   },
+   "W007_SableStation": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   },
+   "W008_SealedArchive": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   },
+   "W009_Chitinwall": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   },
+   "W010_TidalArray": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   },
+   "W011_TheHum": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   },
+   "W012_MarasLastJump": {
+    "doors": [
+     "MilestoneA_GrabCube"
+    ],
+    "ship": false
+   }
+  }
+ }
+}
