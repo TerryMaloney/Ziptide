@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from replay_forge import layout, pull, route, saves, vault  # noqa: E402
+from replay_forge import layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 
 class Saves(unittest.TestCase):
@@ -190,6 +190,37 @@ class Layout(unittest.TestCase):
             e = c["evidence"]
             if "pr140InsideM" in e:
                 self.assertLessEqual(e["centrelineInsideM"], e["pr140InsideM"] + 0.02)
+
+
+class Walk(unittest.TestCase):
+    def test_grid_cannot_step_through_a_railing(self):
+        self.assertLess(walk.GRID * 2 ** .5, 2 * (0.04 + min(walk.RADII)))
+
+    def test_bridge_railings_cut_the_direct_walk_and_the_fix_restores_it(self):
+        short = walk.City(rails="stop_at_pads").walk(walk.DISPATCH, walk.RELAY, True)
+        self.assertLess(short, 60)
+        self.assertGreater(walk.City(radius=0.10).walk(walk.DISPATCH, walk.RELAY, False), short + 8)
+
+    def test_zipline_sums(self):
+        ride = walk.zipline()
+        self.assertEqual((-2.35, -1.2), (min(r["feetY"] for r in ride), ride[-1]["feetY"]))
+        self.assertEqual({0.0}, {r["feetY"] for r in walk.zipline(0.0, 2.2, 2.2)})
+
+    def test_older_bake_shows_the_walkway_solid_inside_the_relay_room(self):
+        got = {b["name"]: b for b in scene.boxes(r"RelayVault_Floor|ElevatedWalkway_.*")}
+        deck, floor = got["ElevatedWalkway_Plaza_CanalRow"], got["RelayVault_Floor"]
+        self.assertTrue(deck["solid"])
+        self.assertEqual((2.0, 3.0), (deck["minXYZ"][1], deck["maxXYZ"][1]))
+        self.assertLess(deck["minXYZ"][0], floor["maxXYZ"][0])
+        self.assertGreater(deck["maxXYZ"][2], floor["minXYZ"][2])
+
+
+class Vectors(unittest.TestCase):
+    def test_both_outcomes_are_covered(self):
+        doc = vectors.export()
+        self.assertEqual({True, False}, {s["hitT"] is None for s in doc["sweepSphereBox"]})
+        self.assertEqual({True, False}, {c["coneFresh"] is None for c in doc["choose"]})
+        self.assertTrue(any(c["ray"] != c["coneFresh"] for c in doc["choose"]))
 
 
 if __name__ == "__main__":

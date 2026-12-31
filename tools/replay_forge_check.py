@@ -6,7 +6,7 @@
   python3 tools/replay_forge_check.py verify            recompute a sample and compare with committed results
   python3 tools/replay_forge_check.py seed cone walls 7 show one pull trial, step by step
 
-Sections: saves pull route vault layout
+Sections: saves pull route vault layout walk vectors
 """
 import csv
 import io
@@ -16,10 +16,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from replay_forge import layout, pull, route, saves, vault  # noqa: E402
+from replay_forge import layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "docs/production/replay_forge/results"
-SECTIONS = ("saves", "pull", "route", "vault", "layout")
+SECTIONS = ("saves", "pull", "route", "vault", "layout", "walk", "vectors")
 
 
 def _put(name, text):
@@ -46,6 +46,13 @@ def run(sections):
             doc = layout.export()
             _put("layout_candidates.json", _json(doc))
             _put("LAYOUT_CANDIDATES.md", layout.markdown(doc))
+        elif s == "walk":
+            doc = walk.report()
+            doc["zipline"] = {"as_built": walk.zipline(), "level_line_no_sag_on_handle": walk.zipline(0.0, 2.2, 2.2)}
+            doc["olderBake"] = scene.boxes(r"RelayVault_(Floor|Wall_.*)|ElevatedWalkway_.*|Bridge_.*|Railing_[LR]|Marker_relay_node")
+            _put("walk.json", _json(doc))
+        elif s == "vectors":
+            _put("pull_vectors.json", _json(vectors.export()))
         elif s == "saves":
             _put("saves.json", _json(saves.report()))
         elif s == "pull":
@@ -65,6 +72,8 @@ def verify():
     bad = []
     if (OUT / "layout_candidates.json").read_text(encoding="utf-8") != _json(layout.export()):
         bad.append("layout_candidates.json differs (did the worldspec change?)")
+    if (OUT / "pull_vectors.json").read_text(encoding="utf-8") != _json(vectors.export()):
+        bad.append("pull_vectors.json differs")
     committed = json.loads((OUT / "vault.json").read_text(encoding="utf-8"))
     if committed["machine"] != vault.explore():
         bad.append("vault.json state machine differs")
