@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from replay_forge import comfort, first_hour, flats, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
+from replay_forge import comfort, first_hour, flats, hints, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 
 class Saves(unittest.TestCase):
@@ -330,6 +330,27 @@ class Flats(unittest.TestCase):
     def test_hover_is_still_in_the_source(self):
         text = (self.root / "Ziptide/Assets/Ziptide/Gameplay/Runtime/Jobs/JobDirector.cs").read_text(encoding="utf-8")
         self.assertIn("c.localPosition + Vector3.up * 0.9f", text)
+
+
+class Hints(unittest.TestCase):
+    root = Path(__file__).resolve().parents[3]
+
+    def test_every_hint_in_the_contract_has_a_line(self):
+        wanted = {b["rillLine"]["id"] for b in first_hour.json.loads(
+            (self.root / "docs/first_hour/first_hour_beats.json").read_text(encoding="utf-8"))["beats"] if b.get("rillLine")}
+        self.assertEqual(15, len(wanted))
+        self.assertEqual(set(), wanted - set(hints.lines(self.root)))
+
+    def test_keepsake_misses_the_bunk_and_the_name_alone_is_not_a_fix(self):
+        b = hints.bunk(self.root)
+        self.assertFalse(b["found"])
+        self.assertGreater(b["keepsakeToBunkM"], 5)
+        self.assertGreater(b["keepsakeHeightIfNameFixedM"], 2.2)
+
+    def test_scan_hint_plays_where_a_scan_cannot_reach(self):
+        c = hints.city(self.root)
+        self.assertGreater(c["kioskToRelayM"], c["scanRangeM"])
+        self.assertGreater(c["relayToTargetM"], c["scanRangeM"])
 
 
 if __name__ == "__main__":

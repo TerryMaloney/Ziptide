@@ -128,6 +128,13 @@ class Shipped(unittest.TestCase):
         for s in story:
             self.assertLessEqual(len(content.helm(ps, self.repo.enabled, s, rows=99, story_only=True)[0]), content.ROWS)
 
+    def test_line_count_matches_the_build_log(self):
+        d = content.lines(self.repo)   # the CI bake logs "RILL line library authored: 159 lines"
+        self.assertEqual((159, 0), (d["count"], d["voiced"]))
+        unset = {x["needs"] for x in d["neverSetOff"]}
+        self.assertTrue({"FIRST_DRONE_DOWN", "FIRST_ZIPTIDE_RIDDEN", "VEX_NOTICED"} <= unset)
+        self.assertNotIn("FIRST_HOLSTER", unset)
+
 
 if __name__ == "__main__":
     unittest.main()

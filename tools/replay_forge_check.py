@@ -6,7 +6,7 @@
   python3 tools/replay_forge_check.py verify            recompute a sample and compare with committed results
   python3 tools/replay_forge_check.py seed cone walls 7 show one pull trial, step by step
 
-Sections: saves pull route vault layout walk vectors first_hour flats comfort
+Sections: saves pull route vault layout walk vectors first_hour flats comfort hints
 """
 import csv
 import io
@@ -16,10 +16,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from replay_forge import comfort, first_hour, flats, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
+from replay_forge import comfort, first_hour, flats, hints, layout, pull, route, saves, scene, vault, vectors, walk  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "docs/production/replay_forge/results"
-SECTIONS = ("saves", "pull", "route", "vault", "layout", "walk", "vectors", "first_hour", "flats", "comfort")
+SECTIONS = ("saves", "pull", "route", "vault", "layout", "walk", "vectors", "first_hour", "flats", "comfort", "hints")
 
 
 def _put(name, text):
@@ -56,6 +56,8 @@ def run(sections):
             _put("pull_vectors.json", _json(vectors.export()))
         elif s == "first_hour":
             _put("first_hour.json", _json(first_hour.report(OUT.parents[3])))
+        elif s == "hints":
+            _put("hints.json", _json(hints.report(OUT.parents[3])))
         elif s == "flats":
             _put("flats.json", _json(flats.report(OUT.parents[3])))
         elif s == "comfort":
@@ -85,6 +87,8 @@ def verify():
         bad.append("first_hour.json differs (did the beat list change?)")
     if (OUT / "comfort.json").read_text(encoding="utf-8") != _json(comfort.report(OUT.parents[3])):
         bad.append("comfort.json differs (did the turn code or presets change?)")
+    if (OUT / "hints.json").read_text(encoding="utf-8") != _json(hints.report(OUT.parents[3])):
+        bad.append("hints.json differs (did a RILL line or a first-hour position change?)")
     committed = json.loads((OUT / "vault.json").read_text(encoding="utf-8"))
     if committed["machine"] != vault.explore():
         bad.append("vault.json state machine differs")

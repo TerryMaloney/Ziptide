@@ -823,166 +823,129 @@
    }
   ],
   "lines": {
-   "byTrigger": {
-    "FlagSet": 34,
-    "FollowUp": 4,
-    "GateDeparture": 11,
-    "WorldEnter": 22
-   },
-   "count": 71,
-   "flagsReached": [
-    "C1_W001_ARRIVED",
-    "C1_W001_JOB_COMPLETE",
-    "C1_W001_RILL_BOOT",
-    "C1_W004_RILL_ASKED_CARGO",
-    "C1_WAKE_GUILD_INTRO",
-    "C2_ARCHITECTS_NAMED",
-    "C2_W005_JOB_COMPLETE",
-    "C2_W009_RILL_MISIDENTIFIED",
-    "C4_SABLE_INTRO",
-    "FIRST_TRAVEL",
-    "FRAGMENT_T1_FOUND",
-    "SIGNAL_THRESHOLD_1",
-    "TUTORIAL_COMPLETE",
-    "W001_COMPLETE",
-    "W002_COMPLETE",
-    "W003_COMPLETE",
-    "W004_COMPLETE",
-    "W005_COMPLETE",
-    "W006_COMPLETE",
-    "W007_COMPLETE",
-    "W008_COMPLETE",
-    "W009_COMPLETE",
-    "toxiccity_complete"
-   ],
+   "count": 159,
    "neverSetOff": [
     {
-     "chapter": 3,
      "id": "beat04_shard",
      "needs": "C3_W013_MEMORY_SHARD"
     },
     {
-     "chapter": 3,
      "id": "beat05_refusal",
      "needs": "C3_W019_RILL_REFUSED"
     },
     {
-     "chapter": 4,
      "id": "beat06_color",
      "needs": "C4_W024_COLOR_NAMED"
     },
     {
-     "chapter": 4,
      "id": "beat07_unprompted",
      "needs": "C4_W028_NO_JOB"
     },
     {
-     "chapter": 5,
      "id": "beat08_staredown",
      "needs": "C5_W037_WARDEN_STANDOFF"
     },
     {
-     "chapter": 6,
      "id": "beat09_pattern",
      "needs": "C6_W039_PATTERN_WARNING"
     },
     {
-     "chapter": 6,
      "id": "beat10_name",
      "needs": "C6_W051_RILL_NAMED"
     },
     {
-     "chapter": 8,
      "id": "beat11_revelation",
      "needs": "C8_W062_REVELATION"
     },
     {
-     "chapter": 12,
      "id": "beat12_endA",
      "needs": "C12_W063_ENDING_A"
     },
     {
-     "chapter": 12,
      "id": "beat12_endB",
      "needs": "C12_W063_ENDING_B"
     },
     {
-     "chapter": 12,
      "id": "beat12_endC",
      "needs": "C12_W063_ENDING_C"
     },
     {
-     "chapter": 12,
      "id": "beat12_endD",
      "needs": "C12_W063_ENDING_D"
     },
     {
-     "chapter": 3,
+     "id": "artifact_first_ziptide",
+     "needs": "FIRST_ZIPTIDE_RIDDEN"
+    },
+    {
+     "id": "cal_first_ziptide",
+     "needs": "FIRST_ZIPTIDE_RIDDEN"
+    },
+    {
+     "id": "vex_noticed",
+     "needs": "VEX_NOTICED"
+    },
+    {
+     "id": "cal_vex_noticed",
+     "needs": "VEX_NOTICED"
+    },
+    {
+     "id": "react_first_drone",
+     "needs": "FIRST_DRONE_DOWN"
+    },
+    {
      "id": "cal_react_shard",
      "needs": "C3_W013_MEMORY_SHARD"
     },
     {
-     "chapter": 3,
      "id": "cal_react_refusal",
      "needs": "C3_W019_RILL_REFUSED"
     },
     {
-     "chapter": 4,
      "id": "cal_react_color",
      "needs": "C4_W024_COLOR_NAMED"
     },
     {
-     "chapter": 5,
      "id": "cal_react_standoff",
      "needs": "C5_W037_WARDEN_STANDOFF"
     },
     {
-     "chapter": 6,
      "id": "cal_react_pattern",
      "needs": "C6_W039_PATTERN_WARNING"
     },
     {
-     "chapter": 6,
      "id": "cal_react_named",
      "needs": "C6_W051_RILL_NAMED"
     },
     {
-     "chapter": null,
      "id": "cal_react_confess",
      "needs": "W053_COMPLETE"
     },
     {
-     "chapter": 8,
      "id": "cal_react_revelation",
      "needs": "C8_W062_REVELATION"
     },
     {
-     "chapter": 12,
      "id": "cal_react_branch",
      "needs": "C12_W063_BRANCH"
     },
     {
-     "chapter": 12,
      "id": "cal_end_a",
      "needs": "C12_W063_ENDING_A"
     },
     {
-     "chapter": 12,
      "id": "cal_end_b",
      "needs": "C12_W063_ENDING_B"
     },
     {
-     "chapter": 12,
      "id": "cal_end_c",
      "needs": "C12_W063_ENDING_C"
     },
     {
-     "chapter": 12,
      "id": "cal_end_d",
      "needs": "C12_W063_ENDING_D"
     },
     {
-     "chapter": 3,
      "id": "followup_refused",
      "needs": "C3_W019_RILL_REFUSED"
     }

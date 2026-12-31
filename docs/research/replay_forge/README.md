@@ -72,9 +72,11 @@ and also frees saves that are already stuck. See [05 First hour order](05_FIRST_
 
 All three are read from code and logs. See [06 Comfort checks](06_COMFORT_CHECKS.md).
 
+**Hints.** Five of RILL's 15 teaching lines point at the wrong thing or play in the wrong place. See [07 Hints](07_HINTS.md).
+
 ## Read next
 
-[01 Family saves](01_FAMILY_SAVES.md) · [02 Pull and catch](02_PULL_AND_CATCH.md) · [03 Route and vault](03_ROUTE_AND_VAULT.md) · [04 Level 1 walk](04_LEVEL1_WALK.md) · [05 First hour order](05_FIRST_HOUR_ORDER.md) · [06 Comfort checks](06_COMFORT_CHECKS.md) ·
+[01 Family saves](01_FAMILY_SAVES.md) · [02 Pull and catch](02_PULL_AND_CATCH.md) · [03 Route and vault](03_ROUTE_AND_VAULT.md) · [04 Level 1 walk](04_LEVEL1_WALK.md) · [05 First hour order](05_FIRST_HOUR_ORDER.md) · [06 Comfort checks](06_COMFORT_CHECKS.md) · [07 Hints](07_HINTS.md) ·
 [Layout candidates](../../production/replay_forge/results/LAYOUT_CANDIDATES.md) · [Forge lessons](../../production/replay_forge/forge_lessons.json) ·
 handoffs for [GPT](../../handoffs/for_gpt/2026-12-31_pilot66_replay_forge.md) and [PC Claude](../../handoffs/for_pc_claude/2026-12-31_pilot66_replay_forge.md)
 

@@ -17,7 +17,6 @@ ROWS = 12
 LANE = "SpaceLane_Trial"      # made by the bake, never committed
 TEST_ROOMS = {"MilestoneA_GrabCube", "D0_City", "SandboxTestLab", "StarterWorld", "PvP_Arena01", "_Boot", LANE, "W011_Undercroft"}
 WORK = re.compile(r"\b(Raise|Restart|Repair|Align|Tune|Stabilize|Clear|Seat|Collect|Disable)\b")
-TRIGGERS = ("WorldEnter", "FlagSet", "GateDeparture", "FollowUp", "Cue")
 
 
 def story(repo):
@@ -180,29 +179,25 @@ def money(repo):
 
 def lines(repo):
     """RILL and Cal lines that nothing in the game can set off."""
-    text = next(t for f, t in repo.assets.items() if f.endswith("/Resources/Story/RillLines.asset"))
-    got = travel(repo)
-    names = dict(re.findall(r'const string (\w+)\s*=\s*"([^"]+)"', repo.code[A + "Core/Runtime/ZiptideFlags.cs"]))
-    set_by_code = set()
-    for f, t in repo.code.items():
-        if "/Runtime/" in f:
-            for a, b in re.findall(r'SetFlag\(\s*(?:ZiptideFlags\.(\w+)|"(\w+)")', t):
-                set_by_code.add(names.get(a, a) or b)
-    everything = {g for p in packs(repo).values() for g in p["grants"]} | set_by_code
+    # The bake rebuilds the whole library from this file; the committed asset is an older, shorter copy.
+    text = repo.code[A + "Editor/Patching/RillLineAuthor.cs"].split("List<RillLine> BuildLines()")[1]
+    text = re.sub(r'(?m)(?<![:"])//.*$', "", text)
+    names = dict(re.findall(r'const string (\w+)\s*=\s*"([^"]+)"', "\n".join(t for f, t in repo.code.items() if "/Core/Runtime/" in f)))
+    calls = re.findall(r'(?m)^\s*(?:Cal)?(Enter|Flag|Gate|FollowUp|Cue)\("(\w+)",\s*(?:"([^"]*)"|(?:\w+\.)*(\w+))', text)
+    rows = [(kind, i, key or names.get(const, const)) for kind, i, key, const in calls]
+    spoken = sum(len(re.findall(r'"(?:[^"\\]|\\.)*"', b)) for b in re.findall(r"Bounds\((.*?)\);", text, re.S))
+    given = {g for p in packs(repo).values() for g in p["grants"]}
     for t in repo.assets.values():
-        everything |= set(re.findall(r"\n\s+(?:- )?(?:flagOnCollect|completionFlag): (\w+)", t))
-    out = Counter()
-    silent = []
-    rows = [(one("\n    id: " + d, "id"), int(one("\n" + d, "trigger")), one("\n" + d, "key").strip("'\""), d) for d in many(text, "lines")]
-    for i, trig, key, d in rows:
-        i = d.split("\n")[0].replace("id: ", "")
-        out[TRIGGERS[trig]] += 1
-        if trig in (1, 3) and key not in everything:
-            silent.append({"id": i, "needs": key, "chapter": int(m.group(1)) if (m := re.match(r"C(\d+)_", key)) else None})
-        elif trig in (0, 2) and key != "*" and key not in repo.enabled | {LANE, "W011_Undercroft", "Cavern_TestLab"}:
-            silent.append({"id": i, "needs": "scene " + key, "chapter": None})
-    return {"count": len(rows), "byTrigger": dict(out), "voiced": sum("guid" in one("\n" + d, "voClip") for *_, d in rows), "neverSetOff": silent,
-            "flagsReached": sorted(got["flags"])}
+        given |= set(re.findall(r"\n\s+(?:- )?(?:flagOnCollect|completionFlag): (\w+)", t))
+    # generous: any flag that running code names outside the flag list and the reading side counts as settable
+    code = "\n".join(t for f, t in repo.code.items() if "/Runtime/" in f)
+    given |= {names.get(a, a) or b for a, b in re.findall(r'SetFlag\(\s*(?:(?:\w+\.)*([A-Z]\w+)|"(\w+)")', code)}
+    given |= {names.get(a, a) or b for a, b in re.findall(r'(?:grantsFlag|flagOnCollect) = (?:(?:\w+\.)*([A-Z]\w+)|"(\w+)")', "\n".join(repo.code.values()))}
+    given |= set(re.findall(r'"([A-Z_]+)"', "".join(re.findall(r'"setsFlags": \[([^\]]*)\]', repo.read("docs/first_hour/first_hour_beats.json")))))
+    scenes = repo.enabled | {LANE, "W011_Undercroft", "Cavern_TestLab"}
+    silent = [{"id": i, "needs": key} for kind, i, key in rows
+              if (kind in ("Flag", "FollowUp") and key not in given) or (kind in ("Enter", "Gate") and key != "*" and key not in scenes)]
+    return {"count": len(rows) + spoken, "voiced": len(re.findall(r"voClip\s*=", text)), "neverSetOff": silent}
 
 
 def report(repo=None):

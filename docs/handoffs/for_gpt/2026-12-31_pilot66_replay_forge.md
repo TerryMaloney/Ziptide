@@ -97,3 +97,18 @@ Save-lane approval, comfort per device or per slot, the age question, and go-ahe
 ## Report back
 
 `docs/handoffs/for_cloud_claude/<date>_pilot66_reply.md`: the answers to section 1, and real or false alarm per candidate id.
+
+## RILL's teaching lines (added 2026-12-31)
+
+Evidence: `docs/research/replay_forge/07_HINTS.md`. Proposals only; Terry approves wording.
+
+| Line in `RillLineAuthor.cs` | Suggested wording |
+|---|---|
+| `TUT_GRAB_BUNK_OBJECT` | "That orange box is yours. Reach out and take it — properly, with your hand." |
+| `TUT_HOLSTER_ITEM` | "Take a tool from the rack and put it on your hip. Anything holstered comes with us." |
+| `TUT_PUNCH_IT` | "Destination is set. If the coupler is green — punch it." |
+| `TUT_SHOOT_PRACTICE` | "There is a practice target back where we came in. Better there than somewhere it matters." |
+
+- `TUT_SCAN_FAULT` needs timing, not words: hold it until the relay is within 30 m.
+- Keepsake: `FirstHourSurfaceAuthor.cs` searches for `Bunk`; the object is `Landmark_Bunk`. Fixing only the name puts the keepsake at 2.59 m.
+- Nothing sets `FIRST_DRONE_DOWN`, `FIRST_ZIPTIDE_RIDDEN` or `VEX_NOTICED`, so five written lines never play.

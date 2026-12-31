@@ -28,11 +28,14 @@ The one that matters most: **the story stops after the ninth world.**
 - **Tide Pike.** The recipe puts it in the Chitinwall arena, but the saved arena file predates that and has no pike.
   `docs/TERRY_RUNBOOK.md` already lists the re-bake.
 - **Job types.** "Deliver to a socket" and "shoot targets" work in code. No job uses them.
-- **Sound.** One music file for the whole game. Everything else is generated in code. None of the 71 RILL and Cal lines has a voice clip.
+- **Sound.** One music file for the whole game. Everything else is generated in code. None of the 159 RILL and Cal lines has a voice clip.
 
 ## Not a fault
 
-- 26 of the 71 spoken lines can't play yet. They belong to chapters 3 to 12, which aren't built.
+- 31 of the 159 spoken lines can't play yet. 26 belong to chapters 3 to 12, which aren't built. The other 5 wait on a flag that nothing
+  sets: the first drone down (`FIRST_DRONE_DOWN`), the first Ziptide ride (`FIRST_ZIPTIDE_RIDDEN`, 2 lines) and "who is Vex?"
+  (`VEX_NOTICED`, 2 lines).
+  An earlier version of this page said 71 lines. That counted an old committed copy; the build writes 159.
 - `DevMenu` is retired on purpose. `InventoryPersistence` and `JobCollectible` were replaced by newer code. The old
   `ShipArmouryRuntime` barrier is unused, but the ship's exit button uses its check and that works.
 - Conveyor belts looked suspicious (`PlaceBeltFromHand` is never called). A newer method does the job. Belts work.
